@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
  *     CustomTargetingValueServiceClient.create()) {
  *   CustomTargetingValueName name =
@@ -213,8 +213,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CustomTargetingValueServiceSettings to create(). For example:
@@ -226,13 +227,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CustomTargetingValueServiceSettings customTargetingValueServiceSettings =
  *     CustomTargetingValueServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CustomTargetingValueServiceClient customTargetingValueServiceClient =
  *     CustomTargetingValueServiceClient.create(customTargetingValueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * customTargetingValueServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,11 +246,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CustomTargetingValueServiceSettings customTargetingValueServiceSettings =
  *     CustomTargetingValueServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CustomTargetingValueServiceClient customTargetingValueServiceClient =
  *     CustomTargetingValueServiceClient.create(customTargetingValueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * customTargetingValueServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -316,7 +323,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   CustomTargetingValueName name =
@@ -350,7 +357,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String name =
@@ -381,7 +388,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   GetCustomTargetingValueRequest request =
@@ -414,7 +421,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   GetCustomTargetingValueRequest request =
@@ -446,7 +453,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -481,7 +488,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -513,7 +520,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   ListCustomTargetingValuesRequest request =
@@ -551,7 +558,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   ListCustomTargetingValuesRequest request =
@@ -591,7 +598,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   ListCustomTargetingValuesRequest request =
@@ -635,7 +642,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -672,7 +679,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -709,7 +716,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   CreateCustomTargetingValueRequest request =
@@ -741,7 +748,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   CreateCustomTargetingValueRequest request =
@@ -774,7 +781,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -811,7 +818,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -848,7 +855,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchCreateCustomTargetingValuesRequest request =
@@ -880,7 +887,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchCreateCustomTargetingValuesRequest request =
@@ -914,7 +921,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   CustomTargetingValue customTargetingValue = CustomTargetingValue.newBuilder().build();
@@ -952,7 +959,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   UpdateCustomTargetingValueRequest request =
@@ -984,7 +991,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   UpdateCustomTargetingValueRequest request =
@@ -1017,7 +1024,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1054,7 +1061,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1091,7 +1098,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchUpdateCustomTargetingValuesRequest request =
@@ -1123,7 +1130,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchUpdateCustomTargetingValuesRequest request =
@@ -1157,7 +1164,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1194,7 +1201,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1231,7 +1238,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchActivateCustomTargetingValuesRequest request =
@@ -1263,7 +1270,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchActivateCustomTargetingValuesRequest request =
@@ -1297,7 +1304,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1333,7 +1340,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1369,7 +1376,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchDeactivateCustomTargetingValuesRequest request =
@@ -1401,7 +1408,7 @@ public class CustomTargetingValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
    *     CustomTargetingValueServiceClient.create()) {
    *   BatchDeactivateCustomTargetingValuesRequest request =

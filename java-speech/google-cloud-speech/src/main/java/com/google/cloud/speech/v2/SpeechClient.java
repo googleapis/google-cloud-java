@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SpeechClient speechClient = SpeechClient.create()) {
  *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
  *   Recognizer response = speechClient.getRecognizer(name);
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRecognizerAsync(CreateRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRecognizerAsync(LocationName parent, Recognizer recognizer, String recognizerId)
  *           <li><p> createRecognizerAsync(String parent, Recognizer recognizer, String recognizerId)
@@ -142,7 +142,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRecognizerAsync(UpdateRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRecognizerAsync(Recognizer recognizer, FieldMask updateMask)
  *      </ul>
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRecognizerAsync(DeleteRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRecognizerAsync(RecognizerName name)
  *           <li><p> deleteRecognizerAsync(String name)
@@ -181,7 +181,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeleteRecognizerAsync(UndeleteRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeleteRecognizerAsync(RecognizerName name)
  *           <li><p> undeleteRecognizerAsync(String name)
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> batchRecognizeAsync(BatchRecognizeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchRecognizeAsync(RecognizerName recognizer, RecognitionConfig config, FieldMask configMask, List&lt;BatchRecognizeFileMetadata&gt; files)
  *           <li><p> batchRecognizeAsync(String recognizer, RecognitionConfig config, FieldMask configMask, List&lt;BatchRecognizeFileMetadata&gt; files)
@@ -289,7 +289,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCustomClassAsync(CreateCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCustomClassAsync(LocationName parent, CustomClass customClass, String customClassId)
  *           <li><p> createCustomClassAsync(String parent, CustomClass customClass, String customClassId)
@@ -348,7 +348,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCustomClassAsync(UpdateCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCustomClassAsync(CustomClass customClass, FieldMask updateMask)
  *      </ul>
@@ -367,7 +367,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCustomClassAsync(DeleteCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCustomClassAsync(CustomClassName name)
  *           <li><p> deleteCustomClassAsync(String name)
@@ -387,7 +387,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeleteCustomClassAsync(UndeleteCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeleteCustomClassAsync(CustomClassName name)
  *           <li><p> undeleteCustomClassAsync(String name)
@@ -407,7 +407,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPhraseSetAsync(CreatePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPhraseSetAsync(LocationName parent, PhraseSet phraseSet, String phraseSetId)
  *           <li><p> createPhraseSetAsync(String parent, PhraseSet phraseSet, String phraseSetId)
@@ -466,7 +466,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePhraseSetAsync(UpdatePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePhraseSetAsync(PhraseSet phraseSet, FieldMask updateMask)
  *      </ul>
@@ -485,7 +485,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePhraseSetAsync(DeletePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePhraseSetAsync(PhraseSetName name)
  *           <li><p> deletePhraseSetAsync(String name)
@@ -505,7 +505,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeletePhraseSetAsync(UndeletePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeletePhraseSetAsync(PhraseSetName name)
  *           <li><p> undeletePhraseSetAsync(String name)
@@ -552,8 +552,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SpeechSettings to create().
  * For example:
@@ -565,12 +566,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SpeechSettings speechSettings =
  *     SpeechSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SpeechClient speechClient = SpeechClient.create(speechSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * speechClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -580,9 +584,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SpeechSettings speechSettings = SpeechSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SpeechClient speechClient = SpeechClient.create(speechSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * speechClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -593,9 +600,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SpeechSettings speechSettings = SpeechSettings.newHttpJsonBuilder().build();
  * SpeechClient speechClient = SpeechClient.create(speechSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * speechClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -685,7 +694,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Recognizer recognizer = Recognizer.newBuilder().build();
@@ -725,7 +734,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Recognizer recognizer = Recognizer.newBuilder().build();
@@ -765,7 +774,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateRecognizerRequest request =
    *       CreateRecognizerRequest.newBuilder()
@@ -797,7 +806,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateRecognizerRequest request =
    *       CreateRecognizerRequest.newBuilder()
@@ -829,7 +838,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateRecognizerRequest request =
    *       CreateRecognizerRequest.newBuilder()
@@ -859,7 +868,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Recognizer element : speechClient.listRecognizers(parent).iterateAll()) {
@@ -891,7 +900,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Recognizer element : speechClient.listRecognizers(parent).iterateAll()) {
@@ -920,7 +929,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListRecognizersRequest request =
    *       ListRecognizersRequest.newBuilder()
@@ -953,7 +962,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListRecognizersRequest request =
    *       ListRecognizersRequest.newBuilder()
@@ -987,7 +996,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListRecognizersRequest request =
    *       ListRecognizersRequest.newBuilder()
@@ -1028,7 +1037,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   Recognizer response = speechClient.getRecognizer(name);
@@ -1057,7 +1066,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   Recognizer response = speechClient.getRecognizer(name);
@@ -1085,7 +1094,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetRecognizerRequest request =
    *       GetRecognizerRequest.newBuilder()
@@ -1114,7 +1123,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetRecognizerRequest request =
    *       GetRecognizerRequest.newBuilder()
@@ -1141,7 +1150,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   Recognizer recognizer = Recognizer.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1177,7 +1186,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateRecognizerRequest request =
    *       UpdateRecognizerRequest.newBuilder()
@@ -1208,7 +1217,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateRecognizerRequest request =
    *       UpdateRecognizerRequest.newBuilder()
@@ -1239,7 +1248,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateRecognizerRequest request =
    *       UpdateRecognizerRequest.newBuilder()
@@ -1268,7 +1277,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   Recognizer response = speechClient.deleteRecognizerAsync(name).get();
@@ -1297,7 +1306,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   Recognizer response = speechClient.deleteRecognizerAsync(name).get();
@@ -1324,7 +1333,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteRecognizerRequest request =
    *       DeleteRecognizerRequest.newBuilder()
@@ -1356,7 +1365,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteRecognizerRequest request =
    *       DeleteRecognizerRequest.newBuilder()
@@ -1388,7 +1397,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteRecognizerRequest request =
    *       DeleteRecognizerRequest.newBuilder()
@@ -1418,7 +1427,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   Recognizer response = speechClient.undeleteRecognizerAsync(name).get();
@@ -1449,7 +1458,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   Recognizer response = speechClient.undeleteRecognizerAsync(name).get();
@@ -1477,7 +1486,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteRecognizerRequest request =
    *       UndeleteRecognizerRequest.newBuilder()
@@ -1508,7 +1517,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteRecognizerRequest request =
    *       UndeleteRecognizerRequest.newBuilder()
@@ -1539,7 +1548,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteRecognizerRequest request =
    *       UndeleteRecognizerRequest.newBuilder()
@@ -1569,7 +1578,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1630,7 +1639,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1694,7 +1703,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1752,7 +1761,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1813,7 +1822,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizeRequest request =
    *       RecognizeRequest.newBuilder()
@@ -1845,7 +1854,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizeRequest request =
    *       RecognizeRequest.newBuilder()
@@ -1876,7 +1885,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BidiStream<StreamingRecognizeRequest, StreamingRecognizeResponse> bidiStream =
    *       speechClient.streamingRecognizeCallable().call();
@@ -1909,7 +1918,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1971,7 +1980,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -2033,7 +2042,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BatchRecognizeRequest request =
    *       BatchRecognizeRequest.newBuilder()
@@ -2068,7 +2077,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BatchRecognizeRequest request =
    *       BatchRecognizeRequest.newBuilder()
@@ -2103,7 +2112,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BatchRecognizeRequest request =
    *       BatchRecognizeRequest.newBuilder()
@@ -2135,7 +2144,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ConfigName name = ConfigName.of("[PROJECT]", "[LOCATION]");
    *   Config response = speechClient.getConfig(name);
@@ -2164,7 +2173,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = ConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   Config response = speechClient.getConfig(name);
@@ -2192,7 +2201,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetConfigRequest request =
    *       GetConfigRequest.newBuilder()
@@ -2220,7 +2229,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetConfigRequest request =
    *       GetConfigRequest.newBuilder()
@@ -2247,7 +2256,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   Config config = Config.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2278,7 +2287,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateConfigRequest request =
    *       UpdateConfigRequest.newBuilder()
@@ -2307,7 +2316,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateConfigRequest request =
    *       UpdateConfigRequest.newBuilder()
@@ -2335,7 +2344,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -2375,7 +2384,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -2415,7 +2424,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -2447,7 +2456,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -2479,7 +2488,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -2509,7 +2518,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CustomClass element : speechClient.listCustomClasses(parent).iterateAll()) {
@@ -2541,7 +2550,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CustomClass element : speechClient.listCustomClasses(parent).iterateAll()) {
@@ -2571,7 +2580,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -2604,7 +2613,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -2638,7 +2647,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -2678,7 +2687,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = speechClient.getCustomClass(name);
@@ -2706,7 +2715,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = speechClient.getCustomClass(name);
@@ -2733,7 +2742,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -2761,7 +2770,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -2788,7 +2797,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClass customClass = CustomClass.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2824,7 +2833,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -2855,7 +2864,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -2886,7 +2895,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -2915,7 +2924,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = speechClient.deleteCustomClassAsync(name).get();
@@ -2946,7 +2955,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = speechClient.deleteCustomClassAsync(name).get();
@@ -2973,7 +2982,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -3005,7 +3014,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -3037,7 +3046,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -3067,7 +3076,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = speechClient.undeleteCustomClassAsync(name).get();
@@ -3098,7 +3107,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = speechClient.undeleteCustomClassAsync(name).get();
@@ -3127,7 +3136,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteCustomClassRequest request =
    *       UndeleteCustomClassRequest.newBuilder()
@@ -3158,7 +3167,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteCustomClassRequest request =
    *       UndeleteCustomClassRequest.newBuilder()
@@ -3189,7 +3198,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteCustomClassRequest request =
    *       UndeleteCustomClassRequest.newBuilder()
@@ -3218,7 +3227,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -3257,7 +3266,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -3296,7 +3305,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -3328,7 +3337,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -3360,7 +3369,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -3390,7 +3399,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PhraseSet element : speechClient.listPhraseSets(parent).iterateAll()) {
@@ -3422,7 +3431,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PhraseSet element : speechClient.listPhraseSets(parent).iterateAll()) {
@@ -3451,7 +3460,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListPhraseSetsRequest request =
    *       ListPhraseSetsRequest.newBuilder()
@@ -3484,7 +3493,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListPhraseSetsRequest request =
    *       ListPhraseSetsRequest.newBuilder()
@@ -3517,7 +3526,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListPhraseSetsRequest request =
    *       ListPhraseSetsRequest.newBuilder()
@@ -3557,7 +3566,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = speechClient.getPhraseSet(name);
@@ -3585,7 +3594,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = speechClient.getPhraseSet(name);
@@ -3612,7 +3621,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -3640,7 +3649,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -3667,7 +3676,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3703,7 +3712,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -3734,7 +3743,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -3765,7 +3774,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -3794,7 +3803,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = speechClient.deletePhraseSetAsync(name).get();
@@ -3823,7 +3832,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = speechClient.deletePhraseSetAsync(name).get();
@@ -3850,7 +3859,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -3882,7 +3891,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -3914,7 +3923,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -3944,7 +3953,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = speechClient.undeletePhraseSetAsync(name).get();
@@ -3975,7 +3984,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = speechClient.undeletePhraseSetAsync(name).get();
@@ -4002,7 +4011,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeletePhraseSetRequest request =
    *       UndeletePhraseSetRequest.newBuilder()
@@ -4033,7 +4042,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeletePhraseSetRequest request =
    *       UndeletePhraseSetRequest.newBuilder()
@@ -4064,7 +4073,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeletePhraseSetRequest request =
    *       UndeletePhraseSetRequest.newBuilder()
@@ -4099,7 +4108,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4138,7 +4147,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4177,7 +4186,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4216,7 +4225,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = speechClient.getLocation(request);
@@ -4241,7 +4250,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = speechClient.getLocationCallable().futureCall(request);

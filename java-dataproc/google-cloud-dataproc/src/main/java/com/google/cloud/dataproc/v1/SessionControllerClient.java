@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
  *   SessionName name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
  *   Session response = sessionControllerClient.getSession(name);
@@ -82,7 +82,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSessionAsync(CreateSessionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSessionAsync(LocationName parent, Session session, String sessionId)
  *           <li><p> createSessionAsync(String parent, Session session, String sessionId)
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> terminateSessionAsync(TerminateSessionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> terminateSessionAsync(SessionName name)
  *           <li><p> terminateSessionAsync(String name)
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSessionAsync(DeleteSessionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSessionAsync(SessionName name)
  *           <li><p> deleteSessionAsync(String name)
@@ -691,8 +691,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SessionControllerSettings to
  * create(). For example:
@@ -704,13 +705,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SessionControllerSettings sessionControllerSettings =
  *     SessionControllerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SessionControllerClient sessionControllerClient =
  *     SessionControllerClient.create(sessionControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sessionControllerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -720,11 +724,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SessionControllerSettings sessionControllerSettings =
  *     SessionControllerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SessionControllerClient sessionControllerClient =
  *     SessionControllerClient.create(sessionControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sessionControllerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -735,11 +742,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SessionControllerSettings sessionControllerSettings =
  *     SessionControllerSettings.newHttpJsonBuilder().build();
  * SessionControllerClient sessionControllerClient =
  *     SessionControllerClient.create(sessionControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sessionControllerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -831,7 +840,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Session session = Session.newBuilder().build();
@@ -870,7 +879,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Session session = Session.newBuilder().build();
@@ -909,7 +918,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   CreateSessionRequest request =
    *       CreateSessionRequest.newBuilder()
@@ -941,7 +950,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   CreateSessionRequest request =
    *       CreateSessionRequest.newBuilder()
@@ -973,7 +982,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   CreateSessionRequest request =
    *       CreateSessionRequest.newBuilder()
@@ -1004,7 +1013,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SessionName name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
    *   Session response = sessionControllerClient.getSession(name);
@@ -1031,7 +1040,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]").toString();
    *   Session response = sessionControllerClient.getSession(name);
@@ -1057,7 +1066,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   GetSessionRequest request =
    *       GetSessionRequest.newBuilder()
@@ -1085,7 +1094,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   GetSessionRequest request =
    *       GetSessionRequest.newBuilder()
@@ -1112,7 +1121,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Session element : sessionControllerClient.listSessions(parent).iterateAll()) {
@@ -1143,7 +1152,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Session element : sessionControllerClient.listSessions(parent).iterateAll()) {
@@ -1171,7 +1180,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   ListSessionsRequest request =
    *       ListSessionsRequest.newBuilder()
@@ -1204,7 +1213,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   ListSessionsRequest request =
    *       ListSessionsRequest.newBuilder()
@@ -1238,7 +1247,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   ListSessionsRequest request =
    *       ListSessionsRequest.newBuilder()
@@ -1278,7 +1287,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SessionName name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
    *   Session response = sessionControllerClient.terminateSessionAsync(name).get();
@@ -1306,7 +1315,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]").toString();
    *   Session response = sessionControllerClient.terminateSessionAsync(name).get();
@@ -1333,7 +1342,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   TerminateSessionRequest request =
    *       TerminateSessionRequest.newBuilder()
@@ -1363,7 +1372,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   TerminateSessionRequest request =
    *       TerminateSessionRequest.newBuilder()
@@ -1393,7 +1402,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   TerminateSessionRequest request =
    *       TerminateSessionRequest.newBuilder()
@@ -1423,7 +1432,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SessionName name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
    *   Session response = sessionControllerClient.deleteSessionAsync(name).get();
@@ -1452,7 +1461,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]").toString();
    *   Session response = sessionControllerClient.deleteSessionAsync(name).get();
@@ -1479,7 +1488,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   DeleteSessionRequest request =
    *       DeleteSessionRequest.newBuilder()
@@ -1510,7 +1519,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   DeleteSessionRequest request =
    *       DeleteSessionRequest.newBuilder()
@@ -1541,7 +1550,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   DeleteSessionRequest request =
    *       DeleteSessionRequest.newBuilder()
@@ -1570,7 +1579,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
    *   for (SparkApplication element :
@@ -1604,7 +1613,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]").toString();
    *   for (SparkApplication element :
@@ -1636,7 +1645,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationsRequest request =
    *       SearchSessionSparkApplicationsRequest.newBuilder()
@@ -1670,7 +1679,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationsRequest request =
    *       SearchSessionSparkApplicationsRequest.newBuilder()
@@ -1704,7 +1713,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationsRequest request =
    *       SearchSessionSparkApplicationsRequest.newBuilder()
@@ -1745,7 +1754,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -1783,7 +1792,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -1821,7 +1830,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1860,7 +1869,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1896,7 +1905,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationRequest request =
    *       AccessSessionSparkApplicationRequest.newBuilder()
@@ -1930,7 +1939,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationRequest request =
    *       AccessSessionSparkApplicationRequest.newBuilder()
@@ -1964,7 +1973,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2004,7 +2013,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2044,7 +2053,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2085,7 +2094,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2126,7 +2135,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationJobsRequest request =
    *       SearchSessionSparkApplicationJobsRequest.newBuilder()
@@ -2166,7 +2175,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationJobsRequest request =
    *       SearchSessionSparkApplicationJobsRequest.newBuilder()
@@ -2208,7 +2217,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationJobsRequest request =
    *       SearchSessionSparkApplicationJobsRequest.newBuilder()
@@ -2255,7 +2264,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2296,7 +2305,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2337,7 +2346,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2379,7 +2388,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2421,7 +2430,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationJobRequest request =
    *       AccessSessionSparkApplicationJobRequest.newBuilder()
@@ -2456,7 +2465,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationJobRequest request =
    *       AccessSessionSparkApplicationJobRequest.newBuilder()
@@ -2491,7 +2500,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2531,7 +2540,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2571,7 +2580,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2612,7 +2621,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2653,7 +2662,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStagesRequest request =
    *       SearchSessionSparkApplicationStagesRequest.newBuilder()
@@ -2694,7 +2703,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStagesRequest request =
    *       SearchSessionSparkApplicationStagesRequest.newBuilder()
@@ -2738,7 +2747,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStagesRequest request =
    *       SearchSessionSparkApplicationStagesRequest.newBuilder()
@@ -2786,7 +2795,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2832,7 +2841,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -2878,7 +2887,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2925,7 +2934,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2971,7 +2980,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStageAttemptsRequest request =
    *       SearchSessionSparkApplicationStageAttemptsRequest.newBuilder()
@@ -3014,7 +3023,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStageAttemptsRequest request =
    *       SearchSessionSparkApplicationStageAttemptsRequest.newBuilder()
@@ -3057,7 +3066,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStageAttemptsRequest request =
    *       SearchSessionSparkApplicationStageAttemptsRequest.newBuilder()
@@ -3107,7 +3116,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -3156,7 +3165,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -3202,7 +3211,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3249,7 +3258,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3296,7 +3305,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationStageAttemptRequest request =
    *       AccessSessionSparkApplicationStageAttemptRequest.newBuilder()
@@ -3334,7 +3343,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationStageAttemptRequest request =
    *       AccessSessionSparkApplicationStageAttemptRequest.newBuilder()
@@ -3374,7 +3383,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -3426,7 +3435,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -3475,7 +3484,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3525,7 +3534,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3575,7 +3584,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStageAttemptTasksRequest request =
    *       SearchSessionSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -3618,7 +3627,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStageAttemptTasksRequest request =
    *       SearchSessionSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -3661,7 +3670,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationStageAttemptTasksRequest request =
    *       SearchSessionSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -3711,7 +3720,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -3754,7 +3763,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -3796,7 +3805,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3839,7 +3848,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3882,7 +3891,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationExecutorsRequest request =
    *       SearchSessionSparkApplicationExecutorsRequest.newBuilder()
@@ -3922,7 +3931,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationExecutorsRequest request =
    *       SearchSessionSparkApplicationExecutorsRequest.newBuilder()
@@ -3964,7 +3973,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationExecutorsRequest request =
    *       SearchSessionSparkApplicationExecutorsRequest.newBuilder()
@@ -4011,7 +4020,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4064,7 +4073,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4114,7 +4123,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4165,7 +4174,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4216,7 +4225,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationExecutorStageSummaryRequest request =
    *       SearchSessionSparkApplicationExecutorStageSummaryRequest.newBuilder()
@@ -4259,7 +4268,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationExecutorStageSummaryRequest request =
    *       SearchSessionSparkApplicationExecutorStageSummaryRequest.newBuilder()
@@ -4302,7 +4311,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationExecutorStageSummaryRequest request =
    *       SearchSessionSparkApplicationExecutorStageSummaryRequest.newBuilder()
@@ -4352,7 +4361,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4395,7 +4404,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4437,7 +4446,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4480,7 +4489,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4523,7 +4532,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationSqlQueriesRequest request =
    *       SearchSessionSparkApplicationSqlQueriesRequest.newBuilder()
@@ -4565,7 +4574,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationSqlQueriesRequest request =
    *       SearchSessionSparkApplicationSqlQueriesRequest.newBuilder()
@@ -4609,7 +4618,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationSqlQueriesRequest request =
    *       SearchSessionSparkApplicationSqlQueriesRequest.newBuilder()
@@ -4658,7 +4667,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4699,7 +4708,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4740,7 +4749,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4782,7 +4791,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4824,7 +4833,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationSqlQueryRequest request =
    *       AccessSessionSparkApplicationSqlQueryRequest.newBuilder()
@@ -4861,7 +4870,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationSqlQueryRequest request =
    *       AccessSessionSparkApplicationSqlQueryRequest.newBuilder()
@@ -4902,7 +4911,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4946,7 +4955,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -4990,7 +4999,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5035,7 +5044,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5079,7 +5088,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationSqlSparkPlanGraphRequest request =
    *       AccessSessionSparkApplicationSqlSparkPlanGraphRequest.newBuilder()
@@ -5116,7 +5125,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationSqlSparkPlanGraphRequest request =
    *       AccessSessionSparkApplicationSqlSparkPlanGraphRequest.newBuilder()
@@ -5155,7 +5164,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5199,7 +5208,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5243,7 +5252,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5288,7 +5297,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5333,7 +5342,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationStageRddOperationGraphRequest request =
    *       AccessSessionSparkApplicationStageRddOperationGraphRequest.newBuilder()
@@ -5370,7 +5379,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationStageRddOperationGraphRequest request =
    *       AccessSessionSparkApplicationStageRddOperationGraphRequest.newBuilder()
@@ -5408,7 +5417,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5447,7 +5456,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5486,7 +5495,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5525,7 +5534,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5564,7 +5573,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationEnvironmentInfoRequest request =
    *       AccessSessionSparkApplicationEnvironmentInfoRequest.newBuilder()
@@ -5599,7 +5608,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationEnvironmentInfoRequest request =
    *       AccessSessionSparkApplicationEnvironmentInfoRequest.newBuilder()
@@ -5636,7 +5645,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5674,7 +5683,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5712,7 +5721,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5751,7 +5760,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5790,7 +5799,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationJobsRequest request =
    *       SummarizeSessionSparkApplicationJobsRequest.newBuilder()
@@ -5825,7 +5834,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationJobsRequest request =
    *       SummarizeSessionSparkApplicationJobsRequest.newBuilder()
@@ -5862,7 +5871,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5901,7 +5910,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -5939,7 +5948,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5978,7 +5987,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6017,7 +6026,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationStagesRequest request =
    *       SummarizeSessionSparkApplicationStagesRequest.newBuilder()
@@ -6053,7 +6062,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationStagesRequest request =
    *       SummarizeSessionSparkApplicationStagesRequest.newBuilder()
@@ -6091,7 +6100,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6140,7 +6149,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6186,7 +6195,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6233,7 +6242,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6280,7 +6289,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationStageAttemptTasksRequest request =
    *       SummarizeSessionSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -6317,7 +6326,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationStageAttemptTasksRequest request =
    *       SummarizeSessionSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -6356,7 +6365,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6395,7 +6404,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6434,7 +6443,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6473,7 +6482,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6512,7 +6521,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationExecutorsRequest request =
    *       SummarizeSessionSparkApplicationExecutorsRequest.newBuilder()
@@ -6547,7 +6556,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SummarizeSessionSparkApplicationExecutorsRequest request =
    *       SummarizeSessionSparkApplicationExecutorsRequest.newBuilder()
@@ -6584,7 +6593,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6627,7 +6636,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6670,7 +6679,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6713,7 +6722,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6756,7 +6765,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationNativeSqlQueriesRequest request =
    *       SearchSessionSparkApplicationNativeSqlQueriesRequest.newBuilder()
@@ -6797,7 +6806,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationNativeSqlQueriesRequest request =
    *       SearchSessionSparkApplicationNativeSqlQueriesRequest.newBuilder()
@@ -6838,7 +6847,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SearchSessionSparkApplicationNativeSqlQueriesRequest request =
    *       SearchSessionSparkApplicationNativeSqlQueriesRequest.newBuilder()
@@ -6887,7 +6896,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6930,7 +6939,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -6973,7 +6982,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -7017,7 +7026,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -7060,7 +7069,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationNativeSqlQueryRequest request =
    *       AccessSessionSparkApplicationNativeSqlQueryRequest.newBuilder()
@@ -7096,7 +7105,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationNativeSqlQueryRequest request =
    *       AccessSessionSparkApplicationNativeSqlQueryRequest.newBuilder()
@@ -7134,7 +7143,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -7173,7 +7182,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationSessionApplicationName(
@@ -7212,7 +7221,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -7251,7 +7260,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -7290,7 +7299,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationNativeBuildInfoRequest request =
    *       AccessSessionSparkApplicationNativeBuildInfoRequest.newBuilder()
@@ -7325,7 +7334,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   AccessSessionSparkApplicationNativeBuildInfoRequest request =
    *       AccessSessionSparkApplicationNativeBuildInfoRequest.newBuilder()
@@ -7364,7 +7373,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -7399,7 +7408,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -7432,7 +7441,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7465,7 +7474,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7501,7 +7510,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7538,7 +7547,7 @@ public class SessionControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionControllerClient sessionControllerClient = SessionControllerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

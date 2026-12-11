@@ -19,7 +19,6 @@ package com.google.cloud.iot.v1.samples;
 // [START cloudiot_v1_generated_DeviceManager_Create_SetEndpoint_sync]
 import com.google.cloud.iot.v1.DeviceManagerClient;
 import com.google.cloud.iot.v1.DeviceManagerSettings;
-import com.google.cloud.iot.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     DeviceManagerSettings deviceManagerSettings =
         DeviceManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
     DeviceManagerClient deviceManagerClient = DeviceManagerClient.create(deviceManagerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    deviceManagerClient.close();
   }
 }
 // [END cloudiot_v1_generated_DeviceManager_Create_SetEndpoint_sync]

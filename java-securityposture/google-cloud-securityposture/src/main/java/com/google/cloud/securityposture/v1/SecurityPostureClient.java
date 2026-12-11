@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
  *   PostureName name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]");
  *   Posture response = securityPostureClient.getPosture(name);
@@ -137,7 +137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPostureAsync(CreatePostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPostureAsync(OrganizationName parent, Posture posture, String postureId)
  *           <li><p> createPostureAsync(String parent, Posture posture, String postureId)
@@ -157,7 +157,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePostureAsync(UpdatePostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePostureAsync(Posture posture, FieldMask updateMask)
  *      </ul>
@@ -176,7 +176,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePostureAsync(DeletePostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePostureAsync(PostureName name)
  *           <li><p> deletePostureAsync(String name)
@@ -196,7 +196,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> extractPostureAsync(ExtractPostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> extractPostureAsync(OrganizationName parent, String postureId, String workload)
  *           <li><p> extractPostureAsync(String parent, String postureId, String workload)
@@ -255,7 +255,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPostureDeploymentAsync(CreatePostureDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPostureDeploymentAsync(OrganizationName parent, PostureDeployment postureDeployment, String postureDeploymentId)
  *           <li><p> createPostureDeploymentAsync(String parent, PostureDeployment postureDeployment, String postureDeploymentId)
@@ -275,7 +275,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePostureDeploymentAsync(UpdatePostureDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePostureDeploymentAsync(PostureDeployment postureDeployment, FieldMask updateMask)
  *      </ul>
@@ -294,7 +294,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePostureDeploymentAsync(DeletePostureDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePostureDeploymentAsync(PostureDeploymentName name)
  *           <li><p> deletePostureDeploymentAsync(String name)
@@ -379,8 +379,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SecurityPostureSettings to
  * create(). For example:
@@ -392,13 +393,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecurityPostureSettings securityPostureSettings =
  *     SecurityPostureSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecurityPostureClient securityPostureClient =
  *     SecurityPostureClient.create(securityPostureSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityPostureClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -408,11 +412,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecurityPostureSettings securityPostureSettings =
  *     SecurityPostureSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecurityPostureClient securityPostureClient =
  *     SecurityPostureClient.create(securityPostureSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityPostureClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -423,11 +430,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecurityPostureSettings securityPostureSettings =
  *     SecurityPostureSettings.newHttpJsonBuilder().build();
  * SecurityPostureClient securityPostureClient =
  *     SecurityPostureClient.create(securityPostureSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityPostureClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -523,7 +532,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (Posture element : securityPostureClient.listPostures(parent).iterateAll()) {
@@ -558,7 +567,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (Posture element : securityPostureClient.listPostures(parent).iterateAll()) {
@@ -590,7 +599,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPosturesRequest request =
    *       ListPosturesRequest.newBuilder()
@@ -626,7 +635,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPosturesRequest request =
    *       ListPosturesRequest.newBuilder()
@@ -663,7 +672,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPosturesRequest request =
    *       ListPosturesRequest.newBuilder()
@@ -701,7 +710,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureRevisionsRequest request =
    *       ListPostureRevisionsRequest.newBuilder()
@@ -734,7 +743,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureRevisionsRequest request =
    *       ListPostureRevisionsRequest.newBuilder()
@@ -767,7 +776,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureRevisionsRequest request =
    *       ListPostureRevisionsRequest.newBuilder()
@@ -810,7 +819,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureName name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]");
    *   Posture response = securityPostureClient.getPosture(name);
@@ -840,7 +849,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]").toString();
    *   Posture response = securityPostureClient.getPosture(name);
@@ -869,7 +878,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureRequest request =
    *       GetPostureRequest.newBuilder()
@@ -901,7 +910,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureRequest request =
    *       GetPostureRequest.newBuilder()
@@ -931,7 +940,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   Posture posture = Posture.newBuilder().build();
@@ -970,7 +979,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   Posture posture = Posture.newBuilder().build();
@@ -1009,7 +1018,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureRequest request =
    *       CreatePostureRequest.newBuilder()
@@ -1042,7 +1051,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureRequest request =
    *       CreatePostureRequest.newBuilder()
@@ -1075,7 +1084,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureRequest request =
    *       CreatePostureRequest.newBuilder()
@@ -1112,7 +1121,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   Posture posture = Posture.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1152,7 +1161,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureRequest request =
    *       UpdatePostureRequest.newBuilder()
@@ -1190,7 +1199,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureRequest request =
    *       UpdatePostureRequest.newBuilder()
@@ -1228,7 +1237,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureRequest request =
    *       UpdatePostureRequest.newBuilder()
@@ -1259,7 +1268,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureName name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]");
    *   securityPostureClient.deletePostureAsync(name).get();
@@ -1288,7 +1297,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]").toString();
    *   securityPostureClient.deletePostureAsync(name).get();
@@ -1315,7 +1324,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureRequest request =
    *       DeletePostureRequest.newBuilder()
@@ -1346,7 +1355,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureRequest request =
    *       DeletePostureRequest.newBuilder()
@@ -1377,7 +1386,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureRequest request =
    *       DeletePostureRequest.newBuilder()
@@ -1408,7 +1417,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   String postureId = "postureId2023219203";
@@ -1452,7 +1461,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   String postureId = "postureId2023219203";
@@ -1496,7 +1505,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ExtractPostureRequest request =
    *       ExtractPostureRequest.newBuilder()
@@ -1529,7 +1538,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ExtractPostureRequest request =
    *       ExtractPostureRequest.newBuilder()
@@ -1562,7 +1571,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ExtractPostureRequest request =
    *       ExtractPostureRequest.newBuilder()
@@ -1592,7 +1601,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (PostureDeployment element :
@@ -1625,7 +1634,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (PostureDeployment element :
@@ -1655,7 +1664,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureDeploymentsRequest request =
    *       ListPostureDeploymentsRequest.newBuilder()
@@ -1690,7 +1699,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureDeploymentsRequest request =
    *       ListPostureDeploymentsRequest.newBuilder()
@@ -1724,7 +1733,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureDeploymentsRequest request =
    *       ListPostureDeploymentsRequest.newBuilder()
@@ -1765,7 +1774,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureDeploymentName name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]");
@@ -1795,7 +1804,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]")
@@ -1824,7 +1833,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureDeploymentRequest request =
    *       GetPostureDeploymentRequest.newBuilder()
@@ -1854,7 +1863,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureDeploymentRequest request =
    *       GetPostureDeploymentRequest.newBuilder()
@@ -1885,7 +1894,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   PostureDeployment postureDeployment = PostureDeployment.newBuilder().build();
@@ -1927,7 +1936,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   PostureDeployment postureDeployment = PostureDeployment.newBuilder().build();
@@ -1967,7 +1976,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureDeploymentRequest request =
    *       CreatePostureDeploymentRequest.newBuilder()
@@ -1999,7 +2008,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureDeploymentRequest request =
    *       CreatePostureDeploymentRequest.newBuilder()
@@ -2031,7 +2040,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureDeploymentRequest request =
    *       CreatePostureDeploymentRequest.newBuilder()
@@ -2062,7 +2071,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureDeployment postureDeployment = PostureDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2099,7 +2108,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureDeploymentRequest request =
    *       UpdatePostureDeploymentRequest.newBuilder()
@@ -2130,7 +2139,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureDeploymentRequest request =
    *       UpdatePostureDeploymentRequest.newBuilder()
@@ -2161,7 +2170,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureDeploymentRequest request =
    *       UpdatePostureDeploymentRequest.newBuilder()
@@ -2191,7 +2200,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureDeploymentName name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]");
@@ -2222,7 +2231,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]")
@@ -2251,7 +2260,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureDeploymentRequest request =
    *       DeletePostureDeploymentRequest.newBuilder()
@@ -2283,7 +2292,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureDeploymentRequest request =
    *       DeletePostureDeploymentRequest.newBuilder()
@@ -2315,7 +2324,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureDeploymentRequest request =
    *       DeletePostureDeploymentRequest.newBuilder()
@@ -2347,7 +2356,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (PostureTemplate element :
@@ -2380,7 +2389,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (PostureTemplate element :
@@ -2410,7 +2419,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureTemplatesRequest request =
    *       ListPostureTemplatesRequest.newBuilder()
@@ -2445,7 +2454,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureTemplatesRequest request =
    *       ListPostureTemplatesRequest.newBuilder()
@@ -2479,7 +2488,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureTemplatesRequest request =
    *       ListPostureTemplatesRequest.newBuilder()
@@ -2523,7 +2532,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureTemplateName name =
    *       PostureTemplateName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_TEMPLATE]");
@@ -2556,7 +2565,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name =
    *       PostureTemplateName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_TEMPLATE]").toString();
@@ -2587,7 +2596,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureTemplateRequest request =
    *       GetPostureTemplateRequest.newBuilder()
@@ -2621,7 +2630,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureTemplateRequest request =
    *       GetPostureTemplateRequest.newBuilder()
@@ -2653,7 +2662,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2686,7 +2695,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2720,7 +2729,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2760,7 +2769,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = securityPostureClient.getLocation(request);
@@ -2785,7 +2794,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = securityPostureClient.getLocationCallable().futureCall(request);

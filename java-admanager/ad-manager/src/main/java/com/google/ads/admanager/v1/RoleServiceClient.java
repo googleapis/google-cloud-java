@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
  *   RoleName name = RoleName.of("[NETWORK_CODE]", "[ROLE]");
  *   Role response = roleServiceClient.getRole(name);
@@ -107,8 +107,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RoleServiceSettings to
  * create(). For example:
@@ -120,12 +121,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RoleServiceSettings roleServiceSettings =
  *     RoleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RoleServiceClient roleServiceClient = RoleServiceClient.create(roleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * roleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -135,10 +139,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RoleServiceSettings roleServiceSettings =
  *     RoleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RoleServiceClient roleServiceClient = RoleServiceClient.create(roleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * roleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -204,7 +211,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   RoleName name = RoleName.of("[NETWORK_CODE]", "[ROLE]");
    *   Role response = roleServiceClient.getRole(name);
@@ -232,7 +239,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   String name = RoleName.of("[NETWORK_CODE]", "[ROLE]").toString();
    *   Role response = roleServiceClient.getRole(name);
@@ -259,7 +266,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   GetRoleRequest request =
    *       GetRoleRequest.newBuilder()
@@ -287,7 +294,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   GetRoleRequest request =
    *       GetRoleRequest.newBuilder()
@@ -314,7 +321,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Role element : roleServiceClient.listRoles(parent).iterateAll()) {
@@ -344,7 +351,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Role element : roleServiceClient.listRoles(parent).iterateAll()) {
@@ -373,7 +380,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   ListRolesRequest request =
    *       ListRolesRequest.newBuilder()
@@ -408,7 +415,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   ListRolesRequest request =
    *       ListRolesRequest.newBuilder()
@@ -442,7 +449,7 @@ public class RoleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
    *   ListRolesRequest request =
    *       ListRolesRequest.newBuilder()

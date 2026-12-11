@@ -18,9 +18,9 @@ package com.google.cloud.gkehub.v1beta.samples;
 
 // [START gkehub_v1beta_generated_GkeHub_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.gkehub.v1beta.GkeHubClient;
 import com.google.cloud.gkehub.v1beta.GkeHubSettings;
-import com.google.cloud.gkehub.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     GkeHubSettings gkeHubSettings =
         GkeHubSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    gkeHubClient.close();
   }
 }
 // [END gkehub_v1beta_generated_GkeHub_Create_SetCredentialsProvider_sync]

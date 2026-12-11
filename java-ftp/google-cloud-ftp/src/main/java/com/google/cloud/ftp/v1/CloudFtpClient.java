@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
  *   ServerName name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
  *   Server response = cloudFtpClient.getServer(name);
@@ -120,7 +120,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServerAsync(CreateServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServerAsync(LocationName parent, Server server, String serverId)
  *           <li><p> createServerAsync(String parent, Server server, String serverId)
@@ -140,7 +140,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateServerAsync(UpdateServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServerAsync(Server server, FieldMask updateMask)
  *      </ul>
@@ -159,7 +159,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServerAsync(DeleteServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServerAsync(ServerName name)
  *           <li><p> deleteServerAsync(String name)
@@ -218,7 +218,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createUserAsync(CreateUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createUserAsync(ServerName parent, User user, String userId)
  *           <li><p> createUserAsync(String parent, User user, String userId)
@@ -238,7 +238,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateUserAsync(UpdateUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateUserAsync(User user, FieldMask updateMask)
  *      </ul>
@@ -257,7 +257,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteUserAsync(DeleteUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteUserAsync(UserName name)
  *           <li><p> deleteUserAsync(String name)
@@ -277,7 +277,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startServerAsync(StartServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startServerAsync(ServerName name)
  *           <li><p> startServerAsync(String name)
@@ -297,7 +297,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopServerAsync(StopServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopServerAsync(ServerName name)
  *           <li><p> stopServerAsync(String name)
@@ -345,8 +345,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudFtpSettings to create().
  * For example:
@@ -358,12 +359,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudFtpSettings cloudFtpSettings =
  *     CloudFtpSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudFtpClient cloudFtpClient = CloudFtpClient.create(cloudFtpSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudFtpClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -373,10 +377,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudFtpSettings cloudFtpSettings =
  *     CloudFtpSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudFtpClient cloudFtpClient = CloudFtpClient.create(cloudFtpSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudFtpClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -452,7 +459,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Server element : cloudFtpClient.listServers(parent).iterateAll()) {
@@ -483,7 +490,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Server element : cloudFtpClient.listServers(parent).iterateAll()) {
@@ -511,7 +518,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListServersRequest request =
    *       ListServersRequest.newBuilder()
@@ -546,7 +553,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListServersRequest request =
    *       ListServersRequest.newBuilder()
@@ -581,7 +588,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListServersRequest request =
    *       ListServersRequest.newBuilder()
@@ -622,7 +629,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ServerName name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
    *   Server response = cloudFtpClient.getServer(name);
@@ -649,7 +656,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]").toString();
    *   Server response = cloudFtpClient.getServer(name);
@@ -675,7 +682,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   GetServerRequest request =
    *       GetServerRequest.newBuilder()
@@ -704,7 +711,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   GetServerRequest request =
    *       GetServerRequest.newBuilder()
@@ -732,7 +739,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Server server = Server.newBuilder().build();
@@ -770,7 +777,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Server server = Server.newBuilder().build();
@@ -808,7 +815,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   CreateServerRequest request =
    *       CreateServerRequest.newBuilder()
@@ -840,7 +847,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   CreateServerRequest request =
    *       CreateServerRequest.newBuilder()
@@ -872,7 +879,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   CreateServerRequest request =
    *       CreateServerRequest.newBuilder()
@@ -902,7 +909,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   Server server = Server.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -935,7 +942,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UpdateServerRequest request =
    *       UpdateServerRequest.newBuilder()
@@ -966,7 +973,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UpdateServerRequest request =
    *       UpdateServerRequest.newBuilder()
@@ -997,7 +1004,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UpdateServerRequest request =
    *       UpdateServerRequest.newBuilder()
@@ -1026,7 +1033,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ServerName name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
    *   cloudFtpClient.deleteServerAsync(name).get();
@@ -1054,7 +1061,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]").toString();
    *   cloudFtpClient.deleteServerAsync(name).get();
@@ -1080,7 +1087,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   DeleteServerRequest request =
    *       DeleteServerRequest.newBuilder()
@@ -1109,7 +1116,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   DeleteServerRequest request =
    *       DeleteServerRequest.newBuilder()
@@ -1138,7 +1145,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   DeleteServerRequest request =
    *       DeleteServerRequest.newBuilder()
@@ -1165,7 +1172,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ServerName parent = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
    *   for (User element : cloudFtpClient.listUsers(parent).iterateAll()) {
@@ -1194,7 +1201,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String parent = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]").toString();
    *   for (User element : cloudFtpClient.listUsers(parent).iterateAll()) {
@@ -1222,7 +1229,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -1257,7 +1264,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -1291,7 +1298,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -1332,7 +1339,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UserName name = UserName.of("[PROJECT]", "[LOCATION]", "[SERVER]", "[USER]");
    *   User response = cloudFtpClient.getUser(name);
@@ -1359,7 +1366,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String name = UserName.of("[PROJECT]", "[LOCATION]", "[SERVER]", "[USER]").toString();
    *   User response = cloudFtpClient.getUser(name);
@@ -1385,7 +1392,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   GetUserRequest request =
    *       GetUserRequest.newBuilder()
@@ -1414,7 +1421,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   GetUserRequest request =
    *       GetUserRequest.newBuilder()
@@ -1442,7 +1449,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ServerName parent = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
    *   User user = User.newBuilder().build();
@@ -1479,7 +1486,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String parent = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]").toString();
    *   User user = User.newBuilder().build();
@@ -1512,7 +1519,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   CreateUserRequest request =
    *       CreateUserRequest.newBuilder()
@@ -1543,7 +1550,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   CreateUserRequest request =
    *       CreateUserRequest.newBuilder()
@@ -1575,7 +1582,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   CreateUserRequest request =
    *       CreateUserRequest.newBuilder()
@@ -1605,7 +1612,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   User user = User.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1638,7 +1645,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UpdateUserRequest request =
    *       UpdateUserRequest.newBuilder()
@@ -1667,7 +1674,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UpdateUserRequest request =
    *       UpdateUserRequest.newBuilder()
@@ -1697,7 +1704,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UpdateUserRequest request =
    *       UpdateUserRequest.newBuilder()
@@ -1725,7 +1732,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   UserName name = UserName.of("[PROJECT]", "[LOCATION]", "[SERVER]", "[USER]");
    *   cloudFtpClient.deleteUserAsync(name).get();
@@ -1752,7 +1759,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String name = UserName.of("[PROJECT]", "[LOCATION]", "[SERVER]", "[USER]").toString();
    *   cloudFtpClient.deleteUserAsync(name).get();
@@ -1778,7 +1785,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -1808,7 +1815,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -1838,7 +1845,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -1866,7 +1873,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ServerName name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
    *   Server response = cloudFtpClient.startServerAsync(name).get();
@@ -1895,7 +1902,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]").toString();
    *   Server response = cloudFtpClient.startServerAsync(name).get();
@@ -1922,7 +1929,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   StartServerRequest request =
    *       StartServerRequest.newBuilder()
@@ -1951,7 +1958,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   StartServerRequest request =
    *       StartServerRequest.newBuilder()
@@ -1980,7 +1987,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   StartServerRequest request =
    *       StartServerRequest.newBuilder()
@@ -2007,7 +2014,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ServerName name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]");
    *   Server response = cloudFtpClient.stopServerAsync(name).get();
@@ -2036,7 +2043,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   String name = ServerName.of("[PROJECT]", "[LOCATION]", "[SERVER]").toString();
    *   Server response = cloudFtpClient.stopServerAsync(name).get();
@@ -2063,7 +2070,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   StopServerRequest request =
    *       StopServerRequest.newBuilder()
@@ -2092,7 +2099,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   StopServerRequest request =
    *       StopServerRequest.newBuilder()
@@ -2121,7 +2128,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   StopServerRequest request =
    *       StopServerRequest.newBuilder()
@@ -2160,7 +2167,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2205,7 +2212,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2250,7 +2257,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2289,7 +2296,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = cloudFtpClient.getLocation(request);
@@ -2314,7 +2321,7 @@ public class CloudFtpClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFtpClient cloudFtpClient = CloudFtpClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = cloudFtpClient.getLocationCallable().futureCall(request);

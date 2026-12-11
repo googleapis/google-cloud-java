@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InstanceGroupManagersClient instanceGroupManagersClient =
  *     InstanceGroupManagersClient.create()) {
  *   String project = "project-309310695";
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> abandonInstancesAsync(AbandonInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> abandonInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersAbandonInstancesRequest instanceGroupManagersAbandonInstancesRequestResource)
  *      </ul>
@@ -122,7 +122,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> applyUpdatesToInstancesAsync(ApplyUpdatesToInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> applyUpdatesToInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersApplyUpdatesRequest instanceGroupManagersApplyUpdatesRequestResource)
  *      </ul>
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createInstancesAsync(CreateInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersCreateInstancesRequest instanceGroupManagersCreateInstancesRequestResource)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String zone, String instanceGroupManager)
  *      </ul>
@@ -181,7 +181,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteInstancesAsync(DeleteInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersDeleteInstancesRequest instanceGroupManagersDeleteInstancesRequestResource)
  *      </ul>
@@ -200,7 +200,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePerInstanceConfigsAsync(DeletePerInstanceConfigsInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePerInstanceConfigsAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersDeletePerInstanceConfigsReq instanceGroupManagersDeletePerInstanceConfigsReqResource)
  *      </ul>
@@ -238,7 +238,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String zone, InstanceGroupManager instanceGroupManagerResource)
  *      </ul>
@@ -334,7 +334,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String zone, String instanceGroupManager, InstanceGroupManager instanceGroupManagerResource)
  *      </ul>
@@ -353,7 +353,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchPerInstanceConfigsAsync(PatchPerInstanceConfigsInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchPerInstanceConfigsAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersPatchPerInstanceConfigsReq instanceGroupManagersPatchPerInstanceConfigsReqResource)
  *      </ul>
@@ -374,7 +374,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> recreateInstancesAsync(RecreateInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> recreateInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersRecreateInstancesRequest instanceGroupManagersRecreateInstancesRequestResource)
  *      </ul>
@@ -397,7 +397,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resizeAsync(ResizeInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resizeAsync(String project, String zone, String instanceGroupManager, int size)
  *      </ul>
@@ -419,7 +419,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resumeInstancesAsync(ResumeInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resumeInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersResumeInstancesRequest instanceGroupManagersResumeInstancesRequestResource)
  *      </ul>
@@ -438,7 +438,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setInstanceTemplateAsync(SetInstanceTemplateInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setInstanceTemplateAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersSetInstanceTemplateRequest instanceGroupManagersSetInstanceTemplateRequestResource)
  *      </ul>
@@ -457,7 +457,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setTargetPoolsAsync(SetTargetPoolsInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setTargetPoolsAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersSetTargetPoolsRequest instanceGroupManagersSetTargetPoolsRequestResource)
  *      </ul>
@@ -479,7 +479,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startInstancesAsync(StartInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersStartInstancesRequest instanceGroupManagersStartInstancesRequestResource)
  *      </ul>
@@ -502,7 +502,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopInstancesAsync(StopInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersStopInstancesRequest instanceGroupManagersStopInstancesRequestResource)
  *      </ul>
@@ -525,7 +525,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> suspendInstancesAsync(SuspendInstancesInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> suspendInstancesAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersSuspendInstancesRequest instanceGroupManagersSuspendInstancesRequestResource)
  *      </ul>
@@ -544,7 +544,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePerInstanceConfigsAsync(UpdatePerInstanceConfigsInstanceGroupManagerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePerInstanceConfigsAsync(String project, String zone, String instanceGroupManager, InstanceGroupManagersUpdatePerInstanceConfigsReq instanceGroupManagersUpdatePerInstanceConfigsReqResource)
  *      </ul>
@@ -560,8 +560,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InstanceGroupManagersSettings
  * to create(). For example:
@@ -573,13 +574,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InstanceGroupManagersSettings instanceGroupManagersSettings =
  *     InstanceGroupManagersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InstanceGroupManagersClient instanceGroupManagersClient =
  *     InstanceGroupManagersClient.create(instanceGroupManagersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * instanceGroupManagersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -589,11 +593,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InstanceGroupManagersSettings instanceGroupManagersSettings =
  *     InstanceGroupManagersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InstanceGroupManagersClient instanceGroupManagersClient =
  *     InstanceGroupManagersClient.create(instanceGroupManagersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * instanceGroupManagersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -672,7 +679,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -738,7 +745,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   AbandonInstancesInstanceGroupManagerRequest request =
@@ -785,7 +792,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   AbandonInstancesInstanceGroupManagerRequest request =
@@ -832,7 +839,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   AbandonInstancesInstanceGroupManagerRequest request =
@@ -870,7 +877,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -904,7 +911,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   AggregatedListInstanceGroupManagersRequest request =
@@ -946,7 +953,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   AggregatedListInstanceGroupManagersRequest request =
@@ -988,7 +995,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   AggregatedListInstanceGroupManagersRequest request =
@@ -1035,7 +1042,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -1089,7 +1096,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ApplyUpdatesToInstancesInstanceGroupManagerRequest request =
@@ -1124,7 +1131,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ApplyUpdatesToInstancesInstanceGroupManagerRequest request =
@@ -1162,7 +1169,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ApplyUpdatesToInstancesInstanceGroupManagerRequest request =
@@ -1200,7 +1207,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -1260,7 +1267,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   CreateInstancesInstanceGroupManagerRequest request =
@@ -1299,7 +1306,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   CreateInstancesInstanceGroupManagerRequest request =
@@ -1338,7 +1345,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   CreateInstancesInstanceGroupManagerRequest request =
@@ -1375,7 +1382,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -1415,7 +1422,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeleteInstanceGroupManagerRequest request =
@@ -1451,7 +1458,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeleteInstanceGroupManagerRequest request =
@@ -1487,7 +1494,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeleteInstanceGroupManagerRequest request =
@@ -1531,7 +1538,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -1596,7 +1603,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeleteInstancesInstanceGroupManagerRequest request =
@@ -1643,7 +1650,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeleteInstancesInstanceGroupManagerRequest request =
@@ -1690,7 +1697,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeleteInstancesInstanceGroupManagerRequest request =
@@ -1726,7 +1733,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -1783,7 +1790,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeletePerInstanceConfigsInstanceGroupManagerRequest request =
@@ -1817,7 +1824,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeletePerInstanceConfigsInstanceGroupManagerRequest request =
@@ -1854,7 +1861,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   DeletePerInstanceConfigsInstanceGroupManagerRequest request =
@@ -1888,7 +1895,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -1925,7 +1932,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   GetInstanceGroupManagerRequest request =
@@ -1956,7 +1963,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   GetInstanceGroupManagerRequest request =
@@ -1994,7 +2001,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -2041,7 +2048,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   InsertInstanceGroupManagerRequest request =
@@ -2081,7 +2088,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   InsertInstanceGroupManagerRequest request =
@@ -2121,7 +2128,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   InsertInstanceGroupManagerRequest request =
@@ -2154,7 +2161,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -2188,7 +2195,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListInstanceGroupManagersRequest request =
@@ -2225,7 +2232,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListInstanceGroupManagersRequest request =
@@ -2263,7 +2270,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListInstanceGroupManagersRequest request =
@@ -2308,7 +2315,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -2354,7 +2361,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListErrorsInstanceGroupManagersRequest request =
@@ -2393,7 +2400,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListErrorsInstanceGroupManagersRequest request =
@@ -2432,7 +2439,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListErrorsInstanceGroupManagersRequest request =
@@ -2483,7 +2490,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -2530,7 +2537,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListManagedInstancesInstanceGroupManagersRequest request =
@@ -2574,7 +2581,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListManagedInstancesInstanceGroupManagersRequest request =
@@ -2618,7 +2625,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListManagedInstancesInstanceGroupManagersRequest request =
@@ -2666,7 +2673,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -2711,7 +2718,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListPerInstanceConfigsInstanceGroupManagersRequest request =
@@ -2751,7 +2758,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListPerInstanceConfigsInstanceGroupManagersRequest request =
@@ -2791,7 +2798,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ListPerInstanceConfigsInstanceGroupManagersRequest request =
@@ -2847,7 +2854,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -2902,7 +2909,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   PatchInstanceGroupManagerRequest request =
@@ -2945,7 +2952,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   PatchInstanceGroupManagerRequest request =
@@ -2988,7 +2995,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   PatchInstanceGroupManagerRequest request =
@@ -3021,7 +3028,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -3079,7 +3086,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   PatchPerInstanceConfigsInstanceGroupManagerRequest request =
@@ -3115,7 +3122,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   PatchPerInstanceConfigsInstanceGroupManagerRequest request =
@@ -3154,7 +3161,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   PatchPerInstanceConfigsInstanceGroupManagerRequest request =
@@ -3199,7 +3206,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -3263,7 +3270,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   RecreateInstancesInstanceGroupManagerRequest request =
@@ -3309,7 +3316,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   RecreateInstancesInstanceGroupManagerRequest request =
@@ -3355,7 +3362,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   RecreateInstancesInstanceGroupManagerRequest request =
@@ -3408,7 +3415,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -3468,7 +3475,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ResizeInstanceGroupManagerRequest request =
@@ -3519,7 +3526,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ResizeInstanceGroupManagerRequest request =
@@ -3570,7 +3577,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ResizeInstanceGroupManagerRequest request =
@@ -3616,7 +3623,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -3683,7 +3690,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ResumeInstancesInstanceGroupManagerRequest request =
@@ -3731,7 +3738,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ResumeInstancesInstanceGroupManagerRequest request =
@@ -3779,7 +3786,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   ResumeInstancesInstanceGroupManagerRequest request =
@@ -3816,7 +3823,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -3873,7 +3880,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SetInstanceTemplateInstanceGroupManagerRequest request =
@@ -3910,7 +3917,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SetInstanceTemplateInstanceGroupManagerRequest request =
@@ -3948,7 +3955,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SetInstanceTemplateInstanceGroupManagerRequest request =
@@ -3987,7 +3994,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -4045,7 +4052,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SetTargetPoolsInstanceGroupManagerRequest request =
@@ -4084,7 +4091,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SetTargetPoolsInstanceGroupManagerRequest request =
@@ -4123,7 +4130,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SetTargetPoolsInstanceGroupManagerRequest request =
@@ -4171,7 +4178,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -4238,7 +4245,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   StartInstancesInstanceGroupManagerRequest request =
@@ -4286,7 +4293,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   StartInstancesInstanceGroupManagerRequest request =
@@ -4334,7 +4341,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   StartInstancesInstanceGroupManagerRequest request =
@@ -4388,7 +4395,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -4459,7 +4466,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   StopInstancesInstanceGroupManagerRequest request =
@@ -4514,7 +4521,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   StopInstancesInstanceGroupManagerRequest request =
@@ -4569,7 +4576,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   StopInstancesInstanceGroupManagerRequest request =
@@ -4624,7 +4631,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -4697,7 +4704,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SuspendInstancesInstanceGroupManagerRequest request =
@@ -4751,7 +4758,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SuspendInstancesInstanceGroupManagerRequest request =
@@ -4805,7 +4812,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   SuspendInstancesInstanceGroupManagerRequest request =
@@ -4841,7 +4848,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   String project = "project-309310695";
@@ -4899,7 +4906,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   UpdatePerInstanceConfigsInstanceGroupManagerRequest request =
@@ -4935,7 +4942,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   UpdatePerInstanceConfigsInstanceGroupManagerRequest request =
@@ -4974,7 +4981,7 @@ public class InstanceGroupManagersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstanceGroupManagersClient instanceGroupManagersClient =
    *     InstanceGroupManagersClient.create()) {
    *   UpdatePerInstanceConfigsInstanceGroupManagerRequest request =

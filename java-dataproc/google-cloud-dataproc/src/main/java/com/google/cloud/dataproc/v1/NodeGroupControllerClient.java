@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
  *   NodeGroupName name = NodeGroupName.of("[PROJECT]", "[REGION]", "[CLUSTER]", "[NODE_GROUP]");
  *   NodeGroup response = nodeGroupControllerClient.getNodeGroup(name);
@@ -75,7 +75,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createNodeGroupAsync(CreateNodeGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNodeGroupAsync(ClusterRegionName parent, NodeGroup nodeGroup, String nodeGroupId)
  *           <li><p> createNodeGroupAsync(String parent, NodeGroup nodeGroup, String nodeGroupId)
@@ -95,7 +95,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resizeNodeGroupAsync(ResizeNodeGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resizeNodeGroupAsync(String name, int size)
  *      </ul>
@@ -174,8 +174,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NodeGroupControllerSettings to
  * create(). For example:
@@ -187,13 +188,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NodeGroupControllerSettings nodeGroupControllerSettings =
  *     NodeGroupControllerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NodeGroupControllerClient nodeGroupControllerClient =
  *     NodeGroupControllerClient.create(nodeGroupControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nodeGroupControllerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -203,11 +207,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NodeGroupControllerSettings nodeGroupControllerSettings =
  *     NodeGroupControllerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NodeGroupControllerClient nodeGroupControllerClient =
  *     NodeGroupControllerClient.create(nodeGroupControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nodeGroupControllerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -218,11 +225,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NodeGroupControllerSettings nodeGroupControllerSettings =
  *     NodeGroupControllerSettings.newHttpJsonBuilder().build();
  * NodeGroupControllerClient nodeGroupControllerClient =
  *     NodeGroupControllerClient.create(nodeGroupControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nodeGroupControllerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -316,7 +325,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   ClusterRegionName parent = ClusterRegionName.of("[PROJECT]", "[REGION]", "[CLUSTER]");
    *   NodeGroup nodeGroup = NodeGroup.newBuilder().build();
@@ -359,7 +368,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   String parent = ClusterRegionName.of("[PROJECT]", "[REGION]", "[CLUSTER]").toString();
    *   NodeGroup nodeGroup = NodeGroup.newBuilder().build();
@@ -402,7 +411,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   CreateNodeGroupRequest request =
    *       CreateNodeGroupRequest.newBuilder()
@@ -436,7 +445,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   CreateNodeGroupRequest request =
    *       CreateNodeGroupRequest.newBuilder()
@@ -470,7 +479,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   CreateNodeGroupRequest request =
    *       CreateNodeGroupRequest.newBuilder()
@@ -503,7 +512,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   String name = "name3373707";
    *   int size = 3530753;
@@ -537,7 +546,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   ResizeNodeGroupRequest request =
    *       ResizeNodeGroupRequest.newBuilder()
@@ -571,7 +580,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   ResizeNodeGroupRequest request =
    *       ResizeNodeGroupRequest.newBuilder()
@@ -605,7 +614,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   ResizeNodeGroupRequest request =
    *       ResizeNodeGroupRequest.newBuilder()
@@ -636,7 +645,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   NodeGroupName name = NodeGroupName.of("[PROJECT]", "[REGION]", "[CLUSTER]", "[NODE_GROUP]");
    *   NodeGroup response = nodeGroupControllerClient.getNodeGroup(name);
@@ -664,7 +673,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   String name =
    *       NodeGroupName.of("[PROJECT]", "[REGION]", "[CLUSTER]", "[NODE_GROUP]").toString();
@@ -692,7 +701,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   GetNodeGroupRequest request =
    *       GetNodeGroupRequest.newBuilder()
@@ -721,7 +730,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   GetNodeGroupRequest request =
    *       GetNodeGroupRequest.newBuilder()
@@ -752,7 +761,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -787,7 +796,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -821,7 +830,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -854,7 +863,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -891,7 +900,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -928,7 +937,7 @@ public class NodeGroupControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NodeGroupControllerClient nodeGroupControllerClient = NodeGroupControllerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

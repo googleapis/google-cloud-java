@@ -18,9 +18,9 @@ package com.google.storagetransfer.v1.proto.samples;
 
 // [START storagetransfer_v1_generated_StorageTransferService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.storagetransfer.v1.proto.StorageTransferServiceClient;
 import com.google.storagetransfer.v1.proto.StorageTransferServiceSettings;
-import com.google.storagetransfer.v1.proto.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     StorageTransferServiceSettings storageTransferServiceSettings =
         StorageTransferServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     StorageTransferServiceClient storageTransferServiceClient =
         StorageTransferServiceClient.create(storageTransferServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    storageTransferServiceClient.close();
   }
 }
 // [END storagetransfer_v1_generated_StorageTransferService_Create_SetCredentialsProvider_sync]

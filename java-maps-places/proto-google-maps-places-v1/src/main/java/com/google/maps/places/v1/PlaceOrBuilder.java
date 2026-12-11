@@ -1290,6 +1290,32 @@ public interface PlaceOrBuilder
    *
    *
    * <pre>
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   * </pre>
+   *
+   * <code>string dark_icon_background_color = 102;</code>
+   *
+   * @return The darkIconBackgroundColor.
+   */
+  java.lang.String getDarkIconBackgroundColor();
+
+  /**
+   *
+   *
+   * <pre>
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   * </pre>
+   *
+   * <code>string dark_icon_background_color = 102;</code>
+   *
+   * @return The bytes for darkIconBackgroundColor.
+   */
+  com.google.protobuf.ByteString getDarkIconBackgroundColorBytes();
+
+  /**
+   *
+   *
+   * <pre>
    * Specifies if the business supports takeout.
    * </pre>
    *

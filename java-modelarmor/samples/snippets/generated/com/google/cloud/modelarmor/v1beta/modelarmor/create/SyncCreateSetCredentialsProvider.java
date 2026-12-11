@@ -18,9 +18,9 @@ package com.google.cloud.modelarmor.v1beta.samples;
 
 // [START modelarmor_v1beta_generated_ModelArmor_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.modelarmor.v1beta.ModelArmorClient;
 import com.google.cloud.modelarmor.v1beta.ModelArmorSettings;
-import com.google.cloud.modelarmor.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ModelArmorSettings modelArmorSettings =
         ModelArmorSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ModelArmorClient modelArmorClient = ModelArmorClient.create(modelArmorSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    modelArmorClient.close();
   }
 }
 // [END modelarmor_v1beta_generated_ModelArmor_Create_SetCredentialsProvider_sync]

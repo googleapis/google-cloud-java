@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
  *     FeatureOnlineStoreServiceClient.create()) {
  *   FeatureViewName featureView =
@@ -213,8 +213,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * FeatureOnlineStoreServiceSettings to create(). For example:
@@ -226,13 +227,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FeatureOnlineStoreServiceSettings featureOnlineStoreServiceSettings =
  *     FeatureOnlineStoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
  *     FeatureOnlineStoreServiceClient.create(featureOnlineStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featureOnlineStoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,11 +246,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FeatureOnlineStoreServiceSettings featureOnlineStoreServiceSettings =
  *     FeatureOnlineStoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
  *     FeatureOnlineStoreServiceClient.create(featureOnlineStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featureOnlineStoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -315,7 +322,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   FeatureViewName featureView =
@@ -352,7 +359,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   String featureView =
@@ -390,7 +397,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   FetchFeatureValuesRequest request =
@@ -425,7 +432,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   FetchFeatureValuesRequest request =
@@ -461,7 +468,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SearchNearestEntitiesRequest request =
@@ -498,7 +505,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SearchNearestEntitiesRequest request =
@@ -535,7 +542,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   BidiStream<FeatureViewDirectWriteRequest, FeatureViewDirectWriteResponse> bidiStream =
@@ -573,7 +580,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GenerateFetchAccessTokenRequest request =
@@ -608,7 +615,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GenerateFetchAccessTokenRequest request =
@@ -641,7 +648,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -675,7 +682,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -710,7 +717,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -751,7 +758,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -777,7 +784,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -805,7 +812,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -841,7 +848,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -876,7 +883,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -910,7 +917,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -948,7 +955,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -987,7 +994,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   TestIamPermissionsRequest request =

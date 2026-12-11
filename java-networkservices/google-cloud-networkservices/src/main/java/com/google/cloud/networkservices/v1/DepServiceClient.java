@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
  *   LbTrafficExtensionName name =
  *       LbTrafficExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_TRAFFIC_EXTENSION]");
@@ -127,7 +127,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createLbTrafficExtensionAsync(CreateLbTrafficExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createLbTrafficExtensionAsync(LocationName parent, LbTrafficExtension lbTrafficExtension, String lbTrafficExtensionId)
  *           <li><p> createLbTrafficExtensionAsync(String parent, LbTrafficExtension lbTrafficExtension, String lbTrafficExtensionId)
@@ -147,7 +147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateLbTrafficExtensionAsync(UpdateLbTrafficExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateLbTrafficExtensionAsync(LbTrafficExtension lbTrafficExtension, FieldMask updateMask)
  *      </ul>
@@ -166,7 +166,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteLbTrafficExtensionAsync(DeleteLbTrafficExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteLbTrafficExtensionAsync(LbTrafficExtensionName name)
  *           <li><p> deleteLbTrafficExtensionAsync(String name)
@@ -225,7 +225,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createLbRouteExtensionAsync(CreateLbRouteExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createLbRouteExtensionAsync(LocationName parent, LbRouteExtension lbRouteExtension, String lbRouteExtensionId)
  *           <li><p> createLbRouteExtensionAsync(String parent, LbRouteExtension lbRouteExtension, String lbRouteExtensionId)
@@ -245,7 +245,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateLbRouteExtensionAsync(UpdateLbRouteExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateLbRouteExtensionAsync(LbRouteExtension lbRouteExtension, FieldMask updateMask)
  *      </ul>
@@ -264,7 +264,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteLbRouteExtensionAsync(DeleteLbRouteExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteLbRouteExtensionAsync(LbRouteExtensionName name)
  *           <li><p> deleteLbRouteExtensionAsync(String name)
@@ -323,7 +323,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createLbEdgeExtensionAsync(CreateLbEdgeExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createLbEdgeExtensionAsync(LocationName parent, LbEdgeExtension lbEdgeExtension, String lbEdgeExtensionId)
  *           <li><p> createLbEdgeExtensionAsync(String parent, LbEdgeExtension lbEdgeExtension, String lbEdgeExtensionId)
@@ -343,7 +343,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateLbEdgeExtensionAsync(UpdateLbEdgeExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateLbEdgeExtensionAsync(LbEdgeExtension lbEdgeExtension, FieldMask updateMask)
  *      </ul>
@@ -362,7 +362,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteLbEdgeExtensionAsync(DeleteLbEdgeExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteLbEdgeExtensionAsync(LbEdgeExtensionName name)
  *           <li><p> deleteLbEdgeExtensionAsync(String name)
@@ -421,7 +421,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAuthzExtensionAsync(CreateAuthzExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAuthzExtensionAsync(LocationName parent, AuthzExtension authzExtension, String authzExtensionId)
  *           <li><p> createAuthzExtensionAsync(String parent, AuthzExtension authzExtension, String authzExtensionId)
@@ -441,7 +441,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAuthzExtensionAsync(UpdateAuthzExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAuthzExtensionAsync(AuthzExtension authzExtension, FieldMask updateMask)
  *      </ul>
@@ -460,7 +460,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAuthzExtensionAsync(DeleteAuthzExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAuthzExtensionAsync(AuthzExtensionName name)
  *           <li><p> deleteAuthzExtensionAsync(String name)
@@ -550,8 +550,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DepServiceSettings to
  * create(). For example:
@@ -563,12 +564,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DepServiceSettings depServiceSettings =
  *     DepServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DepServiceClient depServiceClient = DepServiceClient.create(depServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * depServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -578,10 +582,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DepServiceSettings depServiceSettings =
  *     DepServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DepServiceClient depServiceClient = DepServiceClient.create(depServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * depServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -592,9 +599,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DepServiceSettings depServiceSettings = DepServiceSettings.newHttpJsonBuilder().build();
  * DepServiceClient depServiceClient = DepServiceClient.create(depServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * depServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -684,7 +693,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (LbTrafficExtension element :
@@ -719,7 +728,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (LbTrafficExtension element :
@@ -751,7 +760,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbTrafficExtensionsRequest request =
    *       ListLbTrafficExtensionsRequest.newBuilder()
@@ -787,7 +796,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbTrafficExtensionsRequest request =
    *       ListLbTrafficExtensionsRequest.newBuilder()
@@ -822,7 +831,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbTrafficExtensionsRequest request =
    *       ListLbTrafficExtensionsRequest.newBuilder()
@@ -864,7 +873,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbTrafficExtensionName name =
    *       LbTrafficExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_TRAFFIC_EXTENSION]");
@@ -895,7 +904,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       LbTrafficExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_TRAFFIC_EXTENSION]").toString();
@@ -924,7 +933,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLbTrafficExtensionRequest request =
    *       GetLbTrafficExtensionRequest.newBuilder()
@@ -954,7 +963,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLbTrafficExtensionRequest request =
    *       GetLbTrafficExtensionRequest.newBuilder()
@@ -985,7 +994,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   LbTrafficExtension lbTrafficExtension = LbTrafficExtension.newBuilder().build();
@@ -1028,7 +1037,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   LbTrafficExtension lbTrafficExtension = LbTrafficExtension.newBuilder().build();
@@ -1069,7 +1078,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbTrafficExtensionRequest request =
    *       CreateLbTrafficExtensionRequest.newBuilder()
@@ -1101,7 +1110,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbTrafficExtensionRequest request =
    *       CreateLbTrafficExtensionRequest.newBuilder()
@@ -1134,7 +1143,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbTrafficExtensionRequest request =
    *       CreateLbTrafficExtensionRequest.newBuilder()
@@ -1166,7 +1175,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbTrafficExtension lbTrafficExtension = LbTrafficExtension.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1203,7 +1212,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbTrafficExtensionRequest request =
    *       UpdateLbTrafficExtensionRequest.newBuilder()
@@ -1234,7 +1243,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbTrafficExtensionRequest request =
    *       UpdateLbTrafficExtensionRequest.newBuilder()
@@ -1266,7 +1275,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbTrafficExtensionRequest request =
    *       UpdateLbTrafficExtensionRequest.newBuilder()
@@ -1297,7 +1306,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbTrafficExtensionName name =
    *       LbTrafficExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_TRAFFIC_EXTENSION]");
@@ -1330,7 +1339,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       LbTrafficExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_TRAFFIC_EXTENSION]").toString();
@@ -1361,7 +1370,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbTrafficExtensionRequest request =
    *       DeleteLbTrafficExtensionRequest.newBuilder()
@@ -1393,7 +1402,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbTrafficExtensionRequest request =
    *       DeleteLbTrafficExtensionRequest.newBuilder()
@@ -1425,7 +1434,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbTrafficExtensionRequest request =
    *       DeleteLbTrafficExtensionRequest.newBuilder()
@@ -1457,7 +1466,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (LbRouteExtension element : depServiceClient.listLbRouteExtensions(parent).iterateAll()) {
@@ -1491,7 +1500,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (LbRouteExtension element : depServiceClient.listLbRouteExtensions(parent).iterateAll()) {
@@ -1522,7 +1531,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbRouteExtensionsRequest request =
    *       ListLbRouteExtensionsRequest.newBuilder()
@@ -1558,7 +1567,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbRouteExtensionsRequest request =
    *       ListLbRouteExtensionsRequest.newBuilder()
@@ -1593,7 +1602,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbRouteExtensionsRequest request =
    *       ListLbRouteExtensionsRequest.newBuilder()
@@ -1635,7 +1644,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbRouteExtensionName name =
    *       LbRouteExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_ROUTE_EXTENSION]");
@@ -1666,7 +1675,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       LbRouteExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_ROUTE_EXTENSION]").toString();
@@ -1695,7 +1704,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLbRouteExtensionRequest request =
    *       GetLbRouteExtensionRequest.newBuilder()
@@ -1725,7 +1734,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLbRouteExtensionRequest request =
    *       GetLbRouteExtensionRequest.newBuilder()
@@ -1756,7 +1765,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   LbRouteExtension lbRouteExtension = LbRouteExtension.newBuilder().build();
@@ -1797,7 +1806,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   LbRouteExtension lbRouteExtension = LbRouteExtension.newBuilder().build();
@@ -1838,7 +1847,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbRouteExtensionRequest request =
    *       CreateLbRouteExtensionRequest.newBuilder()
@@ -1870,7 +1879,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbRouteExtensionRequest request =
    *       CreateLbRouteExtensionRequest.newBuilder()
@@ -1902,7 +1911,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbRouteExtensionRequest request =
    *       CreateLbRouteExtensionRequest.newBuilder()
@@ -1934,7 +1943,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbRouteExtension lbRouteExtension = LbRouteExtension.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1971,7 +1980,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbRouteExtensionRequest request =
    *       UpdateLbRouteExtensionRequest.newBuilder()
@@ -2002,7 +2011,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbRouteExtensionRequest request =
    *       UpdateLbRouteExtensionRequest.newBuilder()
@@ -2033,7 +2042,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbRouteExtensionRequest request =
    *       UpdateLbRouteExtensionRequest.newBuilder()
@@ -2064,7 +2073,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbRouteExtensionName name =
    *       LbRouteExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_ROUTE_EXTENSION]");
@@ -2096,7 +2105,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       LbRouteExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_ROUTE_EXTENSION]").toString();
@@ -2125,7 +2134,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbRouteExtensionRequest request =
    *       DeleteLbRouteExtensionRequest.newBuilder()
@@ -2157,7 +2166,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbRouteExtensionRequest request =
    *       DeleteLbRouteExtensionRequest.newBuilder()
@@ -2189,7 +2198,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbRouteExtensionRequest request =
    *       DeleteLbRouteExtensionRequest.newBuilder()
@@ -2221,7 +2230,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (LbEdgeExtension element : depServiceClient.listLbEdgeExtensions(parent).iterateAll()) {
@@ -2255,7 +2264,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (LbEdgeExtension element : depServiceClient.listLbEdgeExtensions(parent).iterateAll()) {
@@ -2286,7 +2295,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbEdgeExtensionsRequest request =
    *       ListLbEdgeExtensionsRequest.newBuilder()
@@ -2321,7 +2330,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbEdgeExtensionsRequest request =
    *       ListLbEdgeExtensionsRequest.newBuilder()
@@ -2356,7 +2365,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLbEdgeExtensionsRequest request =
    *       ListLbEdgeExtensionsRequest.newBuilder()
@@ -2398,7 +2407,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbEdgeExtensionName name =
    *       LbEdgeExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_EDGE_EXTENSION]");
@@ -2429,7 +2438,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       LbEdgeExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_EDGE_EXTENSION]").toString();
@@ -2458,7 +2467,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLbEdgeExtensionRequest request =
    *       GetLbEdgeExtensionRequest.newBuilder()
@@ -2488,7 +2497,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLbEdgeExtensionRequest request =
    *       GetLbEdgeExtensionRequest.newBuilder()
@@ -2519,7 +2528,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   LbEdgeExtension lbEdgeExtension = LbEdgeExtension.newBuilder().build();
@@ -2560,7 +2569,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   LbEdgeExtension lbEdgeExtension = LbEdgeExtension.newBuilder().build();
@@ -2601,7 +2610,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbEdgeExtensionRequest request =
    *       CreateLbEdgeExtensionRequest.newBuilder()
@@ -2633,7 +2642,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbEdgeExtensionRequest request =
    *       CreateLbEdgeExtensionRequest.newBuilder()
@@ -2665,7 +2674,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateLbEdgeExtensionRequest request =
    *       CreateLbEdgeExtensionRequest.newBuilder()
@@ -2697,7 +2706,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbEdgeExtension lbEdgeExtension = LbEdgeExtension.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2734,7 +2743,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbEdgeExtensionRequest request =
    *       UpdateLbEdgeExtensionRequest.newBuilder()
@@ -2765,7 +2774,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbEdgeExtensionRequest request =
    *       UpdateLbEdgeExtensionRequest.newBuilder()
@@ -2796,7 +2805,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateLbEdgeExtensionRequest request =
    *       UpdateLbEdgeExtensionRequest.newBuilder()
@@ -2827,7 +2836,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LbEdgeExtensionName name =
    *       LbEdgeExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_EDGE_EXTENSION]");
@@ -2859,7 +2868,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       LbEdgeExtensionName.of("[PROJECT]", "[LOCATION]", "[LB_EDGE_EXTENSION]").toString();
@@ -2888,7 +2897,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbEdgeExtensionRequest request =
    *       DeleteLbEdgeExtensionRequest.newBuilder()
@@ -2920,7 +2929,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbEdgeExtensionRequest request =
    *       DeleteLbEdgeExtensionRequest.newBuilder()
@@ -2952,7 +2961,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteLbEdgeExtensionRequest request =
    *       DeleteLbEdgeExtensionRequest.newBuilder()
@@ -2984,7 +2993,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AuthzExtension element : depServiceClient.listAuthzExtensions(parent).iterateAll()) {
@@ -3017,7 +3026,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AuthzExtension element : depServiceClient.listAuthzExtensions(parent).iterateAll()) {
@@ -3048,7 +3057,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListAuthzExtensionsRequest request =
    *       ListAuthzExtensionsRequest.newBuilder()
@@ -3083,7 +3092,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListAuthzExtensionsRequest request =
    *       ListAuthzExtensionsRequest.newBuilder()
@@ -3118,7 +3127,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListAuthzExtensionsRequest request =
    *       ListAuthzExtensionsRequest.newBuilder()
@@ -3160,7 +3169,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   AuthzExtensionName name =
    *       AuthzExtensionName.of("[PROJECT]", "[LOCATION]", "[AUTHZ_EXTENSION]");
@@ -3191,7 +3200,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       AuthzExtensionName.of("[PROJECT]", "[LOCATION]", "[AUTHZ_EXTENSION]").toString();
@@ -3219,7 +3228,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetAuthzExtensionRequest request =
    *       GetAuthzExtensionRequest.newBuilder()
@@ -3248,7 +3257,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetAuthzExtensionRequest request =
    *       GetAuthzExtensionRequest.newBuilder()
@@ -3277,7 +3286,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AuthzExtension authzExtension = AuthzExtension.newBuilder().build();
@@ -3318,7 +3327,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AuthzExtension authzExtension = AuthzExtension.newBuilder().build();
@@ -3359,7 +3368,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateAuthzExtensionRequest request =
    *       CreateAuthzExtensionRequest.newBuilder()
@@ -3391,7 +3400,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateAuthzExtensionRequest request =
    *       CreateAuthzExtensionRequest.newBuilder()
@@ -3423,7 +3432,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   CreateAuthzExtensionRequest request =
    *       CreateAuthzExtensionRequest.newBuilder()
@@ -3455,7 +3464,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   AuthzExtension authzExtension = AuthzExtension.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3492,7 +3501,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateAuthzExtensionRequest request =
    *       UpdateAuthzExtensionRequest.newBuilder()
@@ -3523,7 +3532,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateAuthzExtensionRequest request =
    *       UpdateAuthzExtensionRequest.newBuilder()
@@ -3554,7 +3563,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   UpdateAuthzExtensionRequest request =
    *       UpdateAuthzExtensionRequest.newBuilder()
@@ -3585,7 +3594,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   AuthzExtensionName name =
    *       AuthzExtensionName.of("[PROJECT]", "[LOCATION]", "[AUTHZ_EXTENSION]");
@@ -3617,7 +3626,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   String name =
    *       AuthzExtensionName.of("[PROJECT]", "[LOCATION]", "[AUTHZ_EXTENSION]").toString();
@@ -3646,7 +3655,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteAuthzExtensionRequest request =
    *       DeleteAuthzExtensionRequest.newBuilder()
@@ -3677,7 +3686,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteAuthzExtensionRequest request =
    *       DeleteAuthzExtensionRequest.newBuilder()
@@ -3708,7 +3717,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   DeleteAuthzExtensionRequest request =
    *       DeleteAuthzExtensionRequest.newBuilder()
@@ -3739,7 +3748,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3772,7 +3781,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3806,7 +3815,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3845,7 +3854,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = depServiceClient.getLocation(request);
@@ -3870,7 +3879,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = depServiceClient.getLocationCallable().futureCall(request);
@@ -3896,7 +3905,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3929,7 +3938,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3960,7 +3969,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3991,7 +4000,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4025,7 +4034,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4060,7 +4069,7 @@ public class DepServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DepServiceClient depServiceClient = DepServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

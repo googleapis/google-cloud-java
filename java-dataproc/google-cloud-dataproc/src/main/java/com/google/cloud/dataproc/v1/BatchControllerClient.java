@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
  *   BatchName name = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]");
  *   Batch response = batchControllerClient.getBatch(name);
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBatchAsync(CreateBatchRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBatchAsync(LocationName parent, Batch batch, String batchId)
  *           <li><p> createBatchAsync(String parent, Batch batch, String batchId)
@@ -671,8 +671,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BatchControllerSettings to
  * create(). For example:
@@ -684,13 +685,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BatchControllerSettings batchControllerSettings =
  *     BatchControllerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BatchControllerClient batchControllerClient =
  *     BatchControllerClient.create(batchControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * batchControllerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -700,11 +704,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BatchControllerSettings batchControllerSettings =
  *     BatchControllerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BatchControllerClient batchControllerClient =
  *     BatchControllerClient.create(batchControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * batchControllerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -715,11 +722,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BatchControllerSettings batchControllerSettings =
  *     BatchControllerSettings.newHttpJsonBuilder().build();
  * BatchControllerClient batchControllerClient =
  *     BatchControllerClient.create(batchControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * batchControllerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -811,7 +820,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Batch batch = Batch.newBuilder().build();
@@ -849,7 +858,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Batch batch = Batch.newBuilder().build();
@@ -887,7 +896,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   CreateBatchRequest request =
    *       CreateBatchRequest.newBuilder()
@@ -919,7 +928,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   CreateBatchRequest request =
    *       CreateBatchRequest.newBuilder()
@@ -951,7 +960,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   CreateBatchRequest request =
    *       CreateBatchRequest.newBuilder()
@@ -981,7 +990,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   BatchName name = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]");
    *   Batch response = batchControllerClient.getBatch(name);
@@ -1009,7 +1018,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]").toString();
    *   Batch response = batchControllerClient.getBatch(name);
@@ -1036,7 +1045,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   GetBatchRequest request =
    *       GetBatchRequest.newBuilder()
@@ -1064,7 +1073,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   GetBatchRequest request =
    *       GetBatchRequest.newBuilder()
@@ -1091,7 +1100,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Batch element : batchControllerClient.listBatches(parent).iterateAll()) {
@@ -1122,7 +1131,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Batch element : batchControllerClient.listBatches(parent).iterateAll()) {
@@ -1150,7 +1159,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   ListBatchesRequest request =
    *       ListBatchesRequest.newBuilder()
@@ -1184,7 +1193,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   ListBatchesRequest request =
    *       ListBatchesRequest.newBuilder()
@@ -1219,7 +1228,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   ListBatchesRequest request =
    *       ListBatchesRequest.newBuilder()
@@ -1261,7 +1270,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   BatchName name = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]");
    *   batchControllerClient.deleteBatch(name);
@@ -1291,7 +1300,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]").toString();
    *   batchControllerClient.deleteBatch(name);
@@ -1320,7 +1329,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   DeleteBatchRequest request =
    *       DeleteBatchRequest.newBuilder()
@@ -1350,7 +1359,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   DeleteBatchRequest request =
    *       DeleteBatchRequest.newBuilder()
@@ -1377,7 +1386,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   BatchName parent = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]");
    *   for (SparkApplication element :
@@ -1411,7 +1420,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String parent = BatchName.of("[PROJECT]", "[LOCATION]", "[BATCH]").toString();
    *   for (SparkApplication element :
@@ -1442,7 +1451,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationsRequest request =
    *       SearchSparkApplicationsRequest.newBuilder()
@@ -1476,7 +1485,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationsRequest request =
    *       SearchSparkApplicationsRequest.newBuilder()
@@ -1509,7 +1518,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationsRequest request =
    *       SearchSparkApplicationsRequest.newBuilder()
@@ -1549,7 +1558,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1587,7 +1596,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1625,7 +1634,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1664,7 +1673,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1699,7 +1708,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationRequest request =
    *       AccessSparkApplicationRequest.newBuilder()
@@ -1733,7 +1742,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationRequest request =
    *       AccessSparkApplicationRequest.newBuilder()
@@ -1766,7 +1775,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1806,7 +1815,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1846,7 +1855,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1887,7 +1896,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -1925,7 +1934,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationJobsRequest request =
    *       SearchSparkApplicationJobsRequest.newBuilder()
@@ -1964,7 +1973,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationJobsRequest request =
    *       SearchSparkApplicationJobsRequest.newBuilder()
@@ -2003,7 +2012,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationJobsRequest request =
    *       SearchSparkApplicationJobsRequest.newBuilder()
@@ -2048,7 +2057,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2089,7 +2098,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2130,7 +2139,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2172,7 +2181,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2214,7 +2223,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationJobRequest request =
    *       AccessSparkApplicationJobRequest.newBuilder()
@@ -2249,7 +2258,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationJobRequest request =
    *       AccessSparkApplicationJobRequest.newBuilder()
@@ -2283,7 +2292,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2323,7 +2332,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2363,7 +2372,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2404,7 +2413,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2442,7 +2451,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStagesRequest request =
    *       SearchSparkApplicationStagesRequest.newBuilder()
@@ -2482,7 +2491,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStagesRequest request =
    *       SearchSparkApplicationStagesRequest.newBuilder()
@@ -2522,7 +2531,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStagesRequest request =
    *       SearchSparkApplicationStagesRequest.newBuilder()
@@ -2569,7 +2578,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2614,7 +2623,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2659,7 +2668,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2705,7 +2714,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2751,7 +2760,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStageAttemptsRequest request =
    *       SearchSparkApplicationStageAttemptsRequest.newBuilder()
@@ -2791,7 +2800,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStageAttemptsRequest request =
    *       SearchSparkApplicationStageAttemptsRequest.newBuilder()
@@ -2834,7 +2843,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStageAttemptsRequest request =
    *       SearchSparkApplicationStageAttemptsRequest.newBuilder()
@@ -2881,7 +2890,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2929,7 +2938,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -2974,7 +2983,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3020,7 +3029,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3066,7 +3075,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationStageAttemptRequest request =
    *       AccessSparkApplicationStageAttemptRequest.newBuilder()
@@ -3103,7 +3112,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationStageAttemptRequest request =
    *       AccessSparkApplicationStageAttemptRequest.newBuilder()
@@ -3140,7 +3149,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3192,7 +3201,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3241,7 +3250,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3291,7 +3300,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3341,7 +3350,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStageAttemptTasksRequest request =
    *       SearchSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -3382,7 +3391,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStageAttemptTasksRequest request =
    *       SearchSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -3425,7 +3434,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationStageAttemptTasksRequest request =
    *       SearchSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -3473,7 +3482,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3513,7 +3522,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3553,7 +3562,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3594,7 +3603,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3632,7 +3641,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationExecutorsRequest request =
    *       SearchSparkApplicationExecutorsRequest.newBuilder()
@@ -3671,7 +3680,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationExecutorsRequest request =
    *       SearchSparkApplicationExecutorsRequest.newBuilder()
@@ -3710,7 +3719,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationExecutorsRequest request =
    *       SearchSparkApplicationExecutorsRequest.newBuilder()
@@ -3756,7 +3765,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3808,7 +3817,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3857,7 +3866,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3907,7 +3916,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -3957,7 +3966,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationExecutorStageSummaryRequest request =
    *       SearchSparkApplicationExecutorStageSummaryRequest.newBuilder()
@@ -3998,7 +4007,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationExecutorStageSummaryRequest request =
    *       SearchSparkApplicationExecutorStageSummaryRequest.newBuilder()
@@ -4041,7 +4050,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationExecutorStageSummaryRequest request =
    *       SearchSparkApplicationExecutorStageSummaryRequest.newBuilder()
@@ -4091,7 +4100,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4131,7 +4140,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4171,7 +4180,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4212,7 +4221,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4253,7 +4262,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationSqlQueriesRequest request =
    *       SearchSparkApplicationSqlQueriesRequest.newBuilder()
@@ -4293,7 +4302,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationSqlQueriesRequest request =
    *       SearchSparkApplicationSqlQueriesRequest.newBuilder()
@@ -4333,7 +4342,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationSqlQueriesRequest request =
    *       SearchSparkApplicationSqlQueriesRequest.newBuilder()
@@ -4380,7 +4389,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4421,7 +4430,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4462,7 +4471,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4504,7 +4513,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4546,7 +4555,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationSqlQueryRequest request =
    *       AccessSparkApplicationSqlQueryRequest.newBuilder()
@@ -4583,7 +4592,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationSqlQueryRequest request =
    *       AccessSparkApplicationSqlQueryRequest.newBuilder()
@@ -4621,7 +4630,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4664,7 +4673,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4707,7 +4716,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4751,7 +4760,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4794,7 +4803,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationSqlSparkPlanGraphRequest request =
    *       AccessSparkApplicationSqlSparkPlanGraphRequest.newBuilder()
@@ -4831,7 +4840,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationSqlSparkPlanGraphRequest request =
    *       AccessSparkApplicationSqlSparkPlanGraphRequest.newBuilder()
@@ -4870,7 +4879,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4913,7 +4922,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -4956,7 +4965,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5000,7 +5009,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5043,7 +5052,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationStageRddOperationGraphRequest request =
    *       AccessSparkApplicationStageRddOperationGraphRequest.newBuilder()
@@ -5080,7 +5089,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationStageRddOperationGraphRequest request =
    *       AccessSparkApplicationStageRddOperationGraphRequest.newBuilder()
@@ -5118,7 +5127,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5156,7 +5165,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5194,7 +5203,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5233,7 +5242,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5272,7 +5281,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationEnvironmentInfoRequest request =
    *       AccessSparkApplicationEnvironmentInfoRequest.newBuilder()
@@ -5306,7 +5315,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationEnvironmentInfoRequest request =
    *       AccessSparkApplicationEnvironmentInfoRequest.newBuilder()
@@ -5341,7 +5350,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5379,7 +5388,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5417,7 +5426,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5456,7 +5465,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5492,7 +5501,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationJobsRequest request =
    *       SummarizeSparkApplicationJobsRequest.newBuilder()
@@ -5526,7 +5535,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationJobsRequest request =
    *       SummarizeSparkApplicationJobsRequest.newBuilder()
@@ -5560,7 +5569,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5598,7 +5607,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5636,7 +5645,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5675,7 +5684,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5711,7 +5720,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationStagesRequest request =
    *       SummarizeSparkApplicationStagesRequest.newBuilder()
@@ -5745,7 +5754,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationStagesRequest request =
    *       SummarizeSparkApplicationStagesRequest.newBuilder()
@@ -5779,7 +5788,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5828,7 +5837,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5874,7 +5883,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5921,7 +5930,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -5968,7 +5977,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationStageAttemptTasksRequest request =
    *       SummarizeSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -6005,7 +6014,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationStageAttemptTasksRequest request =
    *       SummarizeSparkApplicationStageAttemptTasksRequest.newBuilder()
@@ -6044,7 +6053,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6082,7 +6091,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6120,7 +6129,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6159,7 +6168,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6198,7 +6207,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationExecutorsRequest request =
    *       SummarizeSparkApplicationExecutorsRequest.newBuilder()
@@ -6232,7 +6241,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SummarizeSparkApplicationExecutorsRequest request =
    *       SummarizeSparkApplicationExecutorsRequest.newBuilder()
@@ -6266,7 +6275,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6307,7 +6316,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6347,7 +6356,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6388,7 +6397,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6429,7 +6438,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationNativeSqlQueriesRequest request =
    *       SearchSparkApplicationNativeSqlQueriesRequest.newBuilder()
@@ -6468,7 +6477,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationNativeSqlQueriesRequest request =
    *       SearchSparkApplicationNativeSqlQueriesRequest.newBuilder()
@@ -6509,7 +6518,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SearchSparkApplicationNativeSqlQueriesRequest request =
    *       SearchSparkApplicationNativeSqlQueriesRequest.newBuilder()
@@ -6556,7 +6565,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6597,7 +6606,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6638,7 +6647,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6680,7 +6689,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6722,7 +6731,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationNativeSqlQueryRequest request =
    *       AccessSparkApplicationNativeSqlQueryRequest.newBuilder()
@@ -6757,7 +6766,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationNativeSqlQueryRequest request =
    *       AccessSparkApplicationNativeSqlQueryRequest.newBuilder()
@@ -6792,7 +6801,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6830,7 +6839,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SparkApplicationName name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6868,7 +6877,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6907,7 +6916,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   String name =
    *       SparkApplicationName.ofProjectLocationBatchApplicationName(
@@ -6946,7 +6955,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationNativeBuildInfoRequest request =
    *       AccessSparkApplicationNativeBuildInfoRequest.newBuilder()
@@ -6980,7 +6989,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   AccessSparkApplicationNativeBuildInfoRequest request =
    *       AccessSparkApplicationNativeBuildInfoRequest.newBuilder()
@@ -7017,7 +7026,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -7052,7 +7061,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -7085,7 +7094,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7118,7 +7127,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7154,7 +7163,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7191,7 +7200,7 @@ public class BatchControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BatchControllerClient batchControllerClient = BatchControllerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

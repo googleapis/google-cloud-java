@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InstancesClient instancesClient = InstancesClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -78,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAccessConfigAsync(AddAccessConfigInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAccessConfigAsync(String project, String zone, String instance, String networkInterface, AccessConfig accessConfigResource)
  *      </ul>
@@ -97,7 +97,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addNetworkInterfaceAsync(AddNetworkInterfaceInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addNetworkInterfaceAsync(String project, String zone, String instance, NetworkInterface networkInterfaceResource)
  *      </ul>
@@ -116,7 +116,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addResourcePoliciesAsync(AddResourcePoliciesInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addResourcePoliciesAsync(String project, String zone, String instance, InstancesAddResourcePoliciesRequest instancesAddResourcePoliciesRequestResource)
  *      </ul>
@@ -156,7 +156,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> attachDiskAsync(AttachDiskInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> attachDiskAsync(String project, String zone, String instance, AttachedDisk attachedDiskResource)
  *      </ul>
@@ -175,7 +175,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkInsertAsync(BulkInsertInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkInsertAsync(String project, String zone, BulkInsertInstanceResource bulkInsertInstanceResourceResource)
  *      </ul>
@@ -194,7 +194,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String zone, String instance)
  *      </ul>
@@ -213,7 +213,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAccessConfigAsync(DeleteAccessConfigInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccessConfigAsync(String project, String zone, String instance, String accessConfig, String networkInterface)
  *      </ul>
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteNetworkInterfaceAsync(DeleteNetworkInterfaceInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNetworkInterfaceAsync(String project, String zone, String instance, String networkInterfaceName)
  *      </ul>
@@ -251,7 +251,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> detachDiskAsync(DetachDiskInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> detachDiskAsync(String project, String zone, String instance, String deviceName)
  *      </ul>
@@ -396,7 +396,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String zone, Instance instanceResource)
  *      </ul>
@@ -453,7 +453,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> performMaintenanceAsync(PerformMaintenanceInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> performMaintenanceAsync(String project, String zone, String instance)
  *      </ul>
@@ -472,7 +472,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeResourcePoliciesAsync(RemoveResourcePoliciesInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeResourcePoliciesAsync(String project, String zone, String instance, InstancesRemoveResourcePoliciesRequest instancesRemoveResourcePoliciesRequestResource)
  *      </ul>
@@ -491,7 +491,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> reportHostAsFaultyAsync(ReportHostAsFaultyInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> reportHostAsFaultyAsync(String project, String zone, String instance, InstancesReportHostAsFaultyRequest instancesReportHostAsFaultyRequestResource)
  *      </ul>
@@ -510,7 +510,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resetAsync(ResetInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resetAsync(String project, String zone, String instance)
  *      </ul>
@@ -529,7 +529,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resumeAsync(ResumeInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resumeAsync(String project, String zone, String instance)
  *      </ul>
@@ -566,7 +566,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setDeletionProtectionAsync(SetDeletionProtectionInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setDeletionProtectionAsync(String project, String zone, String resource)
  *      </ul>
@@ -585,7 +585,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setDiskAutoDeleteAsync(SetDiskAutoDeleteInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setDiskAutoDeleteAsync(String project, String zone, String instance, boolean autoDelete, String deviceName)
  *      </ul>
@@ -622,7 +622,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String zone, String instance, InstancesSetLabelsRequest instancesSetLabelsRequestResource)
  *      </ul>
@@ -641,7 +641,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setMachineResourcesAsync(SetMachineResourcesInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setMachineResourcesAsync(String project, String zone, String instance, InstancesSetMachineResourcesRequest instancesSetMachineResourcesRequestResource)
  *      </ul>
@@ -660,7 +660,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setMachineTypeAsync(SetMachineTypeInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setMachineTypeAsync(String project, String zone, String instance, InstancesSetMachineTypeRequest instancesSetMachineTypeRequestResource)
  *      </ul>
@@ -679,7 +679,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setMetadataAsync(SetMetadataInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setMetadataAsync(String project, String zone, String instance, Metadata metadataResource)
  *      </ul>
@@ -698,7 +698,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setMinCpuPlatformAsync(SetMinCpuPlatformInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setMinCpuPlatformAsync(String project, String zone, String instance, InstancesSetMinCpuPlatformRequest instancesSetMinCpuPlatformRequestResource)
  *      </ul>
@@ -717,7 +717,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setNameAsync(SetNameInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setNameAsync(String project, String zone, String instance, InstancesSetNameRequest instancesSetNameRequestResource)
  *      </ul>
@@ -736,7 +736,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setSchedulingAsync(SetSchedulingInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setSchedulingAsync(String project, String zone, String instance, Scheduling schedulingResource)
  *      </ul>
@@ -755,7 +755,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setSecurityPolicyAsync(SetSecurityPolicyInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setSecurityPolicyAsync(String project, String zone, String instance, InstancesSetSecurityPolicyRequest instancesSetSecurityPolicyRequestResource)
  *      </ul>
@@ -774,7 +774,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setServiceAccountAsync(SetServiceAccountInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setServiceAccountAsync(String project, String zone, String instance, InstancesSetServiceAccountRequest instancesSetServiceAccountRequestResource)
  *      </ul>
@@ -793,7 +793,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setShieldedInstanceIntegrityPolicyAsync(SetShieldedInstanceIntegrityPolicyInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setShieldedInstanceIntegrityPolicyAsync(String project, String zone, String instance, ShieldedInstanceIntegrityPolicy shieldedInstanceIntegrityPolicyResource)
  *      </ul>
@@ -812,7 +812,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setTagsAsync(SetTagsInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setTagsAsync(String project, String zone, String instance, Tags tagsResource)
  *      </ul>
@@ -831,7 +831,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> simulateMaintenanceEventAsync(SimulateMaintenanceEventInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> simulateMaintenanceEventAsync(String project, String zone, String instance)
  *      </ul>
@@ -850,7 +850,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startAsync(StartInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startAsync(String project, String zone, String instance)
  *      </ul>
@@ -869,7 +869,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startWithEncryptionKeyAsync(StartWithEncryptionKeyInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startWithEncryptionKeyAsync(String project, String zone, String instance, InstancesStartWithEncryptionKeyRequest instancesStartWithEncryptionKeyRequestResource)
  *      </ul>
@@ -888,7 +888,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopAsync(StopInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopAsync(String project, String zone, String instance)
  *      </ul>
@@ -907,7 +907,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> suspendAsync(SuspendInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> suspendAsync(String project, String zone, String instance)
  *      </ul>
@@ -944,7 +944,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAsync(UpdateInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String zone, String instance, Instance instanceResource)
  *      </ul>
@@ -963,7 +963,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAccessConfigAsync(UpdateAccessConfigInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAccessConfigAsync(String project, String zone, String instance, String networkInterface, AccessConfig accessConfigResource)
  *      </ul>
@@ -982,7 +982,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDisplayDeviceAsync(UpdateDisplayDeviceInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDisplayDeviceAsync(String project, String zone, String instance, DisplayDevice displayDeviceResource)
  *      </ul>
@@ -1001,7 +1001,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateNetworkInterfaceAsync(UpdateNetworkInterfaceInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNetworkInterfaceAsync(String project, String zone, String instance, String networkInterface, NetworkInterface networkInterfaceResource)
  *      </ul>
@@ -1020,7 +1020,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateShieldedInstanceConfigAsync(UpdateShieldedInstanceConfigInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateShieldedInstanceConfigAsync(String project, String zone, String instance, ShieldedInstanceConfig shieldedInstanceConfigResource)
  *      </ul>
@@ -1036,8 +1036,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InstancesSettings to create().
  * For example:
@@ -1049,12 +1050,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InstancesSettings instancesSettings =
  *     InstancesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InstancesClient instancesClient = InstancesClient.create(instancesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * instancesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1064,10 +1068,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InstancesSettings instancesSettings =
  *     InstancesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InstancesClient instancesClient = InstancesClient.create(instancesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * instancesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1132,7 +1139,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1181,7 +1188,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddAccessConfigInstanceRequest request =
    *       AddAccessConfigInstanceRequest.newBuilder()
@@ -1215,7 +1222,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddAccessConfigInstanceRequest request =
    *       AddAccessConfigInstanceRequest.newBuilder()
@@ -1249,7 +1256,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddAccessConfigInstanceRequest request =
    *       AddAccessConfigInstanceRequest.newBuilder()
@@ -1281,7 +1288,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1324,7 +1331,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddNetworkInterfaceInstanceRequest request =
    *       AddNetworkInterfaceInstanceRequest.newBuilder()
@@ -1357,7 +1364,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddNetworkInterfaceInstanceRequest request =
    *       AddNetworkInterfaceInstanceRequest.newBuilder()
@@ -1390,7 +1397,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddNetworkInterfaceInstanceRequest request =
    *       AddNetworkInterfaceInstanceRequest.newBuilder()
@@ -1424,7 +1431,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1473,7 +1480,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddResourcePoliciesInstanceRequest request =
    *       AddResourcePoliciesInstanceRequest.newBuilder()
@@ -1508,7 +1515,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddResourcePoliciesInstanceRequest request =
    *       AddResourcePoliciesInstanceRequest.newBuilder()
@@ -1543,7 +1550,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AddResourcePoliciesInstanceRequest request =
    *       AddResourcePoliciesInstanceRequest.newBuilder()
@@ -1584,7 +1591,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, InstancesScopedList> element :
@@ -1621,7 +1628,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AggregatedListInstancesRequest request =
    *       AggregatedListInstancesRequest.newBuilder()
@@ -1665,7 +1672,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AggregatedListInstancesRequest request =
    *       AggregatedListInstancesRequest.newBuilder()
@@ -1709,7 +1716,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AggregatedListInstancesRequest request =
    *       AggregatedListInstancesRequest.newBuilder()
@@ -1754,7 +1761,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1796,7 +1803,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AttachDiskInstanceRequest request =
    *       AttachDiskInstanceRequest.newBuilder()
@@ -1832,7 +1839,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AttachDiskInstanceRequest request =
    *       AttachDiskInstanceRequest.newBuilder()
@@ -1868,7 +1875,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   AttachDiskInstanceRequest request =
    *       AttachDiskInstanceRequest.newBuilder()
@@ -1901,7 +1908,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1940,7 +1947,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   BulkInsertInstanceRequest request =
    *       BulkInsertInstanceRequest.newBuilder()
@@ -1974,7 +1981,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   BulkInsertInstanceRequest request =
    *       BulkInsertInstanceRequest.newBuilder()
@@ -2008,7 +2015,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   BulkInsertInstanceRequest request =
    *       BulkInsertInstanceRequest.newBuilder()
@@ -2039,7 +2046,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2075,7 +2082,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -2107,7 +2114,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -2140,7 +2147,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -2171,7 +2178,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2216,7 +2223,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteAccessConfigInstanceRequest request =
    *       DeleteAccessConfigInstanceRequest.newBuilder()
@@ -2250,7 +2257,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteAccessConfigInstanceRequest request =
    *       DeleteAccessConfigInstanceRequest.newBuilder()
@@ -2284,7 +2291,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteAccessConfigInstanceRequest request =
    *       DeleteAccessConfigInstanceRequest.newBuilder()
@@ -2321,7 +2328,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2368,7 +2375,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteNetworkInterfaceInstanceRequest request =
    *       DeleteNetworkInterfaceInstanceRequest.newBuilder()
@@ -2404,7 +2411,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteNetworkInterfaceInstanceRequest request =
    *       DeleteNetworkInterfaceInstanceRequest.newBuilder()
@@ -2440,7 +2447,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DeleteNetworkInterfaceInstanceRequest request =
    *       DeleteNetworkInterfaceInstanceRequest.newBuilder()
@@ -2473,7 +2480,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2514,7 +2521,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DetachDiskInstanceRequest request =
    *       DetachDiskInstanceRequest.newBuilder()
@@ -2547,7 +2554,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DetachDiskInstanceRequest request =
    *       DetachDiskInstanceRequest.newBuilder()
@@ -2580,7 +2587,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   DetachDiskInstanceRequest request =
    *       DetachDiskInstanceRequest.newBuilder()
@@ -2611,7 +2618,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2646,7 +2653,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -2676,7 +2683,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -2705,7 +2712,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2745,7 +2752,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetEffectiveFirewallsInstanceRequest request =
    *       GetEffectiveFirewallsInstanceRequest.newBuilder()
@@ -2778,7 +2785,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetEffectiveFirewallsInstanceRequest request =
    *       GetEffectiveFirewallsInstanceRequest.newBuilder()
@@ -2811,7 +2818,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2846,7 +2853,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetGuestAttributesInstanceRequest request =
    *       GetGuestAttributesInstanceRequest.newBuilder()
@@ -2878,7 +2885,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetGuestAttributesInstanceRequest request =
    *       GetGuestAttributesInstanceRequest.newBuilder()
@@ -2912,7 +2919,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2948,7 +2955,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetIamPolicyInstanceRequest request =
    *       GetIamPolicyInstanceRequest.newBuilder()
@@ -2980,7 +2987,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetIamPolicyInstanceRequest request =
    *       GetIamPolicyInstanceRequest.newBuilder()
@@ -3010,7 +3017,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3045,7 +3052,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetScreenshotInstanceRequest request =
    *       GetScreenshotInstanceRequest.newBuilder()
@@ -3075,7 +3082,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetScreenshotInstanceRequest request =
    *       GetScreenshotInstanceRequest.newBuilder()
@@ -3104,7 +3111,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3139,7 +3146,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetSerialPortOutputInstanceRequest request =
    *       GetSerialPortOutputInstanceRequest.newBuilder()
@@ -3171,7 +3178,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetSerialPortOutputInstanceRequest request =
    *       GetSerialPortOutputInstanceRequest.newBuilder()
@@ -3204,7 +3211,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3241,7 +3248,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetShieldedInstanceIdentityInstanceRequest request =
    *       GetShieldedInstanceIdentityInstanceRequest.newBuilder()
@@ -3272,7 +3279,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   GetShieldedInstanceIdentityInstanceRequest request =
    *       GetShieldedInstanceIdentityInstanceRequest.newBuilder()
@@ -3303,7 +3310,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3339,7 +3346,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   InsertInstanceRequest request =
    *       InsertInstanceRequest.newBuilder()
@@ -3372,7 +3379,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   InsertInstanceRequest request =
    *       InsertInstanceRequest.newBuilder()
@@ -3406,7 +3413,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   InsertInstanceRequest request =
    *       InsertInstanceRequest.newBuilder()
@@ -3438,7 +3445,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3469,7 +3476,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -3504,7 +3511,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -3538,7 +3545,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -3581,7 +3588,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3623,7 +3630,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ListReferrersInstancesRequest request =
    *       ListReferrersInstancesRequest.newBuilder()
@@ -3661,7 +3668,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ListReferrersInstancesRequest request =
    *       ListReferrersInstancesRequest.newBuilder()
@@ -3700,7 +3707,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ListReferrersInstancesRequest request =
    *       ListReferrersInstancesRequest.newBuilder()
@@ -3743,7 +3750,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3779,7 +3786,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   PerformMaintenanceInstanceRequest request =
    *       PerformMaintenanceInstanceRequest.newBuilder()
@@ -3811,7 +3818,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   PerformMaintenanceInstanceRequest request =
    *       PerformMaintenanceInstanceRequest.newBuilder()
@@ -3843,7 +3850,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   PerformMaintenanceInstanceRequest request =
    *       PerformMaintenanceInstanceRequest.newBuilder()
@@ -3875,7 +3882,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3923,7 +3930,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   RemoveResourcePoliciesInstanceRequest request =
    *       RemoveResourcePoliciesInstanceRequest.newBuilder()
@@ -3957,7 +3964,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   RemoveResourcePoliciesInstanceRequest request =
    *       RemoveResourcePoliciesInstanceRequest.newBuilder()
@@ -3991,7 +3998,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   RemoveResourcePoliciesInstanceRequest request =
    *       RemoveResourcePoliciesInstanceRequest.newBuilder()
@@ -4025,7 +4032,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4073,7 +4080,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ReportHostAsFaultyInstanceRequest request =
    *       ReportHostAsFaultyInstanceRequest.newBuilder()
@@ -4107,7 +4114,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ReportHostAsFaultyInstanceRequest request =
    *       ReportHostAsFaultyInstanceRequest.newBuilder()
@@ -4141,7 +4148,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ReportHostAsFaultyInstanceRequest request =
    *       ReportHostAsFaultyInstanceRequest.newBuilder()
@@ -4176,7 +4183,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4213,7 +4220,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ResetInstanceRequest request =
    *       ResetInstanceRequest.newBuilder()
@@ -4245,7 +4252,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ResetInstanceRequest request =
    *       ResetInstanceRequest.newBuilder()
@@ -4278,7 +4285,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ResetInstanceRequest request =
    *       ResetInstanceRequest.newBuilder()
@@ -4308,7 +4315,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4344,7 +4351,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ResumeInstanceRequest request =
    *       ResumeInstanceRequest.newBuilder()
@@ -4375,7 +4382,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ResumeInstanceRequest request =
    *       ResumeInstanceRequest.newBuilder()
@@ -4407,7 +4414,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   ResumeInstanceRequest request =
    *       ResumeInstanceRequest.newBuilder()
@@ -4437,7 +4444,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4474,7 +4481,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SendDiagnosticInterruptInstanceRequest request =
    *       SendDiagnosticInterruptInstanceRequest.newBuilder()
@@ -4506,7 +4513,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SendDiagnosticInterruptInstanceRequest request =
    *       SendDiagnosticInterruptInstanceRequest.newBuilder()
@@ -4538,7 +4545,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4575,7 +4582,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetDeletionProtectionInstanceRequest request =
    *       SetDeletionProtectionInstanceRequest.newBuilder()
@@ -4608,7 +4615,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetDeletionProtectionInstanceRequest request =
    *       SetDeletionProtectionInstanceRequest.newBuilder()
@@ -4641,7 +4648,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetDeletionProtectionInstanceRequest request =
    *       SetDeletionProtectionInstanceRequest.newBuilder()
@@ -4674,7 +4681,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4720,7 +4727,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetDiskAutoDeleteInstanceRequest request =
    *       SetDiskAutoDeleteInstanceRequest.newBuilder()
@@ -4754,7 +4761,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetDiskAutoDeleteInstanceRequest request =
    *       SetDiskAutoDeleteInstanceRequest.newBuilder()
@@ -4788,7 +4795,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetDiskAutoDeleteInstanceRequest request =
    *       SetDiskAutoDeleteInstanceRequest.newBuilder()
@@ -4821,7 +4828,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4864,7 +4871,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetIamPolicyInstanceRequest request =
    *       SetIamPolicyInstanceRequest.newBuilder()
@@ -4895,7 +4902,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetIamPolicyInstanceRequest request =
    *       SetIamPolicyInstanceRequest.newBuilder()
@@ -4926,7 +4933,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -4973,7 +4980,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetLabelsInstanceRequest request =
    *       SetLabelsInstanceRequest.newBuilder()
@@ -5007,7 +5014,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetLabelsInstanceRequest request =
    *       SetLabelsInstanceRequest.newBuilder()
@@ -5041,7 +5048,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetLabelsInstanceRequest request =
    *       SetLabelsInstanceRequest.newBuilder()
@@ -5073,7 +5080,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -5122,7 +5129,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMachineResourcesInstanceRequest request =
    *       SetMachineResourcesInstanceRequest.newBuilder()
@@ -5157,7 +5164,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMachineResourcesInstanceRequest request =
    *       SetMachineResourcesInstanceRequest.newBuilder()
@@ -5192,7 +5199,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMachineResourcesInstanceRequest request =
    *       SetMachineResourcesInstanceRequest.newBuilder()
@@ -5226,7 +5233,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -5272,7 +5279,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMachineTypeInstanceRequest request =
    *       SetMachineTypeInstanceRequest.newBuilder()
@@ -5306,7 +5313,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMachineTypeInstanceRequest request =
    *       SetMachineTypeInstanceRequest.newBuilder()
@@ -5340,7 +5347,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMachineTypeInstanceRequest request =
    *       SetMachineTypeInstanceRequest.newBuilder()
@@ -5372,7 +5379,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -5412,7 +5419,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMetadataInstanceRequest request =
    *       SetMetadataInstanceRequest.newBuilder()
@@ -5445,7 +5452,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMetadataInstanceRequest request =
    *       SetMetadataInstanceRequest.newBuilder()
@@ -5478,7 +5485,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMetadataInstanceRequest request =
    *       SetMetadataInstanceRequest.newBuilder()
@@ -5510,7 +5517,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -5558,7 +5565,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMinCpuPlatformInstanceRequest request =
    *       SetMinCpuPlatformInstanceRequest.newBuilder()
@@ -5593,7 +5600,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMinCpuPlatformInstanceRequest request =
    *       SetMinCpuPlatformInstanceRequest.newBuilder()
@@ -5628,7 +5635,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetMinCpuPlatformInstanceRequest request =
    *       SetMinCpuPlatformInstanceRequest.newBuilder()
@@ -5661,7 +5668,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -5707,7 +5714,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetNameInstanceRequest request =
    *       SetNameInstanceRequest.newBuilder()
@@ -5739,7 +5746,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetNameInstanceRequest request =
    *       SetNameInstanceRequest.newBuilder()
@@ -5772,7 +5779,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetNameInstanceRequest request =
    *       SetNameInstanceRequest.newBuilder()
@@ -5806,7 +5813,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -5849,7 +5856,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetSchedulingInstanceRequest request =
    *       SetSchedulingInstanceRequest.newBuilder()
@@ -5885,7 +5892,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetSchedulingInstanceRequest request =
    *       SetSchedulingInstanceRequest.newBuilder()
@@ -5921,7 +5928,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetSchedulingInstanceRequest request =
    *       SetSchedulingInstanceRequest.newBuilder()
@@ -5953,7 +5960,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6002,7 +6009,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetSecurityPolicyInstanceRequest request =
    *       SetSecurityPolicyInstanceRequest.newBuilder()
@@ -6037,7 +6044,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetSecurityPolicyInstanceRequest request =
    *       SetSecurityPolicyInstanceRequest.newBuilder()
@@ -6072,7 +6079,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetSecurityPolicyInstanceRequest request =
    *       SetSecurityPolicyInstanceRequest.newBuilder()
@@ -6106,7 +6113,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6154,7 +6161,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetServiceAccountInstanceRequest request =
    *       SetServiceAccountInstanceRequest.newBuilder()
@@ -6189,7 +6196,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetServiceAccountInstanceRequest request =
    *       SetServiceAccountInstanceRequest.newBuilder()
@@ -6224,7 +6231,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetServiceAccountInstanceRequest request =
    *       SetServiceAccountInstanceRequest.newBuilder()
@@ -6259,7 +6266,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6308,7 +6315,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetShieldedInstanceIntegrityPolicyInstanceRequest request =
    *       SetShieldedInstanceIntegrityPolicyInstanceRequest.newBuilder()
@@ -6344,7 +6351,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetShieldedInstanceIntegrityPolicyInstanceRequest request =
    *       SetShieldedInstanceIntegrityPolicyInstanceRequest.newBuilder()
@@ -6381,7 +6388,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetShieldedInstanceIntegrityPolicyInstanceRequest request =
    *       SetShieldedInstanceIntegrityPolicyInstanceRequest.newBuilder()
@@ -6415,7 +6422,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6455,7 +6462,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetTagsInstanceRequest request =
    *       SetTagsInstanceRequest.newBuilder()
@@ -6487,7 +6494,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetTagsInstanceRequest request =
    *       SetTagsInstanceRequest.newBuilder()
@@ -6520,7 +6527,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SetTagsInstanceRequest request =
    *       SetTagsInstanceRequest.newBuilder()
@@ -6552,7 +6559,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6590,7 +6597,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SimulateMaintenanceEventInstanceRequest request =
    *       SimulateMaintenanceEventInstanceRequest.newBuilder()
@@ -6624,7 +6631,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SimulateMaintenanceEventInstanceRequest request =
    *       SimulateMaintenanceEventInstanceRequest.newBuilder()
@@ -6658,7 +6665,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SimulateMaintenanceEventInstanceRequest request =
    *       SimulateMaintenanceEventInstanceRequest.newBuilder()
@@ -6692,7 +6699,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6729,7 +6736,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StartInstanceRequest request =
    *       StartInstanceRequest.newBuilder()
@@ -6761,7 +6768,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StartInstanceRequest request =
    *       StartInstanceRequest.newBuilder()
@@ -6794,7 +6801,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StartInstanceRequest request =
    *       StartInstanceRequest.newBuilder()
@@ -6825,7 +6832,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -6874,7 +6881,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StartWithEncryptionKeyInstanceRequest request =
    *       StartWithEncryptionKeyInstanceRequest.newBuilder()
@@ -6909,7 +6916,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StartWithEncryptionKeyInstanceRequest request =
    *       StartWithEncryptionKeyInstanceRequest.newBuilder()
@@ -6944,7 +6951,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StartWithEncryptionKeyInstanceRequest request =
    *       StartWithEncryptionKeyInstanceRequest.newBuilder()
@@ -6981,7 +6988,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7020,7 +7027,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StopInstanceRequest request =
    *       StopInstanceRequest.newBuilder()
@@ -7056,7 +7063,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StopInstanceRequest request =
    *       StopInstanceRequest.newBuilder()
@@ -7093,7 +7100,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   StopInstanceRequest request =
    *       StopInstanceRequest.newBuilder()
@@ -7130,7 +7137,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7171,7 +7178,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SuspendInstanceRequest request =
    *       SuspendInstanceRequest.newBuilder()
@@ -7208,7 +7215,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SuspendInstanceRequest request =
    *       SuspendInstanceRequest.newBuilder()
@@ -7246,7 +7253,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   SuspendInstanceRequest request =
    *       SuspendInstanceRequest.newBuilder()
@@ -7277,7 +7284,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7322,7 +7329,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   TestIamPermissionsInstanceRequest request =
    *       TestIamPermissionsInstanceRequest.newBuilder()
@@ -7354,7 +7361,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   TestIamPermissionsInstanceRequest request =
    *       TestIamPermissionsInstanceRequest.newBuilder()
@@ -7388,7 +7395,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7430,7 +7437,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateInstanceRequest request =
    *       UpdateInstanceRequest.newBuilder()
@@ -7467,7 +7474,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateInstanceRequest request =
    *       UpdateInstanceRequest.newBuilder()
@@ -7505,7 +7512,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateInstanceRequest request =
    *       UpdateInstanceRequest.newBuilder()
@@ -7541,7 +7548,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7593,7 +7600,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateAccessConfigInstanceRequest request =
    *       UpdateAccessConfigInstanceRequest.newBuilder()
@@ -7629,7 +7636,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateAccessConfigInstanceRequest request =
    *       UpdateAccessConfigInstanceRequest.newBuilder()
@@ -7665,7 +7672,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateAccessConfigInstanceRequest request =
    *       UpdateAccessConfigInstanceRequest.newBuilder()
@@ -7701,7 +7708,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7745,7 +7752,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateDisplayDeviceInstanceRequest request =
    *       UpdateDisplayDeviceInstanceRequest.newBuilder()
@@ -7780,7 +7787,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateDisplayDeviceInstanceRequest request =
    *       UpdateDisplayDeviceInstanceRequest.newBuilder()
@@ -7815,7 +7822,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateDisplayDeviceInstanceRequest request =
    *       UpdateDisplayDeviceInstanceRequest.newBuilder()
@@ -7851,7 +7858,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -7904,7 +7911,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateNetworkInterfaceInstanceRequest request =
    *       UpdateNetworkInterfaceInstanceRequest.newBuilder()
@@ -7941,7 +7948,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateNetworkInterfaceInstanceRequest request =
    *       UpdateNetworkInterfaceInstanceRequest.newBuilder()
@@ -7978,7 +7985,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateNetworkInterfaceInstanceRequest request =
    *       UpdateNetworkInterfaceInstanceRequest.newBuilder()
@@ -8014,7 +8021,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -8063,7 +8070,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateShieldedInstanceConfigInstanceRequest request =
    *       UpdateShieldedInstanceConfigInstanceRequest.newBuilder()
@@ -8098,7 +8105,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateShieldedInstanceConfigInstanceRequest request =
    *       UpdateShieldedInstanceConfigInstanceRequest.newBuilder()
@@ -8133,7 +8140,7 @@ public class InstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstancesClient instancesClient = InstancesClient.create()) {
    *   UpdateShieldedInstanceConfigInstanceRequest request =
    *       UpdateShieldedInstanceConfigInstanceRequest.newBuilder()

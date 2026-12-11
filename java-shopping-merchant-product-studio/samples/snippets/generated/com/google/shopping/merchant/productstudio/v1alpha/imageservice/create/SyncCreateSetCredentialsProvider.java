@@ -18,9 +18,9 @@ package com.google.shopping.merchant.productstudio.v1alpha.samples;
 
 // [START merchantapi_v1alpha_generated_ImageService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.shopping.merchant.productstudio.v1alpha.ImageServiceClient;
 import com.google.shopping.merchant.productstudio.v1alpha.ImageServiceSettings;
-import com.google.shopping.merchant.productstudio.v1alpha.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ImageServiceSettings imageServiceSettings =
         ImageServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ImageServiceClient imageServiceClient = ImageServiceClient.create(imageServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    imageServiceClient.close();
   }
 }
 // [END merchantapi_v1alpha_generated_ImageService_Create_SetCredentialsProvider_sync]

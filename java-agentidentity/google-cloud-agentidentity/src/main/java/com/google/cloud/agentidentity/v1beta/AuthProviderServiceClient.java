@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
  *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
  *   AuthProvider response = authProviderServiceClient.getAuthProvider(name);
@@ -464,8 +464,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AuthProviderServiceSettings to
  * create(). For example:
@@ -477,13 +478,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AuthProviderServiceSettings authProviderServiceSettings =
  *     AuthProviderServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AuthProviderServiceClient authProviderServiceClient =
  *     AuthProviderServiceClient.create(authProviderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * authProviderServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -493,11 +497,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AuthProviderServiceSettings authProviderServiceSettings =
  *     AuthProviderServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AuthProviderServiceClient authProviderServiceClient =
  *     AuthProviderServiceClient.create(authProviderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * authProviderServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -508,11 +515,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuthProviderServiceSettings authProviderServiceSettings =
  *     AuthProviderServiceSettings.newHttpJsonBuilder().build();
  * AuthProviderServiceClient authProviderServiceClient =
  *     AuthProviderServiceClient.create(authProviderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * authProviderServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -580,7 +589,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AuthProvider element :
@@ -613,7 +622,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AuthProvider element :
@@ -644,7 +653,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAuthProvidersRequest request =
    *       ListAuthProvidersRequest.newBuilder()
@@ -680,7 +689,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAuthProvidersRequest request =
    *       ListAuthProvidersRequest.newBuilder()
@@ -716,7 +725,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAuthProvidersRequest request =
    *       ListAuthProvidersRequest.newBuilder()
@@ -759,7 +768,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   AuthProvider response = authProviderServiceClient.getAuthProvider(name);
@@ -786,7 +795,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   AuthProvider response = authProviderServiceClient.getAuthProvider(name);
@@ -812,7 +821,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetAuthProviderRequest request =
    *       GetAuthProviderRequest.newBuilder()
@@ -840,7 +849,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetAuthProviderRequest request =
    *       GetAuthProviderRequest.newBuilder()
@@ -868,7 +877,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AuthProvider authProvider = AuthProvider.newBuilder().build();
@@ -909,7 +918,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AuthProvider authProvider = AuthProvider.newBuilder().build();
@@ -950,7 +959,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   CreateAuthProviderRequest request =
    *       CreateAuthProviderRequest.newBuilder()
@@ -981,7 +990,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   CreateAuthProviderRequest request =
    *       CreateAuthProviderRequest.newBuilder()
@@ -1012,7 +1021,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProvider authProvider = AuthProvider.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1050,7 +1059,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   UpdateAuthProviderRequest request =
    *       UpdateAuthProviderRequest.newBuilder()
@@ -1080,7 +1089,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   UpdateAuthProviderRequest request =
    *       UpdateAuthProviderRequest.newBuilder()
@@ -1110,7 +1119,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   authProviderServiceClient.deleteAuthProvider(name);
@@ -1139,7 +1148,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   authProviderServiceClient.deleteAuthProvider(name);
@@ -1166,7 +1175,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   DeleteAuthProviderRequest request =
    *       DeleteAuthProviderRequest.newBuilder()
@@ -1195,7 +1204,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   DeleteAuthProviderRequest request =
    *       DeleteAuthProviderRequest.newBuilder()
@@ -1224,7 +1233,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   AuthProvider response = authProviderServiceClient.undeleteAuthProvider(name);
@@ -1254,7 +1263,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   AuthProvider response = authProviderServiceClient.undeleteAuthProvider(name);
@@ -1282,7 +1291,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   UndeleteAuthProviderRequest request =
    *       UndeleteAuthProviderRequest.newBuilder()
@@ -1311,7 +1320,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   UndeleteAuthProviderRequest request =
    *       UndeleteAuthProviderRequest.newBuilder()
@@ -1341,7 +1350,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String workloadId = "workloadId-186277134";
@@ -1378,7 +1387,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String workloadId = "workloadId-186277134";
@@ -1412,7 +1421,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   QueryAuthProvidersRequest request =
    *       QueryAuthProvidersRequest.newBuilder()
@@ -1446,7 +1455,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   QueryAuthProvidersRequest request =
    *       QueryAuthProvidersRequest.newBuilder()
@@ -1480,7 +1489,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   QueryAuthProvidersRequest request =
    *       QueryAuthProvidersRequest.newBuilder()
@@ -1521,7 +1530,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   for (String element : authProviderServiceClient.queryWorkloads(name).iterateAll()) {
@@ -1551,7 +1560,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   for (String element : authProviderServiceClient.queryWorkloads(name).iterateAll()) {
@@ -1580,7 +1589,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   QueryWorkloadsRequest request =
    *       QueryWorkloadsRequest.newBuilder()
@@ -1612,7 +1621,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   QueryWorkloadsRequest request =
    *       QueryWorkloadsRequest.newBuilder()
@@ -1645,7 +1654,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   QueryWorkloadsRequest request =
    *       QueryWorkloadsRequest.newBuilder()
@@ -1685,7 +1694,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName parent = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   for (Authorization element :
@@ -1719,7 +1728,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String parent = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   for (Authorization element :
@@ -1750,7 +1759,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAuthorizationsRequest request =
    *       ListAuthorizationsRequest.newBuilder()
@@ -1787,7 +1796,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAuthorizationsRequest request =
    *       ListAuthorizationsRequest.newBuilder()
@@ -1823,7 +1832,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAuthorizationsRequest request =
    *       ListAuthorizationsRequest.newBuilder()
@@ -1866,7 +1875,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthorizationName name =
    *       AuthorizationName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]", "[AUTHORIZATION]");
@@ -1894,7 +1903,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name =
    *       AuthorizationName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]", "[AUTHORIZATION]")
@@ -1922,7 +1931,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetAuthorizationRequest request =
    *       GetAuthorizationRequest.newBuilder()
@@ -1953,7 +1962,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetAuthorizationRequest request =
    *       GetAuthorizationRequest.newBuilder()
@@ -1984,7 +1993,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthorizationName name =
    *       AuthorizationName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]", "[AUTHORIZATION]");
@@ -2015,7 +2024,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name =
    *       AuthorizationName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]", "[AUTHORIZATION]")
@@ -2045,7 +2054,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   DeleteAuthorizationRequest request =
    *       DeleteAuthorizationRequest.newBuilder()
@@ -2077,7 +2086,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   DeleteAuthorizationRequest request =
    *       DeleteAuthorizationRequest.newBuilder()
@@ -2111,7 +2120,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AccessSummary element :
@@ -2146,7 +2155,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AccessSummary element :
@@ -2179,7 +2188,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAccessSummariesRequest request =
    *       ListAccessSummariesRequest.newBuilder()
@@ -2217,7 +2226,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAccessSummariesRequest request =
    *       ListAccessSummariesRequest.newBuilder()
@@ -2254,7 +2263,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListAccessSummariesRequest request =
    *       ListAccessSummariesRequest.newBuilder()
@@ -2296,7 +2305,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AccessSummaryName name = AccessSummaryName.of("[PROJECT]", "[LOCATION]", "[ACCESS_SUMMARY]");
    *   AccessSummary response = authProviderServiceClient.getAccessSummary(name);
@@ -2323,7 +2332,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AccessSummaryName.of("[PROJECT]", "[LOCATION]", "[ACCESS_SUMMARY]").toString();
    *   AccessSummary response = authProviderServiceClient.getAccessSummary(name);
@@ -2349,7 +2358,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetAccessSummaryRequest request =
    *       GetAccessSummaryRequest.newBuilder()
@@ -2378,7 +2387,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetAccessSummaryRequest request =
    *       GetAccessSummaryRequest.newBuilder()
@@ -2409,7 +2418,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   String userId = "userId-836030906";
@@ -2446,7 +2455,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   String userId = "userId-836030906";
@@ -2479,7 +2488,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   RevokeAuthorizationRequest request =
    *       RevokeAuthorizationRequest.newBuilder()
@@ -2510,7 +2519,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   RevokeAuthorizationRequest request =
    *       RevokeAuthorizationRequest.newBuilder()
@@ -2540,7 +2549,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   AuthProvider response = authProviderServiceClient.enableAuthProvider(name);
@@ -2570,7 +2579,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   AuthProvider response = authProviderServiceClient.enableAuthProvider(name);
@@ -2598,7 +2607,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   EnableAuthProviderRequest request =
    *       EnableAuthProviderRequest.newBuilder()
@@ -2627,7 +2636,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   EnableAuthProviderRequest request =
    *       EnableAuthProviderRequest.newBuilder()
@@ -2656,7 +2665,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   AuthProviderName name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]");
    *   AuthProvider response = authProviderServiceClient.disableAuthProvider(name);
@@ -2686,7 +2695,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   String name = AuthProviderName.of("[PROJECT]", "[LOCATION]", "[AUTH_PROVIDER]").toString();
    *   AuthProvider response = authProviderServiceClient.disableAuthProvider(name);
@@ -2714,7 +2723,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   DisableAuthProviderRequest request =
    *       DisableAuthProviderRequest.newBuilder()
@@ -2743,7 +2752,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   DisableAuthProviderRequest request =
    *       DisableAuthProviderRequest.newBuilder()
@@ -2785,7 +2794,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2830,7 +2839,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2876,7 +2885,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2916,7 +2925,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = authProviderServiceClient.getLocation(request);
@@ -2941,7 +2950,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -2968,7 +2977,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3001,7 +3010,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3033,7 +3042,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3064,7 +3073,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3099,7 +3108,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3134,7 +3143,7 @@ public class AuthProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuthProviderServiceClient authProviderServiceClient = AuthProviderServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

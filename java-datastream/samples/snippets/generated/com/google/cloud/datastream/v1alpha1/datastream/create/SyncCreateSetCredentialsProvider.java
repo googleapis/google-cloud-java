@@ -18,9 +18,9 @@ package com.google.cloud.datastream.v1alpha1.samples;
 
 // [START datastream_v1alpha1_generated_Datastream_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.datastream.v1alpha1.DatastreamClient;
 import com.google.cloud.datastream.v1alpha1.DatastreamSettings;
-import com.google.cloud.datastream.v1alpha1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DatastreamSettings datastreamSettings =
         DatastreamSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DatastreamClient datastreamClient = DatastreamClient.create(datastreamSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    datastreamClient.close();
   }
 }
 // [END datastream_v1alpha1_generated_Datastream_Create_SetCredentialsProvider_sync]

@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
  *   TemplateName name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
  *   Template response = modelArmorClient.getTemplate(name);
@@ -286,8 +286,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ModelArmorSettings to
  * create(). For example:
@@ -299,12 +300,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ModelArmorSettings modelArmorSettings =
  *     ModelArmorSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ModelArmorClient modelArmorClient = ModelArmorClient.create(modelArmorSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelArmorClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -314,10 +318,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ModelArmorSettings modelArmorSettings =
  *     ModelArmorSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ModelArmorClient modelArmorClient = ModelArmorClient.create(modelArmorSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelArmorClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -328,9 +335,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ModelArmorSettings modelArmorSettings = ModelArmorSettings.newHttpJsonBuilder().build();
  * ModelArmorClient modelArmorClient = ModelArmorClient.create(modelArmorSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelArmorClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -395,7 +404,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Template element : modelArmorClient.listTemplates(parent).iterateAll()) {
@@ -426,7 +435,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Template element : modelArmorClient.listTemplates(parent).iterateAll()) {
@@ -454,7 +463,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   ListTemplatesRequest request =
    *       ListTemplatesRequest.newBuilder()
@@ -488,7 +497,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   ListTemplatesRequest request =
    *       ListTemplatesRequest.newBuilder()
@@ -523,7 +532,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   ListTemplatesRequest request =
    *       ListTemplatesRequest.newBuilder()
@@ -563,7 +572,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   TemplateName name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
    *   Template response = modelArmorClient.getTemplate(name);
@@ -590,7 +599,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   String name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
    *   Template response = modelArmorClient.getTemplate(name);
@@ -616,7 +625,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   GetTemplateRequest request =
    *       GetTemplateRequest.newBuilder()
@@ -644,7 +653,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   GetTemplateRequest request =
    *       GetTemplateRequest.newBuilder()
@@ -671,7 +680,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Template template = Template.newBuilder().build();
@@ -708,7 +717,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Template template = Template.newBuilder().build();
@@ -744,7 +753,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   CreateTemplateRequest request =
    *       CreateTemplateRequest.newBuilder()
@@ -775,7 +784,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   CreateTemplateRequest request =
    *       CreateTemplateRequest.newBuilder()
@@ -805,7 +814,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   Template template = Template.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -837,7 +846,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   UpdateTemplateRequest request =
    *       UpdateTemplateRequest.newBuilder()
@@ -867,7 +876,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   UpdateTemplateRequest request =
    *       UpdateTemplateRequest.newBuilder()
@@ -896,7 +905,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   TemplateName name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
    *   modelArmorClient.deleteTemplate(name);
@@ -923,7 +932,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   String name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
    *   modelArmorClient.deleteTemplate(name);
@@ -949,7 +958,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   DeleteTemplateRequest request =
    *       DeleteTemplateRequest.newBuilder()
@@ -978,7 +987,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   DeleteTemplateRequest request =
    *       DeleteTemplateRequest.newBuilder()
@@ -1006,7 +1015,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   FloorSettingName name = FloorSettingName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
    *   FloorSetting response = modelArmorClient.getFloorSetting(name);
@@ -1033,7 +1042,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   String name = FloorSettingName.ofProjectLocationName("[PROJECT]", "[LOCATION]").toString();
    *   FloorSetting response = modelArmorClient.getFloorSetting(name);
@@ -1059,7 +1068,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   GetFloorSettingRequest request =
    *       GetFloorSettingRequest.newBuilder()
@@ -1087,7 +1096,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   GetFloorSettingRequest request =
    *       GetFloorSettingRequest.newBuilder()
@@ -1115,7 +1124,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   FloorSetting floorSetting = FloorSetting.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1150,7 +1159,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   UpdateFloorSettingRequest request =
    *       UpdateFloorSettingRequest.newBuilder()
@@ -1179,7 +1188,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   UpdateFloorSettingRequest request =
    *       UpdateFloorSettingRequest.newBuilder()
@@ -1208,7 +1217,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   SanitizeUserPromptRequest request =
    *       SanitizeUserPromptRequest.newBuilder()
@@ -1240,7 +1249,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   SanitizeUserPromptRequest request =
    *       SanitizeUserPromptRequest.newBuilder()
@@ -1273,7 +1282,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   SanitizeModelResponseRequest request =
    *       SanitizeModelResponseRequest.newBuilder()
@@ -1307,7 +1316,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   SanitizeModelResponseRequest request =
    *       SanitizeModelResponseRequest.newBuilder()
@@ -1341,7 +1350,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   BidiStream<SanitizeUserPromptRequest, SanitizeUserPromptResponse> bidiStream =
    *       modelArmorClient.streamSanitizeUserPromptCallable().call();
@@ -1376,7 +1385,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   BidiStream<SanitizeModelResponseRequest, SanitizeModelResponseResponse> bidiStream =
    *       modelArmorClient.streamSanitizeModelResponseCallable().call();
@@ -1424,7 +1433,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1469,7 +1478,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1515,7 +1524,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1554,7 +1563,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = modelArmorClient.getLocation(request);
@@ -1579,7 +1588,7 @@ public class ModelArmorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelArmorClient modelArmorClient = ModelArmorClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = modelArmorClient.getLocationCallable().futureCall(request);

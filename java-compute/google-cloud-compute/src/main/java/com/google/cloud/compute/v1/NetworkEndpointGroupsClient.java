@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
  *     NetworkEndpointGroupsClient.create()) {
  *   String project = "project-309310695";
@@ -101,7 +101,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> attachNetworkEndpointsAsync(AttachNetworkEndpointsNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> attachNetworkEndpointsAsync(String project, String zone, String networkEndpointGroup, NetworkEndpointGroupsAttachEndpointsRequest networkEndpointGroupsAttachEndpointsRequestResource)
  *      </ul>
@@ -120,7 +120,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String zone, String networkEndpointGroup)
  *      </ul>
@@ -139,7 +139,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> detachNetworkEndpointsAsync(DetachNetworkEndpointsNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> detachNetworkEndpointsAsync(String project, String zone, String networkEndpointGroup, NetworkEndpointGroupsDetachEndpointsRequest networkEndpointGroupsDetachEndpointsRequestResource)
  *      </ul>
@@ -178,7 +178,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String zone, NetworkEndpointGroup networkEndpointGroupResource)
  *      </ul>
@@ -250,8 +250,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NetworkEndpointGroupsSettings
  * to create(). For example:
@@ -263,13 +264,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NetworkEndpointGroupsSettings networkEndpointGroupsSettings =
  *     NetworkEndpointGroupsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NetworkEndpointGroupsClient networkEndpointGroupsClient =
  *     NetworkEndpointGroupsClient.create(networkEndpointGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkEndpointGroupsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -279,11 +283,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NetworkEndpointGroupsSettings networkEndpointGroupsSettings =
  *     NetworkEndpointGroupsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NetworkEndpointGroupsClient networkEndpointGroupsClient =
  *     NetworkEndpointGroupsClient.create(networkEndpointGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkEndpointGroupsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -353,7 +360,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -387,7 +394,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   AggregatedListNetworkEndpointGroupsRequest request =
@@ -429,7 +436,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   AggregatedListNetworkEndpointGroupsRequest request =
@@ -471,7 +478,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   AggregatedListNetworkEndpointGroupsRequest request =
@@ -517,7 +524,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -573,7 +580,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   AttachNetworkEndpointsNetworkEndpointGroupRequest request =
@@ -608,7 +615,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   AttachNetworkEndpointsNetworkEndpointGroupRequest request =
@@ -644,7 +651,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   AttachNetworkEndpointsNetworkEndpointGroupRequest request =
@@ -681,7 +688,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -723,7 +730,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   DeleteNetworkEndpointGroupRequest request =
@@ -758,7 +765,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   DeleteNetworkEndpointGroupRequest request =
@@ -793,7 +800,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   DeleteNetworkEndpointGroupRequest request =
@@ -825,7 +832,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -881,7 +888,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   DetachNetworkEndpointsNetworkEndpointGroupRequest request =
@@ -916,7 +923,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   DetachNetworkEndpointsNetworkEndpointGroupRequest request =
@@ -952,7 +959,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   DetachNetworkEndpointsNetworkEndpointGroupRequest request =
@@ -987,7 +994,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1026,7 +1033,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   GetNetworkEndpointGroupRequest request =
@@ -1057,7 +1064,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   GetNetworkEndpointGroupRequest request =
@@ -1096,7 +1103,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1145,7 +1152,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   InsertNetworkEndpointGroupRequest request =
@@ -1186,7 +1193,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   InsertNetworkEndpointGroupRequest request =
@@ -1227,7 +1234,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   InsertNetworkEndpointGroupRequest request =
@@ -1260,7 +1267,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1295,7 +1302,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointGroupsRequest request =
@@ -1332,7 +1339,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointGroupsRequest request =
@@ -1370,7 +1377,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointGroupsRequest request =
@@ -1414,7 +1421,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1470,7 +1477,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointsNetworkEndpointGroupsRequest request =
@@ -1511,7 +1518,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointsNetworkEndpointGroupsRequest request =
@@ -1552,7 +1559,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointsNetworkEndpointGroupsRequest request =
@@ -1601,7 +1608,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1647,7 +1654,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   TestIamPermissionsNetworkEndpointGroupRequest request =
@@ -1680,7 +1687,7 @@ public class NetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEndpointGroupsClient networkEndpointGroupsClient =
    *     NetworkEndpointGroupsClient.create()) {
    *   TestIamPermissionsNetworkEndpointGroupRequest request =

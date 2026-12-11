@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
  *   String project = "project-309310695";
  *   String crossSiteNetwork = "crossSiteNetwork1009388679";
@@ -77,7 +77,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteWireGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String crossSiteNetwork, String wireGroup)
  *      </ul>
@@ -114,7 +114,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertWireGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String crossSiteNetwork, WireGroup wireGroupResource)
  *      </ul>
@@ -152,7 +152,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchWireGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String crossSiteNetwork, String wireGroup, WireGroup wireGroupResource)
  *      </ul>
@@ -168,8 +168,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WireGroupsSettings to
  * create(). For example:
@@ -181,12 +182,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WireGroupsSettings wireGroupsSettings =
  *     WireGroupsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WireGroupsClient wireGroupsClient = WireGroupsClient.create(wireGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * wireGroupsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -196,10 +200,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WireGroupsSettings wireGroupsSettings =
  *     WireGroupsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WireGroupsClient wireGroupsClient = WireGroupsClient.create(wireGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * wireGroupsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -264,7 +271,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String crossSiteNetwork = "crossSiteNetwork1009388679";
@@ -300,7 +307,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   DeleteWireGroupRequest request =
    *       DeleteWireGroupRequest.newBuilder()
@@ -331,7 +338,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   DeleteWireGroupRequest request =
    *       DeleteWireGroupRequest.newBuilder()
@@ -363,7 +370,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   DeleteWireGroupRequest request =
    *       DeleteWireGroupRequest.newBuilder()
@@ -393,7 +400,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String crossSiteNetwork = "crossSiteNetwork1009388679";
@@ -428,7 +435,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   GetWireGroupRequest request =
    *       GetWireGroupRequest.newBuilder()
@@ -458,7 +465,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   GetWireGroupRequest request =
    *       GetWireGroupRequest.newBuilder()
@@ -488,7 +495,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String crossSiteNetwork = "crossSiteNetwork1009388679";
@@ -526,7 +533,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   InsertWireGroupRequest request =
    *       InsertWireGroupRequest.newBuilder()
@@ -559,7 +566,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   InsertWireGroupRequest request =
    *       InsertWireGroupRequest.newBuilder()
@@ -593,7 +600,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   InsertWireGroupRequest request =
    *       InsertWireGroupRequest.newBuilder()
@@ -624,7 +631,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String crossSiteNetwork = "crossSiteNetwork1009388679";
@@ -658,7 +665,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   ListWireGroupsRequest request =
    *       ListWireGroupsRequest.newBuilder()
@@ -693,7 +700,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   ListWireGroupsRequest request =
    *       ListWireGroupsRequest.newBuilder()
@@ -727,7 +734,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   ListWireGroupsRequest request =
    *       ListWireGroupsRequest.newBuilder()
@@ -769,7 +776,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String crossSiteNetwork = "crossSiteNetwork1009388679";
@@ -812,7 +819,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   PatchWireGroupRequest request =
    *       PatchWireGroupRequest.newBuilder()
@@ -847,7 +854,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   PatchWireGroupRequest request =
    *       PatchWireGroupRequest.newBuilder()
@@ -883,7 +890,7 @@ public class WireGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WireGroupsClient wireGroupsClient = WireGroupsClient.create()) {
    *   PatchWireGroupRequest request =
    *       PatchWireGroupRequest.newBuilder()

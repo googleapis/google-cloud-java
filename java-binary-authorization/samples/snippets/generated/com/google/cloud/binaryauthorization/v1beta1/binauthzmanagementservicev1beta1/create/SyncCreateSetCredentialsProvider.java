@@ -18,9 +18,9 @@ package com.google.cloud.binaryauthorization.v1beta1.samples;
 
 // [START binaryauthorization_v1beta1_generated_BinauthzManagementServiceV1Beta1_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.binaryauthorization.v1beta1.BinauthzManagementServiceV1Beta1Client;
 import com.google.cloud.binaryauthorization.v1beta1.BinauthzManagementServiceV1Beta1Settings;
-import com.google.cloud.binaryauthorization.v1beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     BinauthzManagementServiceV1Beta1Settings binauthzManagementServiceV1Beta1Settings =
         BinauthzManagementServiceV1Beta1Settings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     BinauthzManagementServiceV1Beta1Client binauthzManagementServiceV1Beta1Client =
         BinauthzManagementServiceV1Beta1Client.create(binauthzManagementServiceV1Beta1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    binauthzManagementServiceV1Beta1Client.close();
   }
 }
 // [END binaryauthorization_v1beta1_generated_BinauthzManagementServiceV1Beta1_Create_SetCredentialsProvider_sync]

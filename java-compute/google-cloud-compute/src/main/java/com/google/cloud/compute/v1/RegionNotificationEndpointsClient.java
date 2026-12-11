@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
  *     RegionNotificationEndpointsClient.create()) {
  *   String project = "project-309310695";
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionNotificationEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String notificationEndpoint)
  *      </ul>
@@ -137,7 +137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionNotificationEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, NotificationEndpoint notificationEndpointResource)
  *      </ul>
@@ -190,8 +190,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionNotificationEndpointsSettings to create(). For example:
@@ -203,13 +204,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionNotificationEndpointsSettings regionNotificationEndpointsSettings =
  *     RegionNotificationEndpointsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionNotificationEndpointsClient regionNotificationEndpointsClient =
  *     RegionNotificationEndpointsClient.create(regionNotificationEndpointsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionNotificationEndpointsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -219,11 +223,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionNotificationEndpointsSettings regionNotificationEndpointsSettings =
  *     RegionNotificationEndpointsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionNotificationEndpointsClient regionNotificationEndpointsClient =
  *     RegionNotificationEndpointsClient.create(regionNotificationEndpointsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionNotificationEndpointsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -294,7 +301,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   String project = "project-309310695";
@@ -326,7 +333,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   AggregatedListRegionNotificationEndpointsRequest request =
@@ -366,7 +373,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   AggregatedListRegionNotificationEndpointsRequest request =
@@ -406,7 +413,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   AggregatedListRegionNotificationEndpointsRequest request =
@@ -452,7 +459,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   String project = "project-309310695";
@@ -492,7 +499,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   DeleteRegionNotificationEndpointRequest request =
@@ -525,7 +532,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   DeleteRegionNotificationEndpointRequest request =
@@ -558,7 +565,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   DeleteRegionNotificationEndpointRequest request =
@@ -590,7 +597,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   String project = "project-309310695";
@@ -628,7 +635,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   GetRegionNotificationEndpointRequest request =
@@ -659,7 +666,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   GetRegionNotificationEndpointRequest request =
@@ -692,7 +699,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   String project = "project-309310695";
@@ -733,7 +740,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   InsertRegionNotificationEndpointRequest request =
@@ -767,7 +774,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   InsertRegionNotificationEndpointRequest request =
@@ -801,7 +808,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   InsertRegionNotificationEndpointRequest request =
@@ -833,7 +840,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   String project = "project-309310695";
@@ -869,7 +876,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   ListRegionNotificationEndpointsRequest request =
@@ -906,7 +913,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   ListRegionNotificationEndpointsRequest request =
@@ -943,7 +950,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   ListRegionNotificationEndpointsRequest request =
@@ -987,7 +994,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   String project = "project-309310695";
@@ -1033,7 +1040,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   TestIamPermissionsRegionNotificationEndpointRequest request =
@@ -1067,7 +1074,7 @@ public class RegionNotificationEndpointsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNotificationEndpointsClient regionNotificationEndpointsClient =
    *     RegionNotificationEndpointsClient.create()) {
    *   TestIamPermissionsRegionNotificationEndpointRequest request =

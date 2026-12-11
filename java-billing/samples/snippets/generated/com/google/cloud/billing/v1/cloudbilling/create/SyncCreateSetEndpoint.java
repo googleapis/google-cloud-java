@@ -19,7 +19,6 @@ package com.google.cloud.billing.v1.samples;
 // [START cloudbilling_v1_generated_CloudBilling_Create_SetEndpoint_sync]
 import com.google.cloud.billing.v1.CloudBillingClient;
 import com.google.cloud.billing.v1.CloudBillingSettings;
-import com.google.cloud.billing.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     CloudBillingSettings cloudBillingSettings =
         CloudBillingSettings.newBuilder().setEndpoint(myEndpoint).build();
     CloudBillingClient cloudBillingClient = CloudBillingClient.create(cloudBillingSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    cloudBillingClient.close();
   }
 }
 // [END cloudbilling_v1_generated_CloudBilling_Create_SetEndpoint_sync]

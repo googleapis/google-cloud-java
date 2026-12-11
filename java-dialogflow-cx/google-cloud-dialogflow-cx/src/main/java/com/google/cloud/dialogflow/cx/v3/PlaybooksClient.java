@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
  *   AgentName parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]");
  *   Playbook playbook = Playbook.newBuilder().build();
@@ -334,8 +334,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PlaybooksSettings to create().
  * For example:
@@ -347,12 +348,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PlaybooksSettings playbooksSettings =
  *     PlaybooksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PlaybooksClient playbooksClient = PlaybooksClient.create(playbooksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * playbooksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -362,10 +366,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PlaybooksSettings playbooksSettings =
  *     PlaybooksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PlaybooksClient playbooksClient = PlaybooksClient.create(playbooksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * playbooksClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -376,9 +383,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PlaybooksSettings playbooksSettings = PlaybooksSettings.newHttpJsonBuilder().build();
  * PlaybooksClient playbooksClient = PlaybooksClient.create(playbooksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * playbooksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -468,7 +477,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   AgentName parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]");
    *   Playbook playbook = Playbook.newBuilder().build();
@@ -501,7 +510,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]").toString();
    *   Playbook playbook = Playbook.newBuilder().build();
@@ -531,7 +540,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookRequest request =
    *       CreatePlaybookRequest.newBuilder()
@@ -560,7 +569,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookRequest request =
    *       CreatePlaybookRequest.newBuilder()
@@ -588,7 +597,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   playbooksClient.deletePlaybook(name);
@@ -616,7 +625,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
    *   playbooksClient.deletePlaybook(name);
@@ -643,7 +652,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookRequest request =
    *       DeletePlaybookRequest.newBuilder()
@@ -672,7 +681,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookRequest request =
    *       DeletePlaybookRequest.newBuilder()
@@ -700,7 +709,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   AgentName parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]");
    *   for (Playbook element : playbooksClient.listPlaybooks(parent).iterateAll()) {
@@ -732,7 +741,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]").toString();
    *   for (Playbook element : playbooksClient.listPlaybooks(parent).iterateAll()) {
@@ -761,7 +770,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybooksRequest request =
    *       ListPlaybooksRequest.newBuilder()
@@ -793,7 +802,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybooksRequest request =
    *       ListPlaybooksRequest.newBuilder()
@@ -825,7 +834,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybooksRequest request =
    *       ListPlaybooksRequest.newBuilder()
@@ -863,7 +872,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   Playbook response = playbooksClient.getPlaybook(name);
@@ -891,7 +900,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
    *   Playbook response = playbooksClient.getPlaybook(name);
@@ -918,7 +927,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookRequest request =
    *       GetPlaybookRequest.newBuilder()
@@ -947,7 +956,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookRequest request =
    *       GetPlaybookRequest.newBuilder()
@@ -978,7 +987,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ExportPlaybookRequest request =
    *       ExportPlaybookRequest.newBuilder()
@@ -1012,7 +1021,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ExportPlaybookRequest request =
    *       ExportPlaybookRequest.newBuilder()
@@ -1046,7 +1055,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ExportPlaybookRequest request =
    *       ExportPlaybookRequest.newBuilder()
@@ -1075,7 +1084,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ImportPlaybookRequest request =
    *       ImportPlaybookRequest.newBuilder()
@@ -1105,7 +1114,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ImportPlaybookRequest request =
    *       ImportPlaybookRequest.newBuilder()
@@ -1135,7 +1144,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ImportPlaybookRequest request =
    *       ImportPlaybookRequest.newBuilder()
@@ -1163,7 +1172,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   Playbook playbook = Playbook.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1193,7 +1202,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   UpdatePlaybookRequest request =
    *       UpdatePlaybookRequest.newBuilder()
@@ -1222,7 +1231,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   UpdatePlaybookRequest request =
    *       UpdatePlaybookRequest.newBuilder()
@@ -1250,7 +1259,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   PlaybookVersion playbookVersion = PlaybookVersion.newBuilder().build();
@@ -1284,7 +1293,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent =
    *       PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
@@ -1319,7 +1328,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookVersionRequest request =
    *       CreatePlaybookVersionRequest.newBuilder()
@@ -1349,7 +1358,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookVersionRequest request =
    *       CreatePlaybookVersionRequest.newBuilder()
@@ -1380,7 +1389,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookVersionName name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]");
@@ -1411,7 +1420,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]")
@@ -1441,7 +1450,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookVersionRequest request =
    *       GetPlaybookVersionRequest.newBuilder()
@@ -1472,7 +1481,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookVersionRequest request =
    *       GetPlaybookVersionRequest.newBuilder()
@@ -1505,7 +1514,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookVersionName name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]");
@@ -1538,7 +1547,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]")
@@ -1569,7 +1578,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   RestorePlaybookVersionRequest request =
    *       RestorePlaybookVersionRequest.newBuilder()
@@ -1602,7 +1611,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   RestorePlaybookVersionRequest request =
    *       RestorePlaybookVersionRequest.newBuilder()
@@ -1634,7 +1643,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   for (PlaybookVersion element : playbooksClient.listPlaybookVersions(parent).iterateAll()) {
@@ -1667,7 +1676,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent =
    *       PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
@@ -1698,7 +1707,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybookVersionsRequest request =
    *       ListPlaybookVersionsRequest.newBuilder()
@@ -1732,7 +1741,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybookVersionsRequest request =
    *       ListPlaybookVersionsRequest.newBuilder()
@@ -1766,7 +1775,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybookVersionsRequest request =
    *       ListPlaybookVersionsRequest.newBuilder()
@@ -1807,7 +1816,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookVersionName name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]");
@@ -1838,7 +1847,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]")
@@ -1868,7 +1877,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookVersionRequest request =
    *       DeletePlaybookVersionRequest.newBuilder()
@@ -1899,7 +1908,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookVersionRequest request =
    *       DeletePlaybookVersionRequest.newBuilder()
@@ -1941,7 +1950,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1986,7 +1995,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2031,7 +2040,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2070,7 +2079,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = playbooksClient.getLocation(request);
@@ -2095,7 +2104,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = playbooksClient.getLocationCallable().futureCall(request);

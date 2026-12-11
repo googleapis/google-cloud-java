@@ -19,7 +19,6 @@ package com.google.cloud.commerce.consumer.procurement.v1.samples;
 // [START cloudcommerceconsumerprocurement_v1_generated_LicenseManagementService_Create_SetEndpoint_sync]
 import com.google.cloud.commerce.consumer.procurement.v1.LicenseManagementServiceClient;
 import com.google.cloud.commerce.consumer.procurement.v1.LicenseManagementServiceSettings;
-import com.google.cloud.commerce.consumer.procurement.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     LicenseManagementServiceSettings licenseManagementServiceSettings =
         LicenseManagementServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     LicenseManagementServiceClient licenseManagementServiceClient =
         LicenseManagementServiceClient.create(licenseManagementServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    licenseManagementServiceClient.close();
   }
 }
 // [END cloudcommerceconsumerprocurement_v1_generated_LicenseManagementService_Create_SetEndpoint_sync]

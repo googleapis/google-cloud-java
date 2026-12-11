@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
  *   EndpointPolicyName name =
  *       EndpointPolicyName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT_POLICY]");
@@ -128,7 +128,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createEndpointPolicyAsync(CreateEndpointPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEndpointPolicyAsync(LocationName parent, EndpointPolicy endpointPolicy, String endpointPolicyId)
  *           <li><p> createEndpointPolicyAsync(String parent, EndpointPolicy endpointPolicy, String endpointPolicyId)
@@ -148,7 +148,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateEndpointPolicyAsync(UpdateEndpointPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateEndpointPolicyAsync(EndpointPolicy endpointPolicy, FieldMask updateMask)
  *      </ul>
@@ -167,7 +167,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteEndpointPolicyAsync(DeleteEndpointPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEndpointPolicyAsync(EndpointPolicyName name)
  *           <li><p> deleteEndpointPolicyAsync(String name)
@@ -226,7 +226,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWasmPluginVersionAsync(CreateWasmPluginVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWasmPluginVersionAsync(WasmPluginName parent, WasmPluginVersion wasmPluginVersion, String wasmPluginVersionId)
  *           <li><p> createWasmPluginVersionAsync(String parent, WasmPluginVersion wasmPluginVersion, String wasmPluginVersionId)
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWasmPluginVersionAsync(DeleteWasmPluginVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWasmPluginVersionAsync(WasmPluginVersionName name)
  *           <li><p> deleteWasmPluginVersionAsync(String name)
@@ -305,7 +305,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWasmPluginAsync(CreateWasmPluginRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWasmPluginAsync(LocationName parent, WasmPlugin wasmPlugin, String wasmPluginId)
  *           <li><p> createWasmPluginAsync(String parent, WasmPlugin wasmPlugin, String wasmPluginId)
@@ -325,7 +325,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateWasmPluginAsync(UpdateWasmPluginRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWasmPluginAsync(WasmPlugin wasmPlugin, FieldMask updateMask)
  *      </ul>
@@ -344,7 +344,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWasmPluginAsync(DeleteWasmPluginRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWasmPluginAsync(WasmPluginName name)
  *           <li><p> deleteWasmPluginAsync(String name)
@@ -403,7 +403,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGatewayAsync(CreateGatewayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGatewayAsync(LocationName parent, Gateway gateway, String gatewayId)
  *           <li><p> createGatewayAsync(String parent, Gateway gateway, String gatewayId)
@@ -423,7 +423,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGatewayAsync(UpdateGatewayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGatewayAsync(Gateway gateway, FieldMask updateMask)
  *      </ul>
@@ -442,7 +442,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGatewayAsync(DeleteGatewayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGatewayAsync(GatewayName name)
  *           <li><p> deleteGatewayAsync(String name)
@@ -501,7 +501,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGrpcRouteAsync(CreateGrpcRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGrpcRouteAsync(LocationName parent, GrpcRoute grpcRoute, String grpcRouteId)
  *           <li><p> createGrpcRouteAsync(String parent, GrpcRoute grpcRoute, String grpcRouteId)
@@ -521,7 +521,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGrpcRouteAsync(UpdateGrpcRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGrpcRouteAsync(GrpcRoute grpcRoute, FieldMask updateMask)
  *      </ul>
@@ -540,7 +540,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGrpcRouteAsync(DeleteGrpcRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGrpcRouteAsync(GrpcRouteName name)
  *           <li><p> deleteGrpcRouteAsync(String name)
@@ -599,7 +599,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHttpRouteAsync(CreateHttpRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHttpRouteAsync(LocationName parent, HttpRoute httpRoute, String httpRouteId)
  *           <li><p> createHttpRouteAsync(String parent, HttpRoute httpRoute, String httpRouteId)
@@ -619,7 +619,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateHttpRouteAsync(UpdateHttpRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHttpRouteAsync(HttpRoute httpRoute, FieldMask updateMask)
  *      </ul>
@@ -638,7 +638,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteHttpRouteAsync(DeleteHttpRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHttpRouteAsync(HttpRouteName name)
  *           <li><p> deleteHttpRouteAsync(String name)
@@ -697,7 +697,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTcpRouteAsync(CreateTcpRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTcpRouteAsync(LocationName parent, TcpRoute tcpRoute, String tcpRouteId)
  *           <li><p> createTcpRouteAsync(String parent, TcpRoute tcpRoute, String tcpRouteId)
@@ -717,7 +717,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTcpRouteAsync(UpdateTcpRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTcpRouteAsync(TcpRoute tcpRoute, FieldMask updateMask)
  *      </ul>
@@ -736,7 +736,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTcpRouteAsync(DeleteTcpRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTcpRouteAsync(TcpRouteName name)
  *           <li><p> deleteTcpRouteAsync(String name)
@@ -795,7 +795,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTlsRouteAsync(CreateTlsRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTlsRouteAsync(LocationName parent, TlsRoute tlsRoute, String tlsRouteId)
  *           <li><p> createTlsRouteAsync(String parent, TlsRoute tlsRoute, String tlsRouteId)
@@ -815,7 +815,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTlsRouteAsync(UpdateTlsRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTlsRouteAsync(TlsRoute tlsRoute, FieldMask updateMask)
  *      </ul>
@@ -834,7 +834,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTlsRouteAsync(DeleteTlsRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTlsRouteAsync(TlsRouteName name)
  *           <li><p> deleteTlsRouteAsync(String name)
@@ -893,7 +893,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceBindingAsync(CreateServiceBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceBindingAsync(LocationName parent, ServiceBinding serviceBinding, String serviceBindingId)
  *           <li><p> createServiceBindingAsync(String parent, ServiceBinding serviceBinding, String serviceBindingId)
@@ -913,7 +913,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateServiceBindingAsync(UpdateServiceBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceBindingAsync(ServiceBinding serviceBinding, FieldMask updateMask)
  *      </ul>
@@ -932,7 +932,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceBindingAsync(DeleteServiceBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceBindingAsync(ServiceBindingName name)
  *           <li><p> deleteServiceBindingAsync(String name)
@@ -991,7 +991,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMeshAsync(CreateMeshRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMeshAsync(LocationName parent, Mesh mesh, String meshId)
  *           <li><p> createMeshAsync(String parent, Mesh mesh, String meshId)
@@ -1011,7 +1011,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMeshAsync(UpdateMeshRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMeshAsync(Mesh mesh, FieldMask updateMask)
  *      </ul>
@@ -1030,7 +1030,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMeshAsync(DeleteMeshRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMeshAsync(MeshName name)
  *           <li><p> deleteMeshAsync(String name)
@@ -1089,7 +1089,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceLbPolicyAsync(CreateServiceLbPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceLbPolicyAsync(LocationName parent, ServiceLbPolicy serviceLbPolicy, String serviceLbPolicyId)
  *           <li><p> createServiceLbPolicyAsync(String parent, ServiceLbPolicy serviceLbPolicy, String serviceLbPolicyId)
@@ -1109,7 +1109,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateServiceLbPolicyAsync(UpdateServiceLbPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceLbPolicyAsync(ServiceLbPolicy serviceLbPolicy, FieldMask updateMask)
  *      </ul>
@@ -1128,7 +1128,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceLbPolicyAsync(DeleteServiceLbPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceLbPolicyAsync(ServiceLbPolicyName name)
  *           <li><p> deleteServiceLbPolicyAsync(String name)
@@ -1265,7 +1265,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAgentGatewayAsync(CreateAgentGatewayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAgentGatewayAsync(LocationName parent, AgentGateway agentGateway, String agentGatewayId)
  *           <li><p> createAgentGatewayAsync(String parent, AgentGateway agentGateway, String agentGatewayId)
@@ -1285,7 +1285,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAgentGatewayAsync(UpdateAgentGatewayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAgentGatewayAsync(AgentGateway agentGateway, FieldMask updateMask)
  *      </ul>
@@ -1304,7 +1304,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAgentGatewayAsync(DeleteAgentGatewayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAgentGatewayAsync(AgentGatewayName name)
  *           <li><p> deleteAgentGatewayAsync(String name)
@@ -1394,8 +1394,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NetworkServicesSettings to
  * create(). For example:
@@ -1407,13 +1408,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NetworkServicesSettings networkServicesSettings =
  *     NetworkServicesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NetworkServicesClient networkServicesClient =
  *     NetworkServicesClient.create(networkServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkServicesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1423,11 +1427,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NetworkServicesSettings networkServicesSettings =
  *     NetworkServicesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NetworkServicesClient networkServicesClient =
  *     NetworkServicesClient.create(networkServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkServicesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1438,11 +1445,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NetworkServicesSettings networkServicesSettings =
  *     NetworkServicesSettings.newHttpJsonBuilder().build();
  * NetworkServicesClient networkServicesClient =
  *     NetworkServicesClient.create(networkServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkServicesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1534,7 +1543,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (EndpointPolicy element :
@@ -1568,7 +1577,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (EndpointPolicy element :
@@ -1599,7 +1608,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListEndpointPoliciesRequest request =
    *       ListEndpointPoliciesRequest.newBuilder()
@@ -1634,7 +1643,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListEndpointPoliciesRequest request =
    *       ListEndpointPoliciesRequest.newBuilder()
@@ -1668,7 +1677,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListEndpointPoliciesRequest request =
    *       ListEndpointPoliciesRequest.newBuilder()
@@ -1709,7 +1718,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   EndpointPolicyName name =
    *       EndpointPolicyName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT_POLICY]");
@@ -1740,7 +1749,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       EndpointPolicyName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT_POLICY]").toString();
@@ -1768,7 +1777,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetEndpointPolicyRequest request =
    *       GetEndpointPolicyRequest.newBuilder()
@@ -1797,7 +1806,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetEndpointPolicyRequest request =
    *       GetEndpointPolicyRequest.newBuilder()
@@ -1826,7 +1835,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   EndpointPolicy endpointPolicy = EndpointPolicy.newBuilder().build();
@@ -1867,7 +1876,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   EndpointPolicy endpointPolicy = EndpointPolicy.newBuilder().build();
@@ -1908,7 +1917,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateEndpointPolicyRequest request =
    *       CreateEndpointPolicyRequest.newBuilder()
@@ -1939,7 +1948,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateEndpointPolicyRequest request =
    *       CreateEndpointPolicyRequest.newBuilder()
@@ -1970,7 +1979,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateEndpointPolicyRequest request =
    *       CreateEndpointPolicyRequest.newBuilder()
@@ -2001,7 +2010,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   EndpointPolicy endpointPolicy = EndpointPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2038,7 +2047,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateEndpointPolicyRequest request =
    *       UpdateEndpointPolicyRequest.newBuilder()
@@ -2068,7 +2077,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateEndpointPolicyRequest request =
    *       UpdateEndpointPolicyRequest.newBuilder()
@@ -2098,7 +2107,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateEndpointPolicyRequest request =
    *       UpdateEndpointPolicyRequest.newBuilder()
@@ -2128,7 +2137,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   EndpointPolicyName name =
    *       EndpointPolicyName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT_POLICY]");
@@ -2160,7 +2169,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       EndpointPolicyName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT_POLICY]").toString();
@@ -2189,7 +2198,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteEndpointPolicyRequest request =
    *       DeleteEndpointPolicyRequest.newBuilder()
@@ -2219,7 +2228,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteEndpointPolicyRequest request =
    *       DeleteEndpointPolicyRequest.newBuilder()
@@ -2249,7 +2258,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteEndpointPolicyRequest request =
    *       DeleteEndpointPolicyRequest.newBuilder()
@@ -2279,7 +2288,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPluginName parent = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]");
    *   for (WasmPluginVersion element :
@@ -2314,7 +2323,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]").toString();
    *   for (WasmPluginVersion element :
@@ -2346,7 +2355,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListWasmPluginVersionsRequest request =
    *       ListWasmPluginVersionsRequest.newBuilder()
@@ -2380,7 +2389,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListWasmPluginVersionsRequest request =
    *       ListWasmPluginVersionsRequest.newBuilder()
@@ -2413,7 +2422,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListWasmPluginVersionsRequest request =
    *       ListWasmPluginVersionsRequest.newBuilder()
@@ -2453,7 +2462,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPluginVersionName name =
    *       WasmPluginVersionName.of(
@@ -2485,7 +2494,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       WasmPluginVersionName.of(
@@ -2516,7 +2525,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetWasmPluginVersionRequest request =
    *       GetWasmPluginVersionRequest.newBuilder()
@@ -2547,7 +2556,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetWasmPluginVersionRequest request =
    *       GetWasmPluginVersionRequest.newBuilder()
@@ -2579,7 +2588,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPluginName parent = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]");
    *   WasmPluginVersion wasmPluginVersion = WasmPluginVersion.newBuilder().build();
@@ -2622,7 +2631,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]").toString();
    *   WasmPluginVersion wasmPluginVersion = WasmPluginVersion.newBuilder().build();
@@ -2663,7 +2672,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateWasmPluginVersionRequest request =
    *       CreateWasmPluginVersionRequest.newBuilder()
@@ -2695,7 +2704,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateWasmPluginVersionRequest request =
    *       CreateWasmPluginVersionRequest.newBuilder()
@@ -2727,7 +2736,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateWasmPluginVersionRequest request =
    *       CreateWasmPluginVersionRequest.newBuilder()
@@ -2758,7 +2767,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPluginVersionName name =
    *       WasmPluginVersionName.of(
@@ -2792,7 +2801,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       WasmPluginVersionName.of(
@@ -2824,7 +2833,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteWasmPluginVersionRequest request =
    *       DeleteWasmPluginVersionRequest.newBuilder()
@@ -2856,7 +2865,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteWasmPluginVersionRequest request =
    *       DeleteWasmPluginVersionRequest.newBuilder()
@@ -2888,7 +2897,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteWasmPluginVersionRequest request =
    *       DeleteWasmPluginVersionRequest.newBuilder()
@@ -2920,7 +2929,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (WasmPlugin element : networkServicesClient.listWasmPlugins(parent).iterateAll()) {
@@ -2952,7 +2961,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (WasmPlugin element : networkServicesClient.listWasmPlugins(parent).iterateAll()) {
@@ -2981,7 +2990,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListWasmPluginsRequest request =
    *       ListWasmPluginsRequest.newBuilder()
@@ -3013,7 +3022,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListWasmPluginsRequest request =
    *       ListWasmPluginsRequest.newBuilder()
@@ -3046,7 +3055,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListWasmPluginsRequest request =
    *       ListWasmPluginsRequest.newBuilder()
@@ -3086,7 +3095,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPluginName name = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]");
    *   WasmPlugin response = networkServicesClient.getWasmPlugin(name);
@@ -3114,7 +3123,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]").toString();
    *   WasmPlugin response = networkServicesClient.getWasmPlugin(name);
@@ -3141,7 +3150,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetWasmPluginRequest request =
    *       GetWasmPluginRequest.newBuilder()
@@ -3170,7 +3179,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetWasmPluginRequest request =
    *       GetWasmPluginRequest.newBuilder()
@@ -3199,7 +3208,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   WasmPlugin wasmPlugin = WasmPlugin.newBuilder().build();
@@ -3237,7 +3246,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   WasmPlugin wasmPlugin = WasmPlugin.newBuilder().build();
@@ -3275,7 +3284,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateWasmPluginRequest request =
    *       CreateWasmPluginRequest.newBuilder()
@@ -3306,7 +3315,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateWasmPluginRequest request =
    *       CreateWasmPluginRequest.newBuilder()
@@ -3337,7 +3346,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateWasmPluginRequest request =
    *       CreateWasmPluginRequest.newBuilder()
@@ -3367,7 +3376,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPlugin wasmPlugin = WasmPlugin.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3407,7 +3416,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateWasmPluginRequest request =
    *       UpdateWasmPluginRequest.newBuilder()
@@ -3437,7 +3446,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateWasmPluginRequest request =
    *       UpdateWasmPluginRequest.newBuilder()
@@ -3467,7 +3476,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateWasmPluginRequest request =
    *       UpdateWasmPluginRequest.newBuilder()
@@ -3496,7 +3505,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   WasmPluginName name = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]");
    *   networkServicesClient.deleteWasmPluginAsync(name).get();
@@ -3525,7 +3534,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = WasmPluginName.of("[PROJECT]", "[LOCATION]", "[WASM_PLUGIN]").toString();
    *   networkServicesClient.deleteWasmPluginAsync(name).get();
@@ -3552,7 +3561,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteWasmPluginRequest request =
    *       DeleteWasmPluginRequest.newBuilder()
@@ -3581,7 +3590,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteWasmPluginRequest request =
    *       DeleteWasmPluginRequest.newBuilder()
@@ -3610,7 +3619,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteWasmPluginRequest request =
    *       DeleteWasmPluginRequest.newBuilder()
@@ -3638,7 +3647,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Gateway element : networkServicesClient.listGateways(parent).iterateAll()) {
@@ -3670,7 +3679,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Gateway element : networkServicesClient.listGateways(parent).iterateAll()) {
@@ -3699,7 +3708,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGatewaysRequest request =
    *       ListGatewaysRequest.newBuilder()
@@ -3731,7 +3740,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGatewaysRequest request =
    *       ListGatewaysRequest.newBuilder()
@@ -3764,7 +3773,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGatewaysRequest request =
    *       ListGatewaysRequest.newBuilder()
@@ -3802,7 +3811,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GatewayName name = GatewayName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]");
    *   Gateway response = networkServicesClient.getGateway(name);
@@ -3830,7 +3839,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = GatewayName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]").toString();
    *   Gateway response = networkServicesClient.getGateway(name);
@@ -3857,7 +3866,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetGatewayRequest request =
    *       GetGatewayRequest.newBuilder()
@@ -3885,7 +3894,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetGatewayRequest request =
    *       GetGatewayRequest.newBuilder()
@@ -3912,7 +3921,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Gateway gateway = Gateway.newBuilder().build();
@@ -3949,7 +3958,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Gateway gateway = Gateway.newBuilder().build();
@@ -3986,7 +3995,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateGatewayRequest request =
    *       CreateGatewayRequest.newBuilder()
@@ -4017,7 +4026,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateGatewayRequest request =
    *       CreateGatewayRequest.newBuilder()
@@ -4048,7 +4057,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateGatewayRequest request =
    *       CreateGatewayRequest.newBuilder()
@@ -4078,7 +4087,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   Gateway gateway = Gateway.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4111,7 +4120,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateGatewayRequest request =
    *       UpdateGatewayRequest.newBuilder()
@@ -4141,7 +4150,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateGatewayRequest request =
    *       UpdateGatewayRequest.newBuilder()
@@ -4171,7 +4180,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateGatewayRequest request =
    *       UpdateGatewayRequest.newBuilder()
@@ -4200,7 +4209,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GatewayName name = GatewayName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]");
    *   networkServicesClient.deleteGatewayAsync(name).get();
@@ -4229,7 +4238,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = GatewayName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]").toString();
    *   networkServicesClient.deleteGatewayAsync(name).get();
@@ -4256,7 +4265,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteGatewayRequest request =
    *       DeleteGatewayRequest.newBuilder()
@@ -4285,7 +4294,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteGatewayRequest request =
    *       DeleteGatewayRequest.newBuilder()
@@ -4314,7 +4323,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteGatewayRequest request =
    *       DeleteGatewayRequest.newBuilder()
@@ -4342,7 +4351,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GrpcRoute element : networkServicesClient.listGrpcRoutes(parent).iterateAll()) {
@@ -4374,7 +4383,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GrpcRoute element : networkServicesClient.listGrpcRoutes(parent).iterateAll()) {
@@ -4403,7 +4412,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGrpcRoutesRequest request =
    *       ListGrpcRoutesRequest.newBuilder()
@@ -4436,7 +4445,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGrpcRoutesRequest request =
    *       ListGrpcRoutesRequest.newBuilder()
@@ -4470,7 +4479,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGrpcRoutesRequest request =
    *       ListGrpcRoutesRequest.newBuilder()
@@ -4511,7 +4520,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GrpcRouteName name = GrpcRouteName.of("[PROJECT]", "[LOCATION]", "[GRPC_ROUTE]");
    *   GrpcRoute response = networkServicesClient.getGrpcRoute(name);
@@ -4539,7 +4548,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = GrpcRouteName.of("[PROJECT]", "[LOCATION]", "[GRPC_ROUTE]").toString();
    *   GrpcRoute response = networkServicesClient.getGrpcRoute(name);
@@ -4566,7 +4575,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetGrpcRouteRequest request =
    *       GetGrpcRouteRequest.newBuilder()
@@ -4594,7 +4603,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetGrpcRouteRequest request =
    *       GetGrpcRouteRequest.newBuilder()
@@ -4622,7 +4631,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GrpcRoute grpcRoute = GrpcRoute.newBuilder().build();
@@ -4660,7 +4669,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GrpcRoute grpcRoute = GrpcRoute.newBuilder().build();
@@ -4698,7 +4707,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateGrpcRouteRequest request =
    *       CreateGrpcRouteRequest.newBuilder()
@@ -4729,7 +4738,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateGrpcRouteRequest request =
    *       CreateGrpcRouteRequest.newBuilder()
@@ -4760,7 +4769,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateGrpcRouteRequest request =
    *       CreateGrpcRouteRequest.newBuilder()
@@ -4790,7 +4799,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GrpcRoute grpcRoute = GrpcRoute.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4826,7 +4835,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateGrpcRouteRequest request =
    *       UpdateGrpcRouteRequest.newBuilder()
@@ -4856,7 +4865,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateGrpcRouteRequest request =
    *       UpdateGrpcRouteRequest.newBuilder()
@@ -4886,7 +4895,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateGrpcRouteRequest request =
    *       UpdateGrpcRouteRequest.newBuilder()
@@ -4915,7 +4924,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GrpcRouteName name = GrpcRouteName.of("[PROJECT]", "[LOCATION]", "[GRPC_ROUTE]");
    *   networkServicesClient.deleteGrpcRouteAsync(name).get();
@@ -4944,7 +4953,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = GrpcRouteName.of("[PROJECT]", "[LOCATION]", "[GRPC_ROUTE]").toString();
    *   networkServicesClient.deleteGrpcRouteAsync(name).get();
@@ -4971,7 +4980,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteGrpcRouteRequest request =
    *       DeleteGrpcRouteRequest.newBuilder()
@@ -5000,7 +5009,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteGrpcRouteRequest request =
    *       DeleteGrpcRouteRequest.newBuilder()
@@ -5029,7 +5038,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteGrpcRouteRequest request =
    *       DeleteGrpcRouteRequest.newBuilder()
@@ -5057,7 +5066,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (HttpRoute element : networkServicesClient.listHttpRoutes(parent).iterateAll()) {
@@ -5089,7 +5098,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (HttpRoute element : networkServicesClient.listHttpRoutes(parent).iterateAll()) {
@@ -5118,7 +5127,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListHttpRoutesRequest request =
    *       ListHttpRoutesRequest.newBuilder()
@@ -5152,7 +5161,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListHttpRoutesRequest request =
    *       ListHttpRoutesRequest.newBuilder()
@@ -5187,7 +5196,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListHttpRoutesRequest request =
    *       ListHttpRoutesRequest.newBuilder()
@@ -5229,7 +5238,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   HttpRouteName name = HttpRouteName.of("[PROJECT]", "[LOCATION]", "[HTTP_ROUTE]");
    *   HttpRoute response = networkServicesClient.getHttpRoute(name);
@@ -5257,7 +5266,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = HttpRouteName.of("[PROJECT]", "[LOCATION]", "[HTTP_ROUTE]").toString();
    *   HttpRoute response = networkServicesClient.getHttpRoute(name);
@@ -5284,7 +5293,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetHttpRouteRequest request =
    *       GetHttpRouteRequest.newBuilder()
@@ -5312,7 +5321,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetHttpRouteRequest request =
    *       GetHttpRouteRequest.newBuilder()
@@ -5340,7 +5349,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   HttpRoute httpRoute = HttpRoute.newBuilder().build();
@@ -5378,7 +5387,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   HttpRoute httpRoute = HttpRoute.newBuilder().build();
@@ -5416,7 +5425,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateHttpRouteRequest request =
    *       CreateHttpRouteRequest.newBuilder()
@@ -5448,7 +5457,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateHttpRouteRequest request =
    *       CreateHttpRouteRequest.newBuilder()
@@ -5480,7 +5489,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateHttpRouteRequest request =
    *       CreateHttpRouteRequest.newBuilder()
@@ -5511,7 +5520,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   HttpRoute httpRoute = HttpRoute.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5547,7 +5556,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateHttpRouteRequest request =
    *       UpdateHttpRouteRequest.newBuilder()
@@ -5577,7 +5586,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateHttpRouteRequest request =
    *       UpdateHttpRouteRequest.newBuilder()
@@ -5607,7 +5616,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateHttpRouteRequest request =
    *       UpdateHttpRouteRequest.newBuilder()
@@ -5636,7 +5645,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   HttpRouteName name = HttpRouteName.of("[PROJECT]", "[LOCATION]", "[HTTP_ROUTE]");
    *   networkServicesClient.deleteHttpRouteAsync(name).get();
@@ -5665,7 +5674,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = HttpRouteName.of("[PROJECT]", "[LOCATION]", "[HTTP_ROUTE]").toString();
    *   networkServicesClient.deleteHttpRouteAsync(name).get();
@@ -5692,7 +5701,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteHttpRouteRequest request =
    *       DeleteHttpRouteRequest.newBuilder()
@@ -5721,7 +5730,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteHttpRouteRequest request =
    *       DeleteHttpRouteRequest.newBuilder()
@@ -5750,7 +5759,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteHttpRouteRequest request =
    *       DeleteHttpRouteRequest.newBuilder()
@@ -5778,7 +5787,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TcpRoute element : networkServicesClient.listTcpRoutes(parent).iterateAll()) {
@@ -5810,7 +5819,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (TcpRoute element : networkServicesClient.listTcpRoutes(parent).iterateAll()) {
@@ -5839,7 +5848,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListTcpRoutesRequest request =
    *       ListTcpRoutesRequest.newBuilder()
@@ -5872,7 +5881,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListTcpRoutesRequest request =
    *       ListTcpRoutesRequest.newBuilder()
@@ -5906,7 +5915,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListTcpRoutesRequest request =
    *       ListTcpRoutesRequest.newBuilder()
@@ -5946,7 +5955,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TcpRouteName name = TcpRouteName.of("[PROJECT]", "[LOCATION]", "[TCP_ROUTE]");
    *   TcpRoute response = networkServicesClient.getTcpRoute(name);
@@ -5974,7 +5983,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = TcpRouteName.of("[PROJECT]", "[LOCATION]", "[TCP_ROUTE]").toString();
    *   TcpRoute response = networkServicesClient.getTcpRoute(name);
@@ -6001,7 +6010,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetTcpRouteRequest request =
    *       GetTcpRouteRequest.newBuilder()
@@ -6029,7 +6038,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetTcpRouteRequest request =
    *       GetTcpRouteRequest.newBuilder()
@@ -6056,7 +6065,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   TcpRoute tcpRoute = TcpRoute.newBuilder().build();
@@ -6094,7 +6103,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TcpRoute tcpRoute = TcpRoute.newBuilder().build();
@@ -6132,7 +6141,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateTcpRouteRequest request =
    *       CreateTcpRouteRequest.newBuilder()
@@ -6163,7 +6172,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateTcpRouteRequest request =
    *       CreateTcpRouteRequest.newBuilder()
@@ -6194,7 +6203,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateTcpRouteRequest request =
    *       CreateTcpRouteRequest.newBuilder()
@@ -6224,7 +6233,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TcpRoute tcpRoute = TcpRoute.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6257,7 +6266,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateTcpRouteRequest request =
    *       UpdateTcpRouteRequest.newBuilder()
@@ -6287,7 +6296,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateTcpRouteRequest request =
    *       UpdateTcpRouteRequest.newBuilder()
@@ -6317,7 +6326,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateTcpRouteRequest request =
    *       UpdateTcpRouteRequest.newBuilder()
@@ -6346,7 +6355,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TcpRouteName name = TcpRouteName.of("[PROJECT]", "[LOCATION]", "[TCP_ROUTE]");
    *   networkServicesClient.deleteTcpRouteAsync(name).get();
@@ -6375,7 +6384,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = TcpRouteName.of("[PROJECT]", "[LOCATION]", "[TCP_ROUTE]").toString();
    *   networkServicesClient.deleteTcpRouteAsync(name).get();
@@ -6402,7 +6411,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteTcpRouteRequest request =
    *       DeleteTcpRouteRequest.newBuilder()
@@ -6431,7 +6440,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteTcpRouteRequest request =
    *       DeleteTcpRouteRequest.newBuilder()
@@ -6460,7 +6469,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteTcpRouteRequest request =
    *       DeleteTcpRouteRequest.newBuilder()
@@ -6488,7 +6497,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TlsRoute element : networkServicesClient.listTlsRoutes(parent).iterateAll()) {
@@ -6520,7 +6529,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (TlsRoute element : networkServicesClient.listTlsRoutes(parent).iterateAll()) {
@@ -6549,7 +6558,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListTlsRoutesRequest request =
    *       ListTlsRoutesRequest.newBuilder()
@@ -6582,7 +6591,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListTlsRoutesRequest request =
    *       ListTlsRoutesRequest.newBuilder()
@@ -6616,7 +6625,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListTlsRoutesRequest request =
    *       ListTlsRoutesRequest.newBuilder()
@@ -6656,7 +6665,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TlsRouteName name = TlsRouteName.of("[PROJECT]", "[LOCATION]", "[TLS_ROUTE]");
    *   TlsRoute response = networkServicesClient.getTlsRoute(name);
@@ -6684,7 +6693,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = TlsRouteName.of("[PROJECT]", "[LOCATION]", "[TLS_ROUTE]").toString();
    *   TlsRoute response = networkServicesClient.getTlsRoute(name);
@@ -6711,7 +6720,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetTlsRouteRequest request =
    *       GetTlsRouteRequest.newBuilder()
@@ -6739,7 +6748,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetTlsRouteRequest request =
    *       GetTlsRouteRequest.newBuilder()
@@ -6766,7 +6775,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   TlsRoute tlsRoute = TlsRoute.newBuilder().build();
@@ -6804,7 +6813,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TlsRoute tlsRoute = TlsRoute.newBuilder().build();
@@ -6842,7 +6851,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateTlsRouteRequest request =
    *       CreateTlsRouteRequest.newBuilder()
@@ -6873,7 +6882,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateTlsRouteRequest request =
    *       CreateTlsRouteRequest.newBuilder()
@@ -6904,7 +6913,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateTlsRouteRequest request =
    *       CreateTlsRouteRequest.newBuilder()
@@ -6934,7 +6943,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TlsRoute tlsRoute = TlsRoute.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6967,7 +6976,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateTlsRouteRequest request =
    *       UpdateTlsRouteRequest.newBuilder()
@@ -6997,7 +7006,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateTlsRouteRequest request =
    *       UpdateTlsRouteRequest.newBuilder()
@@ -7027,7 +7036,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateTlsRouteRequest request =
    *       UpdateTlsRouteRequest.newBuilder()
@@ -7056,7 +7065,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TlsRouteName name = TlsRouteName.of("[PROJECT]", "[LOCATION]", "[TLS_ROUTE]");
    *   networkServicesClient.deleteTlsRouteAsync(name).get();
@@ -7085,7 +7094,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = TlsRouteName.of("[PROJECT]", "[LOCATION]", "[TLS_ROUTE]").toString();
    *   networkServicesClient.deleteTlsRouteAsync(name).get();
@@ -7112,7 +7121,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteTlsRouteRequest request =
    *       DeleteTlsRouteRequest.newBuilder()
@@ -7141,7 +7150,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteTlsRouteRequest request =
    *       DeleteTlsRouteRequest.newBuilder()
@@ -7170,7 +7179,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteTlsRouteRequest request =
    *       DeleteTlsRouteRequest.newBuilder()
@@ -7198,7 +7207,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ServiceBinding element :
@@ -7231,7 +7240,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ServiceBinding element :
@@ -7262,7 +7271,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListServiceBindingsRequest request =
    *       ListServiceBindingsRequest.newBuilder()
@@ -7296,7 +7305,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListServiceBindingsRequest request =
    *       ListServiceBindingsRequest.newBuilder()
@@ -7329,7 +7338,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListServiceBindingsRequest request =
    *       ListServiceBindingsRequest.newBuilder()
@@ -7369,7 +7378,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ServiceBindingName name =
    *       ServiceBindingName.of("[PROJECT]", "[LOCATION]", "[SERVICE_BINDING]");
@@ -7400,7 +7409,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       ServiceBindingName.of("[PROJECT]", "[LOCATION]", "[SERVICE_BINDING]").toString();
@@ -7428,7 +7437,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetServiceBindingRequest request =
    *       GetServiceBindingRequest.newBuilder()
@@ -7457,7 +7466,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetServiceBindingRequest request =
    *       GetServiceBindingRequest.newBuilder()
@@ -7486,7 +7495,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ServiceBinding serviceBinding = ServiceBinding.newBuilder().build();
@@ -7526,7 +7535,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ServiceBinding serviceBinding = ServiceBinding.newBuilder().build();
@@ -7566,7 +7575,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateServiceBindingRequest request =
    *       CreateServiceBindingRequest.newBuilder()
@@ -7597,7 +7606,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateServiceBindingRequest request =
    *       CreateServiceBindingRequest.newBuilder()
@@ -7628,7 +7637,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateServiceBindingRequest request =
    *       CreateServiceBindingRequest.newBuilder()
@@ -7659,7 +7668,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ServiceBinding serviceBinding = ServiceBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7696,7 +7705,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateServiceBindingRequest request =
    *       UpdateServiceBindingRequest.newBuilder()
@@ -7726,7 +7735,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateServiceBindingRequest request =
    *       UpdateServiceBindingRequest.newBuilder()
@@ -7756,7 +7765,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateServiceBindingRequest request =
    *       UpdateServiceBindingRequest.newBuilder()
@@ -7786,7 +7795,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ServiceBindingName name =
    *       ServiceBindingName.of("[PROJECT]", "[LOCATION]", "[SERVICE_BINDING]");
@@ -7818,7 +7827,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       ServiceBindingName.of("[PROJECT]", "[LOCATION]", "[SERVICE_BINDING]").toString();
@@ -7847,7 +7856,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteServiceBindingRequest request =
    *       DeleteServiceBindingRequest.newBuilder()
@@ -7877,7 +7886,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteServiceBindingRequest request =
    *       DeleteServiceBindingRequest.newBuilder()
@@ -7907,7 +7916,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteServiceBindingRequest request =
    *       DeleteServiceBindingRequest.newBuilder()
@@ -7937,7 +7946,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Mesh element : networkServicesClient.listMeshes(parent).iterateAll()) {
@@ -7967,7 +7976,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Mesh element : networkServicesClient.listMeshes(parent).iterateAll()) {
@@ -7996,7 +8005,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListMeshesRequest request =
    *       ListMeshesRequest.newBuilder()
@@ -8029,7 +8038,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListMeshesRequest request =
    *       ListMeshesRequest.newBuilder()
@@ -8061,7 +8070,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListMeshesRequest request =
    *       ListMeshesRequest.newBuilder()
@@ -8100,7 +8109,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   MeshName name = MeshName.of("[PROJECT]", "[LOCATION]", "[MESH]");
    *   Mesh response = networkServicesClient.getMesh(name);
@@ -8128,7 +8137,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = MeshName.of("[PROJECT]", "[LOCATION]", "[MESH]").toString();
    *   Mesh response = networkServicesClient.getMesh(name);
@@ -8155,7 +8164,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetMeshRequest request =
    *       GetMeshRequest.newBuilder()
@@ -8183,7 +8192,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetMeshRequest request =
    *       GetMeshRequest.newBuilder()
@@ -8210,7 +8219,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Mesh mesh = Mesh.newBuilder().build();
@@ -8247,7 +8256,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Mesh mesh = Mesh.newBuilder().build();
@@ -8280,7 +8289,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateMeshRequest request =
    *       CreateMeshRequest.newBuilder()
@@ -8310,7 +8319,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateMeshRequest request =
    *       CreateMeshRequest.newBuilder()
@@ -8341,7 +8350,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateMeshRequest request =
    *       CreateMeshRequest.newBuilder()
@@ -8370,7 +8379,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   Mesh mesh = Mesh.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8403,7 +8412,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateMeshRequest request =
    *       UpdateMeshRequest.newBuilder()
@@ -8432,7 +8441,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateMeshRequest request =
    *       UpdateMeshRequest.newBuilder()
@@ -8462,7 +8471,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateMeshRequest request =
    *       UpdateMeshRequest.newBuilder()
@@ -8490,7 +8499,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   MeshName name = MeshName.of("[PROJECT]", "[LOCATION]", "[MESH]");
    *   networkServicesClient.deleteMeshAsync(name).get();
@@ -8518,7 +8527,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = MeshName.of("[PROJECT]", "[LOCATION]", "[MESH]").toString();
    *   networkServicesClient.deleteMeshAsync(name).get();
@@ -8545,7 +8554,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteMeshRequest request =
    *       DeleteMeshRequest.newBuilder()
@@ -8574,7 +8583,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteMeshRequest request =
    *       DeleteMeshRequest.newBuilder()
@@ -8603,7 +8612,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteMeshRequest request =
    *       DeleteMeshRequest.newBuilder()
@@ -8630,7 +8639,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ServiceLbPolicy element :
@@ -8664,7 +8673,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ServiceLbPolicy element :
@@ -8695,7 +8704,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListServiceLbPoliciesRequest request =
    *       ListServiceLbPoliciesRequest.newBuilder()
@@ -8729,7 +8738,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListServiceLbPoliciesRequest request =
    *       ListServiceLbPoliciesRequest.newBuilder()
@@ -8762,7 +8771,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListServiceLbPoliciesRequest request =
    *       ListServiceLbPoliciesRequest.newBuilder()
@@ -8802,7 +8811,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ServiceLbPolicyName name =
    *       ServiceLbPolicyName.of("[PROJECT]", "[LOCATION]", "[SERVICE_LB_POLICY]");
@@ -8833,7 +8842,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       ServiceLbPolicyName.of("[PROJECT]", "[LOCATION]", "[SERVICE_LB_POLICY]").toString();
@@ -8862,7 +8871,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetServiceLbPolicyRequest request =
    *       GetServiceLbPolicyRequest.newBuilder()
@@ -8892,7 +8901,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetServiceLbPolicyRequest request =
    *       GetServiceLbPolicyRequest.newBuilder()
@@ -8923,7 +8932,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ServiceLbPolicy serviceLbPolicy = ServiceLbPolicy.newBuilder().build();
@@ -8966,7 +8975,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ServiceLbPolicy serviceLbPolicy = ServiceLbPolicy.newBuilder().build();
@@ -9009,7 +9018,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateServiceLbPolicyRequest request =
    *       CreateServiceLbPolicyRequest.newBuilder()
@@ -9040,7 +9049,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateServiceLbPolicyRequest request =
    *       CreateServiceLbPolicyRequest.newBuilder()
@@ -9071,7 +9080,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateServiceLbPolicyRequest request =
    *       CreateServiceLbPolicyRequest.newBuilder()
@@ -9102,7 +9111,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ServiceLbPolicy serviceLbPolicy = ServiceLbPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9139,7 +9148,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateServiceLbPolicyRequest request =
    *       UpdateServiceLbPolicyRequest.newBuilder()
@@ -9169,7 +9178,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateServiceLbPolicyRequest request =
    *       UpdateServiceLbPolicyRequest.newBuilder()
@@ -9199,7 +9208,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateServiceLbPolicyRequest request =
    *       UpdateServiceLbPolicyRequest.newBuilder()
@@ -9229,7 +9238,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ServiceLbPolicyName name =
    *       ServiceLbPolicyName.of("[PROJECT]", "[LOCATION]", "[SERVICE_LB_POLICY]");
@@ -9261,7 +9270,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       ServiceLbPolicyName.of("[PROJECT]", "[LOCATION]", "[SERVICE_LB_POLICY]").toString();
@@ -9290,7 +9299,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteServiceLbPolicyRequest request =
    *       DeleteServiceLbPolicyRequest.newBuilder()
@@ -9321,7 +9330,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteServiceLbPolicyRequest request =
    *       DeleteServiceLbPolicyRequest.newBuilder()
@@ -9352,7 +9361,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteServiceLbPolicyRequest request =
    *       DeleteServiceLbPolicyRequest.newBuilder()
@@ -9383,7 +9392,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GatewayRouteViewName name =
    *       GatewayRouteViewName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]", "[ROUTE_VIEW]");
@@ -9414,7 +9423,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       GatewayRouteViewName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]", "[ROUTE_VIEW]")
@@ -9444,7 +9453,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetGatewayRouteViewRequest request =
    *       GetGatewayRouteViewRequest.newBuilder()
@@ -9474,7 +9483,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetGatewayRouteViewRequest request =
    *       GetGatewayRouteViewRequest.newBuilder()
@@ -9505,7 +9514,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   MeshRouteViewName name =
    *       MeshRouteViewName.of("[PROJECT]", "[LOCATION]", "[MESH]", "[ROUTE_VIEW]");
@@ -9534,7 +9543,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name =
    *       MeshRouteViewName.of("[PROJECT]", "[LOCATION]", "[MESH]", "[ROUTE_VIEW]").toString();
@@ -9562,7 +9571,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetMeshRouteViewRequest request =
    *       GetMeshRouteViewRequest.newBuilder()
@@ -9592,7 +9601,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetMeshRouteViewRequest request =
    *       GetMeshRouteViewRequest.newBuilder()
@@ -9622,7 +9631,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GatewayName parent = GatewayName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]");
    *   for (GatewayRouteView element :
@@ -9656,7 +9665,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = GatewayName.of("[PROJECT]", "[LOCATION]", "[GATEWAY]").toString();
    *   for (GatewayRouteView element :
@@ -9687,7 +9696,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGatewayRouteViewsRequest request =
    *       ListGatewayRouteViewsRequest.newBuilder()
@@ -9721,7 +9730,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGatewayRouteViewsRequest request =
    *       ListGatewayRouteViewsRequest.newBuilder()
@@ -9754,7 +9763,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListGatewayRouteViewsRequest request =
    *       ListGatewayRouteViewsRequest.newBuilder()
@@ -9794,7 +9803,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   MeshName parent = MeshName.of("[PROJECT]", "[LOCATION]", "[MESH]");
    *   for (MeshRouteView element : networkServicesClient.listMeshRouteViews(parent).iterateAll()) {
@@ -9826,7 +9835,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = MeshName.of("[PROJECT]", "[LOCATION]", "[MESH]").toString();
    *   for (MeshRouteView element : networkServicesClient.listMeshRouteViews(parent).iterateAll()) {
@@ -9856,7 +9865,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListMeshRouteViewsRequest request =
    *       ListMeshRouteViewsRequest.newBuilder()
@@ -9889,7 +9898,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListMeshRouteViewsRequest request =
    *       ListMeshRouteViewsRequest.newBuilder()
@@ -9922,7 +9931,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListMeshRouteViewsRequest request =
    *       ListMeshRouteViewsRequest.newBuilder()
@@ -9962,7 +9971,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AgentGateway element : networkServicesClient.listAgentGateways(parent).iterateAll()) {
@@ -9994,7 +10003,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AgentGateway element : networkServicesClient.listAgentGateways(parent).iterateAll()) {
@@ -10024,7 +10033,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListAgentGatewaysRequest request =
    *       ListAgentGatewaysRequest.newBuilder()
@@ -10057,7 +10066,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListAgentGatewaysRequest request =
    *       ListAgentGatewaysRequest.newBuilder()
@@ -10091,7 +10100,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListAgentGatewaysRequest request =
    *       ListAgentGatewaysRequest.newBuilder()
@@ -10132,7 +10141,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   AgentGatewayName name = AgentGatewayName.of("[PROJECT]", "[LOCATION]", "[AGENT_GATEWAY]");
    *   AgentGateway response = networkServicesClient.getAgentGateway(name);
@@ -10160,7 +10169,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = AgentGatewayName.of("[PROJECT]", "[LOCATION]", "[AGENT_GATEWAY]").toString();
    *   AgentGateway response = networkServicesClient.getAgentGateway(name);
@@ -10187,7 +10196,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetAgentGatewayRequest request =
    *       GetAgentGatewayRequest.newBuilder()
@@ -10215,7 +10224,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetAgentGatewayRequest request =
    *       GetAgentGatewayRequest.newBuilder()
@@ -10243,7 +10252,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AgentGateway agentGateway = AgentGateway.newBuilder().build();
@@ -10281,7 +10290,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AgentGateway agentGateway = AgentGateway.newBuilder().build();
@@ -10319,7 +10328,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateAgentGatewayRequest request =
    *       CreateAgentGatewayRequest.newBuilder()
@@ -10350,7 +10359,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateAgentGatewayRequest request =
    *       CreateAgentGatewayRequest.newBuilder()
@@ -10381,7 +10390,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   CreateAgentGatewayRequest request =
    *       CreateAgentGatewayRequest.newBuilder()
@@ -10411,7 +10420,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   AgentGateway agentGateway = AgentGateway.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10448,7 +10457,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateAgentGatewayRequest request =
    *       UpdateAgentGatewayRequest.newBuilder()
@@ -10478,7 +10487,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateAgentGatewayRequest request =
    *       UpdateAgentGatewayRequest.newBuilder()
@@ -10508,7 +10517,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   UpdateAgentGatewayRequest request =
    *       UpdateAgentGatewayRequest.newBuilder()
@@ -10537,7 +10546,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   AgentGatewayName name = AgentGatewayName.of("[PROJECT]", "[LOCATION]", "[AGENT_GATEWAY]");
    *   networkServicesClient.deleteAgentGatewayAsync(name).get();
@@ -10568,7 +10577,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   String name = AgentGatewayName.of("[PROJECT]", "[LOCATION]", "[AGENT_GATEWAY]").toString();
    *   networkServicesClient.deleteAgentGatewayAsync(name).get();
@@ -10596,7 +10605,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteAgentGatewayRequest request =
    *       DeleteAgentGatewayRequest.newBuilder()
@@ -10626,7 +10635,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteAgentGatewayRequest request =
    *       DeleteAgentGatewayRequest.newBuilder()
@@ -10656,7 +10665,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   DeleteAgentGatewayRequest request =
    *       DeleteAgentGatewayRequest.newBuilder()
@@ -10685,7 +10694,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10718,7 +10727,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10752,7 +10761,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10792,7 +10801,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = networkServicesClient.getLocation(request);
@@ -10817,7 +10826,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = networkServicesClient.getLocationCallable().futureCall(request);
@@ -10843,7 +10852,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -10876,7 +10885,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -10907,7 +10916,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -10938,7 +10947,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -10972,7 +10981,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -11007,7 +11016,7 @@ public class NetworkServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkServicesClient networkServicesClient = NetworkServicesClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

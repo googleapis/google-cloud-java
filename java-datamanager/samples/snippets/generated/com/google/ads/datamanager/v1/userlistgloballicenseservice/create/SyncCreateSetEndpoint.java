@@ -19,7 +19,6 @@ package com.google.ads.datamanager.v1.samples;
 // [START datamanager_v1_generated_UserListGlobalLicenseService_Create_SetEndpoint_sync]
 import com.google.ads.datamanager.v1.UserListGlobalLicenseServiceClient;
 import com.google.ads.datamanager.v1.UserListGlobalLicenseServiceSettings;
-import com.google.ads.datamanager.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     UserListGlobalLicenseServiceSettings userListGlobalLicenseServiceSettings =
         UserListGlobalLicenseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
         UserListGlobalLicenseServiceClient.create(userListGlobalLicenseServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    userListGlobalLicenseServiceClient.close();
   }
 }
 // [END datamanager_v1_generated_UserListGlobalLicenseService_Create_SetEndpoint_sync]

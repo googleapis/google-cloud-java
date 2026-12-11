@@ -19,7 +19,6 @@ package com.google.apps.meet.v2beta.samples;
 // [START meet_v2beta_generated_SpacesService_Create_SetEndpoint_sync]
 import com.google.apps.meet.v2beta.SpacesServiceClient;
 import com.google.apps.meet.v2beta.SpacesServiceSettings;
-import com.google.apps.meet.v2beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SpacesServiceSettings spacesServiceSettings =
         SpacesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     SpacesServiceClient spacesServiceClient = SpacesServiceClient.create(spacesServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    spacesServiceClient.close();
   }
 }
 // [END meet_v2beta_generated_SpacesService_Create_SetEndpoint_sync]

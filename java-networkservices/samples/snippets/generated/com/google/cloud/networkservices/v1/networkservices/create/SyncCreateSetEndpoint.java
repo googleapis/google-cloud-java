@@ -19,7 +19,6 @@ package com.google.cloud.networkservices.v1.samples;
 // [START networkservices_v1_generated_NetworkServices_Create_SetEndpoint_sync]
 import com.google.cloud.networkservices.v1.NetworkServicesClient;
 import com.google.cloud.networkservices.v1.NetworkServicesSettings;
-import com.google.cloud.networkservices.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     NetworkServicesSettings networkServicesSettings =
         NetworkServicesSettings.newBuilder().setEndpoint(myEndpoint).build();
     NetworkServicesClient networkServicesClient =
         NetworkServicesClient.create(networkServicesSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    networkServicesClient.close();
   }
 }
 // [END networkservices_v1_generated_NetworkServices_Create_SetEndpoint_sync]

@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DomainsClient domainsClient = DomainsClient.create()) {
  *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
  *   String query = "query107944136";
@@ -121,7 +121,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> registerDomainAsync(RegisterDomainRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> registerDomainAsync(LocationName parent, Registration registration, Money yearlyPrice)
  *           <li><p> registerDomainAsync(String parent, Registration registration, Money yearlyPrice)
@@ -164,7 +164,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> transferDomainAsync(TransferDomainRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> transferDomainAsync(LocationName parent, Registration registration, Money yearlyPrice, AuthorizationCode authorizationCode)
  *           <li><p> transferDomainAsync(String parent, Registration registration, Money yearlyPrice, AuthorizationCode authorizationCode)
@@ -228,7 +228,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRegistrationAsync(UpdateRegistrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRegistrationAsync(Registration registration, FieldMask updateMask)
  *      </ul>
@@ -247,7 +247,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> configureManagementSettingsAsync(ConfigureManagementSettingsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> configureManagementSettingsAsync(RegistrationName registration, ManagementSettings managementSettings, FieldMask updateMask)
  *           <li><p> configureManagementSettingsAsync(String registration, ManagementSettings managementSettings, FieldMask updateMask)
@@ -267,7 +267,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> configureDnsSettingsAsync(ConfigureDnsSettingsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> configureDnsSettingsAsync(RegistrationName registration, DnsSettings dnsSettings, FieldMask updateMask)
  *           <li><p> configureDnsSettingsAsync(String registration, DnsSettings dnsSettings, FieldMask updateMask)
@@ -287,7 +287,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> configureContactSettingsAsync(ConfigureContactSettingsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> configureContactSettingsAsync(RegistrationName registration, ContactSettings contactSettings, FieldMask updateMask)
  *           <li><p> configureContactSettingsAsync(String registration, ContactSettings contactSettings, FieldMask updateMask)
@@ -308,7 +308,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportRegistrationAsync(ExportRegistrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportRegistrationAsync(RegistrationName name)
  *           <li><p> exportRegistrationAsync(String name)
@@ -336,7 +336,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRegistrationAsync(DeleteRegistrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRegistrationAsync(RegistrationName name)
  *           <li><p> deleteRegistrationAsync(String name)
@@ -393,8 +393,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DomainsSettings to create().
  * For example:
@@ -406,12 +407,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DomainsSettings domainsSettings =
  *     DomainsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DomainsClient domainsClient = DomainsClient.create(domainsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * domainsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -421,9 +425,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DomainsSettings domainsSettings = DomainsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DomainsClient domainsClient = DomainsClient.create(domainsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * domainsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -434,9 +441,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DomainsSettings domainsSettings = DomainsSettings.newHttpJsonBuilder().build();
  * DomainsClient domainsClient = DomainsClient.create(domainsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * domainsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -529,7 +538,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String query = "query107944136";
@@ -564,7 +573,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String query = "query107944136";
@@ -596,7 +605,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   SearchDomainsRequest request =
    *       SearchDomainsRequest.newBuilder()
@@ -628,7 +637,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   SearchDomainsRequest request =
    *       SearchDomainsRequest.newBuilder()
@@ -658,7 +667,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String domainName = "domainName-1244085905";
@@ -694,7 +703,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String domainName = "domainName-1244085905";
@@ -730,7 +739,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RetrieveRegisterParametersRequest request =
    *       RetrieveRegisterParametersRequest.newBuilder()
@@ -762,7 +771,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RetrieveRegisterParametersRequest request =
    *       RetrieveRegisterParametersRequest.newBuilder()
@@ -801,7 +810,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Registration registration = Registration.newBuilder().build();
@@ -849,7 +858,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Registration registration = Registration.newBuilder().build();
@@ -897,7 +906,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegisterDomainRequest request =
    *       RegisterDomainRequest.newBuilder()
@@ -940,7 +949,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegisterDomainRequest request =
    *       RegisterDomainRequest.newBuilder()
@@ -983,7 +992,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegisterDomainRequest request =
    *       RegisterDomainRequest.newBuilder()
@@ -1018,7 +1027,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String domainName = "domainName-1244085905";
@@ -1056,7 +1065,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String domainName = "domainName-1244085905";
@@ -1094,7 +1103,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RetrieveTransferParametersRequest request =
    *       RetrieveTransferParametersRequest.newBuilder()
@@ -1128,7 +1137,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RetrieveTransferParametersRequest request =
    *       RetrieveTransferParametersRequest.newBuilder()
@@ -1174,7 +1183,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Registration registration = Registration.newBuilder().build();
@@ -1243,7 +1252,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Registration registration = Registration.newBuilder().build();
@@ -1312,7 +1321,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   TransferDomainRequest request =
    *       TransferDomainRequest.newBuilder()
@@ -1362,7 +1371,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   TransferDomainRequest request =
    *       TransferDomainRequest.newBuilder()
@@ -1412,7 +1421,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   TransferDomainRequest request =
    *       TransferDomainRequest.newBuilder()
@@ -1444,7 +1453,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Registration element : domainsClient.listRegistrations(parent).iterateAll()) {
@@ -1476,7 +1485,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Registration element : domainsClient.listRegistrations(parent).iterateAll()) {
@@ -1506,7 +1515,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ListRegistrationsRequest request =
    *       ListRegistrationsRequest.newBuilder()
@@ -1539,7 +1548,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ListRegistrationsRequest request =
    *       ListRegistrationsRequest.newBuilder()
@@ -1573,7 +1582,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ListRegistrationsRequest request =
    *       ListRegistrationsRequest.newBuilder()
@@ -1614,7 +1623,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName name = RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
    *   Registration response = domainsClient.getRegistration(name);
@@ -1642,7 +1651,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String name = RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
    *   Registration response = domainsClient.getRegistration(name);
@@ -1669,7 +1678,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   GetRegistrationRequest request =
    *       GetRegistrationRequest.newBuilder()
@@ -1697,7 +1706,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   GetRegistrationRequest request =
    *       GetRegistrationRequest.newBuilder()
@@ -1731,7 +1740,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   Registration registration = Registration.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1773,7 +1782,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   UpdateRegistrationRequest request =
    *       UpdateRegistrationRequest.newBuilder()
@@ -1810,7 +1819,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   UpdateRegistrationRequest request =
    *       UpdateRegistrationRequest.newBuilder()
@@ -1847,7 +1856,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   UpdateRegistrationRequest request =
    *       UpdateRegistrationRequest.newBuilder()
@@ -1875,7 +1884,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
@@ -1920,7 +1929,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
@@ -1963,7 +1972,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureManagementSettingsRequest request =
    *       ConfigureManagementSettingsRequest.newBuilder()
@@ -1995,7 +2004,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureManagementSettingsRequest request =
    *       ConfigureManagementSettingsRequest.newBuilder()
@@ -2028,7 +2037,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureManagementSettingsRequest request =
    *       ConfigureManagementSettingsRequest.newBuilder()
@@ -2060,7 +2069,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
@@ -2104,7 +2113,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
@@ -2148,7 +2157,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureDnsSettingsRequest request =
    *       ConfigureDnsSettingsRequest.newBuilder()
@@ -2181,7 +2190,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureDnsSettingsRequest request =
    *       ConfigureDnsSettingsRequest.newBuilder()
@@ -2214,7 +2223,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureDnsSettingsRequest request =
    *       ConfigureDnsSettingsRequest.newBuilder()
@@ -2248,7 +2257,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
@@ -2294,7 +2303,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
@@ -2338,7 +2347,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureContactSettingsRequest request =
    *       ConfigureContactSettingsRequest.newBuilder()
@@ -2373,7 +2382,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureContactSettingsRequest request =
    *       ConfigureContactSettingsRequest.newBuilder()
@@ -2408,7 +2417,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ConfigureContactSettingsRequest request =
    *       ConfigureContactSettingsRequest.newBuilder()
@@ -2448,7 +2457,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName name = RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
    *   Registration response = domainsClient.exportRegistrationAsync(name).get();
@@ -2485,7 +2494,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String name = RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
    *   Registration response = domainsClient.exportRegistrationAsync(name).get();
@@ -2520,7 +2529,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ExportRegistrationRequest request =
    *       ExportRegistrationRequest.newBuilder()
@@ -2555,7 +2564,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ExportRegistrationRequest request =
    *       ExportRegistrationRequest.newBuilder()
@@ -2590,7 +2599,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ExportRegistrationRequest request =
    *       ExportRegistrationRequest.newBuilder()
@@ -2636,7 +2645,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName name = RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
    *   domainsClient.deleteRegistrationAsync(name).get();
@@ -2686,7 +2695,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String name = RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
    *   domainsClient.deleteRegistrationAsync(name).get();
@@ -2733,7 +2742,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   DeleteRegistrationRequest request =
    *       DeleteRegistrationRequest.newBuilder()
@@ -2781,7 +2790,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   DeleteRegistrationRequest request =
    *       DeleteRegistrationRequest.newBuilder()
@@ -2829,7 +2838,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   DeleteRegistrationRequest request =
    *       DeleteRegistrationRequest.newBuilder()
@@ -2860,7 +2869,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
@@ -2896,7 +2905,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
@@ -2929,7 +2938,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RetrieveAuthorizationCodeRequest request =
    *       RetrieveAuthorizationCodeRequest.newBuilder()
@@ -2963,7 +2972,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RetrieveAuthorizationCodeRequest request =
    *       RetrieveAuthorizationCodeRequest.newBuilder()
@@ -2996,7 +3005,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   RegistrationName registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]");
@@ -3030,7 +3039,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   String registration =
    *       RegistrationName.of("[PROJECT]", "[LOCATION]", "[REGISTRATION]").toString();
@@ -3062,7 +3071,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ResetAuthorizationCodeRequest request =
    *       ResetAuthorizationCodeRequest.newBuilder()
@@ -3094,7 +3103,7 @@ public class DomainsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainsClient domainsClient = DomainsClient.create()) {
    *   ResetAuthorizationCodeRequest request =
    *       ResetAuthorizationCodeRequest.newBuilder()

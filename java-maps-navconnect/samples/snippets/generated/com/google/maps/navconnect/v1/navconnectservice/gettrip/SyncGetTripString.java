@@ -32,7 +32,7 @@ public class SyncGetTripString {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
       String name = TripName.of("[PROJECT]", "[TRIP]").toString();
       Trip response = navConnectServiceClient.getTrip(name);

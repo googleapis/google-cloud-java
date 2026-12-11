@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
  *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
  *   RunAvailabilityForecastResponse response =
@@ -59,7 +59,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> RunAvailabilityForecast</td>
- *      <td><p> Gets the availability forecast for a [ProposalLineItem][] or [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum number of available units that the line item can book, and the total number of units matching the line item's targeting.</td>
+ *      <td><p> Gets the availability forecast for a [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum number of available units that the line item can book, and the total number of units matching the line item's targeting.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -119,8 +119,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ForecastServiceSettings to
  * create(). For example:
@@ -132,13 +133,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ForecastServiceSettings forecastServiceSettings =
  *     ForecastServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ForecastServiceClient forecastServiceClient =
  *     ForecastServiceClient.create(forecastServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forecastServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -148,11 +152,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ForecastServiceSettings forecastServiceSettings =
  *     ForecastServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ForecastServiceClient forecastServiceClient =
  *     ForecastServiceClient.create(forecastServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forecastServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -210,7 +217,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -222,7 +230,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   RunAvailabilityForecastResponse response =
@@ -244,7 +252,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -256,7 +265,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   RunAvailabilityForecastResponse response =
@@ -275,7 +284,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -287,7 +297,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   RunAvailabilityForecastRequest request =
    *       RunAvailabilityForecastRequest.newBuilder()
@@ -309,7 +319,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -321,7 +332,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   RunAvailabilityForecastRequest request =
    *       RunAvailabilityForecastRequest.newBuilder()
@@ -354,7 +365,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   RunDeliveryForecastResponse response = forecastServiceClient.runDeliveryForecast(parent);
@@ -386,7 +397,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   RunDeliveryForecastResponse response = forecastServiceClient.runDeliveryForecast(parent);
@@ -416,7 +427,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   RunDeliveryForecastRequest request =
    *       RunDeliveryForecastRequest.newBuilder()
@@ -448,7 +459,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   RunDeliveryForecastRequest request =
    *       RunDeliveryForecastRequest.newBuilder()
@@ -479,7 +490,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   RunTrafficDataResponse response = forecastServiceClient.runTrafficData(parent);
@@ -509,7 +520,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   RunTrafficDataResponse response = forecastServiceClient.runTrafficData(parent);
@@ -536,7 +547,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   RunTrafficDataRequest request =
    *       RunTrafficDataRequest.newBuilder()
@@ -567,7 +578,7 @@ public class ForecastServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
    *   RunTrafficDataRequest request =
    *       RunTrafficDataRequest.newBuilder()

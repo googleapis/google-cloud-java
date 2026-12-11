@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
  *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
  *   PrivateCloud response = vmwareEngineClient.getPrivateCloud(name);
@@ -126,7 +126,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPrivateCloudAsync(CreatePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPrivateCloudAsync(LocationName parent, PrivateCloud privateCloud, String privateCloudId)
  *           <li><p> createPrivateCloudAsync(String parent, PrivateCloud privateCloud, String privateCloudId)
@@ -147,7 +147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePrivateCloudAsync(UpdatePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePrivateCloudAsync(PrivateCloud privateCloud, FieldMask updateMask)
  *      </ul>
@@ -167,7 +167,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePrivateCloudAsync(DeletePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePrivateCloudAsync(PrivateCloudName name)
  *           <li><p> deletePrivateCloudAsync(String name)
@@ -187,7 +187,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeletePrivateCloudAsync(UndeletePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeletePrivateCloudAsync(PrivateCloudName name)
  *           <li><p> undeletePrivateCloudAsync(String name)
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createClusterAsync(CreateClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createClusterAsync(PrivateCloudName parent, Cluster cluster, String clusterId)
  *           <li><p> createClusterAsync(String parent, Cluster cluster, String clusterId)
@@ -267,7 +267,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateClusterAsync(UpdateClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateClusterAsync(Cluster cluster, FieldMask updateMask)
  *      </ul>
@@ -286,7 +286,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteClusterAsync(DeleteClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteClusterAsync(ClusterName name)
  *           <li><p> deleteClusterAsync(String name)
@@ -404,7 +404,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createExternalAddressAsync(CreateExternalAddressRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExternalAddressAsync(PrivateCloudName parent, ExternalAddress externalAddress, String externalAddressId)
  *           <li><p> createExternalAddressAsync(String parent, ExternalAddress externalAddress, String externalAddressId)
@@ -425,7 +425,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateExternalAddressAsync(UpdateExternalAddressRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExternalAddressAsync(ExternalAddress externalAddress, FieldMask updateMask)
  *      </ul>
@@ -444,7 +444,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteExternalAddressAsync(DeleteExternalAddressRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExternalAddressAsync(ExternalAddressName name)
  *           <li><p> deleteExternalAddressAsync(String name)
@@ -504,7 +504,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSubnetAsync(UpdateSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSubnetAsync(Subnet subnet, FieldMask updateMask)
  *      </ul>
@@ -562,7 +562,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createExternalAccessRuleAsync(CreateExternalAccessRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExternalAccessRuleAsync(NetworkPolicyName parent, ExternalAccessRule externalAccessRule, String externalAccessRuleId)
  *           <li><p> createExternalAccessRuleAsync(String parent, ExternalAccessRule externalAccessRule, String externalAccessRuleId)
@@ -582,7 +582,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateExternalAccessRuleAsync(UpdateExternalAccessRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExternalAccessRuleAsync(ExternalAccessRule externalAccessRule, FieldMask updateMask)
  *      </ul>
@@ -601,7 +601,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteExternalAccessRuleAsync(DeleteExternalAccessRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExternalAccessRuleAsync(ExternalAccessRuleName name)
  *           <li><p> deleteExternalAccessRuleAsync(String name)
@@ -660,7 +660,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createLoggingServerAsync(CreateLoggingServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createLoggingServerAsync(PrivateCloudName parent, LoggingServer loggingServer, String loggingServerId)
  *           <li><p> createLoggingServerAsync(String parent, LoggingServer loggingServer, String loggingServerId)
@@ -680,7 +680,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateLoggingServerAsync(UpdateLoggingServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateLoggingServerAsync(LoggingServer loggingServer, FieldMask updateMask)
  *      </ul>
@@ -699,7 +699,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteLoggingServerAsync(DeleteLoggingServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteLoggingServerAsync(LoggingServerName name)
  *           <li><p> deleteLoggingServerAsync(String name)
@@ -796,7 +796,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resetNsxCredentialsAsync(ResetNsxCredentialsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resetNsxCredentialsAsync(PrivateCloudName privateCloud)
  *           <li><p> resetNsxCredentialsAsync(String privateCloud)
@@ -816,7 +816,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resetVcenterCredentialsAsync(ResetVcenterCredentialsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resetVcenterCredentialsAsync(PrivateCloudName privateCloud)
  *           <li><p> resetVcenterCredentialsAsync(String privateCloud)
@@ -855,7 +855,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDnsForwardingAsync(UpdateDnsForwardingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDnsForwardingAsync(DnsForwarding dnsForwarding, FieldMask updateMask)
  *      </ul>
@@ -913,7 +913,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createNetworkPeeringAsync(CreateNetworkPeeringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNetworkPeeringAsync(LocationName parent, NetworkPeering networkPeering, String networkPeeringId)
  *           <li><p> createNetworkPeeringAsync(String parent, NetworkPeering networkPeering, String networkPeeringId)
@@ -933,7 +933,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteNetworkPeeringAsync(DeleteNetworkPeeringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNetworkPeeringAsync(NetworkPeeringName name)
  *           <li><p> deleteNetworkPeeringAsync(String name)
@@ -953,7 +953,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateNetworkPeeringAsync(UpdateNetworkPeeringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNetworkPeeringAsync(NetworkPeering networkPeering, FieldMask updateMask)
  *      </ul>
@@ -992,7 +992,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHcxActivationKeyAsync(CreateHcxActivationKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHcxActivationKeyAsync(PrivateCloudName parent, HcxActivationKey hcxActivationKey, String hcxActivationKeyId)
  *           <li><p> createHcxActivationKeyAsync(String parent, HcxActivationKey hcxActivationKey, String hcxActivationKeyId)
@@ -1090,7 +1090,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createNetworkPolicyAsync(CreateNetworkPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNetworkPolicyAsync(LocationName parent, NetworkPolicy networkPolicy, String networkPolicyId)
  *           <li><p> createNetworkPolicyAsync(String parent, NetworkPolicy networkPolicy, String networkPolicyId)
@@ -1111,7 +1111,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateNetworkPolicyAsync(UpdateNetworkPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNetworkPolicyAsync(NetworkPolicy networkPolicy, FieldMask updateMask)
  *      </ul>
@@ -1130,7 +1130,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteNetworkPolicyAsync(DeleteNetworkPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNetworkPolicyAsync(NetworkPolicyName name)
  *           <li><p> deleteNetworkPolicyAsync(String name)
@@ -1189,7 +1189,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createManagementDnsZoneBindingAsync(CreateManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createManagementDnsZoneBindingAsync(PrivateCloudName parent, ManagementDnsZoneBinding managementDnsZoneBinding, String managementDnsZoneBindingId)
  *           <li><p> createManagementDnsZoneBindingAsync(String parent, ManagementDnsZoneBinding managementDnsZoneBinding, String managementDnsZoneBindingId)
@@ -1209,7 +1209,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateManagementDnsZoneBindingAsync(UpdateManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateManagementDnsZoneBindingAsync(ManagementDnsZoneBinding managementDnsZoneBinding, FieldMask updateMask)
  *      </ul>
@@ -1228,7 +1228,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteManagementDnsZoneBindingAsync(DeleteManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteManagementDnsZoneBindingAsync(ManagementDnsZoneBindingName name)
  *           <li><p> deleteManagementDnsZoneBindingAsync(String name)
@@ -1248,7 +1248,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> repairManagementDnsZoneBindingAsync(RepairManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> repairManagementDnsZoneBindingAsync(ManagementDnsZoneBindingName name)
  *           <li><p> repairManagementDnsZoneBindingAsync(String name)
@@ -1268,7 +1268,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createVmwareEngineNetworkAsync(CreateVmwareEngineNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createVmwareEngineNetworkAsync(LocationName parent, VmwareEngineNetwork vmwareEngineNetwork, String vmwareEngineNetworkId)
  *           <li><p> createVmwareEngineNetworkAsync(String parent, VmwareEngineNetwork vmwareEngineNetwork, String vmwareEngineNetworkId)
@@ -1288,7 +1288,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateVmwareEngineNetworkAsync(UpdateVmwareEngineNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVmwareEngineNetworkAsync(VmwareEngineNetwork vmwareEngineNetwork, FieldMask updateMask)
  *      </ul>
@@ -1307,7 +1307,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteVmwareEngineNetworkAsync(DeleteVmwareEngineNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVmwareEngineNetworkAsync(VmwareEngineNetworkName name)
  *           <li><p> deleteVmwareEngineNetworkAsync(String name)
@@ -1366,7 +1366,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPrivateConnectionAsync(CreatePrivateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPrivateConnectionAsync(LocationName parent, PrivateConnection privateConnection, String privateConnectionId)
  *           <li><p> createPrivateConnectionAsync(String parent, PrivateConnection privateConnection, String privateConnectionId)
@@ -1425,7 +1425,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePrivateConnectionAsync(UpdatePrivateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePrivateConnectionAsync(PrivateConnection privateConnection, FieldMask updateMask)
  *      </ul>
@@ -1444,7 +1444,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePrivateConnectionAsync(DeletePrivateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePrivateConnectionAsync(PrivateConnectionName name)
  *           <li><p> deletePrivateConnectionAsync(String name)
@@ -1484,7 +1484,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> grantDnsBindPermissionAsync(GrantDnsBindPermissionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> grantDnsBindPermissionAsync(DnsBindPermissionName name, Principal principal)
  *           <li><p> grantDnsBindPermissionAsync(String name, Principal principal)
@@ -1523,7 +1523,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> revokeDnsBindPermissionAsync(RevokeDnsBindPermissionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> revokeDnsBindPermissionAsync(DnsBindPermissionName name, Principal principal)
  *           <li><p> revokeDnsBindPermissionAsync(String name, Principal principal)
@@ -1613,8 +1613,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VmwareEngineSettings to
  * create(). For example:
@@ -1626,12 +1627,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VmwareEngineSettings vmwareEngineSettings =
  *     VmwareEngineSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create(vmwareEngineSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmwareEngineClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1641,10 +1645,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VmwareEngineSettings vmwareEngineSettings =
  *     VmwareEngineSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create(vmwareEngineSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmwareEngineClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1655,9 +1662,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * VmwareEngineSettings vmwareEngineSettings = VmwareEngineSettings.newHttpJsonBuilder().build();
  * VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create(vmwareEngineSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmwareEngineClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1748,7 +1757,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PrivateCloud element : vmwareEngineClient.listPrivateClouds(parent).iterateAll()) {
@@ -1782,7 +1791,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PrivateCloud element : vmwareEngineClient.listPrivateClouds(parent).iterateAll()) {
@@ -1814,7 +1823,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateCloudsRequest request =
    *       ListPrivateCloudsRequest.newBuilder()
@@ -1848,7 +1857,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateCloudsRequest request =
    *       ListPrivateCloudsRequest.newBuilder()
@@ -1883,7 +1892,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateCloudsRequest request =
    *       ListPrivateCloudsRequest.newBuilder()
@@ -1925,7 +1934,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   PrivateCloud response = vmwareEngineClient.getPrivateCloud(name);
@@ -1955,7 +1964,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   PrivateCloud response = vmwareEngineClient.getPrivateCloud(name);
@@ -1984,7 +1993,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateCloudRequest request =
    *       GetPrivateCloudRequest.newBuilder()
@@ -2012,7 +2021,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateCloudRequest request =
    *       GetPrivateCloudRequest.newBuilder()
@@ -2044,7 +2053,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PrivateCloud privateCloud = PrivateCloud.newBuilder().build();
@@ -2099,7 +2108,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PrivateCloud privateCloud = PrivateCloud.newBuilder().build();
@@ -2154,7 +2163,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateCloudRequest request =
    *       CreatePrivateCloudRequest.newBuilder()
@@ -2191,7 +2200,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateCloudRequest request =
    *       CreatePrivateCloudRequest.newBuilder()
@@ -2228,7 +2237,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateCloudRequest request =
    *       CreatePrivateCloudRequest.newBuilder()
@@ -2265,7 +2274,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloud privateCloud = PrivateCloud.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2307,7 +2316,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateCloudRequest request =
    *       UpdatePrivateCloudRequest.newBuilder()
@@ -2343,7 +2352,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateCloudRequest request =
    *       UpdatePrivateCloudRequest.newBuilder()
@@ -2379,7 +2388,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateCloudRequest request =
    *       UpdatePrivateCloudRequest.newBuilder()
@@ -2420,7 +2429,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   PrivateCloud response = vmwareEngineClient.deletePrivateCloudAsync(name).get();
@@ -2464,7 +2473,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   PrivateCloud response = vmwareEngineClient.deletePrivateCloudAsync(name).get();
@@ -2506,7 +2515,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateCloudRequest request =
    *       DeletePrivateCloudRequest.newBuilder()
@@ -2549,7 +2558,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateCloudRequest request =
    *       DeletePrivateCloudRequest.newBuilder()
@@ -2592,7 +2601,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateCloudRequest request =
    *       DeletePrivateCloudRequest.newBuilder()
@@ -2625,7 +2634,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   PrivateCloud response = vmwareEngineClient.undeletePrivateCloudAsync(name).get();
@@ -2660,7 +2669,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   PrivateCloud response = vmwareEngineClient.undeletePrivateCloudAsync(name).get();
@@ -2693,7 +2702,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UndeletePrivateCloudRequest request =
    *       UndeletePrivateCloudRequest.newBuilder()
@@ -2725,7 +2734,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UndeletePrivateCloudRequest request =
    *       UndeletePrivateCloudRequest.newBuilder()
@@ -2757,7 +2766,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UndeletePrivateCloudRequest request =
    *       UndeletePrivateCloudRequest.newBuilder()
@@ -2787,7 +2796,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (Cluster element : vmwareEngineClient.listClusters(parent).iterateAll()) {
@@ -2821,7 +2830,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (Cluster element : vmwareEngineClient.listClusters(parent).iterateAll()) {
@@ -2852,7 +2861,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -2887,7 +2896,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -2923,7 +2932,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -2964,7 +2973,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]");
    *   Cluster response = vmwareEngineClient.getCluster(name);
@@ -2994,7 +3003,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]").toString();
@@ -3024,7 +3033,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -3054,7 +3063,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -3085,7 +3094,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   Cluster cluster = Cluster.newBuilder().build();
@@ -3136,7 +3145,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   Cluster cluster = Cluster.newBuilder().build();
@@ -3187,7 +3196,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -3223,7 +3232,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -3259,7 +3268,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -3295,7 +3304,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   Cluster cluster = Cluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3332,7 +3341,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -3368,7 +3377,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -3404,7 +3413,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -3436,7 +3445,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]");
    *   vmwareEngineClient.deleteClusterAsync(name).get();
@@ -3469,7 +3478,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]").toString();
@@ -3501,7 +3510,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -3535,7 +3544,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -3569,7 +3578,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -3599,7 +3608,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ClusterName parent =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]");
@@ -3632,7 +3641,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]").toString();
@@ -3664,7 +3673,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -3698,7 +3707,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -3731,7 +3740,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -3771,7 +3780,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NodeName name =
    *       NodeName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]", "[NODE]");
@@ -3800,7 +3809,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       NodeName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]", "[NODE]")
@@ -3829,7 +3838,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeRequest request =
    *       GetNodeRequest.newBuilder()
@@ -3859,7 +3868,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeRequest request =
    *       GetNodeRequest.newBuilder()
@@ -3888,7 +3897,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (ExternalAddress element :
@@ -3924,7 +3933,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (ExternalAddress element :
@@ -3957,7 +3966,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAddressesRequest request =
    *       ListExternalAddressesRequest.newBuilder()
@@ -3994,7 +4003,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAddressesRequest request =
    *       ListExternalAddressesRequest.newBuilder()
@@ -4030,7 +4039,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAddressesRequest request =
    *       ListExternalAddressesRequest.newBuilder()
@@ -4074,7 +4083,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName networkPolicy =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
@@ -4112,7 +4121,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String networkPolicy =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
@@ -4150,7 +4159,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   FetchNetworkPolicyExternalAddressesRequest request =
    *       FetchNetworkPolicyExternalAddressesRequest.newBuilder()
@@ -4186,7 +4195,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   FetchNetworkPolicyExternalAddressesRequest request =
    *       FetchNetworkPolicyExternalAddressesRequest.newBuilder()
@@ -4223,7 +4232,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   FetchNetworkPolicyExternalAddressesRequest request =
    *       FetchNetworkPolicyExternalAddressesRequest.newBuilder()
@@ -4265,7 +4274,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAddressName name =
    *       ExternalAddressName.of(
@@ -4299,7 +4308,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAddressName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[EXTERNAL_ADDRESS]")
@@ -4331,7 +4340,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAddressRequest request =
    *       GetExternalAddressRequest.newBuilder()
@@ -4362,7 +4371,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAddressRequest request =
    *       GetExternalAddressRequest.newBuilder()
@@ -4396,7 +4405,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   ExternalAddress externalAddress = ExternalAddress.newBuilder().build();
@@ -4453,7 +4462,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   ExternalAddress externalAddress = ExternalAddress.newBuilder().build();
@@ -4508,7 +4517,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAddressRequest request =
    *       CreateExternalAddressRequest.newBuilder()
@@ -4543,7 +4552,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAddressRequest request =
    *       CreateExternalAddressRequest.newBuilder()
@@ -4578,7 +4587,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAddressRequest request =
    *       CreateExternalAddressRequest.newBuilder()
@@ -4616,7 +4625,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAddress externalAddress = ExternalAddress.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4658,7 +4667,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAddressRequest request =
    *       UpdateExternalAddressRequest.newBuilder()
@@ -4694,7 +4703,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAddressRequest request =
    *       UpdateExternalAddressRequest.newBuilder()
@@ -4730,7 +4739,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAddressRequest request =
    *       UpdateExternalAddressRequest.newBuilder()
@@ -4762,7 +4771,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAddressName name =
    *       ExternalAddressName.of(
@@ -4798,7 +4807,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAddressName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[EXTERNAL_ADDRESS]")
@@ -4831,7 +4840,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAddressRequest request =
    *       DeleteExternalAddressRequest.newBuilder()
@@ -4865,7 +4874,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAddressRequest request =
    *       DeleteExternalAddressRequest.newBuilder()
@@ -4899,7 +4908,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAddressRequest request =
    *       DeleteExternalAddressRequest.newBuilder()
@@ -4932,7 +4941,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (Subnet element : vmwareEngineClient.listSubnets(parent).iterateAll()) {
@@ -4966,7 +4975,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (Subnet element : vmwareEngineClient.listSubnets(parent).iterateAll()) {
@@ -4997,7 +5006,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -5030,7 +5039,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -5063,7 +5072,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -5102,7 +5111,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   SubnetName name = SubnetName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[SUBNET]");
    *   Subnet response = vmwareEngineClient.getSubnet(name);
@@ -5132,7 +5141,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       SubnetName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[SUBNET]").toString();
@@ -5162,7 +5171,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetSubnetRequest request =
    *       GetSubnetRequest.newBuilder()
@@ -5192,7 +5201,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetSubnetRequest request =
    *       GetSubnetRequest.newBuilder()
@@ -5225,7 +5234,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   Subnet subnet = Subnet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5262,7 +5271,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -5296,7 +5305,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -5330,7 +5339,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -5358,7 +5367,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
@@ -5395,7 +5404,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
@@ -5429,7 +5438,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAccessRulesRequest request =
    *       ListExternalAccessRulesRequest.newBuilder()
@@ -5466,7 +5475,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAccessRulesRequest request =
    *       ListExternalAccessRulesRequest.newBuilder()
@@ -5502,7 +5511,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAccessRulesRequest request =
    *       ListExternalAccessRulesRequest.newBuilder()
@@ -5545,7 +5554,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAccessRuleName name =
    *       ExternalAccessRuleName.of(
@@ -5579,7 +5588,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAccessRuleName.of(
@@ -5612,7 +5621,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAccessRuleRequest request =
    *       GetExternalAccessRuleRequest.newBuilder()
@@ -5643,7 +5652,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAccessRuleRequest request =
    *       GetExternalAccessRuleRequest.newBuilder()
@@ -5675,7 +5684,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
@@ -5731,7 +5740,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
@@ -5785,7 +5794,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAccessRuleRequest request =
    *       CreateExternalAccessRuleRequest.newBuilder()
@@ -5818,7 +5827,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAccessRuleRequest request =
    *       CreateExternalAccessRuleRequest.newBuilder()
@@ -5852,7 +5861,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAccessRuleRequest request =
    *       CreateExternalAccessRuleRequest.newBuilder()
@@ -5886,7 +5895,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAccessRule externalAccessRule = ExternalAccessRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5924,7 +5933,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAccessRuleRequest request =
    *       UpdateExternalAccessRuleRequest.newBuilder()
@@ -5956,7 +5965,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAccessRuleRequest request =
    *       UpdateExternalAccessRuleRequest.newBuilder()
@@ -5989,7 +5998,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAccessRuleRequest request =
    *       UpdateExternalAccessRuleRequest.newBuilder()
@@ -6020,7 +6029,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAccessRuleName name =
    *       ExternalAccessRuleName.of(
@@ -6055,7 +6064,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAccessRuleName.of(
@@ -6089,7 +6098,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAccessRuleRequest request =
    *       DeleteExternalAccessRuleRequest.newBuilder()
@@ -6122,7 +6131,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAccessRuleRequest request =
    *       DeleteExternalAccessRuleRequest.newBuilder()
@@ -6155,7 +6164,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAccessRuleRequest request =
    *       DeleteExternalAccessRuleRequest.newBuilder()
@@ -6188,7 +6197,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (LoggingServer element : vmwareEngineClient.listLoggingServers(parent).iterateAll()) {
@@ -6223,7 +6232,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (LoggingServer element : vmwareEngineClient.listLoggingServers(parent).iterateAll()) {
@@ -6255,7 +6264,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLoggingServersRequest request =
    *       ListLoggingServersRequest.newBuilder()
@@ -6291,7 +6300,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLoggingServersRequest request =
    *       ListLoggingServersRequest.newBuilder()
@@ -6327,7 +6336,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLoggingServersRequest request =
    *       ListLoggingServersRequest.newBuilder()
@@ -6370,7 +6379,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LoggingServerName name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]");
@@ -6401,7 +6410,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]")
@@ -6432,7 +6441,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLoggingServerRequest request =
    *       GetLoggingServerRequest.newBuilder()
@@ -6463,7 +6472,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLoggingServerRequest request =
    *       GetLoggingServerRequest.newBuilder()
@@ -6494,7 +6503,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   LoggingServer loggingServer = LoggingServer.newBuilder().build();
@@ -6545,7 +6554,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   LoggingServer loggingServer = LoggingServer.newBuilder().build();
@@ -6596,7 +6605,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateLoggingServerRequest request =
    *       CreateLoggingServerRequest.newBuilder()
@@ -6629,7 +6638,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateLoggingServerRequest request =
    *       CreateLoggingServerRequest.newBuilder()
@@ -6662,7 +6671,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateLoggingServerRequest request =
    *       CreateLoggingServerRequest.newBuilder()
@@ -6695,7 +6704,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LoggingServer loggingServer = LoggingServer.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6733,7 +6742,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateLoggingServerRequest request =
    *       UpdateLoggingServerRequest.newBuilder()
@@ -6765,7 +6774,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateLoggingServerRequest request =
    *       UpdateLoggingServerRequest.newBuilder()
@@ -6797,7 +6806,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateLoggingServerRequest request =
    *       UpdateLoggingServerRequest.newBuilder()
@@ -6827,7 +6836,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LoggingServerName name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]");
@@ -6861,7 +6870,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]")
@@ -6893,7 +6902,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteLoggingServerRequest request =
    *       DeleteLoggingServerRequest.newBuilder()
@@ -6926,7 +6935,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteLoggingServerRequest request =
    *       DeleteLoggingServerRequest.newBuilder()
@@ -6959,7 +6968,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteLoggingServerRequest request =
    *       DeleteLoggingServerRequest.newBuilder()
@@ -6991,7 +7000,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NodeType element : vmwareEngineClient.listNodeTypes(parent).iterateAll()) {
@@ -7025,7 +7034,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NodeType element : vmwareEngineClient.listNodeTypes(parent).iterateAll()) {
@@ -7056,7 +7065,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodeTypesRequest request =
    *       ListNodeTypesRequest.newBuilder()
@@ -7089,7 +7098,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodeTypesRequest request =
    *       ListNodeTypesRequest.newBuilder()
@@ -7123,7 +7132,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodeTypesRequest request =
    *       ListNodeTypesRequest.newBuilder()
@@ -7162,7 +7171,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NodeTypeName name = NodeTypeName.of("[PROJECT]", "[LOCATION]", "[NODE_TYPE]");
    *   NodeType response = vmwareEngineClient.getNodeType(name);
@@ -7192,7 +7201,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = NodeTypeName.of("[PROJECT]", "[LOCATION]", "[NODE_TYPE]").toString();
    *   NodeType response = vmwareEngineClient.getNodeType(name);
@@ -7221,7 +7230,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeTypeRequest request =
    *       GetNodeTypeRequest.newBuilder()
@@ -7249,7 +7258,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeTypeRequest request =
    *       GetNodeTypeRequest.newBuilder()
@@ -7276,7 +7285,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7309,7 +7318,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7340,7 +7349,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowNsxCredentialsRequest request =
    *       ShowNsxCredentialsRequest.newBuilder()
@@ -7369,7 +7378,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowNsxCredentialsRequest request =
    *       ShowNsxCredentialsRequest.newBuilder()
@@ -7398,7 +7407,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7431,7 +7440,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7462,7 +7471,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowVcenterCredentialsRequest request =
    *       ShowVcenterCredentialsRequest.newBuilder()
@@ -7492,7 +7501,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowVcenterCredentialsRequest request =
    *       ShowVcenterCredentialsRequest.newBuilder()
@@ -7523,7 +7532,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7557,7 +7566,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7589,7 +7598,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetNsxCredentialsRequest request =
    *       ResetNsxCredentialsRequest.newBuilder()
@@ -7620,7 +7629,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetNsxCredentialsRequest request =
    *       ResetNsxCredentialsRequest.newBuilder()
@@ -7651,7 +7660,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetNsxCredentialsRequest request =
    *       ResetNsxCredentialsRequest.newBuilder()
@@ -7681,7 +7690,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7715,7 +7724,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7747,7 +7756,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetVcenterCredentialsRequest request =
    *       ResetVcenterCredentialsRequest.newBuilder()
@@ -7779,7 +7788,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetVcenterCredentialsRequest request =
    *       ResetVcenterCredentialsRequest.newBuilder()
@@ -7811,7 +7820,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetVcenterCredentialsRequest request =
    *       ResetVcenterCredentialsRequest.newBuilder()
@@ -7843,7 +7852,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsForwardingName name = DnsForwardingName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   DnsForwarding response = vmwareEngineClient.getDnsForwarding(name);
@@ -7873,7 +7882,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsForwardingName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   DnsForwarding response = vmwareEngineClient.getDnsForwarding(name);
@@ -7902,7 +7911,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsForwardingRequest request =
    *       GetDnsForwardingRequest.newBuilder()
@@ -7931,7 +7940,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsForwardingRequest request =
    *       GetDnsForwardingRequest.newBuilder()
@@ -7961,7 +7970,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsForwarding dnsForwarding = DnsForwarding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7999,7 +8008,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateDnsForwardingRequest request =
    *       UpdateDnsForwardingRequest.newBuilder()
@@ -8031,7 +8040,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateDnsForwardingRequest request =
    *       UpdateDnsForwardingRequest.newBuilder()
@@ -8063,7 +8072,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateDnsForwardingRequest request =
    *       UpdateDnsForwardingRequest.newBuilder()
@@ -8095,7 +8104,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeeringName name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]");
@@ -8130,7 +8139,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]").toString();
@@ -8162,7 +8171,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPeeringRequest request =
    *       GetNetworkPeeringRequest.newBuilder()
@@ -8193,7 +8202,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPeeringRequest request =
    *       GetNetworkPeeringRequest.newBuilder()
@@ -8223,7 +8232,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NetworkPeering element : vmwareEngineClient.listNetworkPeerings(parent).iterateAll()) {
@@ -8258,7 +8267,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NetworkPeering element : vmwareEngineClient.listNetworkPeerings(parent).iterateAll()) {
@@ -8291,7 +8300,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPeeringsRequest request =
    *       ListNetworkPeeringsRequest.newBuilder()
@@ -8327,7 +8336,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPeeringsRequest request =
    *       ListNetworkPeeringsRequest.newBuilder()
@@ -8363,7 +8372,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPeeringsRequest request =
    *       ListNetworkPeeringsRequest.newBuilder()
@@ -8406,7 +8415,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   NetworkPeering networkPeering = NetworkPeering.newBuilder().build();
@@ -8461,7 +8470,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   NetworkPeering networkPeering = NetworkPeering.newBuilder().build();
@@ -8516,7 +8525,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPeeringRequest request =
    *       CreateNetworkPeeringRequest.newBuilder()
@@ -8549,7 +8558,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPeeringRequest request =
    *       CreateNetworkPeeringRequest.newBuilder()
@@ -8582,7 +8591,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPeeringRequest request =
    *       CreateNetworkPeeringRequest.newBuilder()
@@ -8616,7 +8625,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeeringName name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]");
@@ -8652,7 +8661,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]").toString();
@@ -8685,7 +8694,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPeeringRequest request =
    *       DeleteNetworkPeeringRequest.newBuilder()
@@ -8718,7 +8727,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPeeringRequest request =
    *       DeleteNetworkPeeringRequest.newBuilder()
@@ -8751,7 +8760,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPeeringRequest request =
    *       DeleteNetworkPeeringRequest.newBuilder()
@@ -8784,7 +8793,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeering networkPeering = NetworkPeering.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8823,7 +8832,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPeeringRequest request =
    *       UpdateNetworkPeeringRequest.newBuilder()
@@ -8856,7 +8865,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPeeringRequest request =
    *       UpdateNetworkPeeringRequest.newBuilder()
@@ -8889,7 +8898,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPeeringRequest request =
    *       UpdateNetworkPeeringRequest.newBuilder()
@@ -8921,7 +8930,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeeringName parent =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]");
@@ -8958,7 +8967,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]").toString();
@@ -8992,7 +9001,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPeeringRoutesRequest request =
    *       ListPeeringRoutesRequest.newBuilder()
@@ -9027,7 +9036,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPeeringRoutesRequest request =
    *       ListPeeringRoutesRequest.newBuilder()
@@ -9063,7 +9072,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPeeringRoutesRequest request =
    *       ListPeeringRoutesRequest.newBuilder()
@@ -9105,7 +9114,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   HcxActivationKey hcxActivationKey = HcxActivationKey.newBuilder().build();
@@ -9161,7 +9170,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   HcxActivationKey hcxActivationKey = HcxActivationKey.newBuilder().build();
@@ -9215,7 +9224,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateHcxActivationKeyRequest request =
    *       CreateHcxActivationKeyRequest.newBuilder()
@@ -9248,7 +9257,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateHcxActivationKeyRequest request =
    *       CreateHcxActivationKeyRequest.newBuilder()
@@ -9281,7 +9290,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateHcxActivationKeyRequest request =
    *       CreateHcxActivationKeyRequest.newBuilder()
@@ -9314,7 +9323,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (HcxActivationKey element :
@@ -9350,7 +9359,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (HcxActivationKey element :
@@ -9383,7 +9392,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListHcxActivationKeysRequest request =
    *       ListHcxActivationKeysRequest.newBuilder()
@@ -9418,7 +9427,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListHcxActivationKeysRequest request =
    *       ListHcxActivationKeysRequest.newBuilder()
@@ -9452,7 +9461,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListHcxActivationKeysRequest request =
    *       ListHcxActivationKeysRequest.newBuilder()
@@ -9493,7 +9502,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   HcxActivationKeyName name =
    *       HcxActivationKeyName.of(
@@ -9527,7 +9536,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       HcxActivationKeyName.of(
@@ -9560,7 +9569,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetHcxActivationKeyRequest request =
    *       GetHcxActivationKeyRequest.newBuilder()
@@ -9591,7 +9600,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetHcxActivationKeyRequest request =
    *       GetHcxActivationKeyRequest.newBuilder()
@@ -9623,7 +9632,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
    *   NetworkPolicy response = vmwareEngineClient.getNetworkPolicy(name);
@@ -9653,7 +9662,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
    *   NetworkPolicy response = vmwareEngineClient.getNetworkPolicy(name);
@@ -9682,7 +9691,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPolicyRequest request =
    *       GetNetworkPolicyRequest.newBuilder()
@@ -9711,7 +9720,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPolicyRequest request =
    *       GetNetworkPolicyRequest.newBuilder()
@@ -9740,7 +9749,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NetworkPolicy element : vmwareEngineClient.listNetworkPolicies(parent).iterateAll()) {
@@ -9774,7 +9783,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NetworkPolicy element : vmwareEngineClient.listNetworkPolicies(parent).iterateAll()) {
@@ -9806,7 +9815,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPoliciesRequest request =
    *       ListNetworkPoliciesRequest.newBuilder()
@@ -9841,7 +9850,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPoliciesRequest request =
    *       ListNetworkPoliciesRequest.newBuilder()
@@ -9876,7 +9885,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPoliciesRequest request =
    *       ListNetworkPoliciesRequest.newBuilder()
@@ -9920,7 +9929,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   NetworkPolicy networkPolicy = NetworkPolicy.newBuilder().build();
@@ -9973,7 +9982,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   NetworkPolicy networkPolicy = NetworkPolicy.newBuilder().build();
@@ -10026,7 +10035,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPolicyRequest request =
    *       CreateNetworkPolicyRequest.newBuilder()
@@ -10060,7 +10069,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPolicyRequest request =
    *       CreateNetworkPolicyRequest.newBuilder()
@@ -10094,7 +10103,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPolicyRequest request =
    *       CreateNetworkPolicyRequest.newBuilder()
@@ -10133,7 +10142,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicy networkPolicy = NetworkPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10178,7 +10187,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPolicyRequest request =
    *       UpdateNetworkPolicyRequest.newBuilder()
@@ -10217,7 +10226,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPolicyRequest request =
    *       UpdateNetworkPolicyRequest.newBuilder()
@@ -10256,7 +10265,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPolicyRequest request =
    *       UpdateNetworkPolicyRequest.newBuilder()
@@ -10288,7 +10297,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
    *   vmwareEngineClient.deleteNetworkPolicyAsync(name).get();
@@ -10323,7 +10332,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
    *   vmwareEngineClient.deleteNetworkPolicyAsync(name).get();
@@ -10355,7 +10364,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPolicyRequest request =
    *       DeleteNetworkPolicyRequest.newBuilder()
@@ -10388,7 +10397,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPolicyRequest request =
    *       DeleteNetworkPolicyRequest.newBuilder()
@@ -10421,7 +10430,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPolicyRequest request =
    *       DeleteNetworkPolicyRequest.newBuilder()
@@ -10451,7 +10460,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (ManagementDnsZoneBinding element :
@@ -10487,7 +10496,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (ManagementDnsZoneBinding element :
@@ -10521,7 +10530,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListManagementDnsZoneBindingsRequest request =
    *       ListManagementDnsZoneBindingsRequest.newBuilder()
@@ -10558,7 +10567,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListManagementDnsZoneBindingsRequest request =
    *       ListManagementDnsZoneBindingsRequest.newBuilder()
@@ -10595,7 +10604,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListManagementDnsZoneBindingsRequest request =
    *       ListManagementDnsZoneBindingsRequest.newBuilder()
@@ -10639,7 +10648,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBindingName name =
    *       ManagementDnsZoneBindingName.of(
@@ -10674,7 +10683,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ManagementDnsZoneBindingName.of(
@@ -10707,7 +10716,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetManagementDnsZoneBindingRequest request =
    *       GetManagementDnsZoneBindingRequest.newBuilder()
@@ -10742,7 +10751,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetManagementDnsZoneBindingRequest request =
    *       GetManagementDnsZoneBindingRequest.newBuilder()
@@ -10781,7 +10790,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   ManagementDnsZoneBinding managementDnsZoneBinding =
@@ -10844,7 +10853,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   ManagementDnsZoneBinding managementDnsZoneBinding =
@@ -10907,7 +10916,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateManagementDnsZoneBindingRequest request =
    *       CreateManagementDnsZoneBindingRequest.newBuilder()
@@ -10945,7 +10954,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateManagementDnsZoneBindingRequest request =
    *       CreateManagementDnsZoneBindingRequest.newBuilder()
@@ -10983,7 +10992,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateManagementDnsZoneBindingRequest request =
    *       CreateManagementDnsZoneBindingRequest.newBuilder()
@@ -11017,7 +11026,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBinding managementDnsZoneBinding =
    *       ManagementDnsZoneBinding.newBuilder().build();
@@ -11061,7 +11070,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateManagementDnsZoneBindingRequest request =
    *       UpdateManagementDnsZoneBindingRequest.newBuilder()
@@ -11094,7 +11103,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateManagementDnsZoneBindingRequest request =
    *       UpdateManagementDnsZoneBindingRequest.newBuilder()
@@ -11127,7 +11136,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateManagementDnsZoneBindingRequest request =
    *       UpdateManagementDnsZoneBindingRequest.newBuilder()
@@ -11159,7 +11168,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBindingName name =
    *       ManagementDnsZoneBindingName.of(
@@ -11195,7 +11204,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ManagementDnsZoneBindingName.of(
@@ -11230,7 +11239,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteManagementDnsZoneBindingRequest request =
    *       DeleteManagementDnsZoneBindingRequest.newBuilder()
@@ -11267,7 +11276,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteManagementDnsZoneBindingRequest request =
    *       DeleteManagementDnsZoneBindingRequest.newBuilder()
@@ -11304,7 +11313,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteManagementDnsZoneBindingRequest request =
    *       DeleteManagementDnsZoneBindingRequest.newBuilder()
@@ -11340,7 +11349,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBindingName name =
    *       ManagementDnsZoneBindingName.of(
@@ -11376,7 +11385,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ManagementDnsZoneBindingName.of(
@@ -11411,7 +11420,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RepairManagementDnsZoneBindingRequest request =
    *       RepairManagementDnsZoneBindingRequest.newBuilder()
@@ -11448,7 +11457,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RepairManagementDnsZoneBindingRequest request =
    *       RepairManagementDnsZoneBindingRequest.newBuilder()
@@ -11485,7 +11494,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RepairManagementDnsZoneBindingRequest request =
    *       RepairManagementDnsZoneBindingRequest.newBuilder()
@@ -11521,7 +11530,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   VmwareEngineNetwork vmwareEngineNetwork = VmwareEngineNetwork.newBuilder().build();
@@ -11581,7 +11590,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   VmwareEngineNetwork vmwareEngineNetwork = VmwareEngineNetwork.newBuilder().build();
@@ -11639,7 +11648,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateVmwareEngineNetworkRequest request =
    *       CreateVmwareEngineNetworkRequest.newBuilder()
@@ -11672,7 +11681,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateVmwareEngineNetworkRequest request =
    *       CreateVmwareEngineNetworkRequest.newBuilder()
@@ -11705,7 +11714,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateVmwareEngineNetworkRequest request =
    *       CreateVmwareEngineNetworkRequest.newBuilder()
@@ -11738,7 +11747,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   VmwareEngineNetwork vmwareEngineNetwork = VmwareEngineNetwork.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -11778,7 +11787,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateVmwareEngineNetworkRequest request =
    *       UpdateVmwareEngineNetworkRequest.newBuilder()
@@ -11811,7 +11820,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateVmwareEngineNetworkRequest request =
    *       UpdateVmwareEngineNetworkRequest.newBuilder()
@@ -11844,7 +11853,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateVmwareEngineNetworkRequest request =
    *       UpdateVmwareEngineNetworkRequest.newBuilder()
@@ -11877,7 +11886,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   VmwareEngineNetworkName name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]");
@@ -11913,7 +11922,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]")
@@ -11948,7 +11957,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteVmwareEngineNetworkRequest request =
    *       DeleteVmwareEngineNetworkRequest.newBuilder()
@@ -11983,7 +11992,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteVmwareEngineNetworkRequest request =
    *       DeleteVmwareEngineNetworkRequest.newBuilder()
@@ -12018,7 +12027,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteVmwareEngineNetworkRequest request =
    *       DeleteVmwareEngineNetworkRequest.newBuilder()
@@ -12053,7 +12062,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   VmwareEngineNetworkName name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]");
@@ -12088,7 +12097,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]")
@@ -12122,7 +12131,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetVmwareEngineNetworkRequest request =
    *       GetVmwareEngineNetworkRequest.newBuilder()
@@ -12154,7 +12163,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetVmwareEngineNetworkRequest request =
    *       GetVmwareEngineNetworkRequest.newBuilder()
@@ -12185,7 +12194,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (VmwareEngineNetwork element :
@@ -12221,7 +12230,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (VmwareEngineNetwork element :
@@ -12254,7 +12263,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListVmwareEngineNetworksRequest request =
    *       ListVmwareEngineNetworksRequest.newBuilder()
@@ -12290,7 +12299,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListVmwareEngineNetworksRequest request =
    *       ListVmwareEngineNetworksRequest.newBuilder()
@@ -12325,7 +12334,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListVmwareEngineNetworksRequest request =
    *       ListVmwareEngineNetworksRequest.newBuilder()
@@ -12367,7 +12376,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PrivateConnection privateConnection = PrivateConnection.newBuilder().build();
@@ -12422,7 +12431,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PrivateConnection privateConnection = PrivateConnection.newBuilder().build();
@@ -12475,7 +12484,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateConnectionRequest request =
    *       CreatePrivateConnectionRequest.newBuilder()
@@ -12507,7 +12516,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateConnectionRequest request =
    *       CreatePrivateConnectionRequest.newBuilder()
@@ -12540,7 +12549,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateConnectionRequest request =
    *       CreatePrivateConnectionRequest.newBuilder()
@@ -12573,7 +12582,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnectionName name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]");
@@ -12607,7 +12616,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]").toString();
@@ -12639,7 +12648,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateConnectionRequest request =
    *       GetPrivateConnectionRequest.newBuilder()
@@ -12670,7 +12679,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateConnectionRequest request =
    *       GetPrivateConnectionRequest.newBuilder()
@@ -12701,7 +12710,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PrivateConnection element :
@@ -12737,7 +12746,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PrivateConnection element :
@@ -12770,7 +12779,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionsRequest request =
    *       ListPrivateConnectionsRequest.newBuilder()
@@ -12806,7 +12815,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionsRequest request =
    *       ListPrivateConnectionsRequest.newBuilder()
@@ -12841,7 +12850,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionsRequest request =
    *       ListPrivateConnectionsRequest.newBuilder()
@@ -12884,7 +12893,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnection privateConnection = PrivateConnection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -12922,7 +12931,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateConnectionRequest request =
    *       UpdatePrivateConnectionRequest.newBuilder()
@@ -12954,7 +12963,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateConnectionRequest request =
    *       UpdatePrivateConnectionRequest.newBuilder()
@@ -12987,7 +12996,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateConnectionRequest request =
    *       UpdatePrivateConnectionRequest.newBuilder()
@@ -13019,7 +13028,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnectionName name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]");
@@ -13054,7 +13063,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]").toString();
@@ -13086,7 +13095,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateConnectionRequest request =
    *       DeletePrivateConnectionRequest.newBuilder()
@@ -13119,7 +13128,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateConnectionRequest request =
    *       DeletePrivateConnectionRequest.newBuilder()
@@ -13152,7 +13161,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateConnectionRequest request =
    *       DeletePrivateConnectionRequest.newBuilder()
@@ -13184,7 +13193,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnectionName parent =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]");
@@ -13221,7 +13230,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]").toString();
@@ -13256,7 +13265,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionPeeringRoutesRequest request =
    *       ListPrivateConnectionPeeringRoutesRequest.newBuilder()
@@ -13292,7 +13301,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionPeeringRoutesRequest request =
    *       ListPrivateConnectionPeeringRoutesRequest.newBuilder()
@@ -13329,7 +13338,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionPeeringRoutesRequest request =
    *       ListPrivateConnectionPeeringRoutesRequest.newBuilder()
@@ -13374,7 +13383,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsBindPermissionName name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]");
    *   Principal principal = Principal.newBuilder().build();
@@ -13415,7 +13424,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]").toString();
    *   Principal principal = Principal.newBuilder().build();
@@ -13453,7 +13462,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GrantDnsBindPermissionRequest request =
    *       GrantDnsBindPermissionRequest.newBuilder()
@@ -13486,7 +13495,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GrantDnsBindPermissionRequest request =
    *       GrantDnsBindPermissionRequest.newBuilder()
@@ -13520,7 +13529,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GrantDnsBindPermissionRequest request =
    *       GrantDnsBindPermissionRequest.newBuilder()
@@ -13553,7 +13562,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsBindPermissionName name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]");
    *   DnsBindPermission response = vmwareEngineClient.getDnsBindPermission(name);
@@ -13588,7 +13597,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]").toString();
    *   DnsBindPermission response = vmwareEngineClient.getDnsBindPermission(name);
@@ -13621,7 +13630,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsBindPermissionRequest request =
    *       GetDnsBindPermissionRequest.newBuilder()
@@ -13651,7 +13660,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsBindPermissionRequest request =
    *       GetDnsBindPermissionRequest.newBuilder()
@@ -13682,7 +13691,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsBindPermissionName name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]");
    *   Principal principal = Principal.newBuilder().build();
@@ -13723,7 +13732,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]").toString();
    *   Principal principal = Principal.newBuilder().build();
@@ -13761,7 +13770,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RevokeDnsBindPermissionRequest request =
    *       RevokeDnsBindPermissionRequest.newBuilder()
@@ -13794,7 +13803,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RevokeDnsBindPermissionRequest request =
    *       RevokeDnsBindPermissionRequest.newBuilder()
@@ -13828,7 +13837,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RevokeDnsBindPermissionRequest request =
    *       RevokeDnsBindPermissionRequest.newBuilder()
@@ -13859,7 +13868,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13892,7 +13901,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13926,7 +13935,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13965,7 +13974,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = vmwareEngineClient.getLocation(request);
@@ -13990,7 +13999,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = vmwareEngineClient.getLocationCallable().futureCall(request);
@@ -14016,7 +14025,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -14050,7 +14059,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -14082,7 +14091,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -14114,7 +14123,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -14149,7 +14158,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -14185,7 +14194,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

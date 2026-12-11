@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
  *   ChunkName name =
  *       ChunkName.ofProjectLocationDataStoreBranchDocumentChunkName(
@@ -112,8 +112,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ChunkServiceSettings to
  * create(). For example:
@@ -125,12 +126,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ChunkServiceSettings chunkServiceSettings =
  *     ChunkServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ChunkServiceClient chunkServiceClient = ChunkServiceClient.create(chunkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chunkServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -140,10 +144,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ChunkServiceSettings chunkServiceSettings =
  *     ChunkServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ChunkServiceClient chunkServiceClient = ChunkServiceClient.create(chunkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chunkServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -154,9 +161,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ChunkServiceSettings chunkServiceSettings = ChunkServiceSettings.newHttpJsonBuilder().build();
  * ChunkServiceClient chunkServiceClient = ChunkServiceClient.create(chunkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chunkServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -223,7 +232,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   ChunkName name =
    *       ChunkName.ofProjectLocationDataStoreBranchDocumentChunkName(
@@ -259,7 +268,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   String name =
    *       ChunkName.ofProjectLocationDataStoreBranchDocumentChunkName(
@@ -295,7 +304,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   GetChunkRequest request =
    *       GetChunkRequest.newBuilder()
@@ -331,7 +340,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   GetChunkRequest request =
    *       GetChunkRequest.newBuilder()
@@ -366,7 +375,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   DocumentName parent =
    *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -401,7 +410,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   String parent =
    *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -436,7 +445,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   ListChunksRequest request =
    *       ListChunksRequest.newBuilder()
@@ -471,7 +480,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   ListChunksRequest request =
    *       ListChunksRequest.newBuilder()
@@ -505,7 +514,7 @@ public class ChunkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChunkServiceClient chunkServiceClient = ChunkServiceClient.create()) {
    *   ListChunksRequest request =
    *       ListChunksRequest.newBuilder()

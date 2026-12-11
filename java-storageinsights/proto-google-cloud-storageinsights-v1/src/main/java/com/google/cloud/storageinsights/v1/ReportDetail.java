@@ -24,9 +24,8 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Message describing ReportDetail object. ReportDetail represents metadata of
- * generated reports for a ReportConfig.
- * Next ID: 10
+ * Message describing the `ReportDetail` object. `ReportDetail` represents the
+ * metadata of the generated inventory report for a report configuration.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.ReportDetail}
@@ -94,10 +93,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Count of Cloud Storage objects which are part of the report.
+     * Output only. Count of Cloud Storage objects that are part of the
+     * inventory report.
      * </pre>
      *
-     * <code>int64 processed_records_count = 1;</code>
+     * <code>int64 processed_records_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The processedRecordsCount.
      */
@@ -108,7 +108,7 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Different metrics associated with the generated report.
+   * Metrics associated with the generated report.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.ReportDetail.Metrics}
@@ -158,10 +158,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Count of Cloud Storage objects which are part of the report.
+     * Output only. Count of Cloud Storage objects that are part of the
+     * inventory report.
      * </pre>
      *
-     * <code>int64 processed_records_count = 1;</code>
+     * <code>int64 processed_records_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The processedRecordsCount.
      */
@@ -335,7 +336,7 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Different metrics associated with the generated report.
+     * Metrics associated with the generated report.
      * </pre>
      *
      * Protobuf type {@code google.cloud.storageinsights.v1.ReportDetail.Metrics}
@@ -485,10 +486,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Count of Cloud Storage objects which are part of the report.
+       * Output only. Count of Cloud Storage objects that are part of the
+       * inventory report.
        * </pre>
        *
-       * <code>int64 processed_records_count = 1;</code>
+       * <code>int64 processed_records_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
        *
        * @return The processedRecordsCount.
        */
@@ -501,10 +504,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Count of Cloud Storage objects which are part of the report.
+       * Output only. Count of Cloud Storage objects that are part of the
+       * inventory report.
        * </pre>
        *
-       * <code>int64 processed_records_count = 1;</code>
+       * <code>int64 processed_records_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
        *
        * @param value The processedRecordsCount to set.
        * @return This builder for chaining.
@@ -521,10 +526,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Count of Cloud Storage objects which are part of the report.
+       * Output only. Count of Cloud Storage objects that are part of the
+       * inventory report.
        * </pre>
        *
-       * <code>int64 processed_records_count = 1;</code>
+       * <code>int64 processed_records_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
        *
        * @return This builder for chaining.
        */
@@ -597,11 +604,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Name of resource. It will be of form
-   * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+   * Identifier. Name of resource.
+   * Format:
+   * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
    * </pre>
    *
-   * <code>string name = 1;</code>
+   * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The name.
    */
@@ -622,11 +630,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Name of resource. It will be of form
-   * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+   * Identifier. Name of resource.
+   * Format:
+   * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
    * </pre>
    *
-   * <code>string name = 1;</code>
+   * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The bytes for name.
    */
@@ -650,11 +659,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The snapshot time.
-   * All the report data is referenced at this point of time.
+   * Output only. The snapshot time.
+   * All the inventory report data is referenced at this point of time.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+   * <code>
+   * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the snapshotTime field is set.
    */
@@ -667,11 +678,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The snapshot time.
-   * All the report data is referenced at this point of time.
+   * Output only. The snapshot time.
+   * All the inventory report data is referenced at this point of time.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+   * <code>
+   * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The snapshotTime.
    */
@@ -686,11 +699,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The snapshot time.
-   * All the report data is referenced at this point of time.
+   * Output only. The snapshot time.
+   * All the inventory report data is referenced at this point of time.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+   * <code>
+   * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   @java.lang.Override
   public com.google.protobuf.TimestampOrBuilder getSnapshotTimeOrBuilder() {
@@ -708,16 +723,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Prefix of the object name of each report's shard. This will have full
-   * prefix except the "extension" and "shard_id".
-   * For example, if the `destination_path` is
-   * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+   * Output only. Prefix of the object name of each report's shard. This has the
+   * full prefix except the `extension` and `shard_id`. For example, if the
+   * `destination_path` is
+   * `{report-config-id}/dt={datetime}`, then the shard object name is
    * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-   * and the value of `report_path_prefix` field would be
+   * and the value of `reportPathPrefix` field is
    * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
    * </pre>
    *
-   * <code>string report_path_prefix = 8;</code>
+   * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The reportPathPrefix.
    */
@@ -738,16 +753,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Prefix of the object name of each report's shard. This will have full
-   * prefix except the "extension" and "shard_id".
-   * For example, if the `destination_path` is
-   * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+   * Output only. Prefix of the object name of each report's shard. This has the
+   * full prefix except the `extension` and `shard_id`. For example, if the
+   * `destination_path` is
+   * `{report-config-id}/dt={datetime}`, then the shard object name is
    * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-   * and the value of `report_path_prefix` field would be
+   * and the value of `reportPathPrefix` field is
    * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
    * </pre>
    *
-   * <code>string report_path_prefix = 8;</code>
+   * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The bytes for reportPathPrefix.
    */
@@ -771,10 +786,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Total shards generated for the report.
+   * Output only. Total shards generated for the inventory report.
    * </pre>
    *
-   * <code>int64 shards_count = 9;</code>
+   * <code>int64 shards_count = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The shardsCount.
    */
@@ -790,10 +805,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Status of the ReportDetail.
+   * Output only. Status of the inventory report.
    * </pre>
    *
-   * <code>.google.rpc.Status status = 4;</code>
+   * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return Whether the status field is set.
    */
@@ -806,10 +821,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Status of the ReportDetail.
+   * Output only. Status of the inventory report.
    * </pre>
    *
-   * <code>.google.rpc.Status status = 4;</code>
+   * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The status.
    */
@@ -822,10 +837,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Status of the ReportDetail.
+   * Output only. Status of the inventory report.
    * </pre>
    *
-   * <code>.google.rpc.Status status = 4;</code>
+   * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    */
   @java.lang.Override
   public com.google.rpc.StatusOrBuilder getStatusOrBuilder() {
@@ -863,10 +878,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Output only. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 5;</code>
+   * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    */
   @java.lang.Override
   public boolean containsLabels(java.lang.String key) {
@@ -887,10 +902,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Output only. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 5;</code>
+   * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    */
   @java.lang.Override
   public java.util.Map<java.lang.String, java.lang.String> getLabelsMap() {
@@ -901,10 +916,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Output only. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 5;</code>
+   * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    */
   @java.lang.Override
   public /* nullable */ java.lang.String getLabelsOrDefault(
@@ -922,10 +937,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Output only. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 5;</code>
+   * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    */
   @java.lang.Override
   public java.lang.String getLabelsOrThrow(java.lang.String key) {
@@ -946,11 +961,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date for which report is generated. The time part of target_datetime
-   * will be zero till we support multiple reports per day.
+   * Output only. The date and time of the inventory report generation. This
+   * field is auto-populated. The time part of `target_datetime` is always `0`.
    * </pre>
    *
-   * <code>.google.type.DateTime target_datetime = 6;</code>
+   * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the targetDatetime field is set.
    */
@@ -963,11 +979,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date for which report is generated. The time part of target_datetime
-   * will be zero till we support multiple reports per day.
+   * Output only. The date and time of the inventory report generation. This
+   * field is auto-populated. The time part of `target_datetime` is always `0`.
    * </pre>
    *
-   * <code>.google.type.DateTime target_datetime = 6;</code>
+   * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The targetDatetime.
    */
@@ -982,11 +999,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date for which report is generated. The time part of target_datetime
-   * will be zero till we support multiple reports per day.
+   * Output only. The date and time of the inventory report generation. This
+   * field is auto-populated. The time part of `target_datetime` is always `0`.
    * </pre>
    *
-   * <code>.google.type.DateTime target_datetime = 6;</code>
+   * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   @java.lang.Override
   public com.google.type.DateTimeOrBuilder getTargetDatetimeOrBuilder() {
@@ -1002,10 +1020,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Metrics of the report.
+   * Output only. Metrics of the inventory report.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the reportMetrics field is set.
    */
@@ -1018,10 +1038,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Metrics of the report.
+   * Output only. Metrics of the inventory report.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The reportMetrics.
    */
@@ -1036,10 +1058,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Metrics of the report.
+   * Output only. Metrics of the inventory report.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   @java.lang.Override
   public com.google.cloud.storageinsights.v1.ReportDetail.MetricsOrBuilder
@@ -1304,9 +1328,8 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Message describing ReportDetail object. ReportDetail represents metadata of
-   * generated reports for a ReportConfig.
-   * Next ID: 10
+   * Message describing the `ReportDetail` object. `ReportDetail` represents the
+   * metadata of the generated inventory report for a report configuration.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.ReportDetail}
@@ -1619,11 +1642,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+     * Identifier. Name of resource.
+     * Format:
+     * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return The name.
      */
@@ -1643,11 +1667,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+     * Identifier. Name of resource.
+     * Format:
+     * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return The bytes for name.
      */
@@ -1667,11 +1692,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+     * Identifier. Name of resource.
+     * Format:
+     * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @param value The name to set.
      * @return This builder for chaining.
@@ -1690,11 +1716,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+     * Identifier. Name of resource.
+     * Format:
+     * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return This builder for chaining.
      */
@@ -1709,11 +1736,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;/reportDetails/&lt;report-detail-id&gt;.
+     * Identifier. Name of resource.
+     * Format:
+     * `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @param value The bytes for name to set.
      * @return This builder for chaining.
@@ -1740,11 +1768,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return Whether the snapshotTime field is set.
      */
@@ -1756,11 +1786,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The snapshotTime.
      */
@@ -1778,11 +1810,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setSnapshotTime(com.google.protobuf.Timestamp value) {
       if (snapshotTimeBuilder_ == null) {
@@ -1802,11 +1836,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setSnapshotTime(com.google.protobuf.Timestamp.Builder builderForValue) {
       if (snapshotTimeBuilder_ == null) {
@@ -1823,11 +1859,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder mergeSnapshotTime(com.google.protobuf.Timestamp value) {
       if (snapshotTimeBuilder_ == null) {
@@ -1852,11 +1890,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder clearSnapshotTime() {
       bitField0_ = (bitField0_ & ~0x00000002);
@@ -1873,11 +1913,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.protobuf.Timestamp.Builder getSnapshotTimeBuilder() {
       bitField0_ |= 0x00000002;
@@ -1889,11 +1931,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.protobuf.TimestampOrBuilder getSnapshotTimeOrBuilder() {
       if (snapshotTimeBuilder_ != null) {
@@ -1909,11 +1953,13 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The snapshot time.
-     * All the report data is referenced at this point of time.
+     * Output only. The snapshot time.
+     * All the inventory report data is referenced at this point of time.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp snapshot_time = 2;</code>
+     * <code>
+     * .google.protobuf.Timestamp snapshot_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.protobuf.Timestamp,
@@ -1938,16 +1984,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Prefix of the object name of each report's shard. This will have full
-     * prefix except the "extension" and "shard_id".
-     * For example, if the `destination_path` is
-     * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+     * Output only. Prefix of the object name of each report's shard. This has the
+     * full prefix except the `extension` and `shard_id`. For example, if the
+     * `destination_path` is
+     * `{report-config-id}/dt={datetime}`, then the shard object name is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-     * and the value of `report_path_prefix` field would be
+     * and the value of `reportPathPrefix` field is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
      * </pre>
      *
-     * <code>string report_path_prefix = 8;</code>
+     * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The reportPathPrefix.
      */
@@ -1967,16 +2013,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Prefix of the object name of each report's shard. This will have full
-     * prefix except the "extension" and "shard_id".
-     * For example, if the `destination_path` is
-     * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+     * Output only. Prefix of the object name of each report's shard. This has the
+     * full prefix except the `extension` and `shard_id`. For example, if the
+     * `destination_path` is
+     * `{report-config-id}/dt={datetime}`, then the shard object name is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-     * and the value of `report_path_prefix` field would be
+     * and the value of `reportPathPrefix` field is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
      * </pre>
      *
-     * <code>string report_path_prefix = 8;</code>
+     * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The bytes for reportPathPrefix.
      */
@@ -1996,16 +2042,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Prefix of the object name of each report's shard. This will have full
-     * prefix except the "extension" and "shard_id".
-     * For example, if the `destination_path` is
-     * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+     * Output only. Prefix of the object name of each report's shard. This has the
+     * full prefix except the `extension` and `shard_id`. For example, if the
+     * `destination_path` is
+     * `{report-config-id}/dt={datetime}`, then the shard object name is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-     * and the value of `report_path_prefix` field would be
+     * and the value of `reportPathPrefix` field is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
      * </pre>
      *
-     * <code>string report_path_prefix = 8;</code>
+     * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The reportPathPrefix to set.
      * @return This builder for chaining.
@@ -2024,16 +2070,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Prefix of the object name of each report's shard. This will have full
-     * prefix except the "extension" and "shard_id".
-     * For example, if the `destination_path` is
-     * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+     * Output only. Prefix of the object name of each report's shard. This has the
+     * full prefix except the `extension` and `shard_id`. For example, if the
+     * `destination_path` is
+     * `{report-config-id}/dt={datetime}`, then the shard object name is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-     * and the value of `report_path_prefix` field would be
+     * and the value of `reportPathPrefix` field is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
      * </pre>
      *
-     * <code>string report_path_prefix = 8;</code>
+     * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return This builder for chaining.
      */
@@ -2048,16 +2094,16 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Prefix of the object name of each report's shard. This will have full
-     * prefix except the "extension" and "shard_id".
-     * For example, if the `destination_path` is
-     * `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+     * Output only. Prefix of the object name of each report's shard. This has the
+     * full prefix except the `extension` and `shard_id`. For example, if the
+     * `destination_path` is
+     * `{report-config-id}/dt={datetime}`, then the shard object name is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-     * and the value of `report_path_prefix` field would be
+     * and the value of `reportPathPrefix` field is
      * `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
      * </pre>
      *
-     * <code>string report_path_prefix = 8;</code>
+     * <code>string report_path_prefix = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The bytes for reportPathPrefix to set.
      * @return This builder for chaining.
@@ -2079,10 +2125,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Total shards generated for the report.
+     * Output only. Total shards generated for the inventory report.
      * </pre>
      *
-     * <code>int64 shards_count = 9;</code>
+     * <code>int64 shards_count = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The shardsCount.
      */
@@ -2095,10 +2141,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Total shards generated for the report.
+     * Output only. Total shards generated for the inventory report.
      * </pre>
      *
-     * <code>int64 shards_count = 9;</code>
+     * <code>int64 shards_count = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The shardsCount to set.
      * @return This builder for chaining.
@@ -2115,10 +2161,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Total shards generated for the report.
+     * Output only. Total shards generated for the inventory report.
      * </pre>
      *
-     * <code>int64 shards_count = 9;</code>
+     * <code>int64 shards_count = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return This builder for chaining.
      */
@@ -2138,10 +2184,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return Whether the status field is set.
      */
@@ -2153,10 +2199,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The status.
      */
@@ -2172,10 +2218,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public Builder setStatus(com.google.rpc.Status value) {
       if (statusBuilder_ == null) {
@@ -2195,10 +2241,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public Builder setStatus(com.google.rpc.Status.Builder builderForValue) {
       if (statusBuilder_ == null) {
@@ -2215,10 +2261,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public Builder mergeStatus(com.google.rpc.Status value) {
       if (statusBuilder_ == null) {
@@ -2243,10 +2289,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public Builder clearStatus() {
       bitField0_ = (bitField0_ & ~0x00000010);
@@ -2263,10 +2309,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public com.google.rpc.Status.Builder getStatusBuilder() {
       bitField0_ |= 0x00000010;
@@ -2278,10 +2324,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public com.google.rpc.StatusOrBuilder getStatusOrBuilder() {
       if (statusBuilder_ != null) {
@@ -2295,10 +2341,10 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Status of the ReportDetail.
+     * Output only. Status of the inventory report.
      * </pre>
      *
-     * <code>.google.rpc.Status status = 4;</code>
+     * <code>.google.rpc.Status status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.rpc.Status, com.google.rpc.Status.Builder, com.google.rpc.StatusOrBuilder>
@@ -2344,10 +2390,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     @java.lang.Override
     public boolean containsLabels(java.lang.String key) {
@@ -2368,10 +2415,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     @java.lang.Override
     public java.util.Map<java.lang.String, java.lang.String> getLabelsMap() {
@@ -2382,10 +2430,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     @java.lang.Override
     public /* nullable */ java.lang.String getLabelsOrDefault(
@@ -2403,10 +2452,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     @java.lang.Override
     public java.lang.String getLabelsOrThrow(java.lang.String key) {
@@ -2430,10 +2480,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder removeLabels(java.lang.String key) {
       if (key == null) {
@@ -2454,10 +2505,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder putLabels(java.lang.String key, java.lang.String value) {
       if (key == null) {
@@ -2475,10 +2527,11 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Output only. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 5;</code>
+     * <code>map&lt;string, string&gt; labels = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder putAllLabels(java.util.Map<java.lang.String, java.lang.String> values) {
       internalGetMutableLabels().getMutableMap().putAll(values);
@@ -2497,11 +2550,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return Whether the targetDatetime field is set.
      */
@@ -2513,11 +2567,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The targetDatetime.
      */
@@ -2535,11 +2590,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setTargetDatetime(com.google.type.DateTime value) {
       if (targetDatetimeBuilder_ == null) {
@@ -2559,11 +2615,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setTargetDatetime(com.google.type.DateTime.Builder builderForValue) {
       if (targetDatetimeBuilder_ == null) {
@@ -2580,11 +2637,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder mergeTargetDatetime(com.google.type.DateTime value) {
       if (targetDatetimeBuilder_ == null) {
@@ -2609,11 +2667,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder clearTargetDatetime() {
       bitField0_ = (bitField0_ & ~0x00000040);
@@ -2630,11 +2689,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.type.DateTime.Builder getTargetDatetimeBuilder() {
       bitField0_ |= 0x00000040;
@@ -2646,11 +2706,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.type.DateTimeOrBuilder getTargetDatetimeOrBuilder() {
       if (targetDatetimeBuilder_ != null) {
@@ -2666,11 +2727,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date for which report is generated. The time part of target_datetime
-     * will be zero till we support multiple reports per day.
+     * Output only. The date and time of the inventory report generation. This
+     * field is auto-populated. The time part of `target_datetime` is always `0`.
      * </pre>
      *
-     * <code>.google.type.DateTime target_datetime = 6;</code>
+     * <code>.google.type.DateTime target_datetime = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.type.DateTime,
@@ -2700,10 +2762,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return Whether the reportMetrics field is set.
      */
@@ -2715,10 +2779,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The reportMetrics.
      */
@@ -2736,10 +2802,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setReportMetrics(
         com.google.cloud.storageinsights.v1.ReportDetail.Metrics value) {
@@ -2760,10 +2828,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setReportMetrics(
         com.google.cloud.storageinsights.v1.ReportDetail.Metrics.Builder builderForValue) {
@@ -2781,10 +2851,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder mergeReportMetrics(
         com.google.cloud.storageinsights.v1.ReportDetail.Metrics value) {
@@ -2811,10 +2883,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder clearReportMetrics() {
       bitField0_ = (bitField0_ & ~0x00000080);
@@ -2831,10 +2905,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.ReportDetail.Metrics.Builder
         getReportMetricsBuilder() {
@@ -2847,10 +2923,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.ReportDetail.MetricsOrBuilder
         getReportMetricsOrBuilder() {
@@ -2867,10 +2945,12 @@ public final class ReportDetail extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Metrics of the report.
+     * Output only. Metrics of the inventory report.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.ReportDetail.Metrics report_metrics = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.cloud.storageinsights.v1.ReportDetail.Metrics,

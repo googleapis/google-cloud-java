@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     InstanceServiceSettings instanceServiceSettings =
         InstanceServiceSettings.newHttpJsonBuilder().build();
     InstanceServiceClient instanceServiceClient =
         InstanceServiceClient.create(instanceServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    instanceServiceClient.close();
   }
 }
 // [END chronicle_v1_generated_InstanceService_Create_UseHttpJsonTransport_sync]

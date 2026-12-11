@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
  *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
  *   Plugin response = apiHubPluginClient.getPlugin(name);
@@ -178,7 +178,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePluginAsync(DeletePluginRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePluginAsync(PluginName name)
  *           <li><p> deletePluginAsync(String name)
@@ -198,7 +198,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPluginInstanceAsync(CreatePluginInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPluginInstanceAsync(PluginName parent, PluginInstance pluginInstance, String pluginInstanceId)
  *           <li><p> createPluginInstanceAsync(String parent, PluginInstance pluginInstance, String pluginInstanceId)
@@ -218,7 +218,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> executePluginInstanceActionAsync(ExecutePluginInstanceActionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> executePluginInstanceActionAsync(PluginInstanceName name, ActionExecutionDetail actionExecutionDetail)
  *           <li><p> executePluginInstanceActionAsync(String name, ActionExecutionDetail actionExecutionDetail)
@@ -277,7 +277,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enablePluginInstanceActionAsync(EnablePluginInstanceActionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enablePluginInstanceActionAsync(PluginInstanceName name, String actionId)
  *           <li><p> enablePluginInstanceActionAsync(String name, String actionId)
@@ -297,7 +297,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disablePluginInstanceActionAsync(DisablePluginInstanceActionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disablePluginInstanceActionAsync(PluginInstanceName name, String actionId)
  *           <li><p> disablePluginInstanceActionAsync(String name, String actionId)
@@ -341,7 +341,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePluginInstanceAsync(DeletePluginInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePluginInstanceAsync(PluginInstanceName name)
  *           <li><p> deletePluginInstanceAsync(String name)
@@ -408,8 +408,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApiHubPluginSettings to
  * create(). For example:
@@ -421,12 +422,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApiHubPluginSettings apiHubPluginSettings =
  *     ApiHubPluginSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create(apiHubPluginSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubPluginClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -436,10 +440,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApiHubPluginSettings apiHubPluginSettings =
  *     ApiHubPluginSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create(apiHubPluginSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubPluginClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -516,7 +523,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   Plugin response = apiHubPluginClient.getPlugin(name);
@@ -544,7 +551,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   Plugin response = apiHubPluginClient.getPlugin(name);
@@ -571,7 +578,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginRequest request =
    *       GetPluginRequest.newBuilder()
@@ -599,7 +606,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginRequest request =
    *       GetPluginRequest.newBuilder()
@@ -626,7 +633,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   Plugin response = apiHubPluginClient.enablePlugin(name);
@@ -654,7 +661,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   Plugin response = apiHubPluginClient.enablePlugin(name);
@@ -681,7 +688,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginRequest request =
    *       EnablePluginRequest.newBuilder()
@@ -709,7 +716,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginRequest request =
    *       EnablePluginRequest.newBuilder()
@@ -736,7 +743,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   Plugin response = apiHubPluginClient.disablePlugin(name);
@@ -764,7 +771,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   Plugin response = apiHubPluginClient.disablePlugin(name);
@@ -791,7 +798,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginRequest request =
    *       DisablePluginRequest.newBuilder()
@@ -819,7 +826,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginRequest request =
    *       DisablePluginRequest.newBuilder()
@@ -847,7 +854,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Plugin plugin = Plugin.newBuilder().build();
@@ -893,7 +900,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Plugin plugin = Plugin.newBuilder().build();
@@ -939,7 +946,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginRequest request =
    *       CreatePluginRequest.newBuilder()
@@ -970,7 +977,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginRequest request =
    *       CreatePluginRequest.newBuilder()
@@ -999,7 +1006,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Plugin element : apiHubPluginClient.listPlugins(parent).iterateAll()) {
@@ -1031,7 +1038,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Plugin element : apiHubPluginClient.listPlugins(parent).iterateAll()) {
@@ -1060,7 +1067,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginsRequest request =
    *       ListPluginsRequest.newBuilder()
@@ -1093,7 +1100,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginsRequest request =
    *       ListPluginsRequest.newBuilder()
@@ -1126,7 +1133,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginsRequest request =
    *       ListPluginsRequest.newBuilder()
@@ -1165,7 +1172,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   apiHubPluginClient.deletePluginAsync(name).get();
@@ -1194,7 +1201,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   apiHubPluginClient.deletePluginAsync(name).get();
@@ -1221,7 +1228,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginRequest request =
    *       DeletePluginRequest.newBuilder()
@@ -1250,7 +1257,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginRequest request =
    *       DeletePluginRequest.newBuilder()
@@ -1279,7 +1286,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginRequest request =
    *       DeletePluginRequest.newBuilder()
@@ -1306,7 +1313,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   PluginInstance pluginInstance = PluginInstance.newBuilder().build();
@@ -1353,7 +1360,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   PluginInstance pluginInstance = PluginInstance.newBuilder().build();
@@ -1400,7 +1407,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginInstanceRequest request =
    *       CreatePluginInstanceRequest.newBuilder()
@@ -1431,7 +1438,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginInstanceRequest request =
    *       CreatePluginInstanceRequest.newBuilder()
@@ -1462,7 +1469,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginInstanceRequest request =
    *       CreatePluginInstanceRequest.newBuilder()
@@ -1493,7 +1500,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -1530,7 +1537,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -1566,7 +1573,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ExecutePluginInstanceActionRequest request =
    *       ExecutePluginInstanceActionRequest.newBuilder()
@@ -1599,7 +1606,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ExecutePluginInstanceActionRequest request =
    *       ExecutePluginInstanceActionRequest.newBuilder()
@@ -1634,7 +1641,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ExecutePluginInstanceActionRequest request =
    *       ExecutePluginInstanceActionRequest.newBuilder()
@@ -1666,7 +1673,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -1697,7 +1704,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -1725,7 +1732,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginInstanceRequest request =
    *       GetPluginInstanceRequest.newBuilder()
@@ -1755,7 +1762,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginInstanceRequest request =
    *       GetPluginInstanceRequest.newBuilder()
@@ -1786,7 +1793,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   for (PluginInstance element : apiHubPluginClient.listPluginInstances(parent).iterateAll()) {
@@ -1820,7 +1827,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   for (PluginInstance element : apiHubPluginClient.listPluginInstances(parent).iterateAll()) {
@@ -1852,7 +1859,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginInstancesRequest request =
    *       ListPluginInstancesRequest.newBuilder()
@@ -1887,7 +1894,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginInstancesRequest request =
    *       ListPluginInstancesRequest.newBuilder()
@@ -1922,7 +1929,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginInstancesRequest request =
    *       ListPluginInstancesRequest.newBuilder()
@@ -1963,7 +1970,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -1999,7 +2006,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -2032,7 +2039,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginInstanceActionRequest request =
    *       EnablePluginInstanceActionRequest.newBuilder()
@@ -2065,7 +2072,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginInstanceActionRequest request =
    *       EnablePluginInstanceActionRequest.newBuilder()
@@ -2098,7 +2105,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginInstanceActionRequest request =
    *       EnablePluginInstanceActionRequest.newBuilder()
@@ -2130,7 +2137,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -2166,7 +2173,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -2199,7 +2206,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginInstanceActionRequest request =
    *       DisablePluginInstanceActionRequest.newBuilder()
@@ -2232,7 +2239,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginInstanceActionRequest request =
    *       DisablePluginInstanceActionRequest.newBuilder()
@@ -2267,7 +2274,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginInstanceActionRequest request =
    *       DisablePluginInstanceActionRequest.newBuilder()
@@ -2314,7 +2321,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstance pluginInstance = PluginInstance.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2362,7 +2369,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   UpdatePluginInstanceRequest request =
    *       UpdatePluginInstanceRequest.newBuilder()
@@ -2406,7 +2413,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   UpdatePluginInstanceRequest request =
    *       UpdatePluginInstanceRequest.newBuilder()
@@ -2436,7 +2443,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -2468,7 +2475,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -2497,7 +2504,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginInstanceRequest request =
    *       DeletePluginInstanceRequest.newBuilder()
@@ -2528,7 +2535,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginInstanceRequest request =
    *       DeletePluginInstanceRequest.newBuilder()
@@ -2559,7 +2566,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginInstanceRequest request =
    *       DeletePluginInstanceRequest.newBuilder()
@@ -2590,7 +2597,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -2642,7 +2649,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -2694,7 +2701,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ManagePluginInstanceSourceDataRequest request =
    *       ManagePluginInstanceSourceDataRequest.newBuilder()
@@ -2728,7 +2735,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ManagePluginInstanceSourceDataRequest request =
    *       ManagePluginInstanceSourceDataRequest.newBuilder()
@@ -2774,7 +2781,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2819,7 +2826,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2865,7 +2872,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2904,7 +2911,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = apiHubPluginClient.getLocation(request);
@@ -2929,7 +2936,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = apiHubPluginClient.getLocationCallable().futureCall(request);

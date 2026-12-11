@@ -18,9 +18,9 @@ package com.google.cloud.kms.v1.samples;
 
 // [START cloudkms_v1_generated_AutokeyAdmin_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.kms.v1.AutokeyAdminClient;
 import com.google.cloud.kms.v1.AutokeyAdminSettings;
-import com.google.cloud.kms.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AutokeyAdminSettings autokeyAdminSettings =
         AutokeyAdminSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AutokeyAdminClient autokeyAdminClient = AutokeyAdminClient.create(autokeyAdminSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    autokeyAdminClient.close();
   }
 }
 // [END cloudkms_v1_generated_AutokeyAdmin_Create_SetCredentialsProvider_sync]

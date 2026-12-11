@@ -18,8 +18,6 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.OrderServiceClient.ListOrdersPagedResponse;
 
-import com.google.ads.admanager.v1.BatchApproveAndOverbookOrdersRequest;
-import com.google.ads.admanager.v1.BatchApproveAndOverbookOrdersResponse;
 import com.google.ads.admanager.v1.BatchApproveOrdersRequest;
 import com.google.ads.admanager.v1.BatchApproveOrdersResponse;
 import com.google.ads.admanager.v1.BatchApproveOrdersWithoutReservationRequest;
@@ -36,16 +34,12 @@ import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChange
 import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChangesResponse;
 import com.google.ads.admanager.v1.BatchPauseOrdersRequest;
 import com.google.ads.admanager.v1.BatchPauseOrdersResponse;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookOrdersRequest;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookOrdersResponse;
 import com.google.ads.admanager.v1.BatchResumeOrdersRequest;
 import com.google.ads.admanager.v1.BatchResumeOrdersResponse;
 import com.google.ads.admanager.v1.BatchRetractOrdersRequest;
 import com.google.ads.admanager.v1.BatchRetractOrdersResponse;
 import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesRequest;
 import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesResponse;
-import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookRequest;
-import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookResponse;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalResponse;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservationChangesRequest;
@@ -100,24 +94,10 @@ public abstract class OrderServiceStub implements BackgroundResource {
     throw new UnsupportedOperationException("Not implemented: batchApproveOrdersCallable()");
   }
 
-  public UnaryCallable<BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersCallable() {
-    throw new UnsupportedOperationException(
-        "Not implemented: batchApproveAndOverbookOrdersCallable()");
-  }
-
   public UnaryCallable<BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalCallable() {
     throw new UnsupportedOperationException(
         "Not implemented: batchSubmitOrdersForApprovalCallable()");
-  }
-
-  public UnaryCallable<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookCallable() {
-    throw new UnsupportedOperationException(
-        "Not implemented: batchSubmitOrdersForApprovalAndOverbookCallable()");
   }
 
   public UnaryCallable<
@@ -136,12 +116,6 @@ public abstract class OrderServiceStub implements BackgroundResource {
   public UnaryCallable<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersCallable() {
     throw new UnsupportedOperationException("Not implemented: batchResumeOrdersCallable()");
-  }
-
-  public UnaryCallable<BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersCallable() {
-    throw new UnsupportedOperationException(
-        "Not implemented: batchResumeAndOverbookOrdersCallable()");
   }
 
   public UnaryCallable<

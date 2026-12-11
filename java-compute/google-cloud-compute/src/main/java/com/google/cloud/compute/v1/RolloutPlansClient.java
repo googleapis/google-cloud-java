@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
  *   String project = "project-309310695";
  *   String rolloutPlan = "rolloutPlan1469104250";
@@ -76,7 +76,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRolloutPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String rolloutPlan)
  *      </ul>
@@ -113,7 +113,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRolloutPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, RolloutPlan rolloutPlanResource)
  *      </ul>
@@ -148,8 +148,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RolloutPlansSettings to
  * create(). For example:
@@ -161,12 +162,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RolloutPlansSettings rolloutPlansSettings =
  *     RolloutPlansSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create(rolloutPlansSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rolloutPlansClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -176,10 +180,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RolloutPlansSettings rolloutPlansSettings =
  *     RolloutPlansSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create(rolloutPlansSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rolloutPlansClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -245,7 +252,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   String project = "project-309310695";
    *   String rolloutPlan = "rolloutPlan1469104250";
@@ -278,7 +285,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   DeleteRolloutPlanRequest request =
    *       DeleteRolloutPlanRequest.newBuilder()
@@ -308,7 +315,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   DeleteRolloutPlanRequest request =
    *       DeleteRolloutPlanRequest.newBuilder()
@@ -339,7 +346,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   DeleteRolloutPlanRequest request =
    *       DeleteRolloutPlanRequest.newBuilder()
@@ -368,7 +375,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   String project = "project-309310695";
    *   String rolloutPlan = "rolloutPlan1469104250";
@@ -397,7 +404,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   GetRolloutPlanRequest request =
    *       GetRolloutPlanRequest.newBuilder()
@@ -426,7 +433,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   GetRolloutPlanRequest request =
    *       GetRolloutPlanRequest.newBuilder()
@@ -454,7 +461,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   String project = "project-309310695";
    *   RolloutPlan rolloutPlanResource = RolloutPlan.newBuilder().build();
@@ -487,7 +494,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   InsertRolloutPlanRequest request =
    *       InsertRolloutPlanRequest.newBuilder()
@@ -517,7 +524,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   InsertRolloutPlanRequest request =
    *       InsertRolloutPlanRequest.newBuilder()
@@ -548,7 +555,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   InsertRolloutPlanRequest request =
    *       InsertRolloutPlanRequest.newBuilder()
@@ -577,7 +584,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   String project = "project-309310695";
    *   for (RolloutPlan element : rolloutPlansClient.list(project).iterateAll()) {
@@ -606,7 +613,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   ListRolloutPlansRequest request =
    *       ListRolloutPlansRequest.newBuilder()
@@ -640,7 +647,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   ListRolloutPlansRequest request =
    *       ListRolloutPlansRequest.newBuilder()
@@ -673,7 +680,7 @@ public class RolloutPlansClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RolloutPlansClient rolloutPlansClient = RolloutPlansClient.create()) {
    *   ListRolloutPlansRequest request =
    *       ListRolloutPlansRequest.newBuilder()

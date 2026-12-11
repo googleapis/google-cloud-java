@@ -19,7 +19,6 @@ package com.google.cloud.dlp.v2.samples;
 // [START dlp_v2_generated_DlpService_Create_SetEndpoint_sync]
 import com.google.cloud.dlp.v2.DlpServiceClient;
 import com.google.cloud.dlp.v2.DlpServiceSettings;
-import com.google.cloud.dlp.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     DlpServiceSettings dlpServiceSettings =
         DlpServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     DlpServiceClient dlpServiceClient = DlpServiceClient.create(dlpServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dlpServiceClient.close();
   }
 }
 // [END dlp_v2_generated_DlpService_Create_SetEndpoint_sync]
