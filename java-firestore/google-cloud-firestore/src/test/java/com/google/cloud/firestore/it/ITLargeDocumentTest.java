@@ -20,12 +20,14 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.autoId;
 import static com.google.cloud.firestore.it.ITQueryTest.map;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assume.assumeTrue;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
+import com.google.cloud.firestore.BulkWriter;
 import com.google.cloud.firestore.CollectionReference;
 import com.google.cloud.firestore.DocumentReference;
 import com.google.cloud.firestore.DocumentSnapshot;
@@ -34,9 +36,17 @@ import com.google.cloud.firestore.FieldValue;
 import com.google.cloud.firestore.ListenerRegistration;
 import com.google.cloud.firestore.QuerySnapshot;
 import com.google.cloud.firestore.WriteResult;
+import io.grpc.Status;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -80,9 +90,25 @@ public class ITLargeDocumentTest extends ITBaseTest {
   }
 
   private static String generateAsciiString(int sizeInBytes) {
+    return generateAsciiString(sizeInBytes, 'a');
+  }
+
+  private static String generateAsciiString(int sizeInBytes, char fillChar) {
     char[] chars = new char[sizeInBytes];
-    Arrays.fill(chars, 'a');
+    Arrays.fill(chars, fillChar);
     return new String(chars);
+  }
+
+  private static void deleteDocumentsQuietly(List<DocumentReference> docs) {
+    try {
+      List<ApiFuture<WriteResult>> deletes = new ArrayList<>();
+      for (DocumentReference doc : docs) {
+        deletes.add(doc.delete());
+      }
+      ApiFutures.allAsList(deletes).get(30, TimeUnit.SECONDS);
+    } catch (Exception e) {
+      // Suppress errors during cleanup to not mask test failures
+    }
   }
 
   @Before
@@ -228,6 +254,179 @@ public class ITLargeDocumentTest extends ITBaseTest {
     } catch (Exception e) {
       Throwable cause = e.getCause();
       assertTrue(cause instanceof com.google.api.gax.rpc.InvalidArgumentException);
+    }
+  }
+
+  @Test
+  public void bulkWriterWritesMultipleNearMaxSizeDocuments() throws Exception {
+    CollectionReference colRef = firestore.collection(collectionName);
+    int targetBytes = (int) Math.floor(15.9 * 1024 * 1024);
+    List<DocumentReference> docs =
+        Arrays.asList(
+            colRef.document("bulk_15_9mb_0"),
+            colRef.document("bulk_15_9mb_1"),
+            colRef.document("bulk_15_9mb_2"));
+    List<String> payloads =
+        Arrays.asList(
+            generateAsciiString(targetBytes, 'x'),
+            generateAsciiString(targetBytes, 'y'),
+            generateAsciiString(targetBytes, 'z'));
+
+    try {
+      List<ApiFuture<WriteResult>> writeFutures = new ArrayList<>();
+      try (BulkWriter writer = firestore.bulkWriter()) {
+        for (int i = 0; i < docs.size(); i++) {
+          writeFutures.add(writer.set(docs.get(i), map("chunk", payloads.get(i))));
+        }
+      }
+
+      List<WriteResult> results = ApiFutures.allAsList(writeFutures).get(120, TimeUnit.SECONDS);
+      assertEquals(docs.size(), results.size());
+      for (WriteResult result : results) {
+        assertNotNull(result.getUpdateTime());
+      }
+
+      for (int i = 0; i < docs.size(); i++) {
+        DocumentSnapshot snapshot = docs.get(i).get().get(60, TimeUnit.SECONDS);
+        assertTrue(snapshot.exists());
+        String chunk = snapshot.getString("chunk");
+        assertNotNull(chunk);
+        assertEquals(payloads.get(i).length(), chunk.length());
+        assertEquals(payloads.get(i), chunk);
+      }
+    } finally {
+      deleteDocumentsQuietly(docs);
+    }
+  }
+
+  @Test
+  public void bulkWriterSplitsMultipleSixMiBDocuments() throws Exception {
+    CollectionReference colRef = firestore.collection(collectionName);
+    int targetBytes = 6 * 1024 * 1024;
+    List<DocumentReference> docs =
+        Arrays.asList(
+            colRef.document("bulk_6mb_0"),
+            colRef.document("bulk_6mb_1"),
+            colRef.document("bulk_6mb_2"));
+    List<String> payloads =
+        Arrays.asList(
+            generateAsciiString(targetBytes, 'p'),
+            generateAsciiString(targetBytes, 'q'),
+            generateAsciiString(targetBytes, 'r'));
+
+    try {
+      List<ApiFuture<WriteResult>> writeFutures = new ArrayList<>();
+      try (BulkWriter writer = firestore.bulkWriter()) {
+        for (int i = 0; i < docs.size(); i++) {
+          writeFutures.add(writer.set(docs.get(i), map("chunk", payloads.get(i))));
+        }
+      }
+
+      List<WriteResult> results = ApiFutures.allAsList(writeFutures).get(60, TimeUnit.SECONDS);
+      assertEquals(docs.size(), results.size());
+      for (WriteResult result : results) {
+        assertNotNull(result.getUpdateTime());
+      }
+
+      for (int i = 0; i < docs.size(); i++) {
+        DocumentSnapshot snapshot = docs.get(i).get().get(60, TimeUnit.SECONDS);
+        assertTrue(snapshot.exists());
+        String chunk = snapshot.getString("chunk");
+        assertNotNull(chunk);
+        assertEquals(payloads.get(i).length(), chunk.length());
+        assertEquals(payloads.get(i), chunk);
+      }
+    } finally {
+      deleteDocumentsQuietly(docs);
+    }
+  }
+
+  @Test
+  public void bulkWriterRetriesMultipleNearMaxSizeDocuments() throws Exception {
+    CollectionReference colRef = firestore.collection(collectionName);
+    int targetBytes = (int) Math.floor(15.9 * 1024 * 1024);
+    List<DocumentReference> docs =
+        Arrays.asList(
+            colRef.document("bulk_retry_15_9mb_0"),
+            colRef.document("bulk_retry_15_9mb_1"),
+            colRef.document("bulk_retry_15_9mb_2"));
+    List<String> payloads =
+        Arrays.asList(
+            generateAsciiString(targetBytes, 'u'),
+            generateAsciiString(targetBytes, 'v'),
+            generateAsciiString(targetBytes, 'w'));
+
+    BulkWriter writer = null;
+    boolean writerClosed = false;
+    try {
+      List<ApiFuture<WriteResult>> placeholderFutures = new ArrayList<>();
+      for (DocumentReference doc : docs) {
+        placeholderFutures.add(doc.set(map("placeholder", true)));
+      }
+      ApiFutures.allAsList(placeholderFutures).get(30, TimeUnit.SECONDS);
+
+      Set<String> retriedDocIds = ConcurrentHashMap.newKeySet();
+      AtomicInteger totalRetries = new AtomicInteger(0);
+      CountDownLatch allThreeErrored = new CountDownLatch(docs.size());
+      List<ApiFuture<WriteResult>> deleteFutures = new CopyOnWriteArrayList<>();
+
+      writer = firestore.bulkWriter();
+      writer.addWriteErrorListener(
+          error -> {
+            if (error.getStatus().getCode() != Status.Code.ALREADY_EXISTS) {
+              return false;
+            }
+            if (error.getFailedAttempts() > 5) {
+              return false;
+            }
+            totalRetries.incrementAndGet();
+            String docId = error.getDocumentReference().getId();
+            if (retriedDocIds.add(docId)) {
+              deleteFutures.add(error.getDocumentReference().delete());
+              allThreeErrored.countDown();
+            }
+            return true;
+          });
+
+      List<ApiFuture<WriteResult>> writeFutures = new ArrayList<>();
+      for (int i = 0; i < docs.size(); i++) {
+        writeFutures.add(writer.create(docs.get(i), map("chunk", payloads.get(i))));
+      }
+
+      assertTrue(
+          "Expected all 3 live create() calls to hit ALREADY_EXISTS and retry",
+          allThreeErrored.await(60, TimeUnit.SECONDS));
+      ApiFutures.allAsList(deleteFutures).get(30, TimeUnit.SECONDS);
+
+      writer.close();
+      writerClosed = true;
+
+      List<WriteResult> results = ApiFutures.allAsList(writeFutures).get(120, TimeUnit.SECONDS);
+      assertEquals(docs.size(), retriedDocIds.size());
+      assertTrue(totalRetries.get() >= docs.size());
+      assertEquals(docs.size(), results.size());
+      for (WriteResult result : results) {
+        assertNotNull(result.getUpdateTime());
+      }
+
+      for (int i = 0; i < docs.size(); i++) {
+        DocumentSnapshot snapshot = docs.get(i).get().get(60, TimeUnit.SECONDS);
+        assertTrue(snapshot.exists());
+        String chunk = snapshot.getString("chunk");
+        assertNotNull(chunk);
+        assertEquals(payloads.get(i).length(), chunk.length());
+        assertEquals(payloads.get(i), chunk);
+        assertNull(snapshot.get("placeholder"));
+      }
+    } finally {
+      if (writer != null && !writerClosed) {
+        try {
+          writer.close();
+        } catch (Exception e) {
+          // Suppress errors during cleanup to not mask test failures
+        }
+      }
+      deleteDocumentsQuietly(docs);
     }
   }
 }
