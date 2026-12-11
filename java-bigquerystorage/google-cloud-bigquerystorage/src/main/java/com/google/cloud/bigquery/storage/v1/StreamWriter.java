@@ -19,6 +19,8 @@ import com.google.api.core.ApiFuture;
 import com.google.api.gax.batching.FlowController;
 import com.google.api.gax.core.CredentialsProvider;
 import com.google.api.gax.core.ExecutorProvider;
+import com.google.api.gax.grpc.ChannelPoolSettings;
+import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
@@ -32,8 +34,10 @@ import com.google.cloud.bigquery.storage.v1.ConnectionWorker.TableSchemaAndTimes
 import com.google.cloud.bigquery.storage.v1.StreamWriter.SingleConnectionOrConnectionPool.Kind;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
+import com.google.common.base.Throwables;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.util.concurrent.UncheckedExecutionException;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.protobuf.ByteString;
 import io.grpc.Status;
@@ -49,7 +53,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -304,50 +307,15 @@ public class StreamWriter implements AutoCloseable {
             "Trying to enable connection pool in non-default stream.");
       }
 
-      // We need a client to perform some getWriteStream calls.
-      BigQueryWriteClient client =
-          builder.client != null ? builder.client : new BigQueryWriteClient(clientSettings);
       String location = builder.location;
       if (location == null || location.isEmpty()) {
         // Location is not passed in, try to fetch from RPC
-        String datasetAndProjectName = extractDatasetAndProjectName(builder.streamName);
-        try {
-          location =
-              projectAndDatasetToLocation.get(
-                  datasetAndProjectName,
-                  new Callable<String>() {
-                    @Override
-                    public String call() throws Exception {
-                      GetWriteStreamRequest writeStreamRequest =
-                          GetWriteStreamRequest.newBuilder()
-                              .setName(getStreamName())
-                              .setView(WriteStreamView.BASIC)
-                              .build();
-
-                      WriteStream writeStream = client.getWriteStream(writeStreamRequest);
-                      TableSchema writeStreamTableSchema = writeStream.getTableSchema();
-                      String fetchedLocation = writeStream.getLocation();
-                      log.info(
-                          String.format(
-                              "Fetched location %s for stream name %s, extracted project and"
-                                  + " dataset name: %s\"",
-                              fetchedLocation, streamName, datasetAndProjectName));
-                      return fetchedLocation;
-                    }
-                  });
-        } catch (ExecutionException e) {
-          throw new IllegalStateException(e.getCause());
-        }
-        if (location.isEmpty()) {
-          throw new IllegalStateException(
-              String.format(
-                  "The location is empty for both user passed in value and looked up value for "
-                      + "stream: %s, extracted project and dataset name: %s",
-                  streamName, datasetAndProjectName));
-        }
+        location = fetchLocationWithCache(builder, clientSettings);
       }
       this.location = location;
-      CredentialsProvider credentialsProvider = client.getSettings().getCredentialsProvider();
+      BigQueryWriteSettings poolSettings =
+          builder.client != null ? builder.client.getSettings() : clientSettings;
+      CredentialsProvider credentialsProvider = poolSettings.getCredentialsProvider();
       // Assume the connection in the same pool share the same client and trace id.
       // The first StreamWriter for a new stub will create the pool for the other
       // streams in the same region, meaning the per StreamWriter settings are no
@@ -358,8 +326,8 @@ public class StreamWriter implements AutoCloseable {
                   ConnectionPoolKey.create(
                       location,
                       credentialsProvider != null ? credentialsProvider.getCredentials() : null,
-                      client.getSettings().getEndpoint(),
-                      client.getSettings().getUniverseDomain()),
+                      poolSettings.getEndpoint(),
+                      poolSettings.getUniverseDomain()),
                   (key) -> {
                     return new ConnectionWorkerPool(
                         builder.maxInflightRequest,
@@ -367,24 +335,93 @@ public class StreamWriter implements AutoCloseable {
                         builder.maxRetryDuration,
                         builder.limitExceededBehavior,
                         builder.compressorName,
-                        client.getSettings(),
+                        poolSettings,
                         builder.retrySettings,
                         builder.enableRequestProfiler,
                         builder.enableOpenTelemetry);
                   }));
       validateFetchedConnectonPool(builder);
-      // If the client is not from outside, then shutdown the client we created.
-      if (builder.client == null) {
-        client.shutdown();
-        try {
-          client.awaitTermination(150, TimeUnit.SECONDS);
-        } catch (InterruptedException unused) {
-          // Ignore interruption as this client is not used.
-        }
-        client.close();
-      }
     }
     this.creationTimestamp = System.nanoTime();
+  }
+
+  /**
+   * Returns the dataset location from {@code projectAndDatasetToLocation}, fetching it via {@code
+   * GetWriteStream} on a cache miss. Creates and shuts down a temporary lookup client only on a
+   * cache miss when no external client was provided.
+   */
+  private String fetchLocationWithCache(Builder builder, BigQueryWriteSettings clientSettings)
+      throws IOException {
+    String datasetAndProjectName = extractDatasetAndProjectName(builder.streamName);
+    try {
+      return projectAndDatasetToLocation.get(
+          datasetAndProjectName,
+          () -> {
+            if (builder.client != null) {
+              return fetchLocation(builder.client, datasetAndProjectName);
+            }
+            BigQueryWriteClient lookupClient =
+                new BigQueryWriteClient(getLocationLookupSettings(clientSettings, builder));
+            try {
+              return fetchLocation(lookupClient, datasetAndProjectName);
+            } finally {
+              shutdownClient(lookupClient);
+            }
+          });
+    } catch (ExecutionException | UncheckedExecutionException e) {
+      // Guava's Cache.get wraps checked exceptions (IOException) in ExecutionException and
+      // unchecked exceptions (ApiException, IllegalStateException) in UncheckedExecutionException.
+      // Unwrap and rethrow the original cause: Throwables.throwIfInstanceOf rethrows IOException
+      // directly, Throwables.throwIfUnchecked rethrows RuntimeException or Error directly, and any
+      // other unexpected checked exception is wrapped in IllegalStateException.
+      Throwable cause = e.getCause() != null ? e.getCause() : e;
+      Throwables.throwIfInstanceOf(cause, IOException.class);
+      Throwables.throwIfUnchecked(cause);
+      throw new IllegalStateException(cause);
+    }
+  }
+
+  /**
+   * Fetches the dataset location via {@code GetWriteStream} and throws {@link
+   * IllegalStateException} if the location is empty so invalid values are never cached.
+   */
+  private String fetchLocation(BigQueryWriteClient lookupClient, String datasetAndProjectName) {
+    GetWriteStreamRequest writeStreamRequest =
+        GetWriteStreamRequest.newBuilder()
+            .setName(getStreamName())
+            .setView(WriteStreamView.BASIC)
+            .build();
+
+    WriteStream writeStream = lookupClient.getWriteStream(writeStreamRequest);
+    String fetchedLocation = writeStream.getLocation();
+    log.info(
+        String.format(
+            "Fetched location %s for stream name %s, extracted project and dataset name: %s\"",
+            fetchedLocation, streamName, datasetAndProjectName));
+    if (fetchedLocation == null || fetchedLocation.isEmpty()) {
+      throw new IllegalStateException(
+          String.format(
+              "The location is empty for both user passed in value and looked up value for "
+                  + "stream: %s, extracted project and dataset name: %s",
+              streamName, datasetAndProjectName));
+    }
+    return fetchedLocation;
+  }
+
+  /**
+   * Gracefully shuts down a temporary lookup client with a 10-second termination timeout, falling
+   * back to {@code shutdownNow()} on timeout or thread interruption.
+   */
+  private static void shutdownClient(BigQueryWriteClient client) {
+    client.shutdown();
+    try {
+      if (!client.awaitTermination(10, TimeUnit.SECONDS)) {
+        client.shutdownNow();
+      }
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      client.shutdownNow();
+    }
   }
 
   @VisibleForTesting
@@ -473,6 +510,30 @@ public class StreamWriter implements AutoCloseable {
     }
 
     return settingsBuilder.build();
+  }
+
+  /**
+   * Returns settings for the temporary location-lookup client, sizing the default gRPC channel pool
+   * down to 1 channel since it only performs a single unary {@code GetWriteStream} RPC.
+   */
+  @VisibleForTesting
+  static BigQueryWriteSettings getLocationLookupSettings(
+      BigQueryWriteSettings clientSettings, Builder builder) throws IOException {
+    TransportChannelProvider transportChannelProvider =
+        clientSettings.getTransportChannelProvider();
+    if (builder.channelProvider != null
+        || !(transportChannelProvider instanceof InstantiatingGrpcChannelProvider)) {
+      return clientSettings;
+    }
+    InstantiatingGrpcChannelProvider grpcChannelProvider =
+        ((InstantiatingGrpcChannelProvider) transportChannelProvider)
+            .toBuilder()
+                // The lookup client only performs a single unary GetWriteStream RPC before shutting
+                // down, so use 1 channel instead of inheriting the streaming client's 2-per-CPU
+                // pool.
+                .setChannelPoolSettings(ChannelPoolSettings.staticallySized(1))
+                .build();
+    return clientSettings.toBuilder().setTransportChannelProvider(grpcChannelProvider).build();
   }
 
   // Validate whether the fetched connection pool matched certain properties.
