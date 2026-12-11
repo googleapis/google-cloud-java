@@ -23,14 +23,14 @@ import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestFactory;
 import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpTransport;
-import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcCustomLogger;
+import com.google.common.annotations.VisibleForTesting;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-final class ClearcutTransport {
+final class ClearcutTransport implements AutoCloseable {
   private static final Logger logger =
       new BigQueryJdbcCustomLogger(ClearcutTransport.class.getName());
   private static final String CONTENT_TYPE_PROTOBUF = "application/x-protobuf";
@@ -41,15 +41,24 @@ final class ClearcutTransport {
   private final TelemetryConfiguration config;
   private final HttpRequestFactory requestFactory;
 
-  ClearcutTransport(TelemetryConfiguration config) {
-    this(new NetHttpTransport(), config);
-  }
-
-  // Package-private constructor for testing overrides
   ClearcutTransport(HttpTransport httpTransport, TelemetryConfiguration config) {
     this.httpTransport = httpTransport;
     this.config = config;
     this.requestFactory = this.httpTransport.createRequestFactory();
+  }
+
+  @VisibleForTesting
+  HttpTransport getHttpTransport() {
+    return httpTransport;
+  }
+
+  @Override
+  public void close() {
+    try {
+      httpTransport.shutdown();
+    } catch (Throwable t) {
+      logger.log(Level.FINE, "Error shutting down Clearcut HTTP transport", t);
+    }
   }
 
   TransportResult send(TelemetryPayload payload) {

@@ -20,6 +20,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.google.api.client.http.HttpTransport;
 import java.util.List;
 
 /** Test-only access to {@link TelemetryManager}'s package-private lifecycle state. */
@@ -38,6 +39,39 @@ public final class TelemetryTestUtils {
             });
     TelemetryManager.resetGlobalDisableForTest();
     TelemetryManager.init(config, transport);
+  }
+
+  /**
+   * Returns the {@link HttpTransport} currently held by the active {@link TelemetryManager}, or
+   * {@code null} if telemetry is not initialized.
+   */
+  public static HttpTransport getActiveHttpTransport() {
+    TelemetryManager manager = TelemetryManager.getActiveInstanceForTest();
+    if (manager == null) {
+      return null;
+    }
+    TelemetryBatcher batcher = manager.getBatcher();
+    if (batcher == null || batcher.getTransport() == null) {
+      return null;
+    }
+    return batcher.getTransport().getHttpTransport();
+  }
+
+  /**
+   * Sends a payload through the active {@link TelemetryManager}'s {@link HttpTransport} to a test
+   * endpoint URL without closing the transport.
+   *
+   * @return {@code true} if the Clearcut upload returned a 2xx response
+   */
+  public static boolean sendWithActiveTransport(String endpointUrl, TelemetryPayload payload) {
+    HttpTransport activeTransport = getActiveHttpTransport();
+    if (activeTransport == null) {
+      return false;
+    }
+    TelemetryConfiguration config =
+        TelemetryConfiguration.builder().setEnabled(true).setEndpointUrl(endpointUrl).build();
+    ClearcutTransport transport = new ClearcutTransport(activeTransport, config);
+    return transport.send(payload).isSuccess();
   }
 
   /** Flushes buffered metrics synchronously without closing the active instance. */

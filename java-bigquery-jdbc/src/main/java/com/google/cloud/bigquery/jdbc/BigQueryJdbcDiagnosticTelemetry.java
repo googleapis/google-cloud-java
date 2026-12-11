@@ -16,47 +16,113 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.AuthenticationType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.common.hash.Hasher;
+import com.google.common.hash.Hashing;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 /**
- * Coordinates Clearcut diagnostic telemetry eligibility and lifecycle transitions for BigQuery JDBC
- * connections.
+ * Coordinates Clearcut diagnostic telemetry eligibility, transport-profile isolation, and lifecycle
+ * transitions for BigQuery JDBC connections.
  */
 final class BigQueryJdbcDiagnosticTelemetry {
+
+  private static final String[] PRE_CONNECT_TRANSPORT_PROPERTY_NAMES = {
+    BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME,
+    BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME,
+    BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME,
+    BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME,
+    BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROPERTY_NAME
+  };
 
   private BigQueryJdbcDiagnosticTelemetry() {}
 
   /**
-   * Initializes Clearcut diagnostic telemetry for an eligible connection, or permanently disables
-   * it if the connection opts out or targets a non-default universe or endpoint override.
+   * Immediately enforces suppression and opt-out rules once credentials resolve without locking in
+   * an established transport profile, so post-credential constructor failures still fail closed for
+   * non-default credential universes without triggering transport-profile conflicts.
    */
-  static void initializeOrDisable(DataSource ds, Credentials credentials) {
+  static void disableIfSuppressedOrOptedOut(DataSource ds, Credentials credentials) {
     if (TelemetryManager.isGloballyDisabled()) {
       return;
     }
     TelemetryManager.runSafely(
         () -> {
-          if (isSuppressed(ds, credentials)) {
-            TelemetryManager.disableGlobally("non-default universe or endpoint override");
+          if (disableIfSuppressed(ds, credentials)) {
             return;
           }
-          if (isComputeEngineBacked(credentials)) {
-            TelemetryManager.registerDeferredUniverseCheck(
-                () -> checkDeferredCredentialUniverseAllowed(credentials));
-          }
-          TelemetryManager.initializeForConnection(ds.getEnableDiagnosticTelemetry());
+          registerDeferredCheckIfNeeded(credentials);
+          TelemetryManager.checkEnabledOrDisable(ds.getEnableDiagnosticTelemetry());
         });
   }
 
   /**
+   * Initializes Clearcut diagnostic telemetry with the connection's proxy and SSL TrustStore
+   * settings, or permanently disables it if the connection opts out, targets a non-default universe
+   * or endpoint override, or conflicts with an established transport profile.
+   */
+  static void initializeOrDisable(
+      DataSource ds, Map<String, String> proxyProperties, Credentials credentials) {
+    if (TelemetryManager.isGloballyDisabled()) {
+      return;
+    }
+    TelemetryManager.runSafely(
+        () -> {
+          if (disableIfSuppressed(ds, credentials)) {
+            return;
+          }
+          registerDeferredCheckIfNeeded(credentials);
+          String profileKey =
+              computeTransportProfileKey(
+                  proxyProperties,
+                  ds.getSSLTrustStorePath(),
+                  ds.getSSLTrustStorePassword(),
+                  ds.getSSLTrustStoreType(),
+                  ds.getSSLTrustStoreProvider());
+          TelemetryManager.initializeForConnection(
+              ds.getEnableDiagnosticTelemetry(),
+              profileKey,
+              createTransportSupplier(profileKey, proxyProperties, ds));
+        });
+  }
+
+  private static boolean disableIfSuppressed(DataSource ds, Credentials credentials) {
+    if (isSuppressed(ds, credentials)) {
+      TelemetryManager.disableGlobally("non-default universe or endpoint override");
+      return true;
+    }
+    return false;
+  }
+
+  private static void registerDeferredCheckIfNeeded(Credentials credentials) {
+    if (isComputeEngineBacked(credentials)) {
+      TelemetryManager.registerDeferredUniverseCheck(
+          () -> checkDeferredCredentialUniverseAllowed(credentials));
+    }
+  }
+
+  private static Boolean checkDeferredCredentialUniverseAllowed(Credentials credentials) {
+    try {
+      return !isNonDefaultUniverse(credentials.getUniverseDomain());
+    } catch (IOException e) {
+      return null;
+    }
+  }
+
+  /**
    * Enforces suppression and opt-out rules on failed {@link BigQueryDriver#connect} calls and
-   * records a failed connection attempt when diagnostic telemetry is eligible.
+   * records a failed connection attempt when diagnostic telemetry is eligible and has a valid,
+   * non-conflicting transport profile.
    */
   static void recordFailedConnection(
       BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl,
@@ -78,9 +144,8 @@ final class BigQueryJdbcDiagnosticTelemetry {
         () -> {
           TelemetryManager manager =
               resolvedDataSource != null
-                  ? initializeOrDisableForFailedDataSource(resolvedDataSource)
-                  : initializeOrDisableFromPreConnect(
-                      parsedUrl, propertiesOverrides, dataSourceOverrides);
+                  ? getOrDisableForFailedDataSource(resolvedDataSource)
+                  : getOrDisableFromPreConnect(parsedUrl, propertiesOverrides, dataSourceOverrides);
           if (manager != null) {
             TelemetryManager.recordConnectionAttempt(
                 Status.STATUS_ERROR, TelemetryManager.extractErrorCode(failure), authType);
@@ -88,15 +153,32 @@ final class BigQueryJdbcDiagnosticTelemetry {
         });
   }
 
-  private static TelemetryManager initializeOrDisableForFailedDataSource(DataSource ds) {
-    if (isSuppressed(ds, null)) {
-      TelemetryManager.disableGlobally("non-default universe or endpoint override");
+  private static TelemetryManager getOrDisableForFailedDataSource(DataSource ds) {
+    if (disableIfSuppressed(ds, null)) {
       return null;
     }
-    return TelemetryManager.initializeForConnection(ds.getEnableDiagnosticTelemetry());
+    Boolean explicitEnabled = ds.getEnableDiagnosticTelemetry();
+    if (!TelemetryManager.checkEnabledOrDisable(explicitEnabled)) {
+      return null;
+    }
+    Optional<Map<String, String>> maybeProxyProperties =
+        BigQueryJdbcProxyUtility.tryParseProxyProperties(ds);
+    if (!maybeProxyProperties.isPresent()) {
+      return null;
+    }
+    Map<String, String> proxyProperties = maybeProxyProperties.get();
+    String profileKey =
+        computeTransportProfileKey(
+            proxyProperties,
+            ds.getSSLTrustStorePath(),
+            ds.getSSLTrustStorePassword(),
+            ds.getSSLTrustStoreType(),
+            ds.getSSLTrustStoreProvider());
+    return TelemetryManager.getForFailedConnection(
+        explicitEnabled, profileKey, createTransportSupplier(profileKey, proxyProperties, ds));
   }
 
-  private static TelemetryManager initializeOrDisableFromPreConnect(
+  private static TelemetryManager getOrDisableFromPreConnect(
       BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl,
       BigQueryDriver.ValidatedConnectionProperties propertiesOverrides,
       DataSource dataSourceOverrides) {
@@ -106,13 +188,14 @@ final class BigQueryJdbcDiagnosticTelemetry {
     }
     Boolean explicitEnabled =
         resolvePreConnectExplicitEnabled(parsedUrl, propertiesOverrides, dataSourceOverrides);
-    if (propertiesOverrides != null && propertiesOverrides.hasUninspectedProperties) {
-      // Honor opt-out from inspected sources or global overrides, but fail closed without
-      // initializing a transport when caller Properties could not be fully scanned.
-      TelemetryManager.checkEnabledOrDisable(explicitEnabled);
+    if (!TelemetryManager.checkEnabledOrDisable(explicitEnabled)) {
       return null;
     }
-    return TelemetryManager.initializeForConnection(explicitEnabled);
+    if ((propertiesOverrides != null && propertiesOverrides.hasUninspectedProperties)
+        || hasPreConnectProxyOrTrustStore(parsedUrl, propertiesOverrides, dataSourceOverrides)) {
+      return null;
+    }
+    return TelemetryManager.getForFailedConnection(explicitEnabled, null, null);
   }
 
   private static Boolean resolvePreConnectExplicitEnabled(
@@ -155,6 +238,47 @@ final class BigQueryJdbcDiagnosticTelemetry {
       explicitEnabled = Boolean.TRUE;
     }
     return explicitEnabled;
+  }
+
+  private static Supplier<HttpTransport> createTransportSupplier(
+      String profileKey, Map<String, String> proxyProperties, DataSource ds) {
+    if (profileKey == null) {
+      return null;
+    }
+    return () ->
+        BigQueryJdbcProxyUtility.createCustomHttpTransport(
+            proxyProperties,
+            ds.getSSLTrustStorePath(),
+            ds.getSSLTrustStorePassword(),
+            ds.getSSLTrustStoreType(),
+            ds.getSSLTrustStoreProvider(),
+            BigQueryJdbcDiagnosticTelemetry.class.getName());
+  }
+
+  private static boolean hasPreConnectProxyOrTrustStore(
+      BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl,
+      BigQueryDriver.ValidatedConnectionProperties propertiesOverrides,
+      DataSource dataSourceOverrides) {
+    if (dataSourceOverrides != null
+        && (isNonBlank(dataSourceOverrides.getProxyHost())
+            || isNonBlank(dataSourceOverrides.getProxyPort())
+            || isNonBlank(dataSourceOverrides.getProxyUid())
+            || isNonBlank(dataSourceOverrides.getProxyPwd())
+            || isNonBlank(dataSourceOverrides.getSSLTrustStorePath()))) {
+      return true;
+    }
+    for (String property : PRE_CONNECT_TRANSPORT_PROPERTY_NAMES) {
+      if (parsedUrl != null
+          && (parsedUrl.hasInvalidPercentEncodedProperty(property)
+              || parsedUrl.getPreConnectProperty(property) != null)) {
+        return true;
+      }
+      if (propertiesOverrides != null
+          && propertiesOverrides.canonicalProperties.get(property) != null) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private static Boolean parseStrictBoolean(String rawValue) {
@@ -258,14 +382,6 @@ final class BigQueryJdbcDiagnosticTelemetry {
     }
   }
 
-  private static Boolean checkDeferredCredentialUniverseAllowed(Credentials credentials) {
-    try {
-      return !isNonDefaultUniverse(credentials.getUniverseDomain());
-    } catch (IOException e) {
-      return null;
-    }
-  }
-
   private static boolean isComputeEngineBacked(Credentials credentials) {
     Credentials current = credentials;
     while (current instanceof ImpersonatedCredentials) {
@@ -284,5 +400,58 @@ final class BigQueryJdbcDiagnosticTelemetry {
 
   private static boolean isNonBlank(String value) {
     return value != null && !value.trim().isEmpty();
+  }
+
+  static String computeTransportProfileKey(
+      Map<String, String> proxyProperties,
+      String sslTrustStorePath,
+      String sslTrustStorePassword,
+      String sslTrustStoreType,
+      String sslTrustStoreProvider) {
+    boolean hasProxy = BigQueryJdbcProxyUtility.hasProxy(proxyProperties);
+    boolean hasSsl = sslTrustStorePath != null;
+    if (!hasProxy && !hasSsl) {
+      return null;
+    }
+    String normalizedHost =
+        hasProxy
+            ? BigQueryJdbcProxyUtility.normalizeProxyHost(
+                proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME))
+            : null;
+    String normalizedPort =
+        hasProxy
+            ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME).trim()
+            : null;
+    String normalizedTrustStorePath =
+        hasSsl ? BigQueryJdbcProxyUtility.normalizeTrustStorePath(sslTrustStorePath) : null;
+    String normalizedTrustStoreType =
+        hasSsl ? BigQueryJdbcProxyUtility.normalizeTrustStoreType(sslTrustStoreType) : null;
+    String normalizedTrustStoreProvider =
+        hasSsl ? BigQueryJdbcProxyUtility.normalizeTrustStoreProvider(sslTrustStoreProvider) : null;
+
+    Hasher hasher = Hashing.sha256().newHasher();
+    putLengthPrefixed(hasher, normalizedHost);
+    putLengthPrefixed(hasher, normalizedPort);
+    putLengthPrefixed(
+        hasher,
+        hasProxy ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME) : null);
+    putLengthPrefixed(
+        hasher,
+        hasProxy ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME) : null);
+    putLengthPrefixed(hasher, normalizedTrustStorePath);
+    putLengthPrefixed(hasher, hasSsl ? sslTrustStorePassword : null);
+    putLengthPrefixed(hasher, normalizedTrustStoreType);
+    putLengthPrefixed(hasher, normalizedTrustStoreProvider);
+    return hasher.hash().toString();
+  }
+
+  private static void putLengthPrefixed(Hasher hasher, String value) {
+    if (value == null) {
+      hasher.putInt(-1);
+      return;
+    }
+    byte[] valueBytes = value.getBytes(StandardCharsets.UTF_8);
+    hasher.putInt(valueBytes.length);
+    hasher.putBytes(valueBytes);
   }
 }

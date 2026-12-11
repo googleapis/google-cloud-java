@@ -100,6 +100,12 @@ disabled for the remainder of the JVM lifecycle if any connection configures a
 non-default `universeDomain` (via connection property, `DataSource` setter,
 `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, or credential universe), `EndpointOverrides`,
 or `PrivateServiceConnectUris`.
+* Proxy and SSL TrustStore Propagation: Diagnostic telemetry reuses the
+connection's HTTP proxy (`ProxyHost`/`ProxyPort`/`ProxyUid`/`ProxyPwd`) and
+`SSLTrustStore` transport profile. If a subsequent established connection in
+the same JVM uses a conflicting proxy or SSL TrustStore profile, telemetry
+shuts down without flushing and remains permanently off for the remainder of
+the JVM lifecycle.
 
 #### Configuration Keys
 

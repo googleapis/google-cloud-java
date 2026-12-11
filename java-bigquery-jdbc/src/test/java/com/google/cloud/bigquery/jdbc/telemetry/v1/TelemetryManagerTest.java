@@ -22,7 +22,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.testing.http.MockHttpTransport;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
@@ -57,7 +62,7 @@ public class TelemetryManagerTest {
   @Test
   public void testInit_withDisabledConfig_doesNotInitializeInstance() {
     TelemetryConfiguration config = TelemetryConfiguration.builder().setEnabled(false).build();
-    ClearcutTransport transport = new ClearcutTransport(config);
+    ClearcutTransport transport = new ClearcutTransport(new MockHttpTransport(), config);
 
     TelemetryManager.init(config, transport);
 
@@ -67,7 +72,7 @@ public class TelemetryManagerTest {
   @Test
   public void testInit_withEnabledConfig_initializesCustomInstance() {
     TelemetryConfiguration config = TelemetryConfiguration.builder().setEnabled(true).build();
-    ClearcutTransport transport = new ClearcutTransport(config);
+    ClearcutTransport transport = new ClearcutTransport(new MockHttpTransport(), config);
 
     TelemetryManager.init(config, transport);
 
@@ -297,15 +302,212 @@ public class TelemetryManagerTest {
 
   @Test
   public void testInitializeForConnection_respectsTypedBooleanAndDisableGlobally() {
-    TelemetryManager active = TelemetryManager.initializeForConnection(Boolean.TRUE);
+    TelemetryManager active = TelemetryManager.initializeForConnection(Boolean.TRUE, null, null);
     assertNotNull(active);
-    assertSame(active, TelemetryManager.initializeForConnection(null));
+    assertSame(active, TelemetryManager.initializeForConnection(null, null, null));
     assertFalse(TelemetryManager.isGloballyDisabled());
 
-    assertNull(TelemetryManager.initializeForConnection(Boolean.FALSE));
+    assertNull(TelemetryManager.initializeForConnection(Boolean.FALSE, null, null));
     assertFalse(TelemetryManager.isInitialized());
     assertTrue(TelemetryManager.isGloballyDisabled());
-    assertNull(TelemetryManager.initializeForConnection(Boolean.TRUE));
+    assertNull(TelemetryManager.initializeForConnection(Boolean.TRUE, null, null));
+  }
+
+  @Test
+  public void testInitializeForConnection_reusesMatchingProfileAndInvokesSupplierOnce()
+      throws Exception {
+    HttpTransport transport = mock(HttpTransport.class);
+    AtomicInteger supplierCalls = new AtomicInteger(0);
+
+    TelemetryManager first =
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE,
+            "profile-a",
+            () -> {
+              supplierCalls.incrementAndGet();
+              return transport;
+            });
+    TelemetryManager second =
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE,
+            "profile-a",
+            () -> {
+              supplierCalls.incrementAndGet();
+              return mock(HttpTransport.class);
+            });
+
+    assertNotNull(first);
+    assertSame(first, second);
+    assertEquals(1, supplierCalls.get());
+    assertSame(transport, first.getBatcher().getTransport().getHttpTransport());
+
+    TelemetryManager.closeInstance();
+    verify(transport).shutdown();
+  }
+
+  @Test
+  public void testInitializeForConnection_conflictingEstablishedProfileDisablesAndShutsDown()
+      throws Exception {
+    HttpTransport firstTransport = mock(HttpTransport.class);
+    AtomicInteger secondSupplierCalls = new AtomicInteger(0);
+
+    TelemetryManager first =
+        TelemetryManager.initializeForConnection(Boolean.TRUE, "profile-a", () -> firstTransport);
+    assertNotNull(first);
+
+    TelemetryManager conflicting =
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE,
+            "profile-b",
+            () -> {
+              secondSupplierCalls.incrementAndGet();
+              return mock(HttpTransport.class);
+            });
+
+    assertNull(conflicting);
+    assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    assertEquals(0, secondSupplierCalls.get());
+    verify(firstTransport).shutdown();
+    assertNull(
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE, "profile-a", () -> mock(HttpTransport.class)));
+  }
+
+  @Test
+  public void testInitializeForConnection_supplierOrSetupFailureCleansUpWithoutFallback()
+      throws Exception {
+    assertNull(
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE,
+            "profile-throw",
+            () -> {
+              throw new RuntimeException("simulated TrustStore failure");
+            }));
+    assertFalse(TelemetryManager.isInitialized());
+
+    assertNull(TelemetryManager.initializeForConnection(Boolean.TRUE, "profile-null", () -> null));
+    assertFalse(TelemetryManager.isInitialized());
+
+    // Post-supplier failure shuts down the newly created HttpTransport rather than leaking it
+    HttpTransport brokenTransport = mock(HttpTransport.class);
+    when(brokenTransport.createRequestFactory()).thenThrow(new RuntimeException("setup failure"));
+    assertNull(
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE, "profile-broken", () -> brokenTransport));
+    assertFalse(TelemetryManager.isInitialized());
+    verify(brokenTransport).shutdown();
+  }
+
+  @Test
+  public void testGetForFailedConnection_mismatchDoesNotDisableActiveAndProvisionalIsReplaced()
+      throws Exception {
+    // Active established manager is untouched by a failed connection with a different profile
+    HttpTransport establishedTransport = mock(HttpTransport.class);
+    TelemetryManager established =
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE, "profile-a", () -> establishedTransport);
+    assertNotNull(established);
+
+    assertNull(
+        TelemetryManager.getForFailedConnection(
+            Boolean.TRUE, "profile-b", () -> mock(HttpTransport.class)));
+    assertTrue(TelemetryManager.isInitialized());
+    assertFalse(TelemetryManager.isGloballyDisabled());
+    verify(establishedTransport, never()).shutdown();
+
+    // Matching profile on a failed connection reuses the active manager
+    assertSame(
+        established,
+        TelemetryManager.getForFailedConnection(
+            Boolean.TRUE, "profile-a", () -> mock(HttpTransport.class)));
+
+    // Failed first connection creates a provisional manager that is replaced without disabling
+    // when the first established connection uses a different profile
+    TelemetryTestUtils.reset();
+    HttpTransport provisionalTransport = mock(HttpTransport.class);
+    TelemetryManager provisional =
+        TelemetryManager.getForFailedConnection(
+            Boolean.TRUE, "profile-failed-first", () -> provisionalTransport);
+    assertNotNull(provisional);
+
+    HttpTransport realTransport = mock(HttpTransport.class);
+    TelemetryManager real =
+        TelemetryManager.initializeForConnection(Boolean.TRUE, "profile-real", () -> realTransport);
+    assertNotNull(real);
+    assertFalse(TelemetryManager.isGloballyDisabled());
+    assertSame(realTransport, real.getBatcher().getTransport().getHttpTransport());
+    verify(provisionalTransport).shutdown();
+  }
+
+  @Test
+  public void testGetForFailedConnection_matchingEstablishedConnectionPromotesProvisional()
+      throws Exception {
+    HttpTransport firstTransport = mock(HttpTransport.class);
+    TelemetryManager provisional =
+        TelemetryManager.getForFailedConnection(Boolean.TRUE, "profile-a", () -> firstTransport);
+    assertNotNull(provisional);
+
+    AtomicInteger secondSupplierCalls = new AtomicInteger(0);
+    TelemetryManager promoted =
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE,
+            "profile-a",
+            () -> {
+              secondSupplierCalls.incrementAndGet();
+              return mock(HttpTransport.class);
+            });
+    assertSame(provisional, promoted);
+    assertEquals(0, secondSupplierCalls.get());
+
+    // Once promoted to established, a conflicting profile disables globally and shuts down t1
+    AtomicInteger thirdSupplierCalls = new AtomicInteger(0);
+    assertNull(
+        TelemetryManager.initializeForConnection(
+            Boolean.TRUE,
+            "profile-b",
+            () -> {
+              thirdSupplierCalls.incrementAndGet();
+              return mock(HttpTransport.class);
+            }));
+    assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    assertEquals(0, thirdSupplierCalls.get());
+    verify(firstTransport).shutdown();
+  }
+
+  @Test
+  public void testGetInstance_createsProvisionalInstanceReplacedByProxiedConnection()
+      throws Exception {
+    TelemetryManager legacy = TelemetryManager.getInstance();
+    assertNotNull(legacy);
+
+    HttpTransport proxied = mock(HttpTransport.class);
+    TelemetryManager established =
+        TelemetryManager.initializeForConnection(Boolean.TRUE, "proxy-profile", () -> proxied);
+    assertNotNull(established);
+    assertFalse(TelemetryManager.isGloballyDisabled());
+    assertSame(proxied, established.getBatcher().getTransport().getHttpTransport());
+    verify(proxied, never()).shutdown();
+  }
+
+  @Test
+  public void testGetInstance_legacyOverloadsPreserveActiveProxiedInstance() throws Exception {
+    HttpTransport proxied = mock(HttpTransport.class);
+    TelemetryManager active =
+        TelemetryManager.initializeForConnection(Boolean.TRUE, "proxy-profile", () -> proxied);
+    assertNotNull(active);
+
+    assertSame(active, TelemetryManager.getInstance());
+    assertSame(active, TelemetryManager.getInstance(new Properties()));
+    assertTrue(TelemetryManager.isInitialized());
+    verify(proxied, never()).shutdown();
+
+    Properties optOut = new Properties();
+    optOut.setProperty("EnableDiagnosticTelemetry", "0");
+    assertNull(TelemetryManager.getInstance(optOut));
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    verify(proxied).shutdown();
   }
 
   @Test

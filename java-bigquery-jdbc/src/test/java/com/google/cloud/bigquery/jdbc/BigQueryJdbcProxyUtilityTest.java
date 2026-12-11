@@ -49,6 +49,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.SSLSocket;
@@ -225,6 +226,55 @@ public class BigQueryJdbcProxyUtilityTest {
                 + "ProxyPort=3128;",
             null);
     assertThat(trimmed.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)).isEqualTo("127.0.0.1");
+  }
+
+  @Test
+  public void testTryParseProxyProperties_validAndInvalidConfigurations() {
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(new DataSource()))
+        .isEqualTo(Optional.of(Collections.emptyMap()));
+
+    DataSource validDs = new DataSource();
+    validDs.setProxyHost(" 127.0.0.1 ");
+    validDs.setProxyPort("8080");
+    validDs.setProxyUid("user");
+    validDs.setProxyPwd("pass");
+    Optional<Map<String, String>> valid = BigQueryJdbcProxyUtility.tryParseProxyProperties(validDs);
+    assertThat(valid.isPresent()).isTrue();
+    assertThat(valid.get()).containsEntry("ProxyHost", "127.0.0.1");
+    assertThat(valid.get()).containsEntry("ProxyPort", "8080");
+    assertThat(valid.get()).containsEntry("ProxyUid", "user");
+    assertThat(valid.get()).containsEntry("ProxyPwd", "pass");
+
+    DataSource blankHost = new DataSource();
+    blankHost.setProxyHost("   ");
+    blankHost.setProxyPort("8080");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(blankHost).isPresent()).isFalse();
+
+    DataSource whitespaceHost = new DataSource();
+    whitespaceHost.setProxyHost("proxy corp");
+    whitespaceHost.setProxyPort("8080");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(whitespaceHost).isPresent())
+        .isFalse();
+
+    DataSource missingPort = new DataSource();
+    missingPort.setProxyHost("127.0.0.1");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(missingPort).isPresent()).isFalse();
+
+    DataSource badPort = new DataSource();
+    badPort.setProxyHost("127.0.0.1");
+    badPort.setProxyPort("99999");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(badPort).isPresent()).isFalse();
+
+    DataSource missingPwd = new DataSource();
+    missingPwd.setProxyHost("127.0.0.1");
+    missingPwd.setProxyPort("8080");
+    missingPwd.setProxyUid("user");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(missingPwd).isPresent()).isFalse();
+
+    DataSource authOnly = new DataSource();
+    authOnly.setProxyUid("user");
+    authOnly.setProxyPwd("pass");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(authOnly).isPresent()).isFalse();
   }
 
   @Test

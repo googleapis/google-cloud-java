@@ -37,11 +37,15 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.Provider;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.regex.Pattern;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
@@ -67,6 +71,7 @@ final class BigQueryJdbcProxyUtility {
       new BigQueryJdbcCustomLogger(BigQueryJdbcProxyUtility.class.getName());
   static final String validPortRegex =
       "^([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$";
+  private static final Pattern VALID_PORT_PATTERN = Pattern.compile(validPortRegex);
   private static final String[] DEFAULT_CONSCRYPT_NAMED_GROUPS =
       new String[] {"X25519MLKEM768", "MLKEM1024", "X25519", "secp256r1", "secp384r1"};
   private static final Provider CONSCRYPT_PROVIDER = createConscryptProvider();
@@ -201,68 +206,79 @@ final class BigQueryJdbcProxyUtility {
 
   static Map<String, String> parseProxyProperties(DataSource ds, String callerClassName) {
     LOG.finest("++enter++\t" + callerClassName);
-    Map<String, String> proxyProperties = new HashMap<>();
-    String proxyHost = ds.getProxyHost();
-    if (proxyHost != null) {
-      String trimmedHost = proxyHost.trim();
-      if (trimmedHost.isEmpty() || containsWhitespace(trimmedHost)) {
-        IllegalArgumentException ex =
-            new IllegalArgumentException(
-                "ProxyHost cannot be empty or contain whitespace when specified.");
-        LOG.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, trimmedHost);
+    String validationError =
+        validateProxyProperties(
+            ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd());
+    if (validationError != null) {
+      IllegalArgumentException ex = new IllegalArgumentException(validationError);
+      LOG.severe(ex.getMessage(), ex);
+      throw ex;
     }
-    String proxyPort = ds.getProxyPort();
-    if (proxyPort != null) {
-      if (!Pattern.compile(validPortRegex).matcher(proxyPort).find()) {
-        IllegalArgumentException ex =
-            new IllegalArgumentException(
-                String.format(
-                    "Illegal port number provided %s. Please provide a valid port number.",
-                    proxyPort));
-        LOG.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, proxyPort);
-    }
-    String proxyUid = ds.getProxyUid();
-    if (proxyUid != null) {
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, proxyUid);
-    }
-    String proxyPwd = ds.getProxyPwd();
-    if (proxyPwd != null) {
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, proxyPwd);
-    }
+    return buildProxyPropertiesMap(
+        ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd());
+  }
 
+  /**
+   * Validates and extracts proxy properties without logging {@code SEVERE} errors. Returns {@link
+   * Optional#empty()} if the proxy configuration is incomplete or invalid.
+   */
+  static Optional<Map<String, String>> tryParseProxyProperties(DataSource ds) {
+    String validationError =
+        validateProxyProperties(
+            ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd());
+    if (validationError != null) {
+      return Optional.empty();
+    }
+    return Optional.of(
+        buildProxyPropertiesMap(
+            ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd()));
+  }
+
+  private static String validateProxyProperties(
+      String proxyHost, String proxyPort, String proxyUid, String proxyPwd) {
+    if (proxyHost != null) {
+      String trimmedHost = normalizeProxyHost(proxyHost);
+      if (trimmedHost.isEmpty() || containsWhitespace(trimmedHost)) {
+        return "ProxyHost cannot be empty or contain whitespace when specified.";
+      }
+    }
+    if (proxyPort != null && !VALID_PORT_PATTERN.matcher(proxyPort).find()) {
+      return String.format(
+          "Illegal port number provided %s. Please provide a valid port number.", proxyPort);
+    }
     boolean isMissingProxyHostOrPortWhenProxySet =
         (proxyHost == null && proxyPort != null) || (proxyHost != null && proxyPort == null);
     if (isMissingProxyHostOrPortWhenProxySet) {
-      IllegalArgumentException ex =
-          new IllegalArgumentException(
-              "Both ProxyHost and ProxyPort parameters need to be specified. No defaulting behavior"
-                  + " occurs.");
-      LOG.severe(ex.getMessage(), ex);
-      throw ex;
+      return "Both ProxyHost and ProxyPort parameters need to be specified. No defaulting behavior"
+          + " occurs.";
     }
     boolean isMissingProxyUidOrPwdWhenAuthSet =
         (proxyUid == null && proxyPwd != null) || (proxyUid != null && proxyPwd == null);
     if (isMissingProxyUidOrPwdWhenAuthSet) {
-      IllegalArgumentException ex =
-          new IllegalArgumentException(
-              "Both ProxyUid and ProxyPwd parameters need to be specified for authentication.");
-      LOG.severe(ex.getMessage(), ex);
-      throw ex;
+      return "Both ProxyUid and ProxyPwd parameters need to be specified for authentication.";
     }
     boolean isProxyAuthSetWithoutProxySettings = proxyUid != null && proxyHost == null;
     if (isProxyAuthSetWithoutProxySettings) {
-      IllegalArgumentException ex =
-          new IllegalArgumentException(
-              "Proxy authentication provided via connection string with no proxy host or port"
-                  + " set.");
-      LOG.severe(ex.getMessage(), ex);
-      throw ex;
+      return "Proxy authentication provided via connection string with no proxy host or port set.";
+    }
+    return null;
+  }
+
+  private static Map<String, String> buildProxyPropertiesMap(
+      String proxyHost, String proxyPort, String proxyUid, String proxyPwd) {
+    Map<String, String> proxyProperties = new HashMap<>();
+    if (proxyHost != null) {
+      proxyProperties.put(
+          BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, normalizeProxyHost(proxyHost));
+    }
+    if (proxyPort != null) {
+      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, proxyPort);
+    }
+    if (proxyUid != null) {
+      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, proxyUid);
+    }
+    if (proxyPwd != null) {
+      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, proxyPwd);
     }
     return proxyProperties;
   }
@@ -317,6 +333,27 @@ final class BigQueryJdbcProxyUtility {
     }
 
     return httpTransportOptionsBuilder.build();
+  }
+
+  /**
+   * Builds a dedicated {@link HttpTransport} configured with the given proxy and SSL TrustStore
+   * settings. Callers own the returned transport and are responsible for shutting it down.
+   */
+  static HttpTransport createCustomHttpTransport(
+      Map<String, String> proxyProperties,
+      String sslTrustStorePath,
+      String sslTrustStorePassword,
+      String sslTrustStoreType,
+      String sslTrustStoreProvider,
+      String callerClassName) {
+    return getHttpTransportFactory(
+            proxyProperties,
+            sslTrustStorePath,
+            sslTrustStorePassword,
+            sslTrustStoreType,
+            sslTrustStoreProvider,
+            callerClassName)
+        .create();
   }
 
   private static HttpTransportFactory getHttpTransportFactory(
@@ -455,6 +492,40 @@ final class BigQueryJdbcProxyUtility {
         .build();
   }
 
+  static String normalizeProxyHost(String host) {
+    if (host == null) {
+      return null;
+    }
+    return host.trim().toLowerCase(Locale.ROOT);
+  }
+
+  static String normalizeTrustStoreType(String type) {
+    return resolveTrustStoreType(type).toLowerCase(Locale.ROOT);
+  }
+
+  static String normalizeTrustStoreProvider(String provider) {
+    if (provider == null) {
+      return null;
+    }
+    String trimmed = provider.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  static String normalizeTrustStorePath(String path) {
+    if (path == null) {
+      return null;
+    }
+    String trimmed = path.trim();
+    if (trimmed.isEmpty()) {
+      return null;
+    }
+    try {
+      return Paths.get(trimmed).toRealPath().toString();
+    } catch (IOException | InvalidPathException | SecurityException e) {
+      return trimmed;
+    }
+  }
+
   private static String resolveTrustStoreType(String type) {
     return (type != null && !type.trim().isEmpty()) ? type.trim() : KeyStore.getDefaultType();
   }
@@ -462,8 +533,9 @@ final class BigQueryJdbcProxyUtility {
   private static KeyStore loadKeyStore(String type, String provider)
       throws GeneralSecurityException {
     String resolvedType = resolveTrustStoreType(type);
-    return (provider != null && !provider.trim().isEmpty())
-        ? KeyStore.getInstance(resolvedType, provider.trim())
+    String normalizedProvider = normalizeTrustStoreProvider(provider);
+    return normalizedProvider != null
+        ? KeyStore.getInstance(resolvedType, normalizedProvider)
         : KeyStore.getInstance(resolvedType);
   }
 
