@@ -37,6 +37,12 @@ import org.jspecify.annotations.Nullable;
 
 @NullMarked
 public class ServiceClientCommentComposer {
+  public enum CallableKind {
+    REGULAR,
+    LRO,
+    PAGED,
+  }
+
   // Tokens.
   private static final String EMPTY_STRING = "";
   private static final String API_EXCEPTION_TYPE_NAME = "com.google.api.gax.rpc.ApiException";
@@ -74,6 +80,26 @@ public class ServiceClientCommentComposer {
       "Please refer to the GitHub repository's samples for more quickstart code snippets.";
 
   private static final String METHOD_DESCRIPTION_SAMPLE_CODE_SUMMARY_STRING = "Sample code:";
+  private static final String LRO_ASYNC_METHOD_DESCRIPTION =
+      "Starts this long-running operation asynchronously and returns an <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture\">OperationFuture</a>"
+          + " that polls for completion while this client remains open. Operation failures surface"
+          + " through {@code get()} as an {@code ExecutionException} (typically wrapping an <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException\">ApiException</a>),"
+          + " and <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">polling"
+          + " timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)}"
+          + " stops only local waiting, and {@code cancel(boolean)} stops only local polling"
+          + " without cancelling the server-side operation.";
+  private static final String OPERATION_CALLABLE_METHOD_DESCRIPTION_PATTERN =
+      "Returns an immutable <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable\">OperationCallable</a>"
+          + " for invoking this long-running operation and polling it through an <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture\">OperationFuture</a>."
+          + " For most use cases, prefer {@code %sAsync(...)} on this client, configure <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">polling</a>"
+          + " or <a href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries</a>"
+          + " through {@link %s}, and keep this client open until the operation completes.";
 
   // Patterns.
   private static final String CREATE_METHOD_STUB_ARG_PATTERN =
@@ -193,10 +219,17 @@ public class ServiceClientCommentComposer {
       Method method, List<MethodArgument> methodArguments, Optional<String> sampleCodeOpt) {
     JavaDocComment.Builder methodJavadocBuilder = JavaDocComment.builder();
 
-    if (method.hasDescription()) {
+    boolean hasDescription = method.hasDescription() && !method.description().trim().isEmpty();
+    if (hasDescription) {
       String descriptionComment =
           CommentFormatter.formatAsJavaDocComment(method.description(), null);
       methodJavadocBuilder = methodJavadocBuilder.addUnescapedComment(descriptionComment);
+    }
+
+    boolean isLroAsyncMethod = method.hasLro() && !method.isResumableUpload();
+    if (isLroAsyncMethod) {
+      methodJavadocBuilder.addUnescapedComment(
+          formatParagraph(LRO_ASYNC_METHOD_DESCRIPTION, hasDescription));
     }
 
     if (sampleCodeOpt.isPresent() && !method.isResumableUpload()) {
@@ -220,7 +253,9 @@ public class ServiceClientCommentComposer {
       methodJavadocBuilder.addParam(OPTIONS_PARAM_NAME, OPTIONS_PARAM_DESCRIPTION);
     }
 
-    methodJavadocBuilder.setThrows(API_EXCEPTION_TYPE_NAME, EXCEPTION_CONDITION);
+    if (!isLroAsyncMethod) {
+      methodJavadocBuilder.setThrows(API_EXCEPTION_TYPE_NAME, EXCEPTION_CONDITION);
+    }
 
     if (method.isDeprecated()) {
       methodJavadocBuilder.setDeprecated(CommentComposer.DEPRECATED_METHOD_STRING);
@@ -360,10 +395,19 @@ public class ServiceClientCommentComposer {
   }
 
   public static List<CommentStatement> createRpcCallableMethodHeaderComment(
-      Method method, Optional<String> sampleCodeOpt) {
+      Method method,
+      Optional<String> sampleCodeOpt,
+      CallableKind callableKind,
+      String settingsClassName) {
     JavaDocComment.Builder methodJavadocBuilder = JavaDocComment.builder();
 
-    if (method.hasDescription()) {
+    String callableDescription = createCallableDescription(method, callableKind, settingsClassName);
+    if (callableDescription != null) {
+      methodJavadocBuilder.addUnescapedComment(callableDescription);
+    }
+
+    boolean hasDescription = method.hasDescription() && !method.description().trim().isEmpty();
+    if (hasDescription) {
       String descriptionComment =
           CommentFormatter.formatAsJavaDocComment(method.description(), null);
       methodJavadocBuilder = methodJavadocBuilder.addUnescapedComment(descriptionComment);
@@ -385,6 +429,21 @@ public class ServiceClientCommentComposer {
     return Arrays.asList(
         CommentComposer.AUTO_GENERATED_METHOD_COMMENT,
         CommentStatement.withComment(methodJavadocBuilder.build()));
+  }
+
+  private static @Nullable String createCallableDescription(
+      Method method, CallableKind callableKind, String settingsClassName) {
+    if (callableKind == CallableKind.LRO) {
+      return String.format(
+          OPERATION_CALLABLE_METHOD_DESCRIPTION_PATTERN,
+          JavaStyle.toLowerCamelCase(method.name()),
+          settingsClassName);
+    }
+    return null;
+  }
+
+  private static String formatParagraph(String text, boolean prependParagraphTag) {
+    return prependParagraphTag ? "<p> " + text : text;
   }
 
   private static CommentStatement toSimpleComment(String comment) {
