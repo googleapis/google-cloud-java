@@ -19,7 +19,7 @@ package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 import com.google.bigtable.v2.CloseSessionRequest.CloseSessionReason;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.ClientSessionDuration.SessionCloseVRpcState;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.common.base.Stopwatch;
@@ -27,7 +27,7 @@ import io.grpc.Status;
 import io.grpc.Status.Code;
 
 public class SessionTracerImpl implements SessionTracer {
-  private final RecorderRegistry metricRegistry;
+  private final InternalRecorderRegistry metricRegistry;
   private final SessionPoolInfo poolInfo;
 
   private final Stopwatch uptime = Stopwatch.createUnstarted();
@@ -43,7 +43,7 @@ public class SessionTracerImpl implements SessionTracer {
   private volatile boolean hasErrorRpcs = false;
   private volatile PeerInfo lastPeerInfo = SessionStream.DISCONNECTED_PEER_INFO;
 
-  public SessionTracerImpl(RecorderRegistry metricRegistry, SessionPoolInfo sessionInfo) {
+  public SessionTracerImpl(InternalRecorderRegistry metricRegistry, SessionPoolInfo sessionInfo) {
     this.metricRegistry = metricRegistry;
     this.poolInfo = sessionInfo;
   }

@@ -19,7 +19,8 @@ package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult.State;
@@ -29,6 +30,7 @@ import io.grpc.Deadline;
 import java.time.Duration;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import javax.annotation.Nullable;
 
 /**
  *
@@ -53,7 +55,8 @@ public class VRpcTracerImpl implements VRpcTracer {
   private static final ClusterInformation UNKNOWN_CLUSTER =
       ClusterInformation.newBuilder().setZoneId("global").setClusterId("<unspecified>").build();
 
-  private final RecorderRegistry metricRegistry;
+  private final PublicRecorderRegistry metricRegistry;
+  @Nullable private final InternalRecorderRegistry internalMetricRegistry;
   private final SessionPoolInfo poolInfo;
   private final MethodInfo methodInfo;
   private final Deadline originalDeadline;
@@ -74,7 +77,7 @@ public class VRpcTracerImpl implements VRpcTracer {
   private final boolean enableCustomMetric;
 
   public VRpcTracerImpl(
-      RecorderRegistry metricRegistry,
+      PublicRecorderRegistry metricRegistry,
       SessionPoolInfo poolInfo,
       MethodInfo methodInfo,
       Deadline deadline) {
@@ -82,12 +85,16 @@ public class VRpcTracerImpl implements VRpcTracer {
   }
 
   public VRpcTracerImpl(
-      RecorderRegistry metricRegistry,
+      PublicRecorderRegistry metricRegistry,
       SessionPoolInfo poolInfo,
       MethodInfo methodInfo,
       Deadline deadline,
       boolean enableCustomMetric) {
     this.metricRegistry = metricRegistry;
+    this.internalMetricRegistry =
+        metricRegistry instanceof InternalRecorderRegistry
+            ? (InternalRecorderRegistry) metricRegistry
+            : null;
     this.poolInfo = poolInfo;
     this.methodInfo = methodInfo;
     this.originalDeadline = deadline;
@@ -151,17 +158,8 @@ public class VRpcTracerImpl implements VRpcTracer {
         result.getStatus().getCode(),
         attemptLatency);
 
-    metricRegistry.attemptLatency2.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        lastPeerInfo,
-        clusterInfo,
-        methodInfo,
-        result.getStatus().getCode(),
-        attemptLatency);
-
-    if (enableCustomMetric) {
-      metricRegistry.customAttemptLatency.record(
+    if (internalMetricRegistry != null) {
+      internalMetricRegistry.attemptLatency2.record(
           poolInfo.getClientInfo(),
           poolInfo.getName(),
           lastPeerInfo,
@@ -169,6 +167,17 @@ public class VRpcTracerImpl implements VRpcTracer {
           methodInfo,
           result.getStatus().getCode(),
           attemptLatency);
+
+      if (enableCustomMetric) {
+        internalMetricRegistry.customAttemptLatency.record(
+            poolInfo.getClientInfo(),
+            poolInfo.getName(),
+            lastPeerInfo,
+            clusterInfo,
+            methodInfo,
+            result.getStatus().getCode(),
+            attemptLatency);
+      }
     }
 
     // TODO: what should be server latency?
@@ -192,16 +201,18 @@ public class VRpcTracerImpl implements VRpcTracer {
         clusterInfo,
         clientBlockingTimer.elapsed());
 
-    metricRegistry.remainingDeadline.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        clusterInfo,
-        result.getStatus().getCode(),
-        Duration.ofMillis(remainingDeadline));
+    if (internalMetricRegistry != null) {
+      internalMetricRegistry.remainingDeadline.record(
+          poolInfo.getClientInfo(),
+          poolInfo.getName(),
+          methodInfo,
+          clusterInfo,
+          result.getStatus().getCode(),
+          Duration.ofMillis(remainingDeadline));
 
-    metricRegistry.transportLatency.record(
-        poolInfo, lastPeerInfo, methodInfo, attemptLatency.minus(result.getBackendLatency()));
+      internalMetricRegistry.transportLatency.record(
+          poolInfo, lastPeerInfo, methodInfo, attemptLatency.minus(result.getBackendLatency()));
+    }
   }
 
   @Override

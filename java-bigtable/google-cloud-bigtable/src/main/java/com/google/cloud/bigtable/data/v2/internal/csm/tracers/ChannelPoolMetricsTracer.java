@@ -34,7 +34,7 @@ public class ChannelPoolMetricsTracer implements Runnable {
   private static final Logger logger = Logger.getLogger(ChannelPoolMetricsTracer.class.getName());
 
   private static final int SAMPLING_PERIOD_SECONDS = 60;
-  private final MetricRegistry.RecorderRegistry recorder;
+  private final MetricRegistry.InternalRecorderRegistry recorder;
   private final ClientInfo clientInfo;
 
   private final AtomicReference<BigtableChannelPoolObserver> bigtableChannelInsightsProviderRef =
@@ -44,7 +44,8 @@ public class ChannelPoolMetricsTracer implements Runnable {
 
   // Attributes for unary and streaming RPCs, built on demand in run()
 
-  public ChannelPoolMetricsTracer(MetricRegistry.RecorderRegistry recorder, ClientInfo clientInfo) {
+  public ChannelPoolMetricsTracer(
+      MetricRegistry.InternalRecorderRegistry recorder, ClientInfo clientInfo) {
     this.recorder = recorder;
     this.clientInfo = clientInfo;
   }

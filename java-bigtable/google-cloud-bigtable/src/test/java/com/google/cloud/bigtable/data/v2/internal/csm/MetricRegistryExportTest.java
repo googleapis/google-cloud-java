@@ -32,7 +32,7 @@ import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
 import com.google.cloud.bigtable.data.v2.FakeServiceBuilder;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
@@ -87,7 +87,7 @@ public class MetricRegistryExportTest {
   private PeriodicMetricReader metricReader;
   private SdkMeterProvider meterProvider;
   private MetricRegistry metricRegistry;
-  private RecorderRegistry registry;
+  private InternalRecorderRegistry registry;
 
   private EnvInfo envInfo;
   private ClientInfo clientInfo =
