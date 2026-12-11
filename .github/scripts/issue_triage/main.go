@@ -79,6 +79,29 @@ type verticalRule struct {
 // workflow never double-prefixes or overrides a human-applied library prefix.
 var existingJavaPrefixRegex = regexp.MustCompile(`(?i)\[java-[a-z0-9-]+\]`)
 
+// leadingBracketPrefixRegex extracts a leading [...] tag from an issue title
+// so non-vertical module prefixes (e.g., [sdk-platform-java]) stop matching
+// instead of falling through to later tiers.
+var leadingBracketPrefixRegex = regexp.MustCompile(`^\s*\[([^\[\]]+)\]`)
+
+// genericTitlePrefixes lists non-module bracketed issue tags that should not
+// block vertical-library matching in later tiers.
+var genericTitlePrefixes = map[string]bool{
+	"bug":             true,
+	"fr":              true,
+	"feature":         true,
+	"feature request": true,
+	"enhancement":     true,
+	"doc":             true,
+	"docs":            true,
+	"question":        true,
+	"chore":           true,
+	"cleanup":         true,
+	"ci":              true,
+	"test":            true,
+	"flaky test":      true,
+}
+
 // ruleNamePattern ensures configured library names are safe prefix tokens.
 var ruleNamePattern = regexp.MustCompile(`^java-[a-z0-9-]+$`)
 
@@ -314,38 +337,40 @@ func (c *githubClient) doRequest(ctx context.Context, method, url string, body a
 }
 
 // matchVerticalRule resolves an open issue to a single verticalRule using
-// deterministic tiers: (1) explicit [java-<lib>] title prefix, (2) vertical
-// GitHub labels (refined by child-library signals when present), and (3)
-// unambiguous module/artifact/package mentions in title or body. Returns nil
-// when the issue is closed, a PR, Cloud-Java-owned, or ambiguous.
+// deterministic tiers: (1) explicit [java-<lib>] title prefix (skipping any
+// non-vertical leading [...] prefix), (2) vertical GitHub labels (skipping if
+// any non-vertical api:* label is present, and refining a confirmed parent
+// label with child-library signals), and (3) unambiguous module/artifact/package
+// mentions in the title only. Returns nil when the issue is closed, a PR,
+// Cloud-Java-owned, or ambiguous.
 func matchVerticalRule(iss *githubIssue, rules []verticalRule) *verticalRule {
 	if iss == nil || strings.ToLower(iss.State) != "open" || iss.PullRequest != nil {
 		return nil
 	}
 
-	// Tier 1: Explicit [java-<lib>] prefix already in the issue title.
+	// Tier 1: Explicit [java-<lib>] prefix already in the issue title, or a
+	// non-vertical leading [...] module prefix that signals skipping.
 	if r, decided := matchExplicitTitlePrefix(iss.Title, rules); decided {
 		return r
 	}
 
-	// Tier 2: Existing vertical GitHub labels (e.g., api: spanner, bigquery-jdbc).
+	// Tier 2: Existing vertical GitHub labels (e.g., api: spanner, bigquery-jdbc),
+	// stopping if any non-vertical api:* label is attached.
 	if r, decided := matchVerticalLabels(iss, rules); decided {
 		return r
 	}
 
-	// Tier 3: Unambiguous artifact/module/package signals in title first, then body.
+	// Tier 3: Unambiguous artifact/module/package signals in the title only.
 	if r, decided := matchSingleRuleInText(iss.Title, rules); decided {
-		return r
-	}
-	if r, decided := matchSingleRuleInText(iss.Body, rules); decided {
 		return r
 	}
 	return nil
 }
 
 // matchExplicitTitlePrefix matches an existing [java-<lib>] prefix in title.
-// Returns (rule, true) if one or more vertical prefixes are present (with
-// rule == nil if multiple conflicting vertical prefixes appear).
+// Returns (rule, true) if a single vertical prefix matches, or (nil, true) if
+// multiple conflicting vertical prefixes or a non-vertical leading [...] module
+// prefix (such as [sdk-platform-java]) is present.
 func matchExplicitTitlePrefix(title string, rules []verticalRule) (*verticalRule, bool) {
 	lowerTitle := strings.ToLower(title)
 	var matches []*verticalRule
@@ -355,22 +380,49 @@ func matchExplicitTitlePrefix(title string, rules []verticalRule) (*verticalRule
 			matches = append(matches, &rules[i])
 		}
 	}
-	if len(matches) == 0 {
-		return nil, false
-	}
 	if len(matches) == 1 {
 		return matches[0], true
 	}
-	return nil, true
+	if len(matches) > 1 {
+		return nil, true
+	}
+	// Treat any non-generic leading [...] tag (e.g., [sdk-platform-java],
+	// [java-bigquery]) as a non-vertical ownership signal and skip.
+	if m := leadingBracketPrefixRegex.FindStringSubmatch(title); len(m) == 2 {
+		tag := strings.ToLower(strings.TrimSpace(m[1]))
+		if tag != "" && !genericTitlePrefixes[tag] {
+			return nil, true
+		}
+	}
+	return nil, false
 }
 
-// matchVerticalLabels matches configured vertical GitHub labels. When a single
-// parent family label matches (e.g., api: spanner), child-specific signals in
-// the title or body (e.g., google-cloud-spanner-jdbc) refine the match.
+// matchVerticalLabels matches configured vertical GitHub labels. Any
+// non-vertical api:* label (e.g., api: bigquery) stops matching and skips the
+// issue. When a single parent family label matches (e.g., api: spanner),
+// child-specific signals in the title or body (e.g., google-cloud-spanner-jdbc)
+// refine the match.
 func matchVerticalLabels(iss *githubIssue, rules []verticalRule) (*verticalRule, bool) {
+	// Build lookup set of all configured vertical label triggers.
+	knownVerticalLabels := make(map[string]bool)
+	for _, r := range rules {
+		for _, trigger := range r.LabelTriggers {
+			knownVerticalLabels[trigger] = true
+		}
+	}
+
 	labelSet := make(map[string]bool, len(iss.Labels))
 	for _, l := range iss.Labels {
-		labelSet[strings.ToLower(strings.TrimSpace(l.Name))] = true
+		normalized := strings.ToLower(strings.TrimSpace(l.Name))
+		if normalized == "" {
+			continue
+		}
+		// Skip whenever a non-vertical api:* label is present so Cloud-Java or
+		// cross-API issues never fall through to vertical routing.
+		if strings.HasPrefix(normalized, "api:") && !knownVerticalLabels[normalized] {
+			return nil, true
+		}
+		labelSet[normalized] = true
 	}
 
 	var matched []*verticalRule

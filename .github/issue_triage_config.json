@@ -14,7 +14,7 @@
       "label": "api: spanner",
       "assignees": ["sakthivelmanii", "rahul2393"],
       "artifacts": ["java-spanneradapter", "google-cloud-spanneradapter"],
-      "packages": ["com.google.cloud.spanner.adapter"]
+      "packages": ["com.google.spanner.adapter.v1"]
     },
     {
       "name": "java-storage-nio",

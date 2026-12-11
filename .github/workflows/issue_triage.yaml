@@ -41,8 +41,19 @@ concurrency:
 
 jobs:
   triage:
-    # Skip bot-triggered label events to avoid redundant self-retrigger runs.
-    if: github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]'
+    # Skip bot-triggered events and unrelated label changes (such as priority or
+    # type edits) so the workflow only runs on opened issues, API/bigquery-jdbc
+    # label additions, or manual dispatch.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.actor != 'github-actions[bot]' &&
+        (
+          github.event.action == 'opened' ||
+          startsWith(github.event.label.name, 'api: ') ||
+          github.event.label.name == 'bigquery-jdbc'
+        )
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -50,6 +61,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github
 
       - name: Set up Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
