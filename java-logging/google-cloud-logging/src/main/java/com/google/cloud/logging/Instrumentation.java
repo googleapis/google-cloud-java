@@ -42,7 +42,7 @@ public final class Instrumentation {
   // Keep this file listed in extra-files in release-please-config.json, or release-please
   // will not update the version below.
   // {x-version-update-start:google-cloud-logging:current}
-  public static final String DEFAULT_INSTRUMENTATION_VERSION = "3.46.0-SNAPSHOT";
+  public static final String DEFAULT_INSTRUMENTATION_VERSION = "3.46.0";
   // {x-version-update-end}
   public static final String INSTRUMENTATION_LOG_NAME = "diagnostic-log";
   public static final int MAX_DIAGNOSTIC_VALUE_LENGTH = 14;

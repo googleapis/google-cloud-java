@@ -16,7 +16,7 @@ timeout: 7200s # 2 hours
 substitutions:
   # Keep this file listed in extra-files in release-please-config.json, or release-please
   # will not update the version below.
-  _JAVA_SHARED_CONFIG_VERSION: '1.29.0-SNAPSHOT' # {x-version-update:google-cloud-shared-config:current}
+  _JAVA_SHARED_CONFIG_VERSION: '1.29.0' # {x-version-update:google-cloud-shared-config:current}
   _IMAGE_REPOSITORY: us-docker.pkg.dev/java-graalvm-ci-prod/graalvm-integration-testing
   _COMMIT_HASH_TAG: infrastructure-public-image-${SHORT_SHA}
 steps:

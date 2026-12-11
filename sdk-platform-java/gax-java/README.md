@@ -35,37 +35,37 @@ If you are using Maven, add the core artifact and your transport artifact (`gax-
 <dependency>
   <groupId>com.google.api</groupId>
   <artifactId>gax</artifactId>
-  <version>2.92.0</version>
+  <version>2.93.0</version>
 </dependency>
 <dependency>
   <groupId>com.google.api</groupId>
   <artifactId>gax-grpc</artifactId>
-  <version>2.92.0</version>
+  <version>2.93.0</version>
 </dependency>
 <!-- Optional: for REST (HTTP/JSON) transport -->
 <dependency>
   <groupId>com.google.api</groupId>
   <artifactId>gax-httpjson</artifactId>
-  <version>2.92.0</version>
+  <version>2.93.0</version>
 </dependency>
 ```
 
 If you are using Gradle, add this to your dependencies:
 
 ```Groovy
-implementation 'com.google.api:gax:2.92.0'
-implementation 'com.google.api:gax-grpc:2.92.0'
+implementation 'com.google.api:gax:2.93.0'
+implementation 'com.google.api:gax-grpc:2.93.0'
 // Optional: for REST (HTTP/JSON) transport
-implementation 'com.google.api:gax-httpjson:2.92.0'
+implementation 'com.google.api:gax-httpjson:2.93.0'
 ```
 
 If you are using SBT, add this to your dependencies:
 
 ```Scala
-libraryDependencies += "com.google.api" % "gax" % "2.92.0"
-libraryDependencies += "com.google.api" % "gax-grpc" % "2.92.0"
+libraryDependencies += "com.google.api" % "gax" % "2.93.0"
+libraryDependencies += "com.google.api" % "gax-grpc" % "2.93.0"
 // Optional: for REST (HTTP/JSON) transport
-libraryDependencies += "com.google.api" % "gax-httpjson" % "2.92.0"
+libraryDependencies += "com.google.api" % "gax-httpjson" % "2.93.0"
 ```
 [//]: # ({x-version-update-end})
 

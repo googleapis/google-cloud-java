@@ -1,5 +1,63 @@
 # Changelog
 
+## [1.99.0](https://github.com/googleapis/google-cloud-java/compare/v1.98.0...v1.99.0) (2026-12-11)
+
+
+### Features
+
+* **bigquery-jdbc,gax-httpjson:** honor global Conscrypt opt-out in BigQuery JDBC ([#15510](https://github.com/googleapis/google-cloud-java/issues/15510)) ([a631434](https://github.com/googleapis/google-cloud-java/commit/a631434cf245644269e45d9736d6fb142f5bff06)), refs [#15053](https://github.com/googleapis/google-cloud-java/issues/15053)
+* **gax-httpjson:** add global Conscrypt opt-out system property ([#15428](https://github.com/googleapis/google-cloud-java/issues/15428)) ([03fa97d](https://github.com/googleapis/google-cloud-java/commit/03fa97d3fd08b844a0457631e68dc0d0ab8bc2d2)), refs [#15053](https://github.com/googleapis/google-cloud-java/issues/15053)
+* **spanner:** add built-in tracing to Cloud Trace ([#15064](https://github.com/googleapis/google-cloud-java/issues/15064)) ([35eb8b9](https://github.com/googleapis/google-cloud-java/commit/35eb8b937e905c5e6290f1bd858f35d140372517))
+* **spanner:** support --access_token_file in google-cloud-spanner-executor ([#14976](https://github.com/googleapis/google-cloud-java/issues/14976)) ([53eb060](https://github.com/googleapis/google-cloud-java/commit/53eb060c02b71ecbc6681f16903eddabd2c4f1f7))
+* **storage:** readSession can send first reads in the open request ([#14789](https://github.com/googleapis/google-cloud-java/issues/14789)) ([cebd82a](https://github.com/googleapis/google-cloud-java/commit/cebd82a8443314860c6f3ce4e622b3bcb9c7dfbb))
+
+
+### Bug Fixes
+
+* **auth:** disallow automatic HTTP 3xx redirects by default ([#15493](https://github.com/googleapis/google-cloud-java/issues/15493)) ([3eafd70](https://github.com/googleapis/google-cloud-java/commit/3eafd70ddba897236769351a51858f36f8de5e8b))
+* **auth:** mark GoogleCredentials.createWithQuotaProject parameter @Nullable ([#15485](https://github.com/googleapis/google-cloud-java/issues/15485)) ([750e637](https://github.com/googleapis/google-cloud-java/commit/750e637928caa2159d189f479aea22496ca2bf0f))
+* **auth:** recompute default tokenUrl when universeDomain changes via toBuilder ([#15150](https://github.com/googleapis/google-cloud-java/issues/15150)) ([0696c28](https://github.com/googleapis/google-cloud-java/commit/0696c28e0bff61b6bf8b7ce1fd71ee9d6353113f))
+* **auth:** remove @Nullable from AccessToken.Builder.setTokenValue ([#15477](https://github.com/googleapis/google-cloud-java/issues/15477)) ([c408d10](https://github.com/googleapis/google-cloud-java/commit/c408d10c4a973361dd256187eb21fac0a4fb21c1))
+* **bigquery-jdbc:** disallow automatic HTTP 3xx redirects in ClearcutTransport ([#15496](https://github.com/googleapis/google-cloud-java/issues/15496)) ([41a7ebe](https://github.com/googleapis/google-cloud-java/commit/41a7ebe12113f57944890ba8c6b346b038f9003b))
+* **bigquery-jdbc:** limit DatabaseMetaData.getURL to the endpoint, redact getPropertyInfo, and remove legacy URL round-trip helpers ([#15291](https://github.com/googleapis/google-cloud-java/issues/15291)) ([f1469f0](https://github.com/googleapis/google-cloud-java/commit/f1469f092b149e5a956a99086804f44433f92f0e))
+* **bigquery-jdbc:** pass typed DataSource overrides and unify last-wins connect pipeline ([#15290](https://github.com/googleapis/google-cloud-java/issues/15290)) ([2a9ea6a](https://github.com/googleapis/google-cloud-java/commit/2a9ea6a40e4cbcb521ee426a906c6817e6af515c))
+* **bigquery:** validate resumable upload Location URI against configured endpoint ([#15494](https://github.com/googleapis/google-cloud-java/issues/15494)) ([1dadeca](https://github.com/googleapis/google-cloud-java/commit/1dadeca3372c03b7a7e4938b99c8719f047e8094))
+* **bigtable:** auto-disable built-in Cloud Monitoring on custom endpoints and unauthenticated clients ([#15294](https://github.com/googleapis/google-cloud-java/issues/15294)) ([493a254](https://github.com/googleapis/google-cloud-java/commit/493a2540d7c804ee7670afa49ae52bfb2c4de013))
+* **bigtable:** encode MergeToCell input using bytes_value ([#15508](https://github.com/googleapis/google-cloud-java/issues/15508)) ([107e3f1](https://github.com/googleapis/google-cloud-java/commit/107e3f1665f4d5326ec647ef41eed1451cae8f12))
+* **datastore:** disallow automatic HTTP 3xx redirects in standalone client ([#15495](https://github.com/googleapis/google-cloud-java/issues/15495)) ([f60be81](https://github.com/googleapis/google-cloud-java/commit/f60be813b61c1ed63507cd784b91ea1e12c89061))
+* **deps:** update dependency com.google.api-client:google-api-client-bom to v2.9.4 ([#15529](https://github.com/googleapis/google-cloud-java/issues/15529)) ([60d17a0](https://github.com/googleapis/google-cloud-java/commit/60d17a0d14f5388672ed7de4d9bb070d1f00e58e))
+* **firestore:** preserve gRPC client span context in onMessage callbacks ([#15491](https://github.com/googleapis/google-cloud-java/issues/15491)) ([cccc390](https://github.com/googleapis/google-cloud-java/commit/cccc39085331b2d8aca98209c492f1244f146385))
+* **gax-httpjson,java-core:** disallow automatic HTTP 3xx redirects ([#15492](https://github.com/googleapis/google-cloud-java/issues/15492)) ([322a78f](https://github.com/googleapis/google-cloud-java/commit/322a78f197e7f052b31ea06cea102a3a01ad24c5))
+* **gax:** make CompositeTracer completion-callback scoping best-effort ([#15121](https://github.com/googleapis/google-cloud-java/issues/15121)) ([57c40cb](https://github.com/googleapis/google-cloud-java/commit/57c40cb4f65a1c9dd890d87e6f12ec0b382ea5cf))
+* **gax:** skip header map materialization when logging is disabled ([#15532](https://github.com/googleapis/google-cloud-java/issues/15532)) ([26452de](https://github.com/googleapis/google-cloud-java/commit/26452de1fd8c57cde5ff25a862d9e7f927f1d4d5))
+* **spanner:** align PostgreSQL and GoogleSQL statement hint lexing ([#15466](https://github.com/googleapis/google-cloud-java/issues/15466)) ([234f6a6](https://github.com/googleapis/google-cloud-java/commit/234f6a6a52546a0d154dd0c24cb46b07649762a0))
+* **spanner:** allow static maintainer and keep-alive core threads to time out ([#15462](https://github.com/googleapis/google-cloud-java/issues/15462)) ([24ef0c0](https://github.com/googleapis/google-cloud-java/commit/24ef0c084004926f051868b8cde3946ddff1e54d)), refs [#15148](https://github.com/googleapis/google-cloud-java/issues/15148)
+* **spanner:** prevent switch fallthrough in SpannerExceptionFactory for RESOURCE_EXHAUSTED and NOT_FOUND ([#15318](https://github.com/googleapis/google-cloud-java/issues/15318)) ([93617a9](https://github.com/googleapis/google-cloud-java/commit/93617a9a9b82862caee390a7c4b77157fe455b5a))
+* update stale version strings and track them in release-please config ([#15490](https://github.com/googleapis/google-cloud-java/issues/15490)) ([bc1fb33](https://github.com/googleapis/google-cloud-java/commit/bc1fb33f6d6bae3eed33b2ce08957c23eed2d983))
+
+
+### Dependencies
+
+* bump conscrypt to 2.10.0 ([#15420](https://github.com/googleapis/google-cloud-java/issues/15420)) ([b5f74ad](https://github.com/googleapis/google-cloud-java/commit/b5f74ad7194a5c8f1a3f1e37de9ca1c60370ffec))
+* Bump google-java-http-client to v2.2.1 ([#15525](https://github.com/googleapis/google-cloud-java/issues/15525)) ([657e500](https://github.com/googleapis/google-cloud-java/commit/657e500e8ea5d8486be55da6b9202de2638085a6))
+* bump OpenTelemetry dependencies (semconv 1.45.0, bom 1.68.0, grpc-1.6 2.34.0-alpha, gcp 0.37.0) ([#15421](https://github.com/googleapis/google-cloud-java/issues/15421)) ([1764931](https://github.com/googleapis/google-cloud-java/commit/17649311a39a99e08892b57785c87ab464c087bf))
+* upgrade commons-codec to 1.23.0, conscrypt to 2.10.0, and guava to 33.8.0-jre ([#15320](https://github.com/googleapis/google-cloud-java/issues/15320)) ([5ccf781](https://github.com/googleapis/google-cloud-java/commit/5ccf781e904faed382421a298c4f702d28174abf))
+* Upgrade oauth-client to v1.40.0 ([#15526](https://github.com/googleapis/google-cloud-java/issues/15526)) ([270161f](https://github.com/googleapis/google-cloud-java/commit/270161fa8d57e583d9e6fe4d3fa9b2a654db599d))
+
+
+### Documentation
+
+* **auth:** clarify ID token and TokenVerifier Javadocs ([#15442](https://github.com/googleapis/google-cloud-java/issues/15442)) ([08e9c98](https://github.com/googleapis/google-cloud-java/commit/08e9c980df4e89e0c8a15f3ff9d5f58b3295576d))
+* **bigquerystorage:** update sample doc links and deprecated Duration setters ([#15522](https://github.com/googleapis/google-cloud-java/issues/15522)) ([4a8ae94](https://github.com/googleapis/google-cloud-java/commit/4a8ae944f95ec2ca76a83546175c452163aa6776))
+* **gapic-generator-java:** fix header customization samples, transport tags, and sample typos ([#15521](https://github.com/googleapis/google-cloud-java/issues/15521)) ([3bf73fb](https://github.com/googleapis/google-cloud-java/commit/3bf73fb7c7ec2a4f75f5e3406194add3156b4463))
+* **gapic-generator-java:** fix obsolete resource name docs and spacing in ServiceClient Javadoc ([#15515](https://github.com/googleapis/google-cloud-java/issues/15515)) ([a40bb21](https://github.com/googleapis/google-cloud-java/commit/a40bb211a1fda711427d52d51f4ef74ae5dd551c))
+* **gapic-generator-java:** link OperationFuture in ServiceClient method table ([#15520](https://github.com/googleapis/google-cloud-java/issues/15520)) ([51aef6f](https://github.com/googleapis/google-cloud-java/commit/51aef6f617503fa7b747e49d7060ee6cf1f8a28f))
+* **gapic-generator-java:** link RetrySettings and OperationTimedPollAlgorithm in LRO Settings Javadoc ([#15514](https://github.com/googleapis/google-cloud-java/issues/15514)) ([ee7a2e5](https://github.com/googleapis/google-cloud-java/commit/ee7a2e58c0410760ef3f46dbf46890482195b270))
+* **gapic-generator-java:** replace Markdown retry links in Settings Javadocs ([#15513](https://github.com/googleapis/google-cloud-java/issues/15513)) ([420db53](https://github.com/googleapis/google-cloud-java/commit/420db533942ffbef62bbfd1fc847fd29ce1b3bb3))
+* **gapic-generator-java:** update legacy cloud.google.com setup URL in sample headers ([#15516](https://github.com/googleapis/google-cloud-java/issues/15516)) ([7d6566a](https://github.com/googleapis/google-cloud-java/commit/7d6566a340be2db0dc218c17283203f3343fee40))
+* **gax:** document ApiException retryability, ErrorDetails, and status code mapping ([#15531](https://github.com/googleapis/google-cloud-java/issues/15531)) ([6fde5e3](https://github.com/googleapis/google-cloud-java/commit/6fde5e3b32dfcd552c9689aa06cf0fa816cef823))
+* **gax:** fix factually wrong and copy-pasted Javadocs across GAX and api-common ([#15484](https://github.com/googleapis/google-cloud-java/issues/15484)) ([34d721b](https://github.com/googleapis/google-cloud-java/commit/34d721b96d308308f462e90395c956b08013ecac))
+
 ## [1.98.0](https://github.com/googleapis/google-cloud-java/compare/v1.97.0...v1.98.0) (2026-12-04)
 
 
