@@ -39,6 +39,7 @@ import com.google.api.gax.tracing.OpencensusTracerFactory;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceDefaults;
@@ -3440,12 +3441,18 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private OpenTelemetry getOrCreateBuiltInTracing(OpenTelemetry fallback) {
     synchronized (builtInTracingLock) {
       if (builtInTracingState == null || builtInTracingState == BuiltInTracingState.NOT_CREATED) {
-        builtInTracing =
-            BuiltInTracingProvider.INSTANCE.create(
-                getProjectId(),
-                getCredentials(),
-                builtInTracingSamplingRate,
-                environment.getOtelServiceName());
+        String credentialsNotUsedReason = getBuiltInTracingCredentialsNotUsedReason();
+        if (credentialsNotUsedReason != null) {
+          BuiltInTracingProvider.INSTANCE.logNotUsedOnce(credentialsNotUsedReason);
+          builtInTracing = null;
+        } else {
+          builtInTracing =
+              BuiltInTracingProvider.INSTANCE.create(
+                  getProjectId(),
+                  getCredentials(),
+                  builtInTracingSamplingRate,
+                  environment.getOtelServiceName());
+        }
         builtInTracingState =
             builtInTracing == null ? BuiltInTracingState.FAILED : BuiltInTracingState.IN_USE;
       }
@@ -3495,6 +3502,18 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       return "universe domain " + universeDomain;
     }
     return null;
+  }
+
+  @Nullable
+  private String getBuiltInTracingCredentialsNotUsedReason() {
+    if (getCredentials() instanceof ComputeEngineCredentials) {
+      return null;
+    }
+    try {
+      return hasValidUniverseDomain() ? null : "credentials of another universe domain";
+    } catch (IOException | RuntimeException exception) {
+      return "credentials of an unknown universe domain";
+    }
   }
 
   private boolean isTracingEnabled(OpenTelemetry openTelemetry) {
