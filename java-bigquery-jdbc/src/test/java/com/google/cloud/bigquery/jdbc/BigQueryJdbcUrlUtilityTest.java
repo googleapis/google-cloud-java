@@ -715,4 +715,22 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     assertFalse(BigQueryConnection.isSafeToLogProperty(null));
     assertFalse(BigQueryConnection.isSafeToLogProperty("UnknownCustomSecret"));
   }
+
+  @Test
+  public void testParsedConnectionUrl_tracksInvalidPercentEncodedPropertiesCaseInsensitively() {
+    BigQueryJdbcUrlUtility.ParsedConnectionUrl parsed =
+        BigQueryJdbcUrlUtility.parseConnectionUrl(
+            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+                + "ProjectId=test-proj;UNIVERSEDOMAIN=bad%escape;EndpointOverrides=valid");
+    assertThat(
+            parsed.hasInvalidPercentEncodedProperty(
+                BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME))
+        .isTrue();
+    assertThat(parsed.hasInvalidPercentEncodedProperty("UNIVERSEDOMAIN")).isTrue();
+    assertThat(
+            parsed.hasInvalidPercentEncodedProperty(
+                BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME))
+        .isFalse();
+    assertThat(parsed.hasInvalidPercentEncodedProperty(null)).isFalse();
+  }
 }

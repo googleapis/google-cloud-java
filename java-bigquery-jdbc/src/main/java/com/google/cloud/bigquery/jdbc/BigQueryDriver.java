@@ -136,16 +136,32 @@ public class BigQueryDriver implements Driver {
     final List<String> unknownPropertyKeys;
     final boolean hasIgnoredInvalidPropertyKeys;
     final OpenTelemetry customOpenTelemetry;
+    final boolean hasUninspectedProperties;
 
     ValidatedConnectionProperties(
         Map<String, String> canonicalProperties,
         List<String> unknownPropertyKeys,
         boolean hasIgnoredInvalidPropertyKeys,
         OpenTelemetry customOpenTelemetry) {
+      this(
+          canonicalProperties,
+          unknownPropertyKeys,
+          hasIgnoredInvalidPropertyKeys,
+          customOpenTelemetry,
+          false);
+    }
+
+    ValidatedConnectionProperties(
+        Map<String, String> canonicalProperties,
+        List<String> unknownPropertyKeys,
+        boolean hasIgnoredInvalidPropertyKeys,
+        OpenTelemetry customOpenTelemetry,
+        boolean hasUninspectedProperties) {
       this.canonicalProperties = Collections.unmodifiableMap(canonicalProperties);
       this.unknownPropertyKeys = Collections.unmodifiableList(unknownPropertyKeys);
       this.hasIgnoredInvalidPropertyKeys = hasIgnoredInvalidPropertyKeys;
       this.customOpenTelemetry = customOpenTelemetry;
+      this.hasUninspectedProperties = hasUninspectedProperties;
     }
   }
 
@@ -156,69 +172,108 @@ public class BigQueryDriver implements Driver {
    */
   static ValidatedConnectionProperties validateAndCanonicalizeProperties(
       Properties callerProperties) {
+    return extractPropertiesInternal(callerProperties, true);
+  }
+
+  /**
+   * Best-effort scan of caller-supplied {@link Properties} used when {@link
+   * #validateAndCanonicalizeProperties(Properties)} throws (for example, because a non-String key
+   * is present). Extracts all valid String-keyed properties without throwing so pre-connect
+   * diagnostic telemetry still honors opt-out, suppression, and transport settings, and marks
+   * {@code hasUninspectedProperties} if scanning any entry or the {@code Properties} instance
+   * itself fails so callers fail closed rather than initializing a direct transport blindly.
+   */
+  static ValidatedConnectionProperties extractPreConnectPropertiesBestEffort(
+      Properties callerProperties) {
+    return extractPropertiesInternal(callerProperties, false);
+  }
+
+  private static ValidatedConnectionProperties extractPropertiesInternal(
+      Properties callerProperties, boolean strict) {
     if (callerProperties == null) {
       return new ValidatedConnectionProperties(
-          Collections.emptyMap(), Collections.emptyList(), false, null);
+          Collections.emptyMap(), Collections.emptyList(), false, null, false);
     }
-    Properties propertiesSnapshot = (Properties) callerProperties.clone();
     Map<String, String> canonicalProperties = new LinkedHashMap<>();
     List<String> unknownPropertyKeys = new ArrayList<>();
     boolean hasIgnoredInvalidPropertyKeys = false;
     OpenTelemetry customOpenTelemetry = null;
-    Object customOpenTelemetryValue = propertiesSnapshot.get("customOpenTelemetry");
-    if (customOpenTelemetryValue instanceof OpenTelemetry) {
-      customOpenTelemetry = (OpenTelemetry) customOpenTelemetryValue;
-    } else if (customOpenTelemetryValue != null && !"".equals(customOpenTelemetryValue)) {
-      unknownPropertyKeys.add("customOpenTelemetry");
-    }
+    boolean hasUninspectedProperties = false;
+    try {
+      Properties propertiesSnapshot = (Properties) callerProperties.clone();
+      if (strict) {
+        Object customOpenTelemetryValue = propertiesSnapshot.get("customOpenTelemetry");
+        if (customOpenTelemetryValue instanceof OpenTelemetry) {
+          customOpenTelemetry = (OpenTelemetry) customOpenTelemetryValue;
+        } else if (customOpenTelemetryValue != null && !"".equals(customOpenTelemetryValue)) {
+          unknownPropertyKeys.add("customOpenTelemetry");
+        }
+      }
 
-    // Pass 1: record inherited String defaults that are not directly shadowed in
-    // propertiesSnapshot.
-    for (String defaultPropertyKey : propertiesSnapshot.stringPropertyNames()) {
-      if ("customOpenTelemetry".equals(defaultPropertyKey)
-          || propertiesSnapshot.containsKey(defaultPropertyKey)) {
-        continue;
-      }
-      String validatedPropertyKey =
-          BigQueryJdbcUrlUtility.extractValidPropertyKey(defaultPropertyKey);
-      if (validatedPropertyKey == null) {
-        hasIgnoredInvalidPropertyKeys = true;
-        continue;
-      }
-      String defaultPropertyValue = propertiesSnapshot.getProperty(defaultPropertyKey);
-      recordValidatedProperty(
-          validatedPropertyKey, defaultPropertyValue, canonicalProperties, unknownPropertyKeys);
-    }
-
-    // Pass 2: overlay direct entries from propertiesSnapshot (both String and non-String values) so
-    // direct entries always win deterministically over inherited defaults, including case-variant
-    // keys.
-    for (Map.Entry<Object, Object> directPropertyEntry : propertiesSnapshot.entrySet()) {
-      Object directKeyObject = directPropertyEntry.getKey();
-      Object directValueObject = directPropertyEntry.getValue();
-      if ("customOpenTelemetry".equals(directKeyObject)) {
-        continue;
-      }
-      if (directKeyObject != null && directValueObject != null) {
+      // Pass 1: record inherited String defaults that are not directly shadowed in
+      // propertiesSnapshot.
+      for (String defaultPropertyKey : propertiesSnapshot.stringPropertyNames()) {
+        if ("customOpenTelemetry".equals(defaultPropertyKey)
+            || propertiesSnapshot.containsKey(defaultPropertyKey)) {
+          continue;
+        }
         String validatedPropertyKey =
-            BigQueryJdbcUrlUtility.extractValidPropertyKey(directKeyObject);
+            BigQueryJdbcUrlUtility.extractValidPropertyKey(defaultPropertyKey);
         if (validatedPropertyKey == null) {
           hasIgnoredInvalidPropertyKeys = true;
           continue;
         }
+        String defaultPropertyValue = propertiesSnapshot.getProperty(defaultPropertyKey);
         recordValidatedProperty(
-            validatedPropertyKey,
-            String.valueOf(directValueObject),
-            canonicalProperties,
-            unknownPropertyKeys);
+            validatedPropertyKey, defaultPropertyValue, canonicalProperties, unknownPropertyKeys);
       }
+
+      // Pass 2: overlay direct entries from propertiesSnapshot (both String and non-String values)
+      // so direct entries always win deterministically over inherited defaults, including
+      // case-variant keys.
+      for (Map.Entry<Object, Object> directPropertyEntry : propertiesSnapshot.entrySet()) {
+        try {
+          Object directKeyObject = directPropertyEntry.getKey();
+          Object directValueObject = directPropertyEntry.getValue();
+          if ("customOpenTelemetry".equals(directKeyObject)
+              || directKeyObject == null
+              || directValueObject == null) {
+            continue;
+          }
+          if (!strict && !(directKeyObject instanceof String)) {
+            continue;
+          }
+          String validatedPropertyKey =
+              BigQueryJdbcUrlUtility.extractValidPropertyKey(directKeyObject);
+          if (validatedPropertyKey == null) {
+            hasIgnoredInvalidPropertyKeys = true;
+            continue;
+          }
+          recordValidatedProperty(
+              validatedPropertyKey,
+              String.valueOf(directValueObject),
+              canonicalProperties,
+              unknownPropertyKeys);
+        } catch (RuntimeException e) {
+          if (strict) {
+            throw e;
+          }
+          hasUninspectedProperties = true;
+        }
+      }
+    } catch (RuntimeException e) {
+      if (strict) {
+        throw e;
+      }
+      hasUninspectedProperties = true;
     }
 
     return new ValidatedConnectionProperties(
         canonicalProperties,
         unknownPropertyKeys,
-        hasIgnoredInvalidPropertyKeys,
-        customOpenTelemetry);
+        strict && hasIgnoredInvalidPropertyKeys,
+        customOpenTelemetry,
+        hasUninspectedProperties);
   }
 
   private static void recordValidatedProperty(
@@ -324,10 +379,15 @@ public class BigQueryDriver implements Driver {
       LOG.log(Level.SEVERE, "Failed to parse connection URL properties", e);
       BigQueryJdbcException jdbcException =
           new BigQueryJdbcException("Failed to parse connection URL properties", e);
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR,
-          TelemetryManager.extractErrorCode(jdbcException),
-          AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED);
+      TelemetryManager.runSafely(
+          () ->
+              BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+                  BigQueryJdbcUrlUtility.parseConnectionUrl(url),
+                  extractPreConnectPropertiesBestEffort(info),
+                  null,
+                  null,
+                  AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED,
+                  jdbcException));
       throw jdbcException;
     }
     return connectInternal(url, propertiesOverrides, null);
@@ -350,9 +410,10 @@ public class BigQueryDriver implements Driver {
       String url, ValidatedConnectionProperties propertiesOverrides, DataSource dataSourceOverrides)
       throws SQLException {
     AuthenticationType authType = AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED;
+    BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl = null;
+    DataSource resolvedDataSource = null;
     try {
-      BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl =
-          BigQueryJdbcUrlUtility.parseConnectionUrl(url);
+      parsedUrl = BigQueryJdbcUrlUtility.parseConnectionUrl(url);
 
       String dataSourceTelemetryFlag =
           dataSourceOverrides != null
@@ -371,21 +432,6 @@ public class BigQueryDriver implements Driver {
           isTelemetryOptOut(dataSourceTelemetryFlag)
               || isTelemetryOptOut(propertiesTelemetryFlag)
               || isTelemetryOptOut(urlTelemetryFlag);
-      String diagnosticTelemetrySetting =
-          telemetryOptOut
-              ? "false"
-              : resolvePreConnectProperty(
-                  BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-                  dataSourceTelemetryFlag,
-                  propertiesOverrides,
-                  parsedUrl);
-      Properties telemetryProperties = new Properties();
-      if (diagnosticTelemetrySetting != null) {
-        telemetryProperties.setProperty(
-            BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-            diagnosticTelemetrySetting);
-      }
-      TelemetryManager.getInstance(telemetryProperties);
 
       Level logLevel;
       String logPath;
@@ -450,7 +496,6 @@ public class BigQueryDriver implements Driver {
               BigQueryJdbcUrlUtility.ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
         }
         String sanitizedDisplayUrl = parsedUrl.toSanitizedDisplayUrl();
-        DataSource resolvedDataSource;
         try {
           Map<String, String> validatedUrlProperties = parsedUrl.validateAndGetProperties();
           if (propertiesOverrides != null) {
@@ -461,10 +506,11 @@ public class BigQueryDriver implements Driver {
               LOG.warning(BigQueryJdbcUrlUtility.IGNORED_PROPERTY_KEY_WARNING);
             }
           }
+          DataSource candidateDataSource;
           if (dataSourceOverrides != null) {
-            resolvedDataSource =
+            candidateDataSource =
                 DataSource.fromCanonicalProperties(sanitizedDisplayUrl, validatedUrlProperties);
-            dataSourceOverrides.applyConfiguredFieldsTo(resolvedDataSource);
+            dataSourceOverrides.applyConfiguredFieldsTo(candidateDataSource);
           } else {
             Map<String, String> mergedConnectionProperties =
                 new LinkedHashMap<>(validatedUrlProperties);
@@ -473,15 +519,16 @@ public class BigQueryDriver implements Driver {
                   mergedConnectionProperties, propertiesOverrides.canonicalProperties);
               mergedConnectionProperties.putAll(propertiesOverrides.canonicalProperties);
             }
-            resolvedDataSource =
+            candidateDataSource =
                 DataSource.fromCanonicalProperties(sanitizedDisplayUrl, mergedConnectionProperties);
             if (propertiesOverrides != null && propertiesOverrides.customOpenTelemetry != null) {
-              resolvedDataSource.setCustomOpenTelemetry(propertiesOverrides.customOpenTelemetry);
+              candidateDataSource.setCustomOpenTelemetry(propertiesOverrides.customOpenTelemetry);
             }
           }
           if (telemetryOptOut) {
-            resolvedDataSource.setEnableDiagnosticTelemetry(false);
+            candidateDataSource.setEnableDiagnosticTelemetry(false);
           }
+          resolvedDataSource = candidateDataSource;
         } catch (BigQueryJdbcRuntimeException | IllegalArgumentException e) {
           LOG.log(Level.SEVERE, "Failed to parse connection URL", e);
           throw new BigQueryJdbcException("Failed to parse connection URL", e);
@@ -514,12 +561,12 @@ public class BigQueryDriver implements Driver {
       TelemetryManager.recordConnectionAttempt(Status.STATUS_SUCCESS, 0, authType);
       return proxiedConnection;
     } catch (IOException e) {
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR, TelemetryManager.extractErrorCode(e), authType);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+          parsedUrl, propertiesOverrides, dataSourceOverrides, resolvedDataSource, authType, e);
       throw new BigQueryJdbcException("Failed to establish connection", e);
     } catch (Throwable t) {
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR, TelemetryManager.extractErrorCode(t), authType);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+          parsedUrl, propertiesOverrides, dataSourceOverrides, resolvedDataSource, authType, t);
       throw t;
     }
   }

@@ -89,11 +89,17 @@ variable > JDBC connection property.
 Due to its global nature, client-side usage telemetry connection properties
 exhibit the following lifecycle behaviors:
 
-* Opt-Out Control: If client-side usage telemetry is disabled at any point using
-a connection property (`EnableDiagnosticTelemetry=0`), environment variable,
-or system property, the service immediately shuts down and remains permanently
-off for the remainder of the JVM lifecycle. It will only restart when
-the JVM restarts.
+* Opt-Out Control: Once the effective telemetry setting (resolved with the
+priority above; within connection-level sources—URL, `Properties`, and
+`DataSource` setters—an explicit opt-out takes precedence) evaluates to
+disabled, the service immediately shuts down without flushing buffered metrics
+and remains permanently off for the remainder of the JVM lifecycle. It will
+only restart when the JVM restarts.
+* Automatic Suppression: Diagnostic telemetry is automatically and permanently
+disabled for the remainder of the JVM lifecycle if any connection configures a
+non-default `universeDomain` (via connection property, `DataSource` setter,
+`GOOGLE_CLOUD_UNIVERSE_DOMAIN`, or credential universe), `EndpointOverrides`,
+or `PrivateServiceConnectUris`.
 
 #### Configuration Keys
 
