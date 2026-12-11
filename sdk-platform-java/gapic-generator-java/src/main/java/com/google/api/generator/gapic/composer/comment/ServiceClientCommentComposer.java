@@ -22,6 +22,7 @@ import com.google.api.generator.engine.ast.TypeNode;
 import com.google.api.generator.gapic.composer.utils.ClassNames;
 import com.google.api.generator.gapic.composer.utils.CommentFormatter;
 import com.google.api.generator.gapic.model.Method;
+import com.google.api.generator.gapic.model.Method.Stream;
 import com.google.api.generator.gapic.model.MethodArgument;
 import com.google.api.generator.gapic.model.Service;
 import com.google.api.generator.gapic.utils.JavaStyle;
@@ -68,6 +69,16 @@ public class ServiceClientCommentComposer {
       "<p> For long-running operation polling and timeout configuration, see the <a"
           + " href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">Long-Running"
           + " Operations guide</a>.";
+  private static final String SERVICE_DESCRIPTION_ERROR_HANDLING_STRING =
+      "<p> Failed RPCs surface as an <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException\">ApiException</a>"
+          + " (or a status-specific subclass such as {@code NotFoundException} or {@code"
+          + " UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical"
+          + " status code and {@code getReason()} or {@code getErrorDetails()} for structured error"
+          + " details when provided by the server. For configuring automatic retries and timeouts,"
+          + " see the <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/client-retries\">Client-Side Retry"
+          + " guide</a>.";
   private static final String SERVICE_DESCRIPTION_RESOURCE_NAMES_FORMATTING_STRING =
       "<p> Many parameters require resource names to be formatted in a particular way. To assist"
           + " with these names, generated resource name classes (ending in {@code Name}) provide"
@@ -102,6 +113,29 @@ public class ServiceClientCommentComposer {
           + " href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">polling</a>"
           + " or <a href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries</a>"
           + " through {@link %s}, and keep this client open until the operation completes.";
+  private static final String UNARY_CALLABLE_METHOD_DESCRIPTION_PATTERN =
+      "Returns an immutable <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+          + " for invoking this RPC directly. For most use cases, prefer {@code %s(...)} on this"
+          + " client and configure <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries or"
+          + " timeouts</a> through {@link %s}.";
+  private static final String LRO_RAW_CALLABLE_METHOD_DESCRIPTION_PATTERN =
+      "Returns an immutable <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+          + " that starts this long-running operation and returns the initial operation object"
+          + " without polling. For most use cases, prefer {@code %sAsync(...)} on this client and"
+          + " configure <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">polling</a>"
+          + " or <a href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries</a>"
+          + " through {@link %s}.";
+  private static final String PAGED_RAW_CALLABLE_METHOD_DESCRIPTION_PATTERN =
+      "Returns an immutable <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+          + " that fetches a single unpaged response without automatic pagination. For most use"
+          + " cases, prefer {@code %s(...)} on this client and configure <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries or"
+          + " timeouts</a> through {@link %s}.";
 
   // Patterns.
   private static final String CREATE_METHOD_STUB_ARG_PATTERN =
@@ -181,6 +215,7 @@ public class ServiceClientCommentComposer {
     if (service.hasLroMethods()) {
       classHeaderJavadocBuilder.addUnescapedComment(SERVICE_DESCRIPTION_LRO_GUIDE_STRING);
     }
+    classHeaderJavadocBuilder.addUnescapedComment(SERVICE_DESCRIPTION_ERROR_HANDLING_STRING);
 
     // Formatting resource names.
     classHeaderJavadocBuilder.addUnescapedComment(
@@ -438,11 +473,24 @@ public class ServiceClientCommentComposer {
 
   private static @Nullable String createCallableDescription(
       Method method, CallableKind callableKind, String settingsClassName) {
+    String methodName = JavaStyle.toLowerCamelCase(method.name());
     if (callableKind == CallableKind.LRO) {
       return String.format(
-          OPERATION_CALLABLE_METHOD_DESCRIPTION_PATTERN,
-          JavaStyle.toLowerCamelCase(method.name()),
-          settingsClassName);
+          OPERATION_CALLABLE_METHOD_DESCRIPTION_PATTERN, methodName, settingsClassName);
+    }
+    if (callableKind == CallableKind.REGULAR
+        && method.stream() == Stream.NONE
+        && !method.isResumableUpload()) {
+      if (method.hasLro()) {
+        return String.format(
+            LRO_RAW_CALLABLE_METHOD_DESCRIPTION_PATTERN, methodName, settingsClassName);
+      }
+      if (method.isPaged()) {
+        return String.format(
+            PAGED_RAW_CALLABLE_METHOD_DESCRIPTION_PATTERN, methodName, settingsClassName);
+      }
+      return String.format(
+          UNARY_CALLABLE_METHOD_DESCRIPTION_PATTERN, methodName, settingsClassName);
     }
     return null;
   }

@@ -323,6 +323,14 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>Failed RPCs surface as an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>
+ * (or a status-specific subclass such as {@code NotFoundException} or {@code
+ * UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical status code
+ * and {@code getReason()} or {@code getErrorDetails()} for structured error details when provided
+ * by the server. For configuring automatic retries and timeouts, see the <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Client-Side Retry guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -532,7 +540,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Creates a schema.
    *
    * <p>Sample code:
    *
@@ -645,7 +659,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Gets a schema.
    *
    * <p>Sample code:
    *
@@ -800,7 +820,14 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists schemas in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SchemaServiceSettings}.
+   *
+   * <p>Lists schemas in a project.
    *
    * <p>Sample code:
    *
@@ -967,7 +994,14 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all schema revisions for the named schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSchemaRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SchemaServiceSettings}.
+   *
+   * <p>Lists all schema revisions for the named schema.
    *
    * <p>Sample code:
    *
@@ -1100,7 +1134,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Commits a new schema revision to an existing schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code commitSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Commits a new schema revision to an existing schema.
    *
    * <p>Sample code:
    *
@@ -1222,7 +1262,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new schema revision that is a copy of the provided revision_id.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rollbackSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Creates a new schema revision that is a copy of the provided revision_id.
    *
    * <p>Sample code:
    *
@@ -1348,7 +1394,14 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific schema revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSchemaRevision(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SchemaServiceSettings}.
+   *
+   * <p>Deletes a specific schema revision.
    *
    * <p>Sample code:
    *
@@ -1460,7 +1513,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Deletes a schema.
    *
    * <p>Sample code:
    *
@@ -1579,7 +1638,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates a schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validateSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Validates a schema.
    *
    * <p>Sample code:
    *
@@ -1639,7 +1704,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates a message against a schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validateMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Validates a message against a schema.
    *
    * <p>Sample code:
    *
@@ -1702,7 +1773,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1763,7 +1840,13 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SchemaServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1826,8 +1909,15 @@ public class SchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SchemaServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without

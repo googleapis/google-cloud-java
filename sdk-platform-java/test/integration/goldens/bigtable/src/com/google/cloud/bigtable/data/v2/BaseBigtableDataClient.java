@@ -198,6 +198,14 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>Failed RPCs surface as an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>
+ * (or a status-specific subclass such as {@code NotFoundException} or {@code
+ * UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical status code
+ * and {@code getReason()} or {@code getErrorDetails()} for structured error details when provided
+ * by the server. For configuring automatic retries and timeouts, see the <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Client-Side Retry guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -575,8 +583,14 @@ public class BaseBigtableDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Mutates a row atomically. Cells already present in the row are left unchanged unless explicitly
-   * changed by `mutation`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code mutateRow(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BaseBigtableDataSettings}.
+   *
+   * <p>Mutates a row atomically. Cells already present in the row are left unchanged unless
+   * explicitly changed by `mutation`.
    *
    * <p>Sample code:
    *
@@ -914,7 +928,14 @@ public class BaseBigtableDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Mutates a row atomically based on the output of a predicate Reader filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code checkAndMutateRow(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BaseBigtableDataSettings}.
+   *
+   * <p>Mutates a row atomically based on the output of a predicate Reader filter.
    *
    * <p>Sample code:
    *
@@ -1102,8 +1123,14 @@ public class BaseBigtableDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warm up associated instance metadata for this connection. This call is not required but may be
-   * useful for connection keep-alive.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pingAndWarm(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BaseBigtableDataSettings}.
+   *
+   * <p>Warm up associated instance metadata for this connection. This call is not required but may
+   * be useful for connection keep-alive.
    *
    * <p>Sample code:
    *
@@ -1357,7 +1384,14 @@ public class BaseBigtableDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a row atomically on the server. The method reads the latest existing timestamp and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code readModifyWriteRow(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BaseBigtableDataSettings}.
+   *
+   * <p>Modifies a row atomically on the server. The method reads the latest existing timestamp and
    * value from the specified columns and writes a new entry based on pre-defined read/modify/write
    * rules. The new value for the timestamp is the greater of the existing timestamp or the current
    * server time. The method returns the new contents of all modified cells.

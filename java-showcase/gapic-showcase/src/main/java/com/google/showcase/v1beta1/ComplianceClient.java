@@ -307,6 +307,14 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>Failed RPCs surface as an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>
+ * (or a status-specific subclass such as {@code NotFoundException} or {@code
+ * UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical status code
+ * and {@code getReason()} or {@code getErrorDetails()} for structured error details when provided
+ * by the server. For configuring automatic retries and timeouts, see the <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Client-Side Retry guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -456,8 +464,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method echoes the ComplianceData request. This method exercises sending the entire request
-   * object in the REST body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBody(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>This method echoes the ComplianceData request. This method exercises sending the entire
+   * request object in the REST body.
    *
    * <p>Sample code:
    *
@@ -532,8 +546,16 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method echoes the ComplianceData request. This method exercises sending the a message-type
-   * field in the REST body. Per AIP-127, only top-level, non-repeated fields can be sent this way.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBodyInfo(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>This method echoes the ComplianceData request. This method exercises sending the a
+   * message-type field in the REST body. Per AIP-127, only top-level, non-repeated fields can be
+   * sent this way.
    *
    * <p>Sample code:
    *
@@ -608,8 +630,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method echoes the ComplianceData request. This method exercises sending all request fields
-   * as query parameters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataQuery(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>This method echoes the ComplianceData request. This method exercises sending all request
+   * fields as query parameters.
    *
    * <p>Sample code:
    *
@@ -685,8 +713,15 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method echoes the ComplianceData request. This method exercises sending some parameters as
-   * "simple" path variables (i.e., of the form "/bar/{foo}" rather than "/{foo=bar/&#42;}"), and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataSimplePath(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>This method echoes the ComplianceData request. This method exercises sending some parameters
+   * as "simple" path variables (i.e., of the form "/bar/{foo}" rather than "/{foo=bar/&#42;}"), and
    * the rest as query parameters.
    *
    * <p>Sample code:
@@ -761,7 +796,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Same as RepeatDataSimplePath, but with a path resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataPathResource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>Same as RepeatDataSimplePath, but with a path resource.
    *
    * <p>Sample code:
    *
@@ -835,7 +877,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Same as RepeatDataSimplePath, but with a trailing resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * repeatDataPathTrailingResource(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>Same as RepeatDataSimplePath, but with a trailing resource.
    *
    * <p>Sample code:
    *
@@ -910,7 +959,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method echoes the ComplianceData request, using the HTTP PUT method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBodyPut(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>This method echoes the ComplianceData request, using the HTTP PUT method.
    *
    * <p>Sample code:
    *
@@ -984,7 +1040,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method echoes the ComplianceData request, using the HTTP PATCH method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBodyPatch(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>This method echoes the ComplianceData request, using the HTTP PATCH method.
    *
    * <p>Sample code:
    *
@@ -1053,10 +1116,16 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method requests an enum value from the server. Depending on the contents of EnumRequest,
-   * the enum value returned will be a known enum declared in the .proto file, or a made-up enum
-   * value the is unknown to the client. To verify that clients can round-trip unknown enum values
-   * they receive, use the response from this RPC as the request to VerifyEnum()
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEnum(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>This method requests an enum value from the server. Depending on the contents of
+   * EnumRequest, the enum value returned will be a known enum declared in the .proto file, or a
+   * made-up enum value the is unknown to the client. To verify that clients can round-trip unknown
+   * enum values they receive, use the response from this RPC as the request to VerifyEnum()
    *
    * <p>The values of enums sent by the server when a known or unknown value is requested will be
    * the same within a single Showcase server run (this is needed for VerifyEnum() to work) but are
@@ -1120,7 +1189,13 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method is used to verify that clients can round-trip enum values, which is particularly
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code verifyEnum(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>This method is used to verify that clients can round-trip enum values, which is particularly
    * important for unknown enum values over REST. VerifyEnum() verifies that its request, which is
    * presumably the response that the client previously got to a GetEnum(), contains the correct
    * data. If so, it responds with the same EnumResponse; otherwise, the RPC errors.
@@ -1222,7 +1297,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1286,7 +1368,13 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1342,7 +1430,13 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
    *
@@ -1403,8 +1497,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-   * and does not have a policy set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ComplianceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policy if the resource
+   * exists and does not have a policy set.
    *
    * <p>Sample code:
    *
@@ -1466,7 +1566,14 @@ public class ComplianceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If the resource does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ComplianceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If the resource does not
    * exist, this will return an empty set of permissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for building permission-aware UIs and

@@ -90,6 +90,14 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>Failed RPCs surface as an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>
+ * (or a status-specific subclass such as {@code NotFoundException} or {@code
+ * UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical status code
+ * and {@code getReason()} or {@code getErrorDetails()} for structured error details when provided
+ * by the server. For configuring automatic retries and timeouts, see the <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Client-Side Retry guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -332,7 +340,14 @@ public class ConnectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists connections that are currently active for the given Apigee Connect endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConnectionServiceSettings}.
+   *
+   * <p>Lists connections that are currently active for the given Apigee Connect endpoint.
    *
    * <p>Sample code:
    *

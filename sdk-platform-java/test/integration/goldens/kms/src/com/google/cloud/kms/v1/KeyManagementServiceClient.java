@@ -593,6 +593,14 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>Failed RPCs surface as an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>
+ * (or a status-specific subclass such as {@code NotFoundException} or {@code
+ * UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical status code
+ * and {@code getReason()} or {@code getErrorDetails()} for structured error details when provided
+ * by the server. For configuring automatic retries and timeouts, see the <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Client-Side Retry guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -826,7 +834,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [KeyRings][google.cloud.kms.v1.KeyRing].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listKeyRings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Lists [KeyRings][google.cloud.kms.v1.KeyRing].
    *
    * <p>Sample code:
    *
@@ -1002,7 +1017,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [CryptoKeys][google.cloud.kms.v1.CryptoKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCryptoKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Lists [CryptoKeys][google.cloud.kms.v1.CryptoKey].
    *
    * <p>Sample code:
    *
@@ -1191,7 +1213,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [CryptoKeyVersions][google.cloud.kms.v1.CryptoKeyVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCryptoKeyVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Lists [CryptoKeyVersions][google.cloud.kms.v1.CryptoKeyVersion].
    *
    * <p>Sample code:
    *
@@ -1370,7 +1399,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [ImportJobs][google.cloud.kms.v1.ImportJob].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listImportJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Lists [ImportJobs][google.cloud.kms.v1.ImportJob].
    *
    * <p>Sample code:
    *
@@ -1499,7 +1535,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for a given [KeyRing][google.cloud.kms.v1.KeyRing].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKeyRing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Returns metadata for a given [KeyRing][google.cloud.kms.v1.KeyRing].
    *
    * <p>Sample code:
    *
@@ -1624,7 +1666,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for a given [CryptoKey][google.cloud.kms.v1.CryptoKey], as well as its
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCryptoKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Returns metadata for a given [CryptoKey][google.cloud.kms.v1.CryptoKey], as well as its
    * [primary][google.cloud.kms.v1.CryptoKey.primary]
    * [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion].
    *
@@ -1758,7 +1806,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for a given [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCryptoKeyVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Returns metadata for a given [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion].
    *
    * <p>Sample code:
    *
@@ -1902,8 +1957,15 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the public key for the given [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion].
-   * The [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPublicKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Returns the public key for the given
+   * [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]. The
+   * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
    * [ASYMMETRIC_SIGN][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ASYMMETRIC_SIGN] or
    * [ASYMMETRIC_DECRYPT][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ASYMMETRIC_DECRYPT].
    *
@@ -2031,7 +2093,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for a given [ImportJob][google.cloud.kms.v1.ImportJob].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getImportJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Returns metadata for a given [ImportJob][google.cloud.kms.v1.ImportJob].
    *
    * <p>Sample code:
    *
@@ -2170,7 +2238,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [KeyRing][google.cloud.kms.v1.KeyRing] in a given Project and Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createKeyRing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Create a new [KeyRing][google.cloud.kms.v1.KeyRing] in a given Project and Location.
    *
    * <p>Sample code:
    *
@@ -2329,7 +2403,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [CryptoKey][google.cloud.kms.v1.CryptoKey] within a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCryptoKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Create a new [CryptoKey][google.cloud.kms.v1.CryptoKey] within a
    * [KeyRing][google.cloud.kms.v1.KeyRing].
    *
    * <p>[CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] and
@@ -2491,7 +2571,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] in a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCryptoKeyVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Create a new [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] in a
    * [CryptoKey][google.cloud.kms.v1.CryptoKey].
    *
    * <p>The server will assign the next sequential id. If unset,
@@ -2566,7 +2653,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports a new [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] into an existing
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importCryptoKeyVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Imports a new [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] into an existing
    * [CryptoKey][google.cloud.kms.v1.CryptoKey] using the wrapped key material provided in the
    * request.
    *
@@ -2727,7 +2821,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [ImportJob][google.cloud.kms.v1.ImportJob] within a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createImportJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Create a new [ImportJob][google.cloud.kms.v1.ImportJob] within a
    * [KeyRing][google.cloud.kms.v1.KeyRing].
    *
    * <p>[ImportJob.import_method][google.cloud.kms.v1.ImportJob.import_method] is required.
@@ -2824,7 +2924,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CryptoKey][google.cloud.kms.v1.CryptoKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCryptoKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Update a [CryptoKey][google.cloud.kms.v1.CryptoKey].
    *
    * <p>Sample code:
    *
@@ -2936,7 +3042,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]'s metadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCryptoKeyVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Update a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]'s metadata.
    *
    * <p>[state][google.cloud.kms.v1.CryptoKeyVersion.state] may be changed between
    * [ENABLED][google.cloud.kms.v1.CryptoKeyVersion.CryptoKeyVersionState.ENABLED] and
@@ -3101,7 +3214,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Encrypts data, so that it can only be recovered by a call to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code encrypt(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Encrypts data, so that it can only be recovered by a call to
    * [Decrypt][google.cloud.kms.v1.KeyManagementService.Decrypt]. The
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
    * [ENCRYPT_DECRYPT][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ENCRYPT_DECRYPT].
@@ -3252,7 +3371,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Decrypts data that was protected by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code decrypt(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Decrypts data that was protected by
    * [Encrypt][google.cloud.kms.v1.KeyManagementService.Encrypt]. The
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
    * [ENCRYPT_DECRYPT][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ENCRYPT_DECRYPT].
@@ -3412,7 +3537,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Signs data using a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] with
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code asymmetricSign(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Signs data using a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] with
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] ASYMMETRIC_SIGN, producing a
    * signature that can be verified with the public key retrieved from
    * [GetPublicKey][google.cloud.kms.v1.KeyManagementService.GetPublicKey].
@@ -3576,7 +3707,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Decrypts data that was encrypted with a public key retrieved from
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code asymmetricDecrypt(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Decrypts data that was encrypted with a public key retrieved from
    * [GetPublicKey][google.cloud.kms.v1.KeyManagementService.GetPublicKey] corresponding to a
    * [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] with
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] ASYMMETRIC_DECRYPT.
@@ -3735,7 +3873,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the version of a [CryptoKey][google.cloud.kms.v1.CryptoKey] that will be used in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCryptoKeyPrimaryVersion(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Update the version of a [CryptoKey][google.cloud.kms.v1.CryptoKey] that will be used in
    * [Encrypt][google.cloud.kms.v1.KeyManagementService.Encrypt].
    *
    * <p>Returns an error if called on an asymmetric key.
@@ -3911,7 +4056,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Schedule a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] for destruction.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code destroyCryptoKeyVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Schedule a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] for destruction.
    *
    * <p>Upon calling this method,
    * [CryptoKeyVersion.state][google.cloud.kms.v1.CryptoKeyVersion.state] will be set to
@@ -4083,7 +4235,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code restoreCryptoKeyVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Restore a [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] in the
    * [DESTROY_SCHEDULED][google.cloud.kms.v1.CryptoKeyVersion.CryptoKeyVersionState.DESTROY_SCHEDULED]
    * state.
    *
@@ -4160,7 +4319,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. ADDED ONLY FOR MIXIN TESTS. Returns an empty
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. ADDED ONLY FOR MIXIN TESTS. Returns an empty
    * policy if the resource exists and does not have a policy set.
    *
    * <p>Sample code:
@@ -4262,7 +4427,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -4329,7 +4501,13 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link KeyManagementServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4388,7 +4566,14 @@ public class KeyManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This is a different comment for TestIamPermissions in the yaml file that should clobber the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyManagementServiceSettings}.
+   *
+   * <p>This is a different comment for TestIamPermissions in the yaml file that should clobber the
    * documentation in iam_policy.proto.
    *
    * <p>Sample code:

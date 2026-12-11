@@ -99,6 +99,14 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>Failed RPCs surface as an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>
+ * (or a status-specific subclass such as {@code NotFoundException} or {@code
+ * UnavailableException}). Inspect {@code getStatusCode().getCode()} for the canonical status code
+ * and {@code getReason()} or {@code getErrorDetails()} for structured error details when provided
+ * by the server. For configuring automatic retries and timeouts, see the <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Client-Side Retry guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -263,7 +271,13 @@ public class RegionOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified region-specific Operations resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionOperationsSettings}.
+   *
+   * <p>Retrieves the specified region-specific Operations resource.
    *
    * <p>Sample code:
    *
@@ -375,10 +389,17 @@ public class RegionOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Waits for the specified Operation resource to return as `DONE` or for the request to approach
-   * the 2 minute deadline, and retrieves the specified Operation resource. This method differs from
-   * the `GET` method in that it waits for no more than the default deadline (2 minutes) and then
-   * returns the current state of the operation, which might be `DONE` or still in progress.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code wait(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionOperationsSettings}.
+   *
+   * <p>Waits for the specified Operation resource to return as `DONE` or for the request to
+   * approach the 2 minute deadline, and retrieves the specified Operation resource. This method
+   * differs from the `GET` method in that it waits for no more than the default deadline (2
+   * minutes) and then returns the current state of the operation, which might be `DONE` or still in
+   * progress.
    *
    * <p>This method is called on a best-effort basis. Specifically: - In uncommon cases, when the
    * server is overloaded, the request might return before the default deadline is reached, or might

@@ -23,6 +23,7 @@ import com.google.api.generator.engine.ast.VaporReference;
 import com.google.api.generator.gapic.composer.comment.ServiceClientCommentComposer.CallableKind;
 import com.google.api.generator.gapic.model.LongrunningOperation;
 import com.google.api.generator.gapic.model.Method;
+import com.google.api.generator.gapic.model.Method.Stream;
 import com.google.api.generator.gapic.model.Service;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -150,6 +151,134 @@ class ServiceClientCommentComposerTest {
                 + " href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">Long-Running"
                 + " Operations guide</a>.");
     assertThat(withoutLroJavadoc).doesNotContain("long-running-operations");
+    assertThat(withLroJavadoc).contains("Failed RPCs surface as an <a");
+    assertThat(withoutLroJavadoc).contains("{@code getStatusCode().getCode()}");
+    assertThat(withoutLroJavadoc).contains("{@code getReason()} or {@code getErrorDetails()}");
+    assertThat(withoutLroJavadoc)
+        .contains(
+            "<a href=\"https://docs.cloud.google.com/java/docs/client-retries\">Client-Side Retry"
+                + " guide</a>");
+  }
+
+  @Test
+  void createRpcCallableMethodHeaderComment_unaryCallableLeadsBeforeProtoDescription() {
+    Method method = unaryMethod("GetWidget", "Gets a widget.");
+
+    String javadoc =
+        extractJavaDoc(
+            ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
+                method, Optional.empty(), CallableKind.REGULAR, "WidgetSettings"));
+
+    assertThat(javadoc)
+        .startsWith(
+            "Returns an immutable <a"
+                + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+                + " for invoking this RPC directly.");
+    assertThat(javadoc)
+        .contains(
+            "For most use cases, prefer {@code getWidget(...)} on this client and configure <a"
+                + " href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries or"
+                + " timeouts</a> through {@link WidgetSettings}.");
+    assertThat(javadoc).contains("\n<p> Gets a widget.");
+  }
+
+  @Test
+  void createRpcCallableMethodHeaderComment_lroRawCallableExplainsNoPolling() {
+    Method method = lroMethod("CreateWidget", "Creates a widget.");
+
+    String javadoc =
+        extractJavaDoc(
+            ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
+                method, Optional.empty(), CallableKind.REGULAR, "WidgetSettings"));
+
+    assertThat(javadoc)
+        .startsWith(
+            "Returns an immutable <a"
+                + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+                + " that starts this long-running operation and returns the initial operation"
+                + " object without polling.");
+    assertThat(javadoc)
+        .contains(
+            "For most use cases, prefer {@code createWidgetAsync(...)} on this client and configure"
+                + " <a href=\"https://docs.cloud.google.com/java/docs/long-running-operations\">polling</a>"
+                + " or <a"
+                + " href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries</a>"
+                + " through {@link WidgetSettings}.");
+    assertThat(javadoc).contains("\n<p> Creates a widget.");
+  }
+
+  @Test
+  void createRpcCallableMethodHeaderComment_pagedRawCallableExplainsSingleUnpagedResponse() {
+    Method method =
+        Method.builder()
+            .setName("ListWidgets")
+            .setInputType(REQUEST_TYPE)
+            .setOutputType(RESPONSE_TYPE)
+            .setPageSizeFieldName("page_size")
+            .setDescription("Lists widgets.")
+            .build();
+
+    String javadoc =
+        extractJavaDoc(
+            ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
+                method, Optional.empty(), CallableKind.REGULAR, "WidgetSettings"));
+
+    assertThat(javadoc)
+        .startsWith(
+            "Returns an immutable <a"
+                + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+                + " that fetches a single unpaged response without automatic pagination.");
+    assertThat(javadoc)
+        .contains(
+            "For most use cases, prefer {@code listWidgets(...)} on this client and configure <a"
+                + " href=\"https://docs.cloud.google.com/java/docs/client-retries\">retries or"
+                + " timeouts</a> through {@link WidgetSettings}.");
+    assertThat(javadoc).contains("\n<p> Lists widgets.");
+  }
+
+  @Test
+  void createRpcCallableMethodHeaderComment_skipsPagedStreamingAndResumableCallables() {
+    Method paged =
+        Method.builder()
+            .setName("ListWidgets")
+            .setInputType(REQUEST_TYPE)
+            .setOutputType(RESPONSE_TYPE)
+            .setPageSizeFieldName("page_size")
+            .setDescription("Lists widgets.")
+            .build();
+    Method streaming =
+        Method.builder()
+            .setName("StreamWidgets")
+            .setInputType(REQUEST_TYPE)
+            .setOutputType(RESPONSE_TYPE)
+            .setStream(Stream.SERVER)
+            .setDescription("Streams widgets.")
+            .build();
+    Method resumable =
+        Method.builder()
+            .setName("UploadWidget")
+            .setInputType(REQUEST_TYPE)
+            .setOutputType(RESPONSE_TYPE)
+            .setIsResumableUpload(true)
+            .setDescription("Uploads a widget.")
+            .build();
+
+    String pagedCallableDoc =
+        extractJavaDoc(
+            ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
+                paged, Optional.empty(), CallableKind.PAGED, "WidgetSettings"));
+    String streamingDoc =
+        extractJavaDoc(
+            ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
+                streaming, Optional.empty(), CallableKind.REGULAR, "WidgetSettings"));
+    String resumableDoc =
+        extractJavaDoc(
+            ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
+                resumable, Optional.empty(), CallableKind.REGULAR, "WidgetSettings"));
+
+    assertThat(pagedCallableDoc).doesNotContain("UnaryCallable");
+    assertThat(streamingDoc).doesNotContain("UnaryCallable");
+    assertThat(resumableDoc).doesNotContain("UnaryCallable");
   }
 
   private static List<CommentStatement> createClassHeader(Service service) {
