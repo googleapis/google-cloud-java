@@ -237,11 +237,6 @@ public class ConnectionProperty<T> {
     if (value == null) {
       return this.nullAllowed;
     }
-    if (!this.sensitive
-        && value instanceof String
-        && ConnectionUriParser.containsMisDelimitedSecret((String) value)) {
-      return false;
-    }
     if (!this.converter.isValid(value)) {
       return false;
     }
@@ -259,10 +254,6 @@ public class ConnectionProperty<T> {
   @Nullable ConnectionPropertyValue<T> convert(@Nullable String stringValue) {
     if (stringValue == null) {
       return null;
-    }
-    if (!this.sensitive && ConnectionUriParser.containsMisDelimitedSecret(stringValue)) {
-      throw SpannerExceptionFactory.newSpannerException(
-          ErrorCode.INVALID_ARGUMENT, formatInvalidValueMessage(this, stringValue));
     }
     T convertedValue = this.converter.convert(stringValue);
     if (convertedValue == null) {

@@ -717,6 +717,19 @@ public class ConnectionPropertyTest {
     assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, -1, 5));
     assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, 0, uriSample.length() + 1));
     assertFalse(ConnectionProperties.isSensitiveProperty(null, 0, 0));
+
+    // isKnownProperty matches all known properties (ASCII case-insensitive, ignoring surrounding
+    // whitespace) and rejects unknown, non-ASCII, out-of-bounds, and oversized inputs.
+    assertTrue(ConnectionProperties.isKnownProperty(uriSample, 7, 20));
+    assertTrue(ConnectionProperties.isKnownProperty(uriSample, 28, 38));
+    assertTrue(ConnectionProperties.isKnownProperty("\u00A0ReadOnly ", 0, 10));
+    assertFalse(ConnectionProperties.isKnownProperty("oauthTo\u212Aen", 0, 10));
+    assertFalse(ConnectionProperties.isKnownProperty(uriSample, 0, uriSample.length()));
+    assertFalse(ConnectionProperties.isKnownProperty("   ", 0, 3));
+    assertFalse(ConnectionProperties.isKnownProperty(uriSample, 5, 5));
+    assertFalse(ConnectionProperties.isKnownProperty(uriSample, -1, 5));
+    assertFalse(ConnectionProperties.isKnownProperty(uriSample, 0, uriSample.length() + 1));
+    assertFalse(ConnectionProperties.isKnownProperty(null, 0, 0));
   }
 
   @Test
@@ -783,28 +796,19 @@ public class ConnectionPropertyTest {
     assertTrue(ofDelimitedException.getMessage().contains("defaultsequencekind"));
     assertFalse(ofDelimitedException.getMessage().contains("super-secret-value"));
 
-    // Non-sensitive string properties fail closed upfront on mis-delimited inline secrets across
-    // both convert() and ConnectionPropertyValue.of(), while sensitive properties and non-secret
-    // delimiter values remain allowed.
-    SpannerException convertStringSecretException =
-        assertThrows(
-            SpannerException.class,
-            () -> ConnectionProperties.USER_AGENT.convert("app&oauthToken=super-secret-value"));
-    assertEquals(ErrorCode.INVALID_ARGUMENT, convertStringSecretException.getErrorCode());
-    assertTrue(convertStringSecretException.getMessage().contains("useragent"));
-    assertFalse(convertStringSecretException.getMessage().contains("super-secret-value"));
-
-    SpannerException ofStringSecretException =
-        assertThrows(
-            SpannerException.class,
-            () ->
-                ConnectionPropertyValue.of(
-                    ConnectionProperties.CA_CERTIFICATE,
-                    "/tmp/ca.crt;oauthToken=super-secret-value"));
-    assertEquals(ErrorCode.INVALID_ARGUMENT, ofStringSecretException.getErrorCode());
-    assertTrue(ofStringSecretException.getMessage().contains("cacertificate"));
-    assertFalse(ofStringSecretException.getMessage().contains("super-secret-value"));
-
+    // Programmatic and direct conversion of string properties permits arbitrary literal values
+    // (including '&oauthToken=' or ';password='); mis-delimited secret checks apply only to URI
+    // parsing.
+    assertEquals(
+        "app&oauthToken=literal-value",
+        Objects.requireNonNull(
+                ConnectionProperties.USER_AGENT.convert("app&oauthToken=literal-value"))
+            .getValue());
+    assertEquals(
+        "/tmp/ca.crt;oauthToken=literal-value",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.CA_CERTIFICATE, "/tmp/ca.crt;oauthToken=literal-value")
+            .getValue());
     assertEquals(
         "secret;password=123",
         ConnectionPropertyValue.of(ConnectionProperties.PASSWORD, "secret;password=123")

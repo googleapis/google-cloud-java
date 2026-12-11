@@ -130,7 +130,9 @@ import com.google.api.core.ObsoleteApi;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.DmlBatchUpdateCountVerificationFailedException;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.Options.RpcPriority;
+import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.TimestampBound;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.AutocommitDmlModeConverter;
@@ -151,6 +153,7 @@ import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.Sa
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.StringValueConverter;
 import com.google.cloud.spanner.connection.ConnectionProperty.Context;
 import com.google.cloud.spanner.connection.DirectedReadOptionsUtil.DirectedReadOptionsConverter;
+import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.spanner.v1.DirectedReadOptions;
@@ -945,6 +948,9 @@ public class ConnectionProperties {
   static final ImmutableMap<String, ConnectionProperty<?>> CONNECTION_PROPERTIES =
       CONNECTION_PROPERTIES_BUILDER.build();
 
+  private static final int MAX_PROPERTY_KEY_LENGTH =
+      CONNECTION_PROPERTIES.keySet().stream().mapToInt(String::length).max().orElse(0);
+
   private static final ImmutableList<String> SENSITIVE_PROPERTY_KEYS =
       CONNECTION_PROPERTIES.values().stream()
           .filter(ConnectionProperty::isSensitive)
@@ -1068,14 +1074,8 @@ public class ConnectionProperties {
     if (text == null || startIndex < 0 || endIndex > text.length() || startIndex >= endIndex) {
       return false;
     }
-    int trimmedStart = startIndex;
-    int trimmedEnd = endIndex;
-    while (trimmedStart < trimmedEnd && Character.isWhitespace(text.charAt(trimmedStart))) {
-      trimmedStart++;
-    }
-    while (trimmedEnd > trimmedStart && Character.isWhitespace(text.charAt(trimmedEnd - 1))) {
-      trimmedEnd--;
-    }
+    int trimmedStart = trimLeadingWhitespace(text, startIndex, endIndex);
+    int trimmedEnd = trimTrailingWhitespace(text, trimmedStart, endIndex);
     int trimmedLength = trimmedEnd - trimmedStart;
     if (trimmedLength <= 0 || trimmedLength > MAX_SENSITIVE_PROPERTY_KEY_LENGTH) {
       return false;
@@ -1087,6 +1087,40 @@ public class ConnectionProperties {
       }
     }
     return false;
+  }
+
+  /**
+   * Returns {@code true} if {@code text[startIndex..endIndex)} (ignoring ASCII case and surrounding
+   * whitespace) matches any known {@link ConnectionProperty}.
+   */
+  static boolean isKnownProperty(@Nullable String text, int startIndex, int endIndex) {
+    if (text == null || startIndex < 0 || endIndex > text.length() || startIndex >= endIndex) {
+      return false;
+    }
+    int trimmedStart = trimLeadingWhitespace(text, startIndex, endIndex);
+    int trimmedEnd = trimTrailingWhitespace(text, trimmedStart, endIndex);
+    int trimmedLength = trimmedEnd - trimmedStart;
+    if (trimmedLength <= 0 || trimmedLength > MAX_PROPERTY_KEY_LENGTH) {
+      return false;
+    }
+    return CONNECTION_PROPERTIES.containsKey(
+        Ascii.toLowerCase(text.substring(trimmedStart, trimmedEnd)));
+  }
+
+  private static int trimLeadingWhitespace(String text, int startIndex, int endIndex) {
+    int index = startIndex;
+    while (index < endIndex && ConnectionUriParser.isWhitespace(text.charAt(index))) {
+      index++;
+    }
+    return index;
+  }
+
+  private static int trimTrailingWhitespace(String text, int startIndex, int endIndex) {
+    int index = endIndex;
+    while (index > startIndex && ConnectionUriParser.isWhitespace(text.charAt(index - 1))) {
+      index--;
+    }
+    return index;
   }
 
   private static boolean equalsIgnoreAsciiCase(String text, int startIndex, String lowerAsciiKey) {
@@ -1116,8 +1150,40 @@ public class ConnectionProperties {
   }
 
   /**
-   * Validates the values of known connection properties in an already-parsed URI property map
-   * without allocating a result map.
+   * Validates the raw property tokens parsed from a connection URI—including duplicate properties
+   * and unknown properties allowed by {@code lenient=true}—and rejects tokens that appear to have a
+   * known connection property accidentally glued on with {@code '&'} or {@code '#'} instead of
+   * {@code ';'} (for example, {@code ?autocommit=true;autocommit=false&oauthToken=...} or {@code
+   * ?userAgent=app&credentials=/path/key.json}), prefixed with {@code '='}, or padded with
+   * whitespace. Otherwise the mistyped property would be silently ignored. Callers that
+   * intentionally need a literal value containing such characters can pass it programmatically via
+   * {@link ConnectionOptions.Builder#setConnectionPropertyValue(ConnectionPropertyValue)} or JDBC
+   * {@link java.util.Properties}.
+   */
+  static void validateUriTokens(ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
+    for (Map.Entry<String, @Nullable String> token : parsedUriProperties.getTokens()) {
+      String rawName = token.getKey();
+      String rawValue = token.getValue();
+      if (ConnectionUriParser.hasMisDelimitedPropertyToken(rawName, rawValue)) {
+        ConnectionProperty<?> property =
+            rawValue == null ? null : CONNECTION_PROPERTIES.get(Ascii.toLowerCase(rawName));
+        String propertyName =
+            property != null
+                ? property.getKey()
+                : ConnectionOptions.formatInvalidPropertyName(rawName);
+        throw SpannerExceptionFactory.newSpannerException(
+            ErrorCode.INVALID_ARGUMENT,
+            "Invalid URI syntax for property "
+                + propertyName
+                + ". Connection URI properties must be separated by ';' without extra whitespace"
+                + " or leading '=' around property names.");
+      }
+    }
+  }
+
+  /**
+   * Validates the values of connection properties in an already-parsed URI property map without
+   * allocating a result map.
    */
   static void validateValues(ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
     collectValues(parsedUriProperties, null);

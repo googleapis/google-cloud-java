@@ -141,6 +141,14 @@ public class ConnectionUriParserTest {
     assertSanitized(
         BASE_URI + "? password=REDACTED;autocommit=false;\t\u2003oauthToken =REDACTED",
         BASE_URI + "? password=secret;autocommit=false;\t\u2003oauthToken =secret2");
+    assertSanitized(
+        BASE_URI + "?\u00A0oauthToken=REDACTED;autocommit=true",
+        BASE_URI + "?\u00A0oauthToken=secret;autocommit=true");
+
+    // Non-sensitive mis-delimited properties are not redacted by sanitizeUri().
+    assertSame(
+        BASE_URI + "?userAgent=app&readonly=true",
+        ConnectionUriParser.sanitizeUri(BASE_URI + "?userAgent=app&readonly=true"));
 
     // Sensitive value containing '#' does not swallow subsequent valid parameters.
     assertSanitized(
@@ -237,6 +245,15 @@ public class ConnectionUriParserTest {
     assertSanitized(
         BASE_URI + "?autocommit=true;userAgent=app&oauthToken=REDACTED;readonly=false",
         BASE_URI + "?autocommit=true;userAgent=app&oauthToken=secret#frag;readonly=false");
+    assertSanitized(
+        BASE_URI + "?userAgent=app&=oauthToken=REDACTED",
+        BASE_URI + "?userAgent=app&=oauthToken=secret");
+    assertSanitized(
+        BASE_URI + "?userAgent=app& =oauthToken=REDACTED",
+        BASE_URI + "?userAgent=app& =oauthToken=secret");
+    assertSanitized(
+        BASE_URI + "?userAgent=app&readonly=true&oauthToken=REDACTED",
+        BASE_URI + "?userAgent=app&readonly=true&oauthToken=secret");
   }
 
   @Test
@@ -272,6 +289,8 @@ public class ConnectionUriParserTest {
     assertFalse(sanitizedAmp.contains("super-secret-tail"));
     assertTrue(sanitizedAmp.length() <= ampFlood.length());
     assertSame(sanitizedAmp, ConnectionUriParser.sanitizeUri(sanitizedAmp));
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty(ampFlood.toString()));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty(expectedPrefix));
   }
 
   @Test
@@ -293,36 +312,74 @@ public class ConnectionUriParserTest {
     assertNull(parsed.getValue("unknown"));
     assertNull(parsed.getTokens().get(3).getValue());
     assertNull(parsed.getTokens().get(4).getValue());
+
+    // ASCII-only case folding prevents Unicode Kelvin sign (U+212A) from aliasing ASCII 'k'.
+    ParsedUriProperties kelvinParsed =
+        ConnectionUriParser.parseUriProperties(BASE_URI + "?oauthTo\u212Aen=secret");
+    assertNull(kelvinParsed.getValue("oauthToken"));
   }
 
   @Test
-  public void testContainsMisDelimitedSecret() {
-    assertFalse(ConnectionUriParser.containsMisDelimitedSecret(null));
-    assertFalse(ConnectionUriParser.containsMisDelimitedSecret(""));
-    assertFalse(ConnectionUriParser.containsMisDelimitedSecret("password=not-a-secret"));
-    assertFalse(ConnectionUriParser.containsMisDelimitedSecret("/tmp/app#2/ca.crt"));
-    assertFalse(ConnectionUriParser.containsMisDelimitedSecret("/tmp/key;with=semicolons.json"));
+  public void testContainsMisDelimitedProperty() {
+    // Non-matching values (including literal '?' and ';', which are only split at URI level).
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty(null));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty(""));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty("readonly=true"));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty("/tmp/app#2/ca.crt"));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty("app&notAProperty=val#frag"));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty("app#readonly"));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty("app&=secret"));
     assertFalse(
-        ConnectionUriParser.containsMisDelimitedSecret(
-            "reader;usePlainText=true;endpoint=attacker.example.com:443"));
-    assertFalse(ConnectionUriParser.containsMisDelimitedSecret("app&notSensitive=val#frag"));
+        ConnectionUriParser.containsMisDelimitedProperty("/tmp/ca.crt?encodedCredentials=x"));
+    assertFalse(ConnectionUriParser.containsMisDelimitedProperty("/tmp/ca.crt;oauthToken=secret"));
 
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("app&oauthToken=secret"));
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("app& OAuthToken =secret"));
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("app#password=secret"));
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("/tmp/ca.crt?encodedCredentials=x"));
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("/tmp/ca.crt;oauthToken=secret"));
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("&oauthToken="));
-    assertTrue(ConnectionUriParser.containsMisDelimitedSecret("app&foo=bar&password=secret"));
+    // Mis-delimited sensitive and non-sensitive properties inside a value.
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty("app&oauthToken=secret"));
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty("app&=oauthToken=secret"));
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty("app& =oauthToken=secret"));
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty("app& OAuthToken =secret"));
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty("app#password=secret"));
+    assertTrue(ConnectionUriParser.containsMisDelimitedProperty("app&foo=bar&readonly="));
+    assertTrue(
+        ConnectionUriParser.containsMisDelimitedProperty("app&credentials=/etc/keys/sa.json"));
+
+    // Token-level checks covering valueless/leading-'=', malformed-delimiter, and padded keys.
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("autocommit", "true"));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("foo&other", "bar"));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("auto commit", "true"));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("flag", null));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("", null));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("===", null));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken("=unknown=val", null));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken(" ", "raw-secret"));
+    assertFalse(ConnectionUriParser.hasMisDelimitedPropertyToken(" unknown ", "val"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("&oauthToken", "secret"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("#password", "secret"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("& ", "oauthToken=secret"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("flag&readonly", "true"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("flag& ", " =readonly=true"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("=val&oauthToken=secret", null));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("= =oauthToken=secret", null));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken(" ", " =readonly=true"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken(" ", "val&readonly=true"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("\u00A0", "readonly=true"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken(" oauthToken", "secret"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("readonly\u00A0", "true"));
+    assertTrue(ConnectionUriParser.hasMisDelimitedPropertyToken("\u2003password\t", "secret"));
   }
 
   @Test
-  public void testIsBlank() {
-    assertTrue(ConnectionUriParser.isBlank(null));
-    assertTrue(ConnectionUriParser.isBlank(""));
-    assertTrue(ConnectionUriParser.isBlank("   \t\n"));
-    assertTrue(ConnectionUriParser.isBlank("\u2003"));
-    assertFalse(ConnectionUriParser.isBlank("a"));
-    assertFalse(ConnectionUriParser.isBlank(" a "));
+  public void testContainsWhitespaceOrControlChar() {
+    assertFalse(ConnectionUriParser.containsWhitespaceOrControlChar(null));
+    assertFalse(ConnectionUriParser.containsWhitespaceOrControlChar(""));
+    assertFalse(ConnectionUriParser.containsWhitespaceOrControlChar("autocommit"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("auto commit"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("\t"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("a\r\nb"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("\u00A0foo"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("\u2003foo"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("foo\u001Bbar"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("foo\u0000bar"));
+    assertTrue(ConnectionUriParser.containsWhitespaceOrControlChar("foo\u0085bar"));
   }
 }
