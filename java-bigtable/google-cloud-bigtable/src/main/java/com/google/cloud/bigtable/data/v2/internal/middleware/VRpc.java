@@ -17,9 +17,9 @@
 package com.google.cloud.bigtable.data.v2.internal.middleware;
 
 import com.google.auto.value.AutoValue;
+import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.ErrorResponse;
 import com.google.bigtable.v2.VirtualRpcResponse;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Ticker;
@@ -239,11 +239,14 @@ public interface VRpc<ReqT, RespT> {
     @Nullable
     protected abstract List<Any> getDetails();
 
+    public static final ClusterInformation UNKNOWN_CLUSTER =
+        ClusterInformation.newBuilder().setClusterId("<unspecified>").setZoneId("global").build();
+
     /**
      * Side channel metadata for client side metrics - describes the cluster that handled the
      * request.
      */
-    public abstract ClusterInfo getClusterInfo();
+    public abstract ClusterInformation getClusterInfo();
 
     /** Latency returned in SessionRequestStats. */
     public abstract Duration getBackendLatency();
@@ -261,7 +264,7 @@ public interface VRpc<ReqT, RespT> {
           State.UNCOMMITED,
           status,
           ImmutableList.of(),
-          ClusterInfo.UNKNOWN,
+          UNKNOWN_CLUSTER,
           Duration.ZERO,
           null,
           false);
@@ -269,13 +272,7 @@ public interface VRpc<ReqT, RespT> {
 
     public static VRpcResult createRejectedError(Status status) {
       return new AutoValue_VRpc_VRpcResult(
-          State.UNCOMMITED,
-          status,
-          ImmutableList.of(),
-          ClusterInfo.UNKNOWN,
-          Duration.ZERO,
-          null,
-          true);
+          State.UNCOMMITED, status, ImmutableList.of(), UNKNOWN_CLUSTER, Duration.ZERO, null, true);
     }
 
     /**
@@ -300,13 +297,7 @@ public interface VRpc<ReqT, RespT> {
 
       return new AutoValue_VRpc_VRpcResult(
           // TODO: need clusterInfo
-          State.TRANSPORT_FAILURE,
-          status,
-          details,
-          ClusterInfo.UNKNOWN,
-          Duration.ZERO,
-          null,
-          false);
+          State.TRANSPORT_FAILURE, status, details, UNKNOWN_CLUSTER, Duration.ZERO, null, false);
     }
 
     /**
@@ -315,7 +306,7 @@ public interface VRpc<ReqT, RespT> {
      */
     public static VRpcResult createLocalTransportError(Status status) {
       return new AutoValue_VRpc_VRpcResult(
-          State.TRANSPORT_FAILURE, status, null, ClusterInfo.UNKNOWN, Duration.ZERO, null, false);
+          State.TRANSPORT_FAILURE, status, null, UNKNOWN_CLUSTER, Duration.ZERO, null, false);
     }
 
     public static VRpcResult createUserError(Throwable throwable) {
@@ -325,7 +316,7 @@ public interface VRpc<ReqT, RespT> {
               .withCause(throwable)
               .withDescription("Cancelling RPC due to exception thrown by user callback"),
           ImmutableList.of(),
-          ClusterInfo.UNKNOWN,
+          UNKNOWN_CLUSTER,
           Duration.ZERO,
           // TODO: use server retry delay if available
           null,
@@ -338,7 +329,7 @@ public interface VRpc<ReqT, RespT> {
           State.SERVER_RESULT,
           Status.OK,
           ImmutableList.of(),
-          ClusterInfo.from(r.getClusterInfo()),
+          normalizeClusterInfo(r.getClusterInfo()),
           Duration.ofSeconds(
               r.getStats().getBackendLatency().getSeconds(),
               r.getStats().getBackendLatency().getNanos()),
@@ -354,10 +345,29 @@ public interface VRpc<ReqT, RespT> {
           State.SERVER_RESULT,
           grpcStatus,
           r.getStatus().getDetailsList(),
-          ClusterInfo.from(r.getClusterInfo()),
+          normalizeClusterInfo(r.getClusterInfo()),
           Duration.ZERO,
           r.getRetryInfo(),
           false);
+    }
+
+    private static ClusterInformation normalizeClusterInfo(
+        @Nullable ClusterInformation clusterInfo) {
+      if (clusterInfo == null) {
+        return UNKNOWN_CLUSTER;
+      }
+      boolean hasCluster = !clusterInfo.getClusterId().isEmpty();
+      boolean hasZone = !clusterInfo.getZoneId().isEmpty();
+      if (hasCluster && hasZone) {
+        return clusterInfo;
+      }
+      if (!hasCluster && !hasZone) {
+        return UNKNOWN_CLUSTER;
+      }
+      return ClusterInformation.newBuilder()
+          .setClusterId(hasCluster ? clusterInfo.getClusterId() : "<unspecified>")
+          .setZoneId(hasZone ? clusterInfo.getZoneId() : "global")
+          .build();
     }
   }
 }

@@ -20,12 +20,14 @@ import static com.google.common.truth.Truth.assertThat;
 import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
+import com.google.bigtable.v2.VirtualRpcResponse;
+import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import org.junit.jupiter.api.Test;
 
-class TransportAndClusterInfoTest {
+class TransportInfoTest {
 
   @Test
-  void transportInfoNormalizesNullAndDefaultToUnknownSingleton() {
+  void normalizesNullAndDefaultToUnknownSingleton() {
     assertThat(TransportInfo.from(null)).isSameInstanceAs(TransportInfo.UNKNOWN);
     assertThat(TransportInfo.from(PeerInfo.getDefaultInstance()))
         .isSameInstanceAs(TransportInfo.UNKNOWN);
@@ -36,7 +38,7 @@ class TransportAndClusterInfoTest {
   }
 
   @Test
-  void transportInfoExcludesAfeIdFromEquality() {
+  void excludesAfeIdFromEquality() {
     PeerInfo base =
         PeerInfo.newBuilder()
             .setTransportType(TransportType.TRANSPORT_TYPE_SESSION_DIRECT_ACCESS)
@@ -55,15 +57,23 @@ class TransportAndClusterInfoTest {
   }
 
   @Test
-  void clusterInfoNormalizesNullAndEmptyFieldsToUnknownDefaults() {
-    assertThat(ClusterInfo.from(null)).isSameInstanceAs(ClusterInfo.UNKNOWN);
-    assertThat(ClusterInfo.from(ClusterInformation.getDefaultInstance()))
-        .isSameInstanceAs(ClusterInfo.UNKNOWN);
-    assertThat(ClusterInfo.UNKNOWN.getClusterId()).isEqualTo("<unspecified>");
-    assertThat(ClusterInfo.UNKNOWN.getZoneId()).isEqualTo("global");
+  void vRpcResultNormalizesClusterInformationWithoutCopyingPopulatedProto() {
+    VRpcResult empty = VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance());
+    assertThat(empty.getClusterInfo()).isSameInstanceAs(VRpcResult.UNKNOWN_CLUSTER);
 
-    ClusterInfo partial =
-        ClusterInfo.from(ClusterInformation.newBuilder().setClusterId("c1").build());
-    assertThat(partial).isEqualTo(ClusterInfo.of("c1", "global"));
+    VRpcResult partial =
+        VRpcResult.createServerOk(
+            VirtualRpcResponse.newBuilder()
+                .setClusterInfo(ClusterInformation.newBuilder().setClusterId("c1"))
+                .build());
+    assertThat(partial.getClusterInfo().getClusterId()).isEqualTo("c1");
+    assertThat(partial.getClusterInfo().getZoneId()).isEqualTo("global");
+
+    ClusterInformation populated =
+        ClusterInformation.newBuilder().setClusterId("c1").setZoneId("us-east4-a").build();
+    VRpcResult full =
+        VRpcResult.createServerOk(
+            VirtualRpcResponse.newBuilder().setClusterInfo(populated).build());
+    assertThat(full.getClusterInfo()).isSameInstanceAs(populated);
   }
 }

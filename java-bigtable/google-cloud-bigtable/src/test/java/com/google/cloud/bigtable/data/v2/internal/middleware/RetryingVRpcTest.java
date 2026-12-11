@@ -36,7 +36,6 @@ import com.google.cloud.bigtable.data.v2.internal.channels.SingleChannelPool;
 import com.google.cloud.bigtable.data.v2.internal.csm.Metrics;
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
 import com.google.cloud.bigtable.data.v2.internal.session.BigtableTimer;
 import com.google.cloud.bigtable.data.v2.internal.session.FakeDescriptor;
@@ -426,7 +425,7 @@ public class RetryingVRpcTest {
             VRpc.VRpcResult.State.UNCOMMITED,
             Status.UNAVAILABLE.withDescription("rejected by client"),
             ImmutableList.of(),
-            ClusterInfo.UNKNOWN,
+            VRpc.VRpcResult.UNKNOWN_CLUSTER,
             java.time.Duration.ZERO,
             RetryInfo.newBuilder().setRetryDelay(Durations.fromMillis(1)).build(),
             /* rejected= */ true);

@@ -27,13 +27,13 @@ import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.bigtable.v2.CloseSessionRequest.CloseSessionReason;
+import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
 import com.google.cloud.bigtable.data.v2.FakeServiceBuilder;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
@@ -95,7 +95,7 @@ public class MetricRegistryExportTest {
       ClientInfo.builder().setInstanceName(INSTANCE_NAME).setAppProfileId(appProfileId).build();
   private SessionPoolInfo poolInfo;
   private MethodInfo methodInfo;
-  private ClusterInfo clusterInfo;
+  private ClusterInformation clusterInfo;
   private PeerInfo peerInfo;
 
   private MonitoredResource expectedTableMonitoredResource;
@@ -140,7 +140,8 @@ public class MetricRegistryExportTest {
 
     methodInfo = MethodInfo.builder().setName("Bigtable.ReadRow").setStreaming(false).build();
 
-    clusterInfo = ClusterInfo.of(clusterId, clusterZone);
+    clusterInfo =
+        ClusterInformation.newBuilder().setZoneId(clusterZone).setClusterId(clusterId).build();
     peerInfo =
         PeerInfo.newBuilder()
             .setTransportType(TransportType.TRANSPORT_TYPE_SESSION_CLOUD_PATH)

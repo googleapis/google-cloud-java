@@ -16,8 +16,8 @@
 
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
+import com.google.bigtable.v2.ClusterInformation;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Buckets;
@@ -30,6 +30,7 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.Meter;
 import java.time.Duration;
+import javax.annotation.Nullable;
 
 public class TableFirstResponseLatency extends MetricWrapper<TableSchema> {
   public static final String NAME =
@@ -72,7 +73,7 @@ public class TableFirstResponseLatency extends MetricWrapper<TableSchema> {
         ClientInfo clientInfo,
         String tableId,
         MethodInfo methodInfo,
-        ClusterInfo clusterInfo,
+        @Nullable ClusterInformation clusterInfo,
         Status.Code code,
         Duration duration) {
       Attributes attributes =

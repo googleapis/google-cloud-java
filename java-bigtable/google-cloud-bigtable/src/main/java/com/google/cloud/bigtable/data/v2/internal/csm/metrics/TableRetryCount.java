@@ -16,8 +16,8 @@
 
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
+import com.google.bigtable.v2.ClusterInformation;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.MetricLabels;
@@ -28,6 +28,7 @@ import io.grpc.Status;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.LongCounter;
 import io.opentelemetry.api.metrics.Meter;
+import javax.annotation.Nullable;
 
 public class TableRetryCount extends MetricWrapper<TableSchema> {
   public static final String NAME = "bigtable.googleapis.com/internal/client/retry_count";
@@ -65,7 +66,7 @@ public class TableRetryCount extends MetricWrapper<TableSchema> {
         ClientInfo clientInfo,
         String tableId,
         MethodInfo methodInfo,
-        ClusterInfo clusterInfo,
+        @Nullable ClusterInformation clusterInfo,
         Status.Code code,
         long amount) {
       Attributes attributes =

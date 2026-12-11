@@ -16,9 +16,9 @@
 
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
+import com.google.bigtable.v2.ClusterInformation;
 import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
@@ -62,7 +62,7 @@ public class VRpcTracerImpl implements VRpcTracer {
   private long remainingDeadline; // per attempt
 
   private final Stopwatch applicationBlockingTimer = Stopwatch.createUnstarted();
-  private ClusterInfo lastClusterInfo = ClusterInfo.UNKNOWN;
+  private ClusterInformation lastClusterInfo = VRpcResult.UNKNOWN_CLUSTER;
   private TransportInfo lastTransportInfo = SessionStream.DISCONNECTED_TRANSPORT_INFO;
   private long lastAfeId = 0L;
 
@@ -134,7 +134,7 @@ public class VRpcTracerImpl implements VRpcTracer {
   public void onAttemptFinish(VRpcResult result) {
     attemptTimer.stop();
 
-    ClusterInfo clusterInfo = result.getClusterInfo();
+    ClusterInformation clusterInfo = result.getClusterInfo();
     lastClusterInfo = clusterInfo;
 
     Duration attemptLatency = attemptTimer.elapsed();
