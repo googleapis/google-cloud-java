@@ -18,6 +18,7 @@ package com.google.cloud.bigtable.data.v2.internal.channels;
 
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.SessionRequest;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import io.grpc.Metadata;
 import io.grpc.Status;
 import javax.annotation.Nullable;
@@ -32,6 +33,11 @@ class FailingSessionStream implements SessionStream {
   @Override
   public PeerInfo getPeerInfo() {
     return DISCONNECTED_PEER_INFO;
+  }
+
+  @Override
+  public TransportInfo getTransportInfo() {
+    return DISCONNECTED_TRANSPORT_INFO;
   }
 
   @Override

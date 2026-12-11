@@ -17,9 +17,9 @@
 package com.google.cloud.bigtable.data.v2.internal.middleware;
 
 import com.google.auto.value.AutoValue;
-import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.ErrorResponse;
 import com.google.bigtable.v2.VirtualRpcResponse;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Ticker;
@@ -243,8 +243,7 @@ public interface VRpc<ReqT, RespT> {
      * Side channel metadata for client side metrics - describes the cluster that handled the
      * request.
      */
-    @Nullable
-    public abstract ClusterInformation getClusterInfo();
+    public abstract ClusterInfo getClusterInfo();
 
     /** Latency returned in SessionRequestStats. */
     public abstract Duration getBackendLatency();
@@ -259,12 +258,24 @@ public interface VRpc<ReqT, RespT> {
 
     public static VRpcResult createUncommitedError(Status status) {
       return new AutoValue_VRpc_VRpcResult(
-          State.UNCOMMITED, status, ImmutableList.of(), null, Duration.ZERO, null, false);
+          State.UNCOMMITED,
+          status,
+          ImmutableList.of(),
+          ClusterInfo.UNKNOWN,
+          Duration.ZERO,
+          null,
+          false);
     }
 
     public static VRpcResult createRejectedError(Status status) {
       return new AutoValue_VRpc_VRpcResult(
-          State.UNCOMMITED, status, ImmutableList.of(), null, Duration.ZERO, null, true);
+          State.UNCOMMITED,
+          status,
+          ImmutableList.of(),
+          ClusterInfo.UNKNOWN,
+          Duration.ZERO,
+          null,
+          true);
     }
 
     /**
@@ -289,7 +300,13 @@ public interface VRpc<ReqT, RespT> {
 
       return new AutoValue_VRpc_VRpcResult(
           // TODO: need clusterInfo
-          State.TRANSPORT_FAILURE, status, details, null, Duration.ZERO, null, false);
+          State.TRANSPORT_FAILURE,
+          status,
+          details,
+          ClusterInfo.UNKNOWN,
+          Duration.ZERO,
+          null,
+          false);
     }
 
     /**
@@ -298,7 +315,7 @@ public interface VRpc<ReqT, RespT> {
      */
     public static VRpcResult createLocalTransportError(Status status) {
       return new AutoValue_VRpc_VRpcResult(
-          State.TRANSPORT_FAILURE, status, null, null, Duration.ZERO, null, false);
+          State.TRANSPORT_FAILURE, status, null, ClusterInfo.UNKNOWN, Duration.ZERO, null, false);
     }
 
     public static VRpcResult createUserError(Throwable throwable) {
@@ -308,7 +325,7 @@ public interface VRpc<ReqT, RespT> {
               .withCause(throwable)
               .withDescription("Cancelling RPC due to exception thrown by user callback"),
           ImmutableList.of(),
-          null,
+          ClusterInfo.UNKNOWN,
           Duration.ZERO,
           // TODO: use server retry delay if available
           null,
@@ -321,7 +338,7 @@ public interface VRpc<ReqT, RespT> {
           State.SERVER_RESULT,
           Status.OK,
           ImmutableList.of(),
-          normalizeClusterInfo(r.getClusterInfo()),
+          ClusterInfo.from(r.getClusterInfo()),
           Duration.ofSeconds(
               r.getStats().getBackendLatency().getSeconds(),
               r.getStats().getBackendLatency().getNanos()),
@@ -337,18 +354,10 @@ public interface VRpc<ReqT, RespT> {
           State.SERVER_RESULT,
           grpcStatus,
           r.getStatus().getDetailsList(),
-          normalizeClusterInfo(r.getClusterInfo()),
+          ClusterInfo.from(r.getClusterInfo()),
           Duration.ZERO,
           r.getRetryInfo(),
           false);
-    }
-
-    @Nullable
-    private static ClusterInformation normalizeClusterInfo(ClusterInformation clusterInformation) {
-      if (ClusterInformation.getDefaultInstance().equals(clusterInformation)) {
-        return null;
-      }
-      return clusterInformation;
     }
   }
 }

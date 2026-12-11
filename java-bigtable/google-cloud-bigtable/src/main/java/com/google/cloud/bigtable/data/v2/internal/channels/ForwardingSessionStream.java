@@ -17,6 +17,7 @@ package com.google.cloud.bigtable.data.v2.internal.channels;
 
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.SessionRequest;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import io.grpc.Metadata;
 import javax.annotation.Nullable;
 
@@ -30,6 +31,11 @@ public class ForwardingSessionStream implements SessionStream {
   @Override
   public PeerInfo getPeerInfo() {
     return delegate.getPeerInfo();
+  }
+
+  @Override
+  public TransportInfo getTransportInfo() {
+    return delegate.getTransportInfo();
   }
 
   @Override

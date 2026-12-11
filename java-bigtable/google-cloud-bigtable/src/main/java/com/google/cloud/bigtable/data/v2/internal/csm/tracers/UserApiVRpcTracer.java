@@ -16,8 +16,8 @@
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
 import com.google.api.gax.tracing.ApiTracer;
-import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.TableName;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
@@ -58,7 +58,7 @@ public class UserApiVRpcTracer implements VRpcTracer {
   }
 
   @Override
-  public void onRequestSent(PeerInfo peerInfo) {
+  public void onRequestSent(TransportInfo transportInfo, long afeId) {
     delegate.requestSent();
   }
 

@@ -16,18 +16,17 @@
 
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
-import com.google.bigtable.v2.ClusterInformation;
-import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult.State;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.common.base.Stopwatch;
 import io.grpc.Deadline;
 import java.time.Duration;
-import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -50,9 +49,6 @@ import java.util.concurrent.TimeUnit;
  * </pre>
  */
 public class VRpcTracerImpl implements VRpcTracer {
-  private static final ClusterInformation UNKNOWN_CLUSTER =
-      ClusterInformation.newBuilder().setZoneId("global").setClusterId("<unspecified>").build();
-
   private final RecorderRegistry metricRegistry;
   private final SessionPoolInfo poolInfo;
   private final MethodInfo methodInfo;
@@ -66,8 +62,9 @@ public class VRpcTracerImpl implements VRpcTracer {
   private long remainingDeadline; // per attempt
 
   private final Stopwatch applicationBlockingTimer = Stopwatch.createUnstarted();
-  private ClusterInformation lastClusterInfo;
-  private PeerInfo lastPeerInfo = SessionStream.DISCONNECTED_PEER_INFO;
+  private ClusterInfo lastClusterInfo = ClusterInfo.UNKNOWN;
+  private TransportInfo lastTransportInfo = SessionStream.DISCONNECTED_TRANSPORT_INFO;
+  private long lastAfeId = 0L;
 
   private int numAttempts = 0;
 
@@ -91,7 +88,6 @@ public class VRpcTracerImpl implements VRpcTracer {
     this.poolInfo = poolInfo;
     this.methodInfo = methodInfo;
     this.originalDeadline = deadline;
-    this.lastClusterInfo = UNKNOWN_CLUSTER;
     this.enableCustomMetric = enableCustomMetric;
   }
 
@@ -111,8 +107,9 @@ public class VRpcTracerImpl implements VRpcTracer {
   }
 
   @Override
-  public void onRequestSent(PeerInfo peerInfo) {
-    this.lastPeerInfo = peerInfo;
+  public void onRequestSent(TransportInfo transportInfo, long afeId) {
+    this.lastTransportInfo = transportInfo;
+    this.lastAfeId = afeId;
     if (clientBlockingTimer.isRunning()) {
       clientBlockingTimer.stop();
     }
@@ -137,9 +134,8 @@ public class VRpcTracerImpl implements VRpcTracer {
   public void onAttemptFinish(VRpcResult result) {
     attemptTimer.stop();
 
-    @SuppressWarnings("AssignmentExpression")
-    ClusterInformation clusterInfo =
-        lastClusterInfo = Optional.ofNullable(result.getClusterInfo()).orElse(UNKNOWN_CLUSTER);
+    ClusterInfo clusterInfo = result.getClusterInfo();
+    lastClusterInfo = clusterInfo;
 
     Duration attemptLatency = attemptTimer.elapsed();
 
@@ -154,7 +150,7 @@ public class VRpcTracerImpl implements VRpcTracer {
     metricRegistry.attemptLatency2.record(
         poolInfo.getClientInfo(),
         poolInfo.getName(),
-        lastPeerInfo,
+        lastTransportInfo,
         clusterInfo,
         methodInfo,
         result.getStatus().getCode(),
@@ -164,7 +160,7 @@ public class VRpcTracerImpl implements VRpcTracer {
       metricRegistry.customAttemptLatency.record(
           poolInfo.getClientInfo(),
           poolInfo.getName(),
-          lastPeerInfo,
+          lastAfeId,
           clusterInfo,
           methodInfo,
           result.getStatus().getCode(),
@@ -201,7 +197,7 @@ public class VRpcTracerImpl implements VRpcTracer {
         Duration.ofMillis(remainingDeadline));
 
     metricRegistry.transportLatency.record(
-        poolInfo, lastPeerInfo, methodInfo, attemptLatency.minus(result.getBackendLatency()));
+        poolInfo, lastTransportInfo, methodInfo, attemptLatency.minus(result.getBackendLatency()));
   }
 
   @Override

@@ -30,6 +30,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopSessionTra
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopVrpcTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableCloudMonitoringExporter;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableFilteringExporter;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtablePeriodicReader;
@@ -50,6 +51,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.tracers.SessionTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.SessionTracerImpl;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.UserApiVRpcTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
+import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracerImpl;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
@@ -61,7 +63,6 @@ import com.google.common.base.Splitter;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import io.grpc.Deadline;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.opentelemetry.GrpcOpenTelemetry;
 import io.opencensus.stats.StatsRecorder;
@@ -205,40 +206,41 @@ public class MetricsImpl implements Metrics, Closeable {
   }
 
   @Override
-  public VRpcTracer newTableTracer(
-      SessionPoolInfo poolInfo, VRpcDescriptor descriptor, Deadline deadline) {
-    ImmutableList.Builder<VRpcTracer> builder = ImmutableList.builder();
-    if (internalRecorder != null) {
-      builder.add(
-          new VRpcTracerImpl(
-              internalRecorder,
-              poolInfo,
-              descriptor.getMethodInfo(),
-              deadline,
-              enableCustomMetric));
+  public VRpcTracerFactory newTableTracerFactory(
+      SessionPoolInfo poolInfo, VRpcDescriptor descriptor) {
+    MethodInfo methodInfo = descriptor.getMethodInfo();
+    boolean hasUserTracer = !BaseApiTracerFactory.getInstance().equals(userTracerFactory);
+    if (internalRecorder == null && userRecorder == null && !hasUserTracer) {
+      return deadline -> NoopVrpcTracer.INSTANCE;
     }
-    if (userRecorder != null) {
-      builder.add(new VRpcTracerImpl(userRecorder, poolInfo, descriptor.getMethodInfo(), deadline));
+    SpanName spanName;
+    OperationType operationType;
+    if (hasUserTracer) {
+      List<String> nameStrings = Splitter.on('.').splitToList(methodInfo.getName());
+      spanName = SpanName.of(nameStrings.get(0), nameStrings.get(1));
+      operationType =
+          methodInfo.getStreaming() ? OperationType.ServerStreaming : OperationType.Unary;
+    } else {
+      spanName = null;
+      operationType = null;
     }
-    // Check if the end user set a custom tracer factory
-    if (!BaseApiTracerFactory.getInstance().equals(userTracerFactory)) {
-      List<String> nameStrings = Splitter.on('.').splitToList(descriptor.getMethodInfo().getName());
-      builder.add(
-          new UserApiVRpcTracer(
-              userTracerFactory.newTracer(
-                  null,
-                  SpanName.of(nameStrings.get(0), nameStrings.get(1)),
-                  descriptor.getMethodInfo().getStreaming()
-                      ? OperationType.ServerStreaming
-                      : OperationType.Unary),
-              poolInfo,
-              descriptor));
-    }
-    ImmutableList<VRpcTracer> tracers = builder.build();
-    if (tracers.isEmpty()) {
-      return NoopVrpcTracer.INSTANCE;
-    }
-    return new CompositeVRpcTracer(tracers);
+    return deadline -> {
+      ImmutableList.Builder<VRpcTracer> builder = ImmutableList.builder();
+      if (internalRecorder != null) {
+        builder.add(
+            new VRpcTracerImpl(
+                internalRecorder, poolInfo, methodInfo, deadline, enableCustomMetric));
+      }
+      if (userRecorder != null) {
+        builder.add(new VRpcTracerImpl(userRecorder, poolInfo, methodInfo, deadline));
+      }
+      if (hasUserTracer) {
+        builder.add(
+            new UserApiVRpcTracer(
+                userTracerFactory.newTracer(null, spanName, operationType), poolInfo, descriptor));
+      }
+      return new CompositeVRpcTracer(builder.build());
+    };
   }
 
   @Override

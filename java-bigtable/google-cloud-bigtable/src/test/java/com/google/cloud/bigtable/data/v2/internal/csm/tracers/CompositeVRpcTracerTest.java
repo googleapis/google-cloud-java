@@ -19,8 +19,8 @@ package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.SessionReadRowRequest;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.common.collect.ImmutableList;
 import io.grpc.Status;
@@ -60,10 +60,9 @@ class CompositeVRpcTracerTest {
 
   @Test
   void onRequestSentTest() {
-    PeerInfo fakePeerInfo = PeerInfo.getDefaultInstance();
-    compositeVRpcTracer.onRequestSent(fakePeerInfo);
-    verify(child1, times(1)).onRequestSent(fakePeerInfo);
-    verify(child2, times(1)).onRequestSent(fakePeerInfo);
+    compositeVRpcTracer.onRequestSent(TransportInfo.UNKNOWN, 42L);
+    verify(child1, times(1)).onRequestSent(TransportInfo.UNKNOWN, 42L);
+    verify(child2, times(1)).onRequestSent(TransportInfo.UNKNOWN, 42L);
   }
 
   @Test

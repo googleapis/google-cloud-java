@@ -16,7 +16,7 @@
 
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
-import com.google.bigtable.v2.PeerInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import java.time.Duration;
 import java.util.List;
@@ -62,16 +62,16 @@ public class CompositeVRpcTracer implements VRpcTracer {
   }
 
   @Override
-  public void onRequestSent(PeerInfo peerInfo) {
+  public void onRequestSent(TransportInfo transportInfo, long afeId) {
     children.forEach(
         c -> {
           try {
-            c.onRequestSent(peerInfo);
+            c.onRequestSent(transportInfo, afeId);
           } catch (Throwable e) {
             logger.log(
                 Level.WARNING,
-                "Failed to log request sent on tracer {0} for peer {1}",
-                new Object[] {c.getClass().getName(), peerInfo});
+                "Failed to log request sent on tracer {0} for transport {1}",
+                new Object[] {c.getClass().getName(), transportInfo});
           }
         });
   }

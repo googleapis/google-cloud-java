@@ -31,12 +31,14 @@ import com.google.cloud.bigtable.data.v2.internal.channels.TenantKey;
 import com.google.cloud.bigtable.data.v2.internal.csm.Metrics;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
+import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.middleware.RetryingVRpc;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VOperationImpl;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcListener;
 import com.google.cloud.bigtable.data.v2.internal.session.BigtableTimer;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPool;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolImpl;
+import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
 import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManager;
 import com.google.common.annotations.VisibleForTesting;
@@ -51,7 +53,10 @@ class TableBase implements AutoCloseable {
   private final SessionPool<?> sessionPool;
   private final BigtableTimer timer;
   private final Executor userCallbackExecutor;
-  private final Metrics metrics;
+  private final VRpcTracerFactory readRowTracerFactory;
+  private final VRpcTracerFactory mutateRowTracerFactory;
+  private final VRpcTracerFactory checkAndMutateRowTracerFactory;
+  private final VRpcTracerFactory readModifyWriteRowTracerFactory;
   private final VRpcDescriptor<?, SessionReadRowRequest, SessionReadRowResponse> readRowDescriptor;
   private final VRpcDescriptor<?, SessionMutateRowRequest, SessionMutateRowResponse>
       mutateRowDescriptor;
@@ -130,7 +135,13 @@ class TableBase implements AutoCloseable {
     this.mutateRowDescriptor = mutateRowDescriptor;
     this.checkAndMutateRowDescriptor = checkAndMutateRowDescriptor;
     this.readModifyWriteRowDescriptor = readModifyWriteRowDescriptor;
-    this.metrics = metrics;
+    SessionPoolInfo poolInfo = sessionPool.getInfo();
+    this.readRowTracerFactory = metrics.newTableTracerFactory(poolInfo, readRowDescriptor);
+    this.mutateRowTracerFactory = metrics.newTableTracerFactory(poolInfo, mutateRowDescriptor);
+    this.checkAndMutateRowTracerFactory =
+        metrics.newTableTracerFactory(poolInfo, checkAndMutateRowDescriptor);
+    this.readModifyWriteRowTracerFactory =
+        metrics.newTableTracerFactory(poolInfo, readModifyWriteRowDescriptor);
     this.timer = timer;
     this.userCallbackExecutor = userCallbackExecutor;
   }
@@ -152,7 +163,7 @@ class TableBase implements AutoCloseable {
       SessionReadRowRequest req, VRpcListener<SessionReadRowResponse> listener, Deadline deadline) {
     RetryingVRpc<SessionReadRowRequest, SessionReadRowResponse> retry =
         new RetryingVRpc<>(() -> sessionPool.newCall(readRowDescriptor), timer);
-    VRpcTracer tracer = metrics.newTableTracer(sessionPool.getInfo(), readRowDescriptor, deadline);
+    VRpcTracer tracer = readRowTracerFactory.newTracer(deadline);
 
     new VOperationImpl<>(retry, Context.current(), userCallbackExecutor, tracer, deadline, true)
         .start(req, listener);
@@ -165,8 +176,7 @@ class TableBase implements AutoCloseable {
     RetryingVRpc<SessionMutateRowRequest, SessionMutateRowResponse> retry =
         new RetryingVRpc<>(() -> sessionPool.newCall(mutateRowDescriptor), timer);
     boolean idempotent = Util.isIdempotent(req.getMutationsList());
-    VRpcTracer tracer =
-        metrics.newTableTracer(sessionPool.getInfo(), mutateRowDescriptor, deadline);
+    VRpcTracer tracer = mutateRowTracerFactory.newTracer(deadline);
 
     new VOperationImpl<>(
             retry, Context.current(), userCallbackExecutor, tracer, deadline, idempotent)
@@ -182,8 +192,7 @@ class TableBase implements AutoCloseable {
     // via response status.
     RetryingVRpc<SessionCheckAndMutateRowRequest, SessionCheckAndMutateRowResponse> retry =
         new RetryingVRpc<>(() -> sessionPool.newCall(checkAndMutateRowDescriptor), timer);
-    VRpcTracer tracer =
-        metrics.newTableTracer(sessionPool.getInfo(), checkAndMutateRowDescriptor, deadline);
+    VRpcTracer tracer = checkAndMutateRowTracerFactory.newTracer(deadline);
     new VOperationImpl<>(retry, Context.current(), userCallbackExecutor, tracer, deadline, false)
         .start(req, listener);
   }
@@ -197,8 +206,7 @@ class TableBase implements AutoCloseable {
     // via response status.
     RetryingVRpc<SessionReadModifyWriteRowRequest, SessionReadModifyWriteRowResponse> retry =
         new RetryingVRpc<>(() -> sessionPool.newCall(readModifyWriteRowDescriptor), timer);
-    VRpcTracer tracer =
-        metrics.newTableTracer(sessionPool.getInfo(), readModifyWriteRowDescriptor, deadline);
+    VRpcTracer tracer = readModifyWriteRowTracerFactory.newTracer(deadline);
     new VOperationImpl<>(retry, Context.current(), userCallbackExecutor, tracer, deadline, false)
         .start(req, listener);
   }

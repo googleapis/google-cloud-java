@@ -15,12 +15,11 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
-import com.google.bigtable.v2.ClusterInformation;
-import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Buckets;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.MetricLabels;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Units;
@@ -31,7 +30,6 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.Meter;
 import java.time.Duration;
-import javax.annotation.Nullable;
 
 public class TableAttemptLatency2 extends MetricWrapper<TableSchema> {
   public static final String NAME = "bigtable.googleapis.com/internal/client/attempt_latencies2";
@@ -69,8 +67,8 @@ public class TableAttemptLatency2 extends MetricWrapper<TableSchema> {
     public void record(
         ClientInfo clientInfo,
         String tableId,
-        @Nullable PeerInfo peerInfo,
-        @Nullable ClusterInformation clusterInfo,
+        TransportInfo transportInfo,
+        ClusterInfo clusterInfo,
         MethodInfo methodInfo,
         Status.Code code,
         Duration latency) {
@@ -78,12 +76,12 @@ public class TableAttemptLatency2 extends MetricWrapper<TableSchema> {
       Attributes attributes =
           getSchema()
               .createResourceAttrs(clientInfo, tableId, clusterInfo)
-              .put(MetricLabels.TRANSPORT_TYPE, Util.formatTransportType(peerInfo))
+              .put(MetricLabels.TRANSPORT_TYPE, transportInfo.getType())
               .put(MetricLabels.STATUS_KEY, code.name())
-              .put(MetricLabels.TRANSPORT_REGION, Util.formatTransportRegion(peerInfo))
+              .put(MetricLabels.TRANSPORT_REGION, transportInfo.getRegion())
               // To maintain backwards compat CLIENT_UID is set using sideband data in the exporter
-              .put(MetricLabels.TRANSPORT_ZONE, Util.formatTransportZone(peerInfo))
-              .put(MetricLabels.TRANSPORT_SUBZONE, Util.formatTransportSubzone(peerInfo))
+              .put(MetricLabels.TRANSPORT_ZONE, transportInfo.getZone())
+              .put(MetricLabels.TRANSPORT_SUBZONE, transportInfo.getSubzone())
               .put(MetricLabels.CLIENT_NAME, clientInfo.getClientName())
               .put(MetricLabels.APP_PROFILE_KEY, clientInfo.getAppProfileId())
               .put(MetricLabels.METHOD_KEY, methodInfo.getName())

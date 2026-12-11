@@ -20,6 +20,7 @@ import com.google.bigtable.v2.CloseSessionRequest;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.TelemetryConfiguration;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.ChannelPoolMetricsTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.CompositeTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DebugTagTracer;
@@ -27,13 +28,13 @@ import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DirectPathCompatib
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.PoolFallbackListener;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.SessionTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
+import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
 import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManager;
 import com.google.cloud.bigtable.data.v2.stub.metrics.NoopMetricsProvider.NoopDirectPathCompatibleTracer;
 import com.google.common.collect.ImmutableList;
-import io.grpc.Deadline;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.Status;
 import java.io.IOException;
@@ -49,9 +50,9 @@ public class NoopMetrics implements Metrics {
   public void close() {}
 
   @Override
-  public VRpcTracer newTableTracer(
-      SessionPoolInfo poolInfo, VRpcDescriptor descriptor, Deadline deadline) {
-    return NoopVrpcTracer.INSTANCE;
+  public VRpcTracerFactory newTableTracerFactory(
+      SessionPoolInfo poolInfo, VRpcDescriptor descriptor) {
+    return deadline -> NoopVrpcTracer.INSTANCE;
   }
 
   @Override
@@ -101,7 +102,7 @@ public class NoopMetrics implements Metrics {
     public void onAttemptStart(Object request) {}
 
     @Override
-    public void onRequestSent(PeerInfo peerInfo) {}
+    public void onRequestSent(TransportInfo transportInfo, long afeId) {}
 
     @Override
     public void onResponseReceived() {}

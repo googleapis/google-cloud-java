@@ -22,10 +22,9 @@ import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DebugTagTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DirectPathCompatibleTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.PoolFallbackListener;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.SessionTracer;
-import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracer;
+import com.google.cloud.bigtable.data.v2.internal.csm.tracers.VRpcTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
-import io.grpc.Deadline;
 import io.grpc.ManagedChannelBuilder;
 import java.io.Closeable;
 import java.io.IOException;
@@ -37,7 +36,7 @@ public interface Metrics extends Closeable {
 
   DirectPathCompatibleTracer getDirectPathCompatibleTracer();
 
-  VRpcTracer newTableTracer(SessionPoolInfo poolInfo, VRpcDescriptor descriptor, Deadline deadline);
+  VRpcTracerFactory newTableTracerFactory(SessionPoolInfo poolInfo, VRpcDescriptor descriptor);
 
   SessionTracer newSessionTracer(SessionPoolInfo poolInfo);
 

@@ -28,12 +28,12 @@ import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.ApiTracerFactory.OperationType;
 import com.google.api.gax.tracing.BaseApiTracerFactory;
 import com.google.api.gax.tracing.SpanName;
-import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.SessionReadRowRequest;
 import com.google.bigtable.v2.VirtualRpcResponse;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopVrpcTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.ClientTransportLatency;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableApplicationBlockingLatency;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableAttemptLatency;
@@ -151,11 +151,12 @@ class MetricsIsolationTest {
 
     // 1. Trigger shared and attemptLatency2 metrics (VRpcTracer)
     VRpcTracer tracer =
-        metrics.newTableTracer(
-            poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+        metrics
+            .newTableTracerFactory(poolInfo, VRpcDescriptor.READ_ROW)
+            .newTracer(Deadline.after(1, TimeUnit.MINUTES));
 
     tracer.onAttemptStart(null);
-    tracer.onRequestSent(PeerInfo.getDefaultInstance());
+    tracer.onRequestSent(TransportInfo.UNKNOWN, 0L);
     tracer.onAttemptFinish(VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance()));
     tracer.onOperationFinish(VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance()));
 
@@ -211,11 +212,12 @@ class MetricsIsolationTest {
               "fake-table");
 
       VRpcTracer tracer =
-          metricsWithoutInternal.newTableTracer(
-              poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+          metricsWithoutInternal
+              .newTableTracerFactory(poolInfo, VRpcDescriptor.READ_ROW)
+              .newTracer(Deadline.after(1, TimeUnit.MINUTES));
 
       tracer.onAttemptStart(SessionReadRowRequest.getDefaultInstance());
-      tracer.onRequestSent(PeerInfo.getDefaultInstance());
+      tracer.onRequestSent(TransportInfo.UNKNOWN, 0L);
       tracer.onResponseReceived();
       tracer.onAttemptFinish(VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance()));
       tracer.onOperationFinish(VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance()));
@@ -270,8 +272,9 @@ class MetricsIsolationTest {
               "fake-table");
 
       VRpcTracer tracer =
-          metricsWithOnlyUserTracer.newTableTracer(
-              poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+          metricsWithOnlyUserTracer
+              .newTableTracerFactory(poolInfo, VRpcDescriptor.READ_ROW)
+              .newTracer(Deadline.after(1, TimeUnit.MINUTES));
 
       VRpcResult errorResult = VRpcResult.createLocalTransportError(Status.UNAVAILABLE);
       tracer.onAttemptStart(SessionReadRowRequest.getDefaultInstance());
@@ -312,8 +315,9 @@ class MetricsIsolationTest {
               "fake-table");
 
       VRpcTracer tracer =
-          noopMetrics.newTableTracer(
-              poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+          noopMetrics
+              .newTableTracerFactory(poolInfo, VRpcDescriptor.READ_ROW)
+              .newTracer(Deadline.after(1, TimeUnit.MINUTES));
 
       assertThat(tracer).isSameInstanceAs(NoopVrpcTracer.INSTANCE);
     } finally {

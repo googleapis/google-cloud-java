@@ -19,6 +19,7 @@ import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
 import com.google.bigtable.v2.SessionRequest;
 import com.google.bigtable.v2.SessionResponse;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -32,6 +33,7 @@ import javax.annotation.Nullable;
 public class SessionStreamImpl implements SessionStream {
   private final ClientCall<SessionRequest, SessionResponse> call;
   private volatile PeerInfo peerInfo = DISCONNECTED_PEER_INFO;
+  private volatile TransportInfo transportInfo = DISCONNECTED_TRANSPORT_INFO;
 
   @VisibleForTesting
   static final Metadata.Key<String> PEER_INFO_KEY =
@@ -44,6 +46,11 @@ public class SessionStreamImpl implements SessionStream {
   @Override
   public PeerInfo getPeerInfo() {
     return peerInfo;
+  }
+
+  @Override
+  public TransportInfo getTransportInfo() {
+    return transportInfo;
   }
 
   @Override
@@ -84,6 +91,9 @@ public class SessionStreamImpl implements SessionStream {
                         .build();
               }
             }
+            // Store transportInfo before the volatile peerInfo write so readers loading peerInfo
+            // first observe the matching TransportInfo.
+            SessionStreamImpl.this.transportInfo = TransportInfo.from(newPeerInfo);
             SessionStreamImpl.this.peerInfo = newPeerInfo;
             responseListener.onBeforeSessionStart(peerInfo);
             super.onHeaders(headers);

@@ -33,6 +33,8 @@ import com.google.bigtable.v2.VirtualRpcRequest;
 import com.google.bigtable.v2.VirtualRpcResponse;
 import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
 import com.google.cloud.bigtable.data.v2.internal.csm.Metrics;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DebugTagTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.SessionTracer;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
@@ -462,7 +464,9 @@ public class SessionImpl implements Session, VRpcSessionApi {
         "Session error: newCall called before start");
 
     long rpcId = nextRpcId.getAndIncrement();
-    return new VRpcImpl<>(this, descriptor, rpcId, stream.getPeerInfo(), debugTagTracer);
+    long afeId = Util.formatAfeId(stream.getPeerInfo());
+    TransportInfo transportInfo = stream.getTransportInfo();
+    return new VRpcImpl<>(this, descriptor, rpcId, transportInfo, afeId, debugTagTracer);
   }
 
   @Override

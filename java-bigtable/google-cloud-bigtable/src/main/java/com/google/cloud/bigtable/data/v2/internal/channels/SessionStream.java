@@ -19,6 +19,7 @@ import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
 import com.google.bigtable.v2.SessionRequest;
 import com.google.bigtable.v2.SessionResponse;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import io.grpc.Metadata;
 import io.grpc.Status;
 import javax.annotation.Nullable;
@@ -26,8 +27,12 @@ import javax.annotation.Nullable;
 public interface SessionStream {
   public static final PeerInfo DISCONNECTED_PEER_INFO =
       PeerInfo.newBuilder().setTransportType(TransportType.TRANSPORT_TYPE_SESSION_UNKNOWN).build();
+  public static final TransportInfo DISCONNECTED_TRANSPORT_INFO =
+      TransportInfo.from(DISCONNECTED_PEER_INFO);
 
   public PeerInfo getPeerInfo();
+
+  public TransportInfo getTransportInfo();
 
   public void start(Listener responseListener, Metadata headers);
 

@@ -16,7 +16,7 @@
 
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
-import com.google.bigtable.v2.PeerInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import java.time.Duration;
 
@@ -26,7 +26,7 @@ public interface VRpcTracer {
 
   void onAttemptStart(Object request);
 
-  void onRequestSent(PeerInfo peerInfo);
+  void onRequestSent(TransportInfo transportInfo, long afeId);
 
   void onResponseReceived();
 

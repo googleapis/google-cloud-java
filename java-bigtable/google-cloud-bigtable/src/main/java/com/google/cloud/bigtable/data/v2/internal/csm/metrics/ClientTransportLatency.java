@@ -15,9 +15,8 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
-import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Buckets;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.MetricLabels;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Units;
@@ -27,7 +26,6 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.Meter;
 import java.time.Duration;
-import javax.annotation.Nullable;
 
 public class ClientTransportLatency extends MetricWrapper<ClientSchema> {
   public static final String NAME = "bigtable.googleapis.com/internal/client/transport_latencies";
@@ -55,7 +53,7 @@ public class ClientTransportLatency extends MetricWrapper<ClientSchema> {
 
     public void record(
         SessionPoolInfo poolInfo,
-        @Nullable PeerInfo peerInfo,
+        TransportInfo transportInfo,
         MethodInfo methodInfo,
         Duration duration) {
       Attributes attributes =
@@ -64,8 +62,8 @@ public class ClientTransportLatency extends MetricWrapper<ClientSchema> {
               // Shared session labels
               .put(MetricLabels.SESSION_TYPE_KEY, poolInfo.getTypeLabel())
               .put(MetricLabels.SESSION_NAME, poolInfo.getName())
-              .put(MetricLabels.TRANSPORT_TYPE, Util.formatTransportType(peerInfo))
-              .put(MetricLabels.AFE_LOCATION_KEY, Util.formatTransportSubzone(peerInfo))
+              .put(MetricLabels.TRANSPORT_TYPE, transportInfo.getType())
+              .put(MetricLabels.AFE_LOCATION_KEY, transportInfo.getSubzone())
               .put(MetricLabels.METHOD_KEY, methodInfo.getName())
               .build();
 

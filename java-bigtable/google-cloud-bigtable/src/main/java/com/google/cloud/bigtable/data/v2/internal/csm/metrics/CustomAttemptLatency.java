@@ -15,19 +15,16 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
-import com.google.bigtable.v2.ClusterInformation;
-import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricsImpl;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClusterInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.schema.CustomSchema;
 import io.grpc.Status;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.Meter;
 import java.time.Duration;
-import javax.annotation.Nullable;
 
 /**
  * Custom attempt latencies with afe id metric label. This metric is high cardinality and is
@@ -61,8 +58,8 @@ public class CustomAttemptLatency extends MetricWrapper<CustomSchema> {
     public void record(
         ClientInfo clientInfo,
         String tableId,
-        @Nullable PeerInfo peerInfo,
-        @Nullable ClusterInformation clusterInfo,
+        long afeId,
+        ClusterInfo clusterInfo,
         MethodInfo methodInfo,
         Status.Code code,
         Duration latency) {
@@ -77,11 +74,11 @@ public class CustomAttemptLatency extends MetricWrapper<CustomSchema> {
                   clientInfo.getInstanceName().getInstanceId())
               .put("table", tableId)
               .put(Constants.MetricLabels.APP_PROFILE_KEY, clientInfo.getAppProfileId())
-              .put("cluster", Util.formatClusterIdMetricLabel(clusterInfo))
-              .put("zone", Util.formatZoneIdMetricLabel(clusterInfo))
+              .put("cluster", clusterInfo.getClusterId())
+              .put("zone", clusterInfo.getZoneId())
               .put(Constants.MetricLabels.STATUS_KEY, code.name())
               .put(Constants.MetricLabels.METHOD_KEY, methodInfo.getName())
-              .put("afe_id", Util.formatAfeId(peerInfo))
+              .put("afe_id", afeId)
               .build();
 
       instrument.record(toMillis(latency), attributes);

@@ -16,10 +16,10 @@
 
 package com.google.cloud.bigtable.data.v2.internal.session;
 
-import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.VirtualRpcRequest;
 import com.google.bigtable.v2.VirtualRpcRequest.Metadata;
 import com.google.bigtable.v2.VirtualRpcResponse;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DebugTagTracer;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.protobuf.Message;
@@ -74,7 +74,8 @@ class VRpcImpl<OpenReqT extends Message, ReqT extends MessageLite, RespT extends
   final long rpcId;
   private VRpcListener<RespT> listener;
   private VRpcCallContext ctx;
-  private PeerInfo peerInfo;
+  private final TransportInfo transportInfo;
+  private final long afeId;
 
   private AtomicReference<State> state;
 
@@ -84,13 +85,15 @@ class VRpcImpl<OpenReqT extends Message, ReqT extends MessageLite, RespT extends
       VRpcSessionApi session,
       VRpcDescriptor<OpenReqT, ReqT, RespT> desc,
       long rpcId,
-      PeerInfo peerInfo,
+      TransportInfo transportInfo,
+      long afeId,
       DebugTagTracer debugTagTracer) {
     this.session = session;
     this.desc = desc;
     this.rpcId = rpcId;
     this.state = new AtomicReference<>(State.NEW);
-    this.peerInfo = peerInfo;
+    this.transportInfo = transportInfo;
+    this.afeId = afeId;
     this.debugTagTracer = debugTagTracer;
   }
 
@@ -125,7 +128,7 @@ class VRpcImpl<OpenReqT extends Message, ReqT extends MessageLite, RespT extends
             .setAttemptNumber(ctx.getOperationInfo().getAttemptNumber())
             .setTraceparent(ctx.getTraceParent())
             .build();
-    ctx.getTracer().onRequestSent(peerInfo);
+    ctx.getTracer().onRequestSent(transportInfo, afeId);
     session.startRpc(
         this,
         VirtualRpcRequest.newBuilder()
