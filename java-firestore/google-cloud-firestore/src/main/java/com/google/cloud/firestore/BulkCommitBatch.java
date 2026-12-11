@@ -107,6 +107,8 @@ class BulkCommitBatch extends UpdateBuilder<ApiFuture<WriteResult>> {
     BatchWriteRequest.Builder builder = BatchWriteRequest.newBuilder();
     builder.setDatabase(firestore.getDatabaseName());
     forEachWrite(builder::addWrites);
+    RequestOptionsHelper.setRequestOptions(
+        firestore.getOptions(), /* executionOptions= */ null, builder::setRequestOptions);
     return builder.build();
   }
 
