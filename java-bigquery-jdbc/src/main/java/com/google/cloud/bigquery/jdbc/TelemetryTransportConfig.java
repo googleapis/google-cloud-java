@@ -1,0 +1,213 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.cloud.bigquery.jdbc;
+
+import com.google.auth.Credentials;
+import com.google.auth.http.HttpTransportFactory;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.ExternalAccountCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
+import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.common.annotations.VisibleForTesting;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Immutable connection-level transport and credential settings shared by OpenTelemetry trace export
+ * and direct Cloud Logging export.
+ */
+final class TelemetryTransportConfig {
+
+  static final String CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
+
+  final String projectId;
+  final String telemetryCredentials;
+  final Credentials fallbackCredentials;
+  final Map<String, String> authProperties;
+  final Map<String, String> overrideProperties;
+  final Map<String, String> proxyProperties;
+  final HttpTransportFactory httpTransportFactory;
+  final String otlpEndpointOverride;
+
+  private TelemetryTransportConfig(Builder builder) {
+    this.projectId = normalizeProjectId(builder.projectId);
+    this.telemetryCredentials = builder.telemetryCredentials;
+    this.fallbackCredentials = builder.fallbackCredentials;
+    this.authProperties = copyUnmodifiable(builder.authProperties);
+    this.overrideProperties = copyUnmodifiable(builder.overrideProperties);
+    this.proxyProperties = copyUnmodifiable(builder.proxyProperties);
+    this.httpTransportFactory = builder.httpTransportFactory;
+    this.otlpEndpointOverride = builder.otlpEndpointOverride;
+  }
+
+  private static String normalizeProjectId(String projectId) {
+    if (projectId == null) {
+      return null;
+    }
+    String trimmed = projectId.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  private static Map<String, String> copyUnmodifiable(Map<String, String> source) {
+    if (source.isEmpty()) {
+      return Collections.emptyMap();
+    }
+    return Collections.unmodifiableMap(new HashMap<>(source));
+  }
+
+  static Builder builder() {
+    return new Builder();
+  }
+
+  boolean hasProxy() {
+    return BigQueryJdbcProxyUtility.hasProxy(proxyProperties);
+  }
+
+  Credentials resolveCredentials(String requiredScope) throws BigQueryJdbcException {
+    Credentials credentials =
+        telemetryCredentials != null
+            ? resolveCredentialsFromString(
+                telemetryCredentials, overrideProperties, httpTransportFactory)
+            : fallbackCredentials;
+
+    return ensureTelemetryScope(credentials, requiredScope);
+  }
+
+  @VisibleForTesting
+  static Credentials resolveCredentialsFromString(
+      String credsString,
+      Map<String, String> overrideProperties,
+      HttpTransportFactory httpTransportFactory)
+      throws BigQueryJdbcException {
+    Map<String, String> authProperties = new HashMap<>();
+    authProperties.put(
+        BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME,
+        BigQueryJdbcOAuthUtility.AuthType.GOOGLE_SERVICE_ACCOUNT.name());
+
+    if (!BigQueryJdbcOAuthUtility.isFileExists(credsString)) {
+      authProperties.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME, credsString);
+    } else {
+      authProperties.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME, credsString);
+    }
+
+    try {
+      return BigQueryJdbcOAuthUtility.getCredentials(
+          authProperties,
+          overrideProperties,
+          false,
+          httpTransportFactory,
+          TelemetryTransportConfig.class.getName());
+    } catch (RuntimeException e) {
+      throw new BigQueryJdbcException("Failed to resolve telemetry credentials", e);
+    }
+  }
+
+  static Credentials ensureTelemetryScope(Credentials credentials, String requiredScope) {
+    if (!(credentials instanceof GoogleCredentials)
+        || credentials instanceof ComputeEngineCredentials) {
+      return credentials;
+    }
+    GoogleCredentials googleCredentials = (GoogleCredentials) credentials;
+    if (googleCredentials.createScopedRequired()) {
+      return googleCredentials.createScoped(Collections.singletonList(requiredScope));
+    }
+    if (credentials instanceof ServiceAccountCredentials) {
+      Collection<String> scopes = ((ServiceAccountCredentials) credentials).getScopes();
+      if (!scopes.contains(requiredScope) && !scopes.contains(CLOUD_PLATFORM_SCOPE)) {
+        return googleCredentials.createScoped(Collections.singletonList(requiredScope));
+      }
+      return credentials;
+    }
+    if (credentials instanceof ExternalAccountCredentials) {
+      Collection<String> scopes = ((ExternalAccountCredentials) credentials).getScopes();
+      if (scopes == null
+          || (!scopes.contains(requiredScope) && !scopes.contains(CLOUD_PLATFORM_SCOPE))) {
+        return googleCredentials.createScoped(Collections.singletonList(requiredScope));
+      }
+      return credentials;
+    }
+    if (credentials instanceof ImpersonatedCredentials) {
+      Collection<String> scopes = ((ImpersonatedCredentials) credentials).toBuilder().getScopes();
+      if (scopes == null
+          || (!scopes.contains(requiredScope) && !scopes.contains(CLOUD_PLATFORM_SCOPE))) {
+        return googleCredentials.createScoped(Collections.singletonList(requiredScope));
+      }
+      return credentials;
+    }
+    return credentials;
+  }
+
+  static final class Builder {
+    private String projectId;
+    private String telemetryCredentials;
+    private Credentials fallbackCredentials;
+    private Map<String, String> authProperties = Collections.emptyMap();
+    private Map<String, String> overrideProperties = Collections.emptyMap();
+    private Map<String, String> proxyProperties = Collections.emptyMap();
+    private HttpTransportFactory httpTransportFactory;
+    private String otlpEndpointOverride;
+
+    Builder setProjectId(String projectId) {
+      this.projectId = projectId;
+      return this;
+    }
+
+    Builder setTelemetryCredentials(String telemetryCredentials) {
+      this.telemetryCredentials = telemetryCredentials;
+      return this;
+    }
+
+    Builder setFallbackCredentials(Credentials fallbackCredentials) {
+      this.fallbackCredentials = fallbackCredentials;
+      return this;
+    }
+
+    Builder setAuthProperties(Map<String, String> authProperties) {
+      this.authProperties = authProperties;
+      return this;
+    }
+
+    Builder setOverrideProperties(Map<String, String> overrideProperties) {
+      this.overrideProperties = overrideProperties;
+      return this;
+    }
+
+    Builder setProxyProperties(Map<String, String> proxyProperties) {
+      this.proxyProperties = proxyProperties;
+      return this;
+    }
+
+    Builder setHttpTransportFactory(HttpTransportFactory httpTransportFactory) {
+      this.httpTransportFactory = httpTransportFactory;
+      return this;
+    }
+
+    @VisibleForTesting
+    Builder setOtlpEndpointOverride(String otlpEndpointOverride) {
+      this.otlpEndpointOverride = otlpEndpointOverride;
+      return this;
+    }
+
+    TelemetryTransportConfig build() {
+      return new TelemetryTransportConfig(this);
+    }
+  }
+}
