@@ -83,5 +83,9 @@ public class TableClientBlockingLatency extends MetricWrapper<TableSchema> {
 
       instrument.record(toMillis(duration), attributes);
     }
+
+    public void record(Attributes attributes, long durationNanos) {
+      instrument.record(nanosToMillis(durationNanos), attributes);
+    }
   }
 }
