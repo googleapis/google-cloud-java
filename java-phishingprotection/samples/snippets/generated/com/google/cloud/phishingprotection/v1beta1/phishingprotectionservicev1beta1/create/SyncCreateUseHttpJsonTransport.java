@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     PhishingProtectionServiceV1Beta1Settings phishingProtectionServiceV1Beta1Settings =
         PhishingProtectionServiceV1Beta1Settings.newHttpJsonBuilder().build();
     PhishingProtectionServiceV1Beta1Client phishingProtectionServiceV1Beta1Client =
         PhishingProtectionServiceV1Beta1Client.create(phishingProtectionServiceV1Beta1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    phishingProtectionServiceV1Beta1Client.close();
   }
 }
 // [END phishingprotection_v1beta1_generated_PhishingProtectionServiceV1Beta1_Create_UseHttpJsonTransport_sync]

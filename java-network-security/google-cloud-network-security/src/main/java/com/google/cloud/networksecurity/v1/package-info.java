@@ -32,7 +32,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
  *   AddressGroupName name =
  *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -54,7 +54,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create()) {
  *   AddressGroupName name =
@@ -75,7 +75,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
  *     DnsThreatDetectorServiceClient.create()) {
  *   DnsThreatDetectorName name =
@@ -95,7 +95,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
  *   FirewallEndpointName name =
  *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -116,7 +116,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InterceptClient interceptClient = InterceptClient.create()) {
  *   InterceptEndpointGroupName name =
  *       InterceptEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_ENDPOINT_GROUP]");
@@ -136,7 +136,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MirroringClient mirroringClient = MirroringClient.create()) {
  *   MirroringEndpointGroupName name =
  *       MirroringEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[MIRRORING_ENDPOINT_GROUP]");
@@ -156,7 +156,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetworkSecurityClient networkSecurityClient = NetworkSecurityClient.create()) {
  *   AuthorizationPolicyName name =
  *       AuthorizationPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTHORIZATION_POLICY]");
@@ -176,7 +176,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
  *     SecurityProfileGroupServiceClient.create()) {
  *   SecurityProfileGroupName name =
@@ -198,7 +198,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationSecurityProfileGroupServiceClient
  *     organizationSecurityProfileGroupServiceClient =
  *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -221,7 +221,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
  *   SACRealmName name = SACRealmName.of("[PROJECT]", "[LOCATION]", "[SAC_REALM]");
  *   SACRealm response = sSERealmServiceClient.getSACRealm(name);

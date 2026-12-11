@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create()) {
  *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> batchAllowAdReviewCenterAdsAsync(BatchAllowAdReviewCenterAdsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchAllowAdReviewCenterAdsAsync(WebPropertyName parent)
  *           <li><p> batchAllowAdReviewCenterAdsAsync(String parent)
@@ -118,7 +118,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> batchBlockAdReviewCenterAdsAsync(BatchBlockAdReviewCenterAdsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchBlockAdReviewCenterAdsAsync(WebPropertyName parent)
  *           <li><p> batchBlockAdReviewCenterAdsAsync(String parent)
@@ -173,8 +173,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AdReviewCenterAdServiceSettings to create(). For example:
@@ -186,13 +187,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdReviewCenterAdServiceSettings adReviewCenterAdServiceSettings =
  *     AdReviewCenterAdServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create(adReviewCenterAdServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adReviewCenterAdServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -202,11 +206,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdReviewCenterAdServiceSettings adReviewCenterAdServiceSettings =
  *     AdReviewCenterAdServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create(adReviewCenterAdServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adReviewCenterAdServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -285,7 +292,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -327,7 +334,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -366,7 +373,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   SearchAdReviewCenterAdsRequest request =
@@ -375,9 +382,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
    *           .addAllAdResponseId(new ArrayList<String>())
    *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
    *           .addAllLanguageCodes(new ArrayList<String>())
@@ -414,7 +423,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   SearchAdReviewCenterAdsRequest request =
@@ -423,9 +432,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
    *           .addAllAdResponseId(new ArrayList<String>())
    *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
    *           .addAllLanguageCodes(new ArrayList<String>())
@@ -461,7 +472,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   SearchAdReviewCenterAdsRequest request =
@@ -470,9 +481,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
    *           .addAllAdResponseId(new ArrayList<String>())
    *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
    *           .addAllLanguageCodes(new ArrayList<String>())
@@ -517,7 +530,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -560,7 +573,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -601,7 +614,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchAllowAdReviewCenterAdsRequest request =
@@ -636,7 +649,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchAllowAdReviewCenterAdsRequest request =
@@ -675,7 +688,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchAllowAdReviewCenterAdsRequest request =
@@ -708,7 +721,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -751,7 +764,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -792,7 +805,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchBlockAdReviewCenterAdsRequest request =
@@ -827,7 +840,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchBlockAdReviewCenterAdsRequest request =
@@ -866,7 +879,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchBlockAdReviewCenterAdsRequest request =
@@ -899,7 +912,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -941,7 +954,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -981,7 +994,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   FetchAdReviewCenterCustomLabelsRequest request =
@@ -1014,7 +1027,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   FetchAdReviewCenterCustomLabelsRequest request =
@@ -1049,7 +1062,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -1091,7 +1104,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -1131,7 +1144,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchApplyAdReviewCenterCustomLabelsRequest request =
@@ -1168,7 +1181,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchApplyAdReviewCenterCustomLabelsRequest request =

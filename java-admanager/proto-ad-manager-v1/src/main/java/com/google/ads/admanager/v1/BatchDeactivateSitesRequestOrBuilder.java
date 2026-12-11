@@ -61,9 +61,12 @@ public interface BatchDeactivateSitesRequestOrBuilder
    *
    * <pre>
    * Required. The resource names of the `Site` objects to deactivate.
+   * Format: `networks/{network_code}/sites/{site_id}`
    * </pre>
    *
-   * <code>repeated string names = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * repeated string names = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+   * </code>
    *
    * @return A list containing the names.
    */
@@ -74,9 +77,12 @@ public interface BatchDeactivateSitesRequestOrBuilder
    *
    * <pre>
    * Required. The resource names of the `Site` objects to deactivate.
+   * Format: `networks/{network_code}/sites/{site_id}`
    * </pre>
    *
-   * <code>repeated string names = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * repeated string names = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+   * </code>
    *
    * @return The count of names.
    */
@@ -87,9 +93,12 @@ public interface BatchDeactivateSitesRequestOrBuilder
    *
    * <pre>
    * Required. The resource names of the `Site` objects to deactivate.
+   * Format: `networks/{network_code}/sites/{site_id}`
    * </pre>
    *
-   * <code>repeated string names = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * repeated string names = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+   * </code>
    *
    * @param index The index of the element to return.
    * @return The names at the given index.
@@ -101,9 +110,12 @@ public interface BatchDeactivateSitesRequestOrBuilder
    *
    * <pre>
    * Required. The resource names of the `Site` objects to deactivate.
+   * Format: `networks/{network_code}/sites/{site_id}`
    * </pre>
    *
-   * <code>repeated string names = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * repeated string names = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+   * </code>
    *
    * @param index The index of the value to return.
    * @return The bytes of the names at the given index.

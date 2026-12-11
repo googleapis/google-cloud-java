@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
  *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]");
  *   ByteString audioContent = ByteString.EMPTY;
@@ -86,7 +86,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runEvaluationAsync(RunEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runEvaluationAsync(AppName app)
  *           <li><p> runEvaluationAsync(String app)
@@ -146,7 +146,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateEvaluationAsync(GenerateEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateEvaluationAsync(ConversationName conversation)
  *           <li><p> generateEvaluationAsync(String conversation)
@@ -166,7 +166,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importEvaluationsAsync(ImportEvaluationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importEvaluationsAsync(AppName parent)
  *           <li><p> importEvaluationsAsync(String parent)
@@ -300,7 +300,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteEvaluationRunAsync(DeleteEvaluationRunRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEvaluationRunAsync(EvaluationRunName name)
  *           <li><p> deleteEvaluationRunAsync(String name)
@@ -689,7 +689,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportEvaluationsAsync(ExportEvaluationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportEvaluationsAsync(AppName parent)
  *           <li><p> exportEvaluationsAsync(String parent)
@@ -709,7 +709,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportEvaluationRunsAsync(ExportEvaluationRunsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportEvaluationRunsAsync(AppName parent, List&lt;String&gt; names)
  *           <li><p> exportEvaluationRunsAsync(String parent, List&lt;String&gt; names)
@@ -729,7 +729,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportEvaluationResultsAsync(ExportEvaluationResultsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportEvaluationResultsAsync(EvaluationName parent, List&lt;String&gt; names)
  *           <li><p> exportEvaluationResultsAsync(String parent, List&lt;String&gt; names)
@@ -749,7 +749,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runEvaluationResultMetricsAsync(RunEvaluationResultMetricsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runEvaluationResultMetricsAsync(EvaluationResultName evaluationResultId)
  *           <li><p> runEvaluationResultMetricsAsync(String evaluationResultId)
@@ -797,8 +797,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EvaluationServiceSettings to
  * create(). For example:
@@ -810,13 +811,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EvaluationServiceSettings evaluationServiceSettings =
  *     EvaluationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EvaluationServiceClient evaluationServiceClient =
  *     EvaluationServiceClient.create(evaluationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * evaluationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -826,11 +830,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EvaluationServiceSettings evaluationServiceSettings =
  *     EvaluationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EvaluationServiceClient evaluationServiceClient =
  *     EvaluationServiceClient.create(evaluationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * evaluationServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -841,11 +848,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EvaluationServiceSettings evaluationServiceSettings =
  *     EvaluationServiceSettings.newHttpJsonBuilder().build();
  * EvaluationServiceClient evaluationServiceClient =
  *     EvaluationServiceClient.create(evaluationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * evaluationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -938,7 +947,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName app = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   RunEvaluationResponse response = evaluationServiceClient.runEvaluationAsync(app).get();
@@ -967,7 +976,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String app = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   RunEvaluationResponse response = evaluationServiceClient.runEvaluationAsync(app).get();
@@ -995,7 +1004,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   RunEvaluationRequest request =
    *       RunEvaluationRequest.newBuilder()
@@ -1043,7 +1052,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   RunEvaluationRequest request =
    *       RunEvaluationRequest.newBuilder()
@@ -1092,7 +1101,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   RunEvaluationRequest request =
    *       RunEvaluationRequest.newBuilder()
@@ -1141,7 +1150,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]");
    *   ByteString audioContent = ByteString.EMPTY;
@@ -1180,7 +1189,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]").toString();
@@ -1220,7 +1229,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UploadEvaluationAudioRequest request =
    *       UploadEvaluationAudioRequest.newBuilder()
@@ -1255,7 +1264,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UploadEvaluationAudioRequest request =
    *       UploadEvaluationAudioRequest.newBuilder()
@@ -1287,7 +1296,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -1320,7 +1329,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -1350,7 +1359,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -1390,7 +1399,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -1430,7 +1439,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -1460,7 +1469,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -1490,7 +1499,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ConversationName conversation =
    *       ConversationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CONVERSATION]");
@@ -1522,7 +1531,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String conversation =
    *       ConversationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CONVERSATION]").toString();
@@ -1552,7 +1561,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GenerateEvaluationRequest request =
    *       GenerateEvaluationRequest.newBuilder()
@@ -1583,7 +1592,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GenerateEvaluationRequest request =
    *       GenerateEvaluationRequest.newBuilder()
@@ -1615,7 +1624,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GenerateEvaluationRequest request =
    *       GenerateEvaluationRequest.newBuilder()
@@ -1645,7 +1654,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   ImportEvaluationsResponse response =
@@ -1677,7 +1686,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   ImportEvaluationsResponse response =
@@ -1707,7 +1716,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ImportEvaluationsRequest request =
    *       ImportEvaluationsRequest.newBuilder()
@@ -1738,7 +1747,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ImportEvaluationsRequest request =
    *       ImportEvaluationsRequest.newBuilder()
@@ -1769,7 +1778,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ImportEvaluationsRequest request =
    *       ImportEvaluationsRequest.newBuilder()
@@ -1798,7 +1807,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   EvaluationDataset evaluationDataset = EvaluationDataset.newBuilder().build();
@@ -1833,7 +1842,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   EvaluationDataset evaluationDataset = EvaluationDataset.newBuilder().build();
@@ -1868,7 +1877,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   EvaluationDataset evaluationDataset = EvaluationDataset.newBuilder().build();
@@ -1909,7 +1918,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   EvaluationDataset evaluationDataset = EvaluationDataset.newBuilder().build();
@@ -1950,7 +1959,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationDatasetRequest request =
    *       CreateEvaluationDatasetRequest.newBuilder()
@@ -1980,7 +1989,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationDatasetRequest request =
    *       CreateEvaluationDatasetRequest.newBuilder()
@@ -2011,7 +2020,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   Evaluation evaluation = Evaluation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2044,7 +2053,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateEvaluationRequest request =
    *       UpdateEvaluationRequest.newBuilder()
@@ -2073,7 +2082,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateEvaluationRequest request =
    *       UpdateEvaluationRequest.newBuilder()
@@ -2102,7 +2111,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationDataset evaluationDataset = EvaluationDataset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2137,7 +2146,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateEvaluationDatasetRequest request =
    *       UpdateEvaluationDatasetRequest.newBuilder()
@@ -2166,7 +2175,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateEvaluationDatasetRequest request =
    *       UpdateEvaluationDatasetRequest.newBuilder()
@@ -2196,7 +2205,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]");
    *   evaluationServiceClient.deleteEvaluation(name);
@@ -2223,7 +2232,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]").toString();
@@ -2250,7 +2259,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationRequest request =
    *       DeleteEvaluationRequest.newBuilder()
@@ -2281,7 +2290,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationRequest request =
    *       DeleteEvaluationRequest.newBuilder()
@@ -2312,7 +2321,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationResultName name =
    *       EvaluationResultName.of(
@@ -2343,7 +2352,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationResultName.of(
@@ -2373,7 +2382,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationResultRequest request =
    *       DeleteEvaluationResultRequest.newBuilder()
@@ -2404,7 +2413,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationResultRequest request =
    *       DeleteEvaluationResultRequest.newBuilder()
@@ -2436,7 +2445,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationDatasetName name =
    *       EvaluationDatasetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_DATASET]");
@@ -2466,7 +2475,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationDatasetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_DATASET]")
@@ -2495,7 +2504,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationDatasetRequest request =
    *       DeleteEvaluationDatasetRequest.newBuilder()
@@ -2527,7 +2536,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationDatasetRequest request =
    *       DeleteEvaluationDatasetRequest.newBuilder()
@@ -2560,7 +2569,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationRunName name =
    *       EvaluationRunName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_RUN]");
@@ -2591,7 +2600,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationRunName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_RUN]").toString();
@@ -2620,7 +2629,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationRunRequest request =
    *       DeleteEvaluationRunRequest.newBuilder()
@@ -2651,7 +2660,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationRunRequest request =
    *       DeleteEvaluationRunRequest.newBuilder()
@@ -2683,7 +2692,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationRunRequest request =
    *       DeleteEvaluationRunRequest.newBuilder()
@@ -2713,7 +2722,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]");
    *   Evaluation response = evaluationServiceClient.getEvaluation(name);
@@ -2740,7 +2749,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]").toString();
@@ -2767,7 +2776,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationRequest request =
    *       GetEvaluationRequest.newBuilder()
@@ -2796,7 +2805,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationRequest request =
    *       GetEvaluationRequest.newBuilder()
@@ -2825,7 +2834,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationResultName name =
    *       EvaluationResultName.of(
@@ -2856,7 +2865,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationResultName.of(
@@ -2886,7 +2895,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationResultRequest request =
    *       GetEvaluationResultRequest.newBuilder()
@@ -2917,7 +2926,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationResultRequest request =
    *       GetEvaluationResultRequest.newBuilder()
@@ -2949,7 +2958,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationDatasetName name =
    *       EvaluationDatasetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_DATASET]");
@@ -2979,7 +2988,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationDatasetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_DATASET]")
@@ -3008,7 +3017,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationDatasetRequest request =
    *       GetEvaluationDatasetRequest.newBuilder()
@@ -3039,7 +3048,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationDatasetRequest request =
    *       GetEvaluationDatasetRequest.newBuilder()
@@ -3071,7 +3080,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationRunName name =
    *       EvaluationRunName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_RUN]");
@@ -3099,7 +3108,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationRunName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION_RUN]").toString();
@@ -3126,7 +3135,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationRunRequest request =
    *       GetEvaluationRunRequest.newBuilder()
@@ -3156,7 +3165,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationRunRequest request =
    *       GetEvaluationRunRequest.newBuilder()
@@ -3186,7 +3195,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Evaluation element : evaluationServiceClient.listEvaluations(parent).iterateAll()) {
@@ -3217,7 +3226,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Evaluation element : evaluationServiceClient.listEvaluations(parent).iterateAll()) {
@@ -3245,7 +3254,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -3282,7 +3291,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -3320,7 +3329,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -3365,7 +3374,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName parent = EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]");
    *   for (EvaluationResult element :
@@ -3400,7 +3409,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent =
    *       EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]").toString();
@@ -3433,7 +3442,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationResultsRequest request =
    *       ListEvaluationResultsRequest.newBuilder()
@@ -3470,7 +3479,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationResultsRequest request =
    *       ListEvaluationResultsRequest.newBuilder()
@@ -3506,7 +3515,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationResultsRequest request =
    *       ListEvaluationResultsRequest.newBuilder()
@@ -3549,7 +3558,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (EvaluationDataset element :
@@ -3582,7 +3591,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (EvaluationDataset element :
@@ -3612,7 +3621,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationDatasetsRequest request =
    *       ListEvaluationDatasetsRequest.newBuilder()
@@ -3648,7 +3657,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationDatasetsRequest request =
    *       ListEvaluationDatasetsRequest.newBuilder()
@@ -3683,7 +3692,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationDatasetsRequest request =
    *       ListEvaluationDatasetsRequest.newBuilder()
@@ -3725,7 +3734,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (EvaluationRun element :
@@ -3757,7 +3766,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (EvaluationRun element :
@@ -3787,7 +3796,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationRunsRequest request =
    *       ListEvaluationRunsRequest.newBuilder()
@@ -3823,7 +3832,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationRunsRequest request =
    *       ListEvaluationRunsRequest.newBuilder()
@@ -3858,7 +3867,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationRunsRequest request =
    *       ListEvaluationRunsRequest.newBuilder()
@@ -3900,7 +3909,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (EvaluationExpectation element :
@@ -3933,7 +3942,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (EvaluationExpectation element :
@@ -3963,7 +3972,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationExpectationsRequest request =
    *       ListEvaluationExpectationsRequest.newBuilder()
@@ -3999,7 +4008,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationExpectationsRequest request =
    *       ListEvaluationExpectationsRequest.newBuilder()
@@ -4035,7 +4044,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationExpectationsRequest request =
    *       ListEvaluationExpectationsRequest.newBuilder()
@@ -4077,7 +4086,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationExpectationName name =
    *       EvaluationExpectationName.of(
@@ -4109,7 +4118,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationExpectationName.of(
@@ -4139,7 +4148,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationExpectationRequest request =
    *       GetEvaluationExpectationRequest.newBuilder()
@@ -4171,7 +4180,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationExpectationRequest request =
    *       GetEvaluationExpectationRequest.newBuilder()
@@ -4203,7 +4212,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   EvaluationExpectation evaluationExpectation = EvaluationExpectation.newBuilder().build();
@@ -4238,7 +4247,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   EvaluationExpectation evaluationExpectation = EvaluationExpectation.newBuilder().build();
@@ -4273,7 +4282,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   EvaluationExpectation evaluationExpectation = EvaluationExpectation.newBuilder().build();
@@ -4316,7 +4325,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   EvaluationExpectation evaluationExpectation = EvaluationExpectation.newBuilder().build();
@@ -4357,7 +4366,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationExpectationRequest request =
    *       CreateEvaluationExpectationRequest.newBuilder()
@@ -4388,7 +4397,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationExpectationRequest request =
    *       CreateEvaluationExpectationRequest.newBuilder()
@@ -4419,7 +4428,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationExpectation evaluationExpectation = EvaluationExpectation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4454,7 +4463,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateEvaluationExpectationRequest request =
    *       UpdateEvaluationExpectationRequest.newBuilder()
@@ -4484,7 +4493,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateEvaluationExpectationRequest request =
    *       UpdateEvaluationExpectationRequest.newBuilder()
@@ -4514,7 +4523,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationExpectationName name =
    *       EvaluationExpectationName.of(
@@ -4545,7 +4554,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       EvaluationExpectationName.of(
@@ -4575,7 +4584,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationExpectationRequest request =
    *       DeleteEvaluationExpectationRequest.newBuilder()
@@ -4607,7 +4616,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteEvaluationExpectationRequest request =
    *       DeleteEvaluationExpectationRequest.newBuilder()
@@ -4640,7 +4649,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   ScheduledEvaluationRun scheduledEvaluationRun = ScheduledEvaluationRun.newBuilder().build();
@@ -4675,7 +4684,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   ScheduledEvaluationRun scheduledEvaluationRun = ScheduledEvaluationRun.newBuilder().build();
@@ -4710,7 +4719,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   ScheduledEvaluationRun scheduledEvaluationRun = ScheduledEvaluationRun.newBuilder().build();
@@ -4753,7 +4762,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   ScheduledEvaluationRun scheduledEvaluationRun = ScheduledEvaluationRun.newBuilder().build();
@@ -4796,7 +4805,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateScheduledEvaluationRunRequest request =
    *       CreateScheduledEvaluationRunRequest.newBuilder()
@@ -4828,7 +4837,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateScheduledEvaluationRunRequest request =
    *       CreateScheduledEvaluationRunRequest.newBuilder()
@@ -4859,7 +4868,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ScheduledEvaluationRunName name =
    *       ScheduledEvaluationRunName.of(
@@ -4891,7 +4900,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       ScheduledEvaluationRunName.of(
@@ -4921,7 +4930,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetScheduledEvaluationRunRequest request =
    *       GetScheduledEvaluationRunRequest.newBuilder()
@@ -4953,7 +4962,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetScheduledEvaluationRunRequest request =
    *       GetScheduledEvaluationRunRequest.newBuilder()
@@ -4985,7 +4994,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (ScheduledEvaluationRun element :
@@ -5018,7 +5027,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (ScheduledEvaluationRun element :
@@ -5048,7 +5057,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListScheduledEvaluationRunsRequest request =
    *       ListScheduledEvaluationRunsRequest.newBuilder()
@@ -5084,7 +5093,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListScheduledEvaluationRunsRequest request =
    *       ListScheduledEvaluationRunsRequest.newBuilder()
@@ -5120,7 +5129,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListScheduledEvaluationRunsRequest request =
    *       ListScheduledEvaluationRunsRequest.newBuilder()
@@ -5163,7 +5172,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ScheduledEvaluationRun scheduledEvaluationRun = ScheduledEvaluationRun.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5198,7 +5207,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateScheduledEvaluationRunRequest request =
    *       UpdateScheduledEvaluationRunRequest.newBuilder()
@@ -5229,7 +5238,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   UpdateScheduledEvaluationRunRequest request =
    *       UpdateScheduledEvaluationRunRequest.newBuilder()
@@ -5259,7 +5268,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ScheduledEvaluationRunName name =
    *       ScheduledEvaluationRunName.of(
@@ -5290,7 +5299,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name =
    *       ScheduledEvaluationRunName.of(
@@ -5320,7 +5329,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteScheduledEvaluationRunRequest request =
    *       DeleteScheduledEvaluationRunRequest.newBuilder()
@@ -5352,7 +5361,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   DeleteScheduledEvaluationRunRequest request =
    *       DeleteScheduledEvaluationRunRequest.newBuilder()
@@ -5385,7 +5394,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName app = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   TestPersonaVoiceResponse response = evaluationServiceClient.testPersonaVoice(app);
@@ -5413,7 +5422,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String app = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   TestPersonaVoiceResponse response = evaluationServiceClient.testPersonaVoice(app);
@@ -5440,7 +5449,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   TestPersonaVoiceRequest request =
    *       TestPersonaVoiceRequest.newBuilder()
@@ -5470,7 +5479,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   TestPersonaVoiceRequest request =
    *       TestPersonaVoiceRequest.newBuilder()
@@ -5501,7 +5510,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   ExportEvaluationsResponse response =
@@ -5533,7 +5542,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   ExportEvaluationsResponse response =
@@ -5563,7 +5572,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationsRequest request =
    *       ExportEvaluationsRequest.newBuilder()
@@ -5597,7 +5606,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationsRequest request =
    *       ExportEvaluationsRequest.newBuilder()
@@ -5631,7 +5640,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationsRequest request =
    *       ExportEvaluationsRequest.newBuilder()
@@ -5663,7 +5672,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   List<String> names = new ArrayList<>();
@@ -5698,7 +5707,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   List<String> names = new ArrayList<>();
@@ -5730,7 +5739,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationRunsRequest request =
    *       ExportEvaluationRunsRequest.newBuilder()
@@ -5762,7 +5771,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationRunsRequest request =
    *       ExportEvaluationRunsRequest.newBuilder()
@@ -5796,7 +5805,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationRunsRequest request =
    *       ExportEvaluationRunsRequest.newBuilder()
@@ -5827,7 +5836,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName parent = EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]");
    *   List<String> names = new ArrayList<>();
@@ -5863,7 +5872,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent =
    *       EvaluationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EVALUATION]").toString();
@@ -5897,7 +5906,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationResultsRequest request =
    *       ExportEvaluationResultsRequest.newBuilder()
@@ -5931,7 +5940,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationResultsRequest request =
    *       ExportEvaluationResultsRequest.newBuilder()
@@ -5969,7 +5978,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ExportEvaluationResultsRequest request =
    *       ExportEvaluationResultsRequest.newBuilder()
@@ -6001,7 +6010,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationResultName evaluationResultId =
    *       EvaluationResultName.of(
@@ -6037,7 +6046,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String evaluationResultId =
    *       EvaluationResultName.of(
@@ -6073,7 +6082,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   RunEvaluationResultMetricsRequest request =
    *       RunEvaluationResultMetricsRequest.newBuilder()
@@ -6107,7 +6116,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   RunEvaluationResultMetricsRequest request =
    *       RunEvaluationResultMetricsRequest.newBuilder()
@@ -6146,7 +6155,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   RunEvaluationResultMetricsRequest request =
    *       RunEvaluationResultMetricsRequest.newBuilder()
@@ -6190,7 +6199,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6235,7 +6244,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6281,7 +6290,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6321,7 +6330,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = evaluationServiceClient.getLocation(request);
@@ -6346,7 +6355,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =

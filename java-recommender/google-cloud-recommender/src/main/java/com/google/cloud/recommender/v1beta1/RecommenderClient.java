@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
  *   InsightName name =
  *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -341,8 +341,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RecommenderSettings to
  * create(). For example:
@@ -354,12 +355,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RecommenderSettings recommenderSettings =
  *     RecommenderSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RecommenderClient recommenderClient = RecommenderClient.create(recommenderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recommenderClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -369,10 +373,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RecommenderSettings recommenderSettings =
  *     RecommenderSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RecommenderClient recommenderClient = RecommenderClient.create(recommenderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recommenderClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -383,9 +390,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RecommenderSettings recommenderSettings = RecommenderSettings.newHttpJsonBuilder().build();
  * RecommenderClient recommenderClient = RecommenderClient.create(recommenderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recommenderClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -453,7 +462,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightTypeName parent =
    *       InsightTypeName.ofProjectLocationInsightTypeName(
@@ -506,7 +515,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String parent =
    *       InsightTypeName.ofProjectLocationInsightTypeName(
@@ -557,7 +566,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightsRequest request =
    *       ListInsightsRequest.newBuilder()
@@ -594,7 +603,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightsRequest request =
    *       ListInsightsRequest.newBuilder()
@@ -631,7 +640,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightsRequest request =
    *       ListInsightsRequest.newBuilder()
@@ -674,7 +683,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightName name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -704,7 +713,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -734,7 +743,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightRequest request =
    *       GetInsightRequest.newBuilder()
@@ -766,7 +775,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightRequest request =
    *       GetInsightRequest.newBuilder()
@@ -801,7 +810,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightName name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -845,7 +854,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -890,7 +899,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkInsightAcceptedRequest request =
    *       MarkInsightAcceptedRequest.newBuilder()
@@ -928,7 +937,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkInsightAcceptedRequest request =
    *       MarkInsightAcceptedRequest.newBuilder()
@@ -962,7 +971,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderName parent =
    *       RecommenderName.ofProjectLocationRecommenderName(
@@ -1045,7 +1054,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String parent =
    *       RecommenderName.ofProjectLocationRecommenderName(
@@ -1125,7 +1134,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendationsRequest request =
    *       ListRecommendationsRequest.newBuilder()
@@ -1163,7 +1172,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendationsRequest request =
    *       ListRecommendationsRequest.newBuilder()
@@ -1201,7 +1210,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendationsRequest request =
    *       ListRecommendationsRequest.newBuilder()
@@ -1246,7 +1255,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1278,7 +1287,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1308,7 +1317,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommendationRequest request =
    *       GetRecommendationRequest.newBuilder()
@@ -1340,7 +1349,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommendationRequest request =
    *       GetRecommendationRequest.newBuilder()
@@ -1378,7 +1387,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1426,7 +1435,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1475,7 +1484,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationClaimedRequest request =
    *       MarkRecommendationClaimedRequest.newBuilder()
@@ -1515,7 +1524,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationClaimedRequest request =
    *       MarkRecommendationClaimedRequest.newBuilder()
@@ -1557,7 +1566,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1606,7 +1615,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1656,7 +1665,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationSucceededRequest request =
    *       MarkRecommendationSucceededRequest.newBuilder()
@@ -1698,7 +1707,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationSucceededRequest request =
    *       MarkRecommendationSucceededRequest.newBuilder()
@@ -1740,7 +1749,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1789,7 +1798,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1839,7 +1848,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationFailedRequest request =
    *       MarkRecommendationFailedRequest.newBuilder()
@@ -1880,7 +1889,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationFailedRequest request =
    *       MarkRecommendationFailedRequest.newBuilder()
@@ -1915,7 +1924,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderConfigName name =
    *       RecommenderConfigName.ofProjectLocationRecommenderName(
@@ -1958,7 +1967,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommenderConfigName.ofProjectLocationRecommenderName(
@@ -2000,7 +2009,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommenderConfigRequest request =
    *       GetRecommenderConfigRequest.newBuilder()
@@ -2032,7 +2041,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommenderConfigRequest request =
    *       GetRecommenderConfigRequest.newBuilder()
@@ -2064,7 +2073,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderConfig recommenderConfig = RecommenderConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2098,7 +2107,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateRecommenderConfigRequest request =
    *       UpdateRecommenderConfigRequest.newBuilder()
@@ -2128,7 +2137,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateRecommenderConfigRequest request =
    *       UpdateRecommenderConfigRequest.newBuilder()
@@ -2160,7 +2169,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightTypeConfigName name =
    *       InsightTypeConfigName.ofProjectLocationInsightTypeName(
@@ -2203,7 +2212,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       InsightTypeConfigName.ofProjectLocationInsightTypeName(
@@ -2245,7 +2254,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightTypeConfigRequest request =
    *       GetInsightTypeConfigRequest.newBuilder()
@@ -2277,7 +2286,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightTypeConfigRequest request =
    *       GetInsightTypeConfigRequest.newBuilder()
@@ -2309,7 +2318,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightTypeConfig insightTypeConfig = InsightTypeConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2343,7 +2352,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateInsightTypeConfigRequest request =
    *       UpdateInsightTypeConfigRequest.newBuilder()
@@ -2373,7 +2382,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateInsightTypeConfigRequest request =
    *       UpdateInsightTypeConfigRequest.newBuilder()
@@ -2404,7 +2413,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendersRequest request =
    *       ListRecommendersRequest.newBuilder()
@@ -2435,7 +2444,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendersRequest request =
    *       ListRecommendersRequest.newBuilder()
@@ -2467,7 +2476,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendersRequest request =
    *       ListRecommendersRequest.newBuilder()
@@ -2506,7 +2515,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightTypesRequest request =
    *       ListInsightTypesRequest.newBuilder()
@@ -2537,7 +2546,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightTypesRequest request =
    *       ListInsightTypesRequest.newBuilder()
@@ -2569,7 +2578,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightTypesRequest request =
    *       ListInsightTypesRequest.newBuilder()

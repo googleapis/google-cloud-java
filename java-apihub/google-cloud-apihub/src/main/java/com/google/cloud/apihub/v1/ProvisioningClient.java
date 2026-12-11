@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
  *   ApiHubInstanceName name =
  *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]");
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createApiHubInstanceAsync(CreateApiHubInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createApiHubInstanceAsync(LocationName parent, ApiHubInstance apiHubInstance, String apiHubInstanceId)
  *           <li><p> createApiHubInstanceAsync(String parent, ApiHubInstance apiHubInstance, String apiHubInstanceId)
@@ -103,7 +103,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteApiHubInstanceAsync(DeleteApiHubInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteApiHubInstanceAsync(ApiHubInstanceName name)
  *           <li><p> deleteApiHubInstanceAsync(String name)
@@ -148,7 +148,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateApiHubInstanceAsync(UpdateApiHubInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateApiHubInstanceAsync(ApiHubInstance apiHubInstance, FieldMask updateMask)
  *      </ul>
@@ -214,8 +214,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProvisioningSettings to
  * create(). For example:
@@ -227,12 +228,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProvisioningSettings provisioningSettings =
  *     ProvisioningSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProvisioningClient provisioningClient = ProvisioningClient.create(provisioningSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * provisioningClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,10 +246,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProvisioningSettings provisioningSettings =
  *     ProvisioningSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProvisioningClient provisioningClient = ProvisioningClient.create(provisioningSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * provisioningClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -322,7 +329,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ApiHubInstance apiHubInstance = ApiHubInstance.newBuilder().build();
@@ -365,7 +372,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ApiHubInstance apiHubInstance = ApiHubInstance.newBuilder().build();
@@ -408,7 +415,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   CreateApiHubInstanceRequest request =
    *       CreateApiHubInstanceRequest.newBuilder()
@@ -439,7 +446,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   CreateApiHubInstanceRequest request =
    *       CreateApiHubInstanceRequest.newBuilder()
@@ -470,7 +477,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   CreateApiHubInstanceRequest request =
    *       CreateApiHubInstanceRequest.newBuilder()
@@ -502,7 +509,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ApiHubInstanceName name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]");
@@ -535,7 +542,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]").toString();
@@ -565,7 +572,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   DeleteApiHubInstanceRequest request =
    *       DeleteApiHubInstanceRequest.newBuilder()
@@ -596,7 +603,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   DeleteApiHubInstanceRequest request =
    *       DeleteApiHubInstanceRequest.newBuilder()
@@ -627,7 +634,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   DeleteApiHubInstanceRequest request =
    *       DeleteApiHubInstanceRequest.newBuilder()
@@ -657,7 +664,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ApiHubInstanceName name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]");
@@ -688,7 +695,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]").toString();
@@ -716,7 +723,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetApiHubInstanceRequest request =
    *       GetApiHubInstanceRequest.newBuilder()
@@ -745,7 +752,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetApiHubInstanceRequest request =
    *       GetApiHubInstanceRequest.newBuilder()
@@ -784,7 +791,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ApiHubInstance apiHubInstance = ApiHubInstance.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -830,7 +837,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   UpdateApiHubInstanceRequest request =
    *       UpdateApiHubInstanceRequest.newBuilder()
@@ -870,7 +877,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   UpdateApiHubInstanceRequest request =
    *       UpdateApiHubInstanceRequest.newBuilder()
@@ -910,7 +917,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   UpdateApiHubInstanceRequest request =
    *       UpdateApiHubInstanceRequest.newBuilder()
@@ -941,7 +948,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   LookupApiHubInstanceResponse response = provisioningClient.lookupApiHubInstance(parent);
@@ -973,7 +980,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   LookupApiHubInstanceResponse response = provisioningClient.lookupApiHubInstance(parent);
@@ -1003,7 +1010,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LookupApiHubInstanceRequest request =
    *       LookupApiHubInstanceRequest.newBuilder()
@@ -1033,7 +1040,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LookupApiHubInstanceRequest request =
    *       LookupApiHubInstanceRequest.newBuilder()
@@ -1074,7 +1081,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1119,7 +1126,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1165,7 +1172,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1204,7 +1211,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = provisioningClient.getLocation(request);
@@ -1229,7 +1236,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = provisioningClient.getLocationCallable().futureCall(request);

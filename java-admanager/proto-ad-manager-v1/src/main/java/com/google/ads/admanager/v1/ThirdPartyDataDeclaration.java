@@ -55,7 +55,7 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
 
   private ThirdPartyDataDeclaration() {
     declarationType_ = 0;
-    thirdPartyCompanies_ = com.google.protobuf.LazyStringArrayList.emptyList();
+    richMediaAdsCompanies_ = com.google.protobuf.LazyStringArrayList.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -122,84 +122,92 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
         : result;
   }
 
-  public static final int THIRD_PARTY_COMPANIES_FIELD_NUMBER = 2;
+  public static final int RICH_MEDIA_ADS_COMPANIES_FIELD_NUMBER = 4;
 
   @SuppressWarnings("serial")
-  private com.google.protobuf.LazyStringArrayList thirdPartyCompanies_ =
+  private com.google.protobuf.LazyStringArrayList richMediaAdsCompanies_ =
       com.google.protobuf.LazyStringArrayList.emptyList();
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
-   * @return A list containing the thirdPartyCompanies.
+   * @return A list containing the richMediaAdsCompanies.
    */
-  public com.google.protobuf.ProtocolStringList getThirdPartyCompaniesList() {
-    return thirdPartyCompanies_;
+  public com.google.protobuf.ProtocolStringList getRichMediaAdsCompaniesList() {
+    return richMediaAdsCompanies_;
   }
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
-   * @return The count of thirdPartyCompanies.
+   * @return The count of richMediaAdsCompanies.
    */
-  public int getThirdPartyCompaniesCount() {
-    return thirdPartyCompanies_.size();
+  public int getRichMediaAdsCompaniesCount() {
+    return richMediaAdsCompanies_.size();
   }
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
    * @param index The index of the element to return.
-   * @return The thirdPartyCompanies at the given index.
+   * @return The richMediaAdsCompanies at the given index.
    */
-  public java.lang.String getThirdPartyCompanies(int index) {
-    return thirdPartyCompanies_.get(index);
+  public java.lang.String getRichMediaAdsCompanies(int index) {
+    return richMediaAdsCompanies_.get(index);
   }
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
    * @param index The index of the value to return.
-   * @return The bytes of the thirdPartyCompanies at the given index.
+   * @return The bytes of the richMediaAdsCompanies at the given index.
    */
-  public com.google.protobuf.ByteString getThirdPartyCompaniesBytes(int index) {
-    return thirdPartyCompanies_.getByteString(index);
+  public com.google.protobuf.ByteString getRichMediaAdsCompaniesBytes(int index) {
+    return richMediaAdsCompanies_.getByteString(index);
   }
 
   private byte memoizedIsInitialized = -1;
@@ -222,8 +230,8 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
             .getNumber()) {
       output.writeEnum(1, declarationType_);
     }
-    for (int i = 0; i < thirdPartyCompanies_.size(); i++) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 2, thirdPartyCompanies_.getRaw(i));
+    for (int i = 0; i < richMediaAdsCompanies_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 4, richMediaAdsCompanies_.getRaw(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -242,11 +250,11 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
     }
     {
       int dataSize = 0;
-      for (int i = 0; i < thirdPartyCompanies_.size(); i++) {
-        dataSize += computeStringSizeNoTag(thirdPartyCompanies_.getRaw(i));
+      for (int i = 0; i < richMediaAdsCompanies_.size(); i++) {
+        dataSize += computeStringSizeNoTag(richMediaAdsCompanies_.getRaw(i));
       }
       size += dataSize;
-      size += 1 * getThirdPartyCompaniesList().size();
+      size += 1 * getRichMediaAdsCompaniesList().size();
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -265,7 +273,7 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
         (com.google.ads.admanager.v1.ThirdPartyDataDeclaration) obj;
 
     if (declarationType_ != other.declarationType_) return false;
-    if (!getThirdPartyCompaniesList().equals(other.getThirdPartyCompaniesList())) return false;
+    if (!getRichMediaAdsCompaniesList().equals(other.getRichMediaAdsCompaniesList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -279,9 +287,9 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + DECLARATION_TYPE_FIELD_NUMBER;
     hash = (53 * hash) + declarationType_;
-    if (getThirdPartyCompaniesCount() > 0) {
-      hash = (37 * hash) + THIRD_PARTY_COMPANIES_FIELD_NUMBER;
-      hash = (53 * hash) + getThirdPartyCompaniesList().hashCode();
+    if (getRichMediaAdsCompaniesCount() > 0) {
+      hash = (37 * hash) + RICH_MEDIA_ADS_COMPANIES_FIELD_NUMBER;
+      hash = (53 * hash) + getRichMediaAdsCompaniesList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -427,7 +435,7 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
       super.clear();
       bitField0_ = 0;
       declarationType_ = 0;
-      thirdPartyCompanies_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      richMediaAdsCompanies_ = com.google.protobuf.LazyStringArrayList.emptyList();
       return this;
     }
 
@@ -468,8 +476,8 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
         result.declarationType_ = declarationType_;
       }
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        thirdPartyCompanies_.makeImmutable();
-        result.thirdPartyCompanies_ = thirdPartyCompanies_;
+        richMediaAdsCompanies_.makeImmutable();
+        result.richMediaAdsCompanies_ = richMediaAdsCompanies_;
       }
     }
 
@@ -489,13 +497,13 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
       if (other.declarationType_ != 0) {
         setDeclarationTypeValue(other.getDeclarationTypeValue());
       }
-      if (!other.thirdPartyCompanies_.isEmpty()) {
-        if (thirdPartyCompanies_.isEmpty()) {
-          thirdPartyCompanies_ = other.thirdPartyCompanies_;
+      if (!other.richMediaAdsCompanies_.isEmpty()) {
+        if (richMediaAdsCompanies_.isEmpty()) {
+          richMediaAdsCompanies_ = other.richMediaAdsCompanies_;
           bitField0_ |= 0x00000002;
         } else {
-          ensureThirdPartyCompaniesIsMutable();
-          thirdPartyCompanies_.addAll(other.thirdPartyCompanies_);
+          ensureRichMediaAdsCompaniesIsMutable();
+          richMediaAdsCompanies_.addAll(other.richMediaAdsCompanies_);
         }
         onChanged();
       }
@@ -531,13 +539,13 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
                 bitField0_ |= 0x00000001;
                 break;
               } // case 8
-            case 18:
+            case 34:
               {
                 java.lang.String s = input.readStringRequireUtf8();
-                ensureThirdPartyCompaniesIsMutable();
-                thirdPartyCompanies_.add(s);
+                ensureRichMediaAdsCompaniesIsMutable();
+                richMediaAdsCompanies_.add(s);
                 break;
-              } // case 18
+              } // case 34
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -676,12 +684,13 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
       return this;
     }
 
-    private com.google.protobuf.LazyStringArrayList thirdPartyCompanies_ =
+    private com.google.protobuf.LazyStringArrayList richMediaAdsCompanies_ =
         com.google.protobuf.LazyStringArrayList.emptyList();
 
-    private void ensureThirdPartyCompaniesIsMutable() {
-      if (!thirdPartyCompanies_.isModifiable()) {
-        thirdPartyCompanies_ = new com.google.protobuf.LazyStringArrayList(thirdPartyCompanies_);
+    private void ensureRichMediaAdsCompaniesIsMutable() {
+      if (!richMediaAdsCompanies_.isModifiable()) {
+        richMediaAdsCompanies_ =
+            new com.google.protobuf.LazyStringArrayList(richMediaAdsCompanies_);
       }
       bitField0_ |= 0x00000002;
     }
@@ -690,99 +699,109 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
-     * @return A list containing the thirdPartyCompanies.
+     * @return A list containing the richMediaAdsCompanies.
      */
-    public com.google.protobuf.ProtocolStringList getThirdPartyCompaniesList() {
-      thirdPartyCompanies_.makeImmutable();
-      return thirdPartyCompanies_;
+    public com.google.protobuf.ProtocolStringList getRichMediaAdsCompaniesList() {
+      richMediaAdsCompanies_.makeImmutable();
+      return richMediaAdsCompanies_;
     }
 
     /**
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
-     * @return The count of thirdPartyCompanies.
+     * @return The count of richMediaAdsCompanies.
      */
-    public int getThirdPartyCompaniesCount() {
-      return thirdPartyCompanies_.size();
+    public int getRichMediaAdsCompaniesCount() {
+      return richMediaAdsCompanies_.size();
     }
 
     /**
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @param index The index of the element to return.
-     * @return The thirdPartyCompanies at the given index.
+     * @return The richMediaAdsCompanies at the given index.
      */
-    public java.lang.String getThirdPartyCompanies(int index) {
-      return thirdPartyCompanies_.get(index);
+    public java.lang.String getRichMediaAdsCompanies(int index) {
+      return richMediaAdsCompanies_.get(index);
     }
 
     /**
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @param index The index of the value to return.
-     * @return The bytes of the thirdPartyCompanies at the given index.
+     * @return The bytes of the richMediaAdsCompanies at the given index.
      */
-    public com.google.protobuf.ByteString getThirdPartyCompaniesBytes(int index) {
-      return thirdPartyCompanies_.getByteString(index);
+    public com.google.protobuf.ByteString getRichMediaAdsCompaniesBytes(int index) {
+      return richMediaAdsCompanies_.getByteString(index);
     }
 
     /**
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @param index The index to set the value at.
-     * @param value The thirdPartyCompanies to set.
+     * @param value The richMediaAdsCompanies to set.
      * @return This builder for chaining.
      */
-    public Builder setThirdPartyCompanies(int index, java.lang.String value) {
+    public Builder setRichMediaAdsCompanies(int index, java.lang.String value) {
       if (value == null) {
         throw new NullPointerException();
       }
-      ensureThirdPartyCompaniesIsMutable();
-      thirdPartyCompanies_.set(index, value);
+      ensureRichMediaAdsCompaniesIsMutable();
+      richMediaAdsCompanies_.set(index, value);
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
@@ -792,23 +811,25 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
-     * @param value The thirdPartyCompanies to add.
+     * @param value The richMediaAdsCompanies to add.
      * @return This builder for chaining.
      */
-    public Builder addThirdPartyCompanies(java.lang.String value) {
+    public Builder addRichMediaAdsCompanies(java.lang.String value) {
       if (value == null) {
         throw new NullPointerException();
       }
-      ensureThirdPartyCompaniesIsMutable();
-      thirdPartyCompanies_.add(value);
+      ensureRichMediaAdsCompaniesIsMutable();
+      richMediaAdsCompanies_.add(value);
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
@@ -818,20 +839,22 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
-     * @param values The thirdPartyCompanies to add.
+     * @param values The richMediaAdsCompanies to add.
      * @return This builder for chaining.
      */
-    public Builder addAllThirdPartyCompanies(java.lang.Iterable<java.lang.String> values) {
-      ensureThirdPartyCompaniesIsMutable();
-      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, thirdPartyCompanies_);
+    public Builder addAllRichMediaAdsCompanies(java.lang.Iterable<java.lang.String> values) {
+      ensureRichMediaAdsCompaniesIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, richMediaAdsCompanies_);
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
@@ -841,18 +864,20 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @return This builder for chaining.
      */
-    public Builder clearThirdPartyCompanies() {
-      thirdPartyCompanies_ = com.google.protobuf.LazyStringArrayList.emptyList();
+    public Builder clearRichMediaAdsCompanies() {
+      richMediaAdsCompanies_ = com.google.protobuf.LazyStringArrayList.emptyList();
       bitField0_ = (bitField0_ & ~0x00000002);
       ;
       onChanged();
@@ -863,24 +888,26 @@ public final class ThirdPartyDataDeclaration extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. A list of ThirdPartyCompanies associated with this entity.
-     * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+     * Optional. A list of
+     * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+     * resources associated with this entity. Format:
+     * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
      * </pre>
      *
      * <code>
-     * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
      * </code>
      *
-     * @param value The bytes of the thirdPartyCompanies to add.
+     * @param value The bytes of the richMediaAdsCompanies to add.
      * @return This builder for chaining.
      */
-    public Builder addThirdPartyCompaniesBytes(com.google.protobuf.ByteString value) {
+    public Builder addRichMediaAdsCompaniesBytes(com.google.protobuf.ByteString value) {
       if (value == null) {
         throw new NullPointerException();
       }
       checkByteStringIsUtf8(value);
-      ensureThirdPartyCompaniesIsMutable();
-      thirdPartyCompanies_.add(value);
+      ensureRichMediaAdsCompaniesIsMutable();
+      richMediaAdsCompanies_.add(value);
       bitField0_ |= 0x00000002;
       onChanged();
       return this;

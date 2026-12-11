@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
  *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
  *   Application response = appPlatformClient.getApplication(name);
@@ -121,7 +121,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createApplicationAsync(CreateApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createApplicationAsync(LocationName parent, Application application)
  *           <li><p> createApplicationAsync(String parent, Application application)
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateApplicationAsync(UpdateApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateApplicationAsync(Application application, FieldMask updateMask)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteApplicationAsync(DeleteApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteApplicationAsync(ApplicationName name)
  *           <li><p> deleteApplicationAsync(String name)
@@ -180,7 +180,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deployApplicationAsync(DeployApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deployApplicationAsync(ApplicationName name)
  *           <li><p> deployApplicationAsync(String name)
@@ -200,7 +200,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeployApplicationAsync(UndeployApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeployApplicationAsync(ApplicationName name)
  *           <li><p> undeployApplicationAsync(String name)
@@ -220,7 +220,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addApplicationStreamInputAsync(AddApplicationStreamInputRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addApplicationStreamInputAsync(ApplicationName name)
  *           <li><p> addApplicationStreamInputAsync(String name)
@@ -240,7 +240,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeApplicationStreamInputAsync(RemoveApplicationStreamInputRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeApplicationStreamInputAsync(ApplicationName name)
  *           <li><p> removeApplicationStreamInputAsync(String name)
@@ -260,7 +260,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateApplicationStreamInputAsync(UpdateApplicationStreamInputRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateApplicationStreamInputAsync(ApplicationName name)
  *           <li><p> updateApplicationStreamInputAsync(String name)
@@ -319,7 +319,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createApplicationInstancesAsync(CreateApplicationInstancesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createApplicationInstancesAsync(ApplicationName name)
  *           <li><p> createApplicationInstancesAsync(String name)
@@ -339,7 +339,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteApplicationInstancesAsync(DeleteApplicationInstancesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteApplicationInstancesAsync(ApplicationName name)
  *           <li><p> deleteApplicationInstancesAsync(String name)
@@ -359,7 +359,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateApplicationInstancesAsync(UpdateApplicationInstancesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateApplicationInstancesAsync(ApplicationName name, List&lt;UpdateApplicationInstancesRequest.UpdateApplicationInstance&gt; applicationInstances)
  *           <li><p> updateApplicationInstancesAsync(String name, List&lt;UpdateApplicationInstancesRequest.UpdateApplicationInstance&gt; applicationInstances)
@@ -418,7 +418,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDraftAsync(CreateDraftRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDraftAsync(ApplicationName parent, Draft draft, String draftId)
  *           <li><p> createDraftAsync(String parent, Draft draft, String draftId)
@@ -438,7 +438,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDraftAsync(UpdateDraftRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDraftAsync(Draft draft, FieldMask updateMask)
  *      </ul>
@@ -457,7 +457,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDraftAsync(DeleteDraftRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDraftAsync(DraftName name)
  *           <li><p> deleteDraftAsync(String name)
@@ -535,7 +535,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createProcessorAsync(CreateProcessorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createProcessorAsync(LocationName parent, Processor processor, String processorId)
  *           <li><p> createProcessorAsync(String parent, Processor processor, String processorId)
@@ -555,7 +555,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateProcessorAsync(UpdateProcessorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateProcessorAsync(Processor processor, FieldMask updateMask)
  *      </ul>
@@ -574,7 +574,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteProcessorAsync(DeleteProcessorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProcessorAsync(ProcessorName name)
  *           <li><p> deleteProcessorAsync(String name)
@@ -620,8 +620,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AppPlatformSettings to
  * create(). For example:
@@ -633,12 +634,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AppPlatformSettings appPlatformSettings =
  *     AppPlatformSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AppPlatformClient appPlatformClient = AppPlatformClient.create(appPlatformSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appPlatformClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -648,10 +652,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AppPlatformSettings appPlatformSettings =
  *     AppPlatformSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AppPlatformClient appPlatformClient = AppPlatformClient.create(appPlatformSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appPlatformClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -662,9 +669,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AppPlatformSettings appPlatformSettings = AppPlatformSettings.newHttpJsonBuilder().build();
  * AppPlatformClient appPlatformClient = AppPlatformClient.create(appPlatformSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appPlatformClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -755,7 +764,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Application element : appPlatformClient.listApplications(parent).iterateAll()) {
@@ -786,7 +795,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Application element : appPlatformClient.listApplications(parent).iterateAll()) {
@@ -815,7 +824,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -849,7 +858,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -884,7 +893,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -926,7 +935,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   Application response = appPlatformClient.getApplication(name);
@@ -953,7 +962,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   Application response = appPlatformClient.getApplication(name);
@@ -979,7 +988,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -1007,7 +1016,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -1035,7 +1044,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Application application = Application.newBuilder().build();
@@ -1068,7 +1077,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Application application = Application.newBuilder().build();
@@ -1098,7 +1107,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -1130,7 +1139,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -1162,7 +1171,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -1193,7 +1202,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   Application application = Application.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1230,7 +1239,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -1261,7 +1270,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -1292,7 +1301,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -1322,7 +1331,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   appPlatformClient.deleteApplicationAsync(name).get();
@@ -1352,7 +1361,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   appPlatformClient.deleteApplicationAsync(name).get();
@@ -1378,7 +1387,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -1409,7 +1418,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -1440,7 +1449,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -1470,7 +1479,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   DeployApplicationResponse response = appPlatformClient.deployApplicationAsync(name).get();
@@ -1501,7 +1510,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   DeployApplicationResponse response = appPlatformClient.deployApplicationAsync(name).get();
@@ -1529,7 +1538,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -1561,7 +1570,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -1594,7 +1603,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -1625,7 +1634,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   UndeployApplicationResponse response = appPlatformClient.undeployApplicationAsync(name).get();
@@ -1656,7 +1665,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   UndeployApplicationResponse response = appPlatformClient.undeployApplicationAsync(name).get();
@@ -1685,7 +1694,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UndeployApplicationRequest request =
    *       UndeployApplicationRequest.newBuilder()
@@ -1716,7 +1725,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UndeployApplicationRequest request =
    *       UndeployApplicationRequest.newBuilder()
@@ -1747,7 +1756,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UndeployApplicationRequest request =
    *       UndeployApplicationRequest.newBuilder()
@@ -1778,7 +1787,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   AddApplicationStreamInputResponse response =
@@ -1812,7 +1821,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   AddApplicationStreamInputResponse response =
@@ -1844,7 +1853,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   AddApplicationStreamInputRequest request =
    *       AddApplicationStreamInputRequest.newBuilder()
@@ -1878,7 +1887,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   AddApplicationStreamInputRequest request =
    *       AddApplicationStreamInputRequest.newBuilder()
@@ -1912,7 +1921,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   AddApplicationStreamInputRequest request =
    *       AddApplicationStreamInputRequest.newBuilder()
@@ -1945,7 +1954,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   RemoveApplicationStreamInputResponse response =
@@ -1979,7 +1988,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   RemoveApplicationStreamInputResponse response =
@@ -2011,7 +2020,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   RemoveApplicationStreamInputRequest request =
    *       RemoveApplicationStreamInputRequest.newBuilder()
@@ -2046,7 +2055,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   RemoveApplicationStreamInputRequest request =
    *       RemoveApplicationStreamInputRequest.newBuilder()
@@ -2083,7 +2092,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   RemoveApplicationStreamInputRequest request =
    *       RemoveApplicationStreamInputRequest.newBuilder()
@@ -2117,7 +2126,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   UpdateApplicationStreamInputResponse response =
@@ -2151,7 +2160,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   UpdateApplicationStreamInputResponse response =
@@ -2183,7 +2192,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationStreamInputRequest request =
    *       UpdateApplicationStreamInputRequest.newBuilder()
@@ -2218,7 +2227,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationStreamInputRequest request =
    *       UpdateApplicationStreamInputRequest.newBuilder()
@@ -2255,7 +2264,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationStreamInputRequest request =
    *       UpdateApplicationStreamInputRequest.newBuilder()
@@ -2287,7 +2296,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName parent = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   for (Instance element : appPlatformClient.listInstances(parent).iterateAll()) {
@@ -2318,7 +2327,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   for (Instance element : appPlatformClient.listInstances(parent).iterateAll()) {
@@ -2346,7 +2355,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -2380,7 +2389,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -2415,7 +2424,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -2455,7 +2464,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]", "[INSTANCE]");
    *   Instance response = appPlatformClient.getInstance(name);
@@ -2482,7 +2491,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name =
    *       InstanceName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]", "[INSTANCE]").toString();
@@ -2509,7 +2518,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -2539,7 +2548,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -2570,7 +2579,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   CreateApplicationInstancesResponse response =
@@ -2604,7 +2613,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   CreateApplicationInstancesResponse response =
@@ -2636,7 +2645,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateApplicationInstancesRequest request =
    *       CreateApplicationInstancesRequest.newBuilder()
@@ -2670,7 +2679,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateApplicationInstancesRequest request =
    *       CreateApplicationInstancesRequest.newBuilder()
@@ -2704,7 +2713,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateApplicationInstancesRequest request =
    *       CreateApplicationInstancesRequest.newBuilder()
@@ -2737,7 +2746,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   Instance response = appPlatformClient.deleteApplicationInstancesAsync(name).get();
@@ -2770,7 +2779,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   Instance response = appPlatformClient.deleteApplicationInstancesAsync(name).get();
@@ -2801,7 +2810,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteApplicationInstancesRequest request =
    *       DeleteApplicationInstancesRequest.newBuilder()
@@ -2834,7 +2843,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteApplicationInstancesRequest request =
    *       DeleteApplicationInstancesRequest.newBuilder()
@@ -2867,7 +2876,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteApplicationInstancesRequest request =
    *       DeleteApplicationInstancesRequest.newBuilder()
@@ -2900,7 +2909,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   List<UpdateApplicationInstancesRequest.UpdateApplicationInstance> applicationInstances =
@@ -2940,7 +2949,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   List<UpdateApplicationInstancesRequest.UpdateApplicationInstance> applicationInstances =
@@ -2980,7 +2989,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationInstancesRequest request =
    *       UpdateApplicationInstancesRequest.newBuilder()
@@ -3016,7 +3025,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationInstancesRequest request =
    *       UpdateApplicationInstancesRequest.newBuilder()
@@ -3052,7 +3061,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateApplicationInstancesRequest request =
    *       UpdateApplicationInstancesRequest.newBuilder()
@@ -3085,7 +3094,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName parent = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   for (Draft element : appPlatformClient.listDrafts(parent).iterateAll()) {
@@ -3114,7 +3123,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   for (Draft element : appPlatformClient.listDrafts(parent).iterateAll()) {
@@ -3142,7 +3151,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListDraftsRequest request =
    *       ListDraftsRequest.newBuilder()
@@ -3176,7 +3185,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListDraftsRequest request =
    *       ListDraftsRequest.newBuilder()
@@ -3209,7 +3218,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListDraftsRequest request =
    *       ListDraftsRequest.newBuilder()
@@ -3249,7 +3258,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DraftName name = DraftName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]", "[DRAFT]");
    *   Draft response = appPlatformClient.getDraft(name);
@@ -3276,7 +3285,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = DraftName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]", "[DRAFT]").toString();
    *   Draft response = appPlatformClient.getDraft(name);
@@ -3302,7 +3311,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetDraftRequest request =
    *       GetDraftRequest.newBuilder()
@@ -3331,7 +3340,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetDraftRequest request =
    *       GetDraftRequest.newBuilder()
@@ -3359,7 +3368,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ApplicationName parent = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]");
    *   Draft draft = Draft.newBuilder().build();
@@ -3395,7 +3404,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = ApplicationName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]").toString();
    *   Draft draft = Draft.newBuilder().build();
@@ -3431,7 +3440,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateDraftRequest request =
    *       CreateDraftRequest.newBuilder()
@@ -3463,7 +3472,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateDraftRequest request =
    *       CreateDraftRequest.newBuilder()
@@ -3495,7 +3504,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateDraftRequest request =
    *       CreateDraftRequest.newBuilder()
@@ -3525,7 +3534,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   Draft draft = Draft.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3558,7 +3567,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateDraftRequest request =
    *       UpdateDraftRequest.newBuilder()
@@ -3590,7 +3599,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateDraftRequest request =
    *       UpdateDraftRequest.newBuilder()
@@ -3622,7 +3631,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateDraftRequest request =
    *       UpdateDraftRequest.newBuilder()
@@ -3652,7 +3661,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DraftName name = DraftName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]", "[DRAFT]");
    *   appPlatformClient.deleteDraftAsync(name).get();
@@ -3680,7 +3689,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = DraftName.of("[PROJECT]", "[LOCATION]", "[APPLICATION]", "[DRAFT]").toString();
    *   appPlatformClient.deleteDraftAsync(name).get();
@@ -3706,7 +3715,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteDraftRequest request =
    *       DeleteDraftRequest.newBuilder()
@@ -3737,7 +3746,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteDraftRequest request =
    *       DeleteDraftRequest.newBuilder()
@@ -3768,7 +3777,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteDraftRequest request =
    *       DeleteDraftRequest.newBuilder()
@@ -3797,7 +3806,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Processor element : appPlatformClient.listProcessors(parent).iterateAll()) {
@@ -3828,7 +3837,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Processor element : appPlatformClient.listProcessors(parent).iterateAll()) {
@@ -3856,7 +3865,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListProcessorsRequest request =
    *       ListProcessorsRequest.newBuilder()
@@ -3890,7 +3899,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListProcessorsRequest request =
    *       ListProcessorsRequest.newBuilder()
@@ -3925,7 +3934,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListProcessorsRequest request =
    *       ListProcessorsRequest.newBuilder()
@@ -3966,7 +3975,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ListPrebuiltProcessorsResponse response = appPlatformClient.listPrebuiltProcessors(parent);
@@ -3996,7 +4005,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ListPrebuiltProcessorsResponse response = appPlatformClient.listPrebuiltProcessors(parent);
@@ -4023,7 +4032,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListPrebuiltProcessorsRequest request =
    *       ListPrebuiltProcessorsRequest.newBuilder()
@@ -4052,7 +4061,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListPrebuiltProcessorsRequest request =
    *       ListPrebuiltProcessorsRequest.newBuilder()
@@ -4081,7 +4090,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ProcessorName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
    *   Processor response = appPlatformClient.getProcessor(name);
@@ -4108,7 +4117,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]").toString();
    *   Processor response = appPlatformClient.getProcessor(name);
@@ -4134,7 +4143,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetProcessorRequest request =
    *       GetProcessorRequest.newBuilder()
@@ -4162,7 +4171,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetProcessorRequest request =
    *       GetProcessorRequest.newBuilder()
@@ -4189,7 +4198,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Processor processor = Processor.newBuilder().build();
@@ -4226,7 +4235,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Processor processor = Processor.newBuilder().build();
@@ -4263,7 +4272,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateProcessorRequest request =
    *       CreateProcessorRequest.newBuilder()
@@ -4295,7 +4304,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateProcessorRequest request =
    *       CreateProcessorRequest.newBuilder()
@@ -4327,7 +4336,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   CreateProcessorRequest request =
    *       CreateProcessorRequest.newBuilder()
@@ -4357,7 +4366,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   Processor processor = Processor.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4393,7 +4402,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateProcessorRequest request =
    *       UpdateProcessorRequest.newBuilder()
@@ -4424,7 +4433,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateProcessorRequest request =
    *       UpdateProcessorRequest.newBuilder()
@@ -4455,7 +4464,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   UpdateProcessorRequest request =
    *       UpdateProcessorRequest.newBuilder()
@@ -4484,7 +4493,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ProcessorName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
    *   appPlatformClient.deleteProcessorAsync(name).get();
@@ -4512,7 +4521,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   String name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]").toString();
    *   appPlatformClient.deleteProcessorAsync(name).get();
@@ -4538,7 +4547,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteProcessorRequest request =
    *       DeleteProcessorRequest.newBuilder()
@@ -4568,7 +4577,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteProcessorRequest request =
    *       DeleteProcessorRequest.newBuilder()
@@ -4598,7 +4607,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   DeleteProcessorRequest request =
    *       DeleteProcessorRequest.newBuilder()
@@ -4626,7 +4635,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4659,7 +4668,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4693,7 +4702,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4732,7 +4741,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = appPlatformClient.getLocation(request);
@@ -4757,7 +4766,7 @@ public class AppPlatformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppPlatformClient appPlatformClient = AppPlatformClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = appPlatformClient.getLocationCallable().futureCall(request);

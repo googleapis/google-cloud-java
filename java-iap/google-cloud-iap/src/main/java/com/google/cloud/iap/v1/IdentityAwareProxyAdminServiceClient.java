@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
  *     IdentityAwareProxyAdminServiceClient.create()) {
  *   SetIamPolicyRequest request =
@@ -262,8 +262,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * IdentityAwareProxyAdminServiceSettings to create(). For example:
@@ -275,13 +276,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * IdentityAwareProxyAdminServiceSettings identityAwareProxyAdminServiceSettings =
  *     IdentityAwareProxyAdminServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
  *     IdentityAwareProxyAdminServiceClient.create(identityAwareProxyAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityAwareProxyAdminServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -291,11 +295,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * IdentityAwareProxyAdminServiceSettings identityAwareProxyAdminServiceSettings =
  *     IdentityAwareProxyAdminServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
  *     IdentityAwareProxyAdminServiceClient.create(identityAwareProxyAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityAwareProxyAdminServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -306,11 +313,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * IdentityAwareProxyAdminServiceSettings identityAwareProxyAdminServiceSettings =
  *     IdentityAwareProxyAdminServiceSettings.newHttpJsonBuilder().build();
  * IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
  *     IdentityAwareProxyAdminServiceClient.create(identityAwareProxyAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityAwareProxyAdminServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -384,7 +393,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -418,7 +427,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -452,7 +461,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -485,7 +494,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -518,7 +527,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -552,7 +561,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -584,7 +593,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   GetIapSettingsRequest request =
@@ -611,7 +620,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   GetIapSettingsRequest request =
@@ -639,7 +648,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   UpdateIapSettingsRequest request =
@@ -670,7 +679,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   UpdateIapSettingsRequest request =
@@ -700,7 +709,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   ValidateIapAttributeExpressionRequest request =
@@ -732,7 +741,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   ValidateIapAttributeExpressionRequest request =
@@ -767,7 +776,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TunnelLocationName parent = TunnelLocationName.of("[PROJECT]", "[LOCATION]");
@@ -804,7 +813,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   String parent = TunnelLocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -838,7 +847,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   ListTunnelDestGroupsRequest request =
@@ -874,7 +883,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   ListTunnelDestGroupsRequest request =
@@ -911,7 +920,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   ListTunnelDestGroupsRequest request =
@@ -952,7 +961,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TunnelLocationName parent = TunnelLocationName.of("[PROJECT]", "[LOCATION]");
@@ -996,7 +1005,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   String parent = TunnelLocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1038,7 +1047,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   CreateTunnelDestGroupRequest request =
@@ -1070,7 +1079,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   CreateTunnelDestGroupRequest request =
@@ -1102,7 +1111,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TunnelDestGroupName name = TunnelDestGroupName.of("[PROJECT]", "[LOCATION]", "[DEST_GROUP]");
@@ -1133,7 +1142,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   String name = TunnelDestGroupName.of("[PROJECT]", "[LOCATION]", "[DEST_GROUP]").toString();
@@ -1162,7 +1171,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   GetTunnelDestGroupRequest request =
@@ -1191,7 +1200,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   GetTunnelDestGroupRequest request =
@@ -1221,7 +1230,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TunnelDestGroupName name = TunnelDestGroupName.of("[PROJECT]", "[LOCATION]", "[DEST_GROUP]");
@@ -1252,7 +1261,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   String name = TunnelDestGroupName.of("[PROJECT]", "[LOCATION]", "[DEST_GROUP]").toString();
@@ -1281,7 +1290,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   DeleteTunnelDestGroupRequest request =
@@ -1310,7 +1319,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   DeleteTunnelDestGroupRequest request =
@@ -1339,7 +1348,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   TunnelDestGroup tunnelDestGroup = TunnelDestGroup.newBuilder().build();
@@ -1376,7 +1385,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   UpdateTunnelDestGroupRequest request =
@@ -1407,7 +1416,7 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyAdminServiceClient identityAwareProxyAdminServiceClient =
    *     IdentityAwareProxyAdminServiceClient.create()) {
    *   UpdateTunnelDestGroupRequest request =

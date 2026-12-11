@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProjectsClient projectsClient = ProjectsClient.create()) {
  *   String project = "project-309310695";
  *   Project response = projectsClient.get(project);
@@ -75,7 +75,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableXpnHostAsync(DisableXpnHostProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableXpnHostAsync(String project)
  *      </ul>
@@ -94,7 +94,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableXpnResourceAsync(DisableXpnResourceProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableXpnResourceAsync(String project, ProjectsDisableXpnResourceRequest projectsDisableXpnResourceRequestResource)
  *      </ul>
@@ -113,7 +113,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableXpnHostAsync(EnableXpnHostProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableXpnHostAsync(String project)
  *      </ul>
@@ -132,7 +132,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableXpnResourceAsync(EnableXpnResourceProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableXpnResourceAsync(String project, ProjectsEnableXpnResourceRequest projectsEnableXpnResourceRequestResource)
  *      </ul>
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> moveDiskAsync(MoveDiskProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveDiskAsync(String project, DiskMoveRequest diskMoveRequestResource)
  *      </ul>
@@ -254,7 +254,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> moveInstanceAsync(MoveInstanceProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveInstanceAsync(String project, InstanceMoveRequest instanceMoveRequestResource)
  *      </ul>
@@ -273,7 +273,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setCloudArmorTierAsync(SetCloudArmorTierProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setCloudArmorTierAsync(String project, ProjectsSetCloudArmorTierRequest projectsSetCloudArmorTierRequestResource)
  *      </ul>
@@ -292,7 +292,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setCommonInstanceMetadataAsync(SetCommonInstanceMetadataProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setCommonInstanceMetadataAsync(String project, Metadata metadataResource)
  *      </ul>
@@ -311,7 +311,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setDefaultNetworkTierAsync(SetDefaultNetworkTierProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setDefaultNetworkTierAsync(String project, ProjectsSetDefaultNetworkTierRequest projectsSetDefaultNetworkTierRequestResource)
  *      </ul>
@@ -330,7 +330,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setUsageExportBucketAsync(SetUsageExportBucketProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setUsageExportBucketAsync(String project, UsageExportLocation usageExportLocationResource)
  *      </ul>
@@ -346,8 +346,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProjectsSettings to create().
  * For example:
@@ -359,12 +360,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProjectsSettings projectsSettings =
  *     ProjectsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProjectsClient projectsClient = ProjectsClient.create(projectsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -374,10 +378,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProjectsSettings projectsSettings =
  *     ProjectsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProjectsClient projectsClient = ProjectsClient.create(projectsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -442,7 +449,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Operation response = projectsClient.disableXpnHostAsync(project).get();
@@ -469,7 +476,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnHostProjectRequest request =
    *       DisableXpnHostProjectRequest.newBuilder()
@@ -499,7 +506,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnHostProjectRequest request =
    *       DisableXpnHostProjectRequest.newBuilder()
@@ -529,7 +536,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnHostProjectRequest request =
    *       DisableXpnHostProjectRequest.newBuilder()
@@ -557,7 +564,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsDisableXpnResourceRequest projectsDisableXpnResourceRequestResource =
@@ -594,7 +601,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnResourceProjectRequest request =
    *       DisableXpnResourceProjectRequest.newBuilder()
@@ -626,7 +633,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnResourceProjectRequest request =
    *       DisableXpnResourceProjectRequest.newBuilder()
@@ -658,7 +665,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnResourceProjectRequest request =
    *       DisableXpnResourceProjectRequest.newBuilder()
@@ -689,7 +696,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Operation response = projectsClient.enableXpnHostAsync(project).get();
@@ -716,7 +723,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnHostProjectRequest request =
    *       EnableXpnHostProjectRequest.newBuilder()
@@ -746,7 +753,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnHostProjectRequest request =
    *       EnableXpnHostProjectRequest.newBuilder()
@@ -776,7 +783,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnHostProjectRequest request =
    *       EnableXpnHostProjectRequest.newBuilder()
@@ -805,7 +812,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsEnableXpnResourceRequest projectsEnableXpnResourceRequestResource =
@@ -843,7 +850,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnResourceProjectRequest request =
    *       EnableXpnResourceProjectRequest.newBuilder()
@@ -876,7 +883,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnResourceProjectRequest request =
    *       EnableXpnResourceProjectRequest.newBuilder()
@@ -909,7 +916,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnResourceProjectRequest request =
    *       EnableXpnResourceProjectRequest.newBuilder()
@@ -946,7 +953,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Project response = projectsClient.get(project);
@@ -978,7 +985,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1010,7 +1017,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1035,7 +1042,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Project response = projectsClient.getXpnHost(project);
@@ -1062,7 +1069,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnHostProjectRequest request =
    *       GetXpnHostProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1088,7 +1095,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnHostProjectRequest request =
    *       GetXpnHostProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1113,7 +1120,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   for (XpnResourceId element : projectsClient.getXpnResources(project).iterateAll()) {
@@ -1142,7 +1149,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnResourcesProjectsRequest request =
    *       GetXpnResourcesProjectsRequest.newBuilder()
@@ -1177,7 +1184,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnResourcesProjectsRequest request =
    *       GetXpnResourcesProjectsRequest.newBuilder()
@@ -1212,7 +1219,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnResourcesProjectsRequest request =
    *       GetXpnResourcesProjectsRequest.newBuilder()
@@ -1253,7 +1260,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsListXpnHostsRequest projectsListXpnHostsRequestResource =
@@ -1290,7 +1297,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   ListXpnHostsProjectsRequest request =
    *       ListXpnHostsProjectsRequest.newBuilder()
@@ -1326,7 +1333,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   ListXpnHostsProjectsRequest request =
    *       ListXpnHostsProjectsRequest.newBuilder()
@@ -1362,7 +1369,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   ListXpnHostsProjectsRequest request =
    *       ListXpnHostsProjectsRequest.newBuilder()
@@ -1418,7 +1425,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   DiskMoveRequest diskMoveRequestResource = DiskMoveRequest.newBuilder().build();
@@ -1465,7 +1472,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveDiskProjectRequest request =
    *       MoveDiskProjectRequest.newBuilder()
@@ -1509,7 +1516,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveDiskProjectRequest request =
    *       MoveDiskProjectRequest.newBuilder()
@@ -1554,7 +1561,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveDiskProjectRequest request =
    *       MoveDiskProjectRequest.newBuilder()
@@ -1591,7 +1598,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   InstanceMoveRequest instanceMoveRequestResource = InstanceMoveRequest.newBuilder().build();
@@ -1633,7 +1640,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveInstanceProjectRequest request =
    *       MoveInstanceProjectRequest.newBuilder()
@@ -1672,7 +1679,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveInstanceProjectRequest request =
    *       MoveInstanceProjectRequest.newBuilder()
@@ -1711,7 +1718,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveInstanceProjectRequest request =
    *       MoveInstanceProjectRequest.newBuilder()
@@ -1742,7 +1749,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsSetCloudArmorTierRequest projectsSetCloudArmorTierRequestResource =
@@ -1781,7 +1788,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCloudArmorTierProjectRequest request =
    *       SetCloudArmorTierProjectRequest.newBuilder()
@@ -1815,7 +1822,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCloudArmorTierProjectRequest request =
    *       SetCloudArmorTierProjectRequest.newBuilder()
@@ -1849,7 +1856,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCloudArmorTierProjectRequest request =
    *       SetCloudArmorTierProjectRequest.newBuilder()
@@ -1881,7 +1888,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Metadata metadataResource = Metadata.newBuilder().build();
@@ -1916,7 +1923,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCommonInstanceMetadataProjectRequest request =
    *       SetCommonInstanceMetadataProjectRequest.newBuilder()
@@ -1948,7 +1955,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCommonInstanceMetadataProjectRequest request =
    *       SetCommonInstanceMetadataProjectRequest.newBuilder()
@@ -1980,7 +1987,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCommonInstanceMetadataProjectRequest request =
    *       SetCommonInstanceMetadataProjectRequest.newBuilder()
@@ -2012,7 +2019,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsSetDefaultNetworkTierRequest projectsSetDefaultNetworkTierRequestResource =
@@ -2052,7 +2059,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetDefaultNetworkTierProjectRequest request =
    *       SetDefaultNetworkTierProjectRequest.newBuilder()
@@ -2085,7 +2092,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetDefaultNetworkTierProjectRequest request =
    *       SetDefaultNetworkTierProjectRequest.newBuilder()
@@ -2118,7 +2125,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetDefaultNetworkTierProjectRequest request =
    *       SetDefaultNetworkTierProjectRequest.newBuilder()
@@ -2151,7 +2158,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   UsageExportLocation usageExportLocationResource = UsageExportLocation.newBuilder().build();
@@ -2186,7 +2193,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetUsageExportBucketProjectRequest request =
    *       SetUsageExportBucketProjectRequest.newBuilder()
@@ -2218,7 +2225,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetUsageExportBucketProjectRequest request =
    *       SetUsageExportBucketProjectRequest.newBuilder()
@@ -2250,7 +2257,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetUsageExportBucketProjectRequest request =
    *       SetUsageExportBucketProjectRequest.newBuilder()

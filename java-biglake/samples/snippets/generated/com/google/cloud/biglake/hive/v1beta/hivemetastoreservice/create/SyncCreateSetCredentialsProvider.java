@@ -18,9 +18,9 @@ package com.google.cloud.biglake.hive.v1beta.samples;
 
 // [START biglake_v1beta_generated_HiveMetastoreService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.biglake.hive.v1beta.HiveMetastoreServiceClient;
 import com.google.cloud.biglake.hive.v1beta.HiveMetastoreServiceSettings;
-import com.google.cloud.biglake.hive.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     HiveMetastoreServiceSettings hiveMetastoreServiceSettings =
         HiveMetastoreServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     HiveMetastoreServiceClient hiveMetastoreServiceClient =
         HiveMetastoreServiceClient.create(hiveMetastoreServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    hiveMetastoreServiceClient.close();
   }
 }
 // [END biglake_v1beta_generated_HiveMetastoreService_Create_SetCredentialsProvider_sync]

@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
  *   AzureClientName name = AzureClientName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLIENT]");
  *   AzureClient response = azureClustersClient.getAzureClient(name);
@@ -81,7 +81,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAzureClientAsync(CreateAzureClientRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAzureClientAsync(LocationName parent, AzureClient azureClient, String azureClientId)
  *           <li><p> createAzureClientAsync(String parent, AzureClient azureClient, String azureClientId)
@@ -142,7 +142,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAzureClientAsync(DeleteAzureClientRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAzureClientAsync(AzureClientName name)
  *           <li><p> deleteAzureClientAsync(String name)
@@ -163,7 +163,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAzureClusterAsync(CreateAzureClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAzureClusterAsync(LocationName parent, AzureCluster azureCluster, String azureClusterId)
  *           <li><p> createAzureClusterAsync(String parent, AzureCluster azureCluster, String azureClusterId)
@@ -183,7 +183,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAzureClusterAsync(UpdateAzureClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAzureClusterAsync(AzureCluster azureCluster, FieldMask updateMask)
  *      </ul>
@@ -243,7 +243,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAzureClusterAsync(DeleteAzureClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAzureClusterAsync(AzureClusterName name)
  *           <li><p> deleteAzureClusterAsync(String name)
@@ -292,7 +292,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAzureNodePoolAsync(CreateAzureNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAzureNodePoolAsync(AzureClusterName parent, AzureNodePool azureNodePool, String azureNodePoolId)
  *           <li><p> createAzureNodePoolAsync(String parent, AzureNodePool azureNodePool, String azureNodePoolId)
@@ -312,7 +312,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAzureNodePoolAsync(UpdateAzureNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAzureNodePoolAsync(AzureNodePool azureNodePool, FieldMask updateMask)
  *      </ul>
@@ -371,7 +371,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAzureNodePoolAsync(DeleteAzureNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAzureNodePoolAsync(AzureNodePoolName name)
  *           <li><p> deleteAzureNodePoolAsync(String name)
@@ -445,8 +445,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AzureClustersSettings to
  * create(). For example:
@@ -458,12 +459,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AzureClustersSettings azureClustersSettings =
  *     AzureClustersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AzureClustersClient azureClustersClient = AzureClustersClient.create(azureClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * azureClustersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -473,10 +477,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AzureClustersSettings azureClustersSettings =
  *     AzureClustersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AzureClustersClient azureClustersClient = AzureClustersClient.create(azureClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * azureClustersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -487,10 +494,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AzureClustersSettings azureClustersSettings =
  *     AzureClustersSettings.newHttpJsonBuilder().build();
  * AzureClustersClient azureClustersClient = AzureClustersClient.create(azureClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * azureClustersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -593,7 +602,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AzureClient azureClient = AzureClient.newBuilder().build();
@@ -650,7 +659,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AzureClient azureClient = AzureClient.newBuilder().build();
@@ -707,7 +716,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureClientRequest request =
    *       CreateAzureClientRequest.newBuilder()
@@ -749,7 +758,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureClientRequest request =
    *       CreateAzureClientRequest.newBuilder()
@@ -792,7 +801,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureClientRequest request =
    *       CreateAzureClientRequest.newBuilder()
@@ -826,7 +835,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClientName name = AzureClientName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLIENT]");
    *   AzureClient response = azureClustersClient.getAzureClient(name);
@@ -860,7 +869,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name = AzureClientName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLIENT]").toString();
    *   AzureClient response = azureClustersClient.getAzureClient(name);
@@ -893,7 +902,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureClientRequest request =
    *       GetAzureClientRequest.newBuilder()
@@ -923,7 +932,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureClientRequest request =
    *       GetAzureClientRequest.newBuilder()
@@ -955,7 +964,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AzureClient element : azureClustersClient.listAzureClients(parent).iterateAll()) {
@@ -993,7 +1002,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AzureClient element : azureClustersClient.listAzureClients(parent).iterateAll()) {
@@ -1029,7 +1038,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureClientsRequest request =
    *       ListAzureClientsRequest.newBuilder()
@@ -1064,7 +1073,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureClientsRequest request =
    *       ListAzureClientsRequest.newBuilder()
@@ -1101,7 +1110,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureClientsRequest request =
    *       ListAzureClientsRequest.newBuilder()
@@ -1151,7 +1160,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClientName name = AzureClientName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLIENT]");
    *   azureClustersClient.deleteAzureClientAsync(name).get();
@@ -1195,7 +1204,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name = AzureClientName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLIENT]").toString();
    *   azureClustersClient.deleteAzureClientAsync(name).get();
@@ -1235,7 +1244,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureClientRequest request =
    *       DeleteAzureClientRequest.newBuilder()
@@ -1275,7 +1284,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureClientRequest request =
    *       DeleteAzureClientRequest.newBuilder()
@@ -1316,7 +1325,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureClientRequest request =
    *       DeleteAzureClientRequest.newBuilder()
@@ -1354,7 +1363,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AzureCluster azureCluster = AzureCluster.newBuilder().build();
@@ -1408,7 +1417,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AzureCluster azureCluster = AzureCluster.newBuilder().build();
@@ -1462,7 +1471,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureClusterRequest request =
    *       CreateAzureClusterRequest.newBuilder()
@@ -1501,7 +1510,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureClusterRequest request =
    *       CreateAzureClusterRequest.newBuilder()
@@ -1541,7 +1550,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureClusterRequest request =
    *       CreateAzureClusterRequest.newBuilder()
@@ -1575,7 +1584,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureCluster azureCluster = AzureCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1623,7 +1632,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   UpdateAzureClusterRequest request =
    *       UpdateAzureClusterRequest.newBuilder()
@@ -1656,7 +1665,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   UpdateAzureClusterRequest request =
    *       UpdateAzureClusterRequest.newBuilder()
@@ -1690,7 +1699,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   UpdateAzureClusterRequest request =
    *       UpdateAzureClusterRequest.newBuilder()
@@ -1723,7 +1732,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClusterName name = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]");
    *   AzureCluster response = azureClustersClient.getAzureCluster(name);
@@ -1757,7 +1766,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]").toString();
    *   AzureCluster response = azureClustersClient.getAzureCluster(name);
@@ -1790,7 +1799,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureClusterRequest request =
    *       GetAzureClusterRequest.newBuilder()
@@ -1820,7 +1829,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureClusterRequest request =
    *       GetAzureClusterRequest.newBuilder()
@@ -1852,7 +1861,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AzureCluster element : azureClustersClient.listAzureClusters(parent).iterateAll()) {
@@ -1890,7 +1899,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AzureCluster element : azureClustersClient.listAzureClusters(parent).iterateAll()) {
@@ -1926,7 +1935,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureClustersRequest request =
    *       ListAzureClustersRequest.newBuilder()
@@ -1961,7 +1970,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureClustersRequest request =
    *       ListAzureClustersRequest.newBuilder()
@@ -1998,7 +2007,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureClustersRequest request =
    *       ListAzureClustersRequest.newBuilder()
@@ -2048,7 +2057,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClusterName name = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]");
    *   azureClustersClient.deleteAzureClusterAsync(name).get();
@@ -2092,7 +2101,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]").toString();
    *   azureClustersClient.deleteAzureClusterAsync(name).get();
@@ -2133,7 +2142,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureClusterRequest request =
    *       DeleteAzureClusterRequest.newBuilder()
@@ -2175,7 +2184,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureClusterRequest request =
    *       DeleteAzureClusterRequest.newBuilder()
@@ -2218,7 +2227,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureClusterRequest request =
    *       DeleteAzureClusterRequest.newBuilder()
@@ -2253,7 +2262,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GenerateAzureClusterAgentTokenRequest request =
    *       GenerateAzureClusterAgentTokenRequest.newBuilder()
@@ -2295,7 +2304,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GenerateAzureClusterAgentTokenRequest request =
    *       GenerateAzureClusterAgentTokenRequest.newBuilder()
@@ -2339,7 +2348,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GenerateAzureAccessTokenRequest request =
    *       GenerateAzureAccessTokenRequest.newBuilder()
@@ -2373,7 +2382,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GenerateAzureAccessTokenRequest request =
    *       GenerateAzureAccessTokenRequest.newBuilder()
@@ -2411,7 +2420,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClusterName parent = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]");
    *   AzureNodePool azureNodePool = AzureNodePool.newBuilder().build();
@@ -2468,7 +2477,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String parent = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]").toString();
    *   AzureNodePool azureNodePool = AzureNodePool.newBuilder().build();
@@ -2525,7 +2534,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureNodePoolRequest request =
    *       CreateAzureNodePoolRequest.newBuilder()
@@ -2565,7 +2574,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureNodePoolRequest request =
    *       CreateAzureNodePoolRequest.newBuilder()
@@ -2606,7 +2615,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   CreateAzureNodePoolRequest request =
    *       CreateAzureNodePoolRequest.newBuilder()
@@ -2641,7 +2650,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureNodePool azureNodePool = AzureNodePool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2683,7 +2692,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   UpdateAzureNodePoolRequest request =
    *       UpdateAzureNodePoolRequest.newBuilder()
@@ -2716,7 +2725,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   UpdateAzureNodePoolRequest request =
    *       UpdateAzureNodePoolRequest.newBuilder()
@@ -2750,7 +2759,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   UpdateAzureNodePoolRequest request =
    *       UpdateAzureNodePoolRequest.newBuilder()
@@ -2783,7 +2792,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureNodePoolName name =
    *       AzureNodePoolName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]", "[AZURE_NODE_POOL]");
@@ -2818,7 +2827,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name =
    *       AzureNodePoolName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]", "[AZURE_NODE_POOL]")
@@ -2853,7 +2862,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureNodePoolRequest request =
    *       GetAzureNodePoolRequest.newBuilder()
@@ -2886,7 +2895,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureNodePoolRequest request =
    *       GetAzureNodePoolRequest.newBuilder()
@@ -2921,7 +2930,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClusterName parent = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]");
    *   for (AzureNodePool element : azureClustersClient.listAzureNodePools(parent).iterateAll()) {
@@ -2961,7 +2970,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String parent = AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]").toString();
    *   for (AzureNodePool element : azureClustersClient.listAzureNodePools(parent).iterateAll()) {
@@ -2998,7 +3007,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureNodePoolsRequest request =
    *       ListAzureNodePoolsRequest.newBuilder()
@@ -3035,7 +3044,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureNodePoolsRequest request =
    *       ListAzureNodePoolsRequest.newBuilder()
@@ -3073,7 +3082,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   ListAzureNodePoolsRequest request =
    *       ListAzureNodePoolsRequest.newBuilder()
@@ -3121,7 +3130,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureNodePoolName name =
    *       AzureNodePoolName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]", "[AZURE_NODE_POOL]");
@@ -3163,7 +3172,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name =
    *       AzureNodePoolName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]", "[AZURE_NODE_POOL]")
@@ -3203,7 +3212,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureNodePoolRequest request =
    *       DeleteAzureNodePoolRequest.newBuilder()
@@ -3245,7 +3254,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureNodePoolRequest request =
    *       DeleteAzureNodePoolRequest.newBuilder()
@@ -3288,7 +3297,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   DeleteAzureNodePoolRequest request =
    *       DeleteAzureNodePoolRequest.newBuilder()
@@ -3327,7 +3336,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClusterName azureCluster =
    *       AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]");
@@ -3361,7 +3370,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String azureCluster =
    *       AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]").toString();
@@ -3393,7 +3402,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureOpenIdConfigRequest request =
    *       GetAzureOpenIdConfigRequest.newBuilder()
@@ -3425,7 +3434,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureOpenIdConfigRequest request =
    *       GetAzureOpenIdConfigRequest.newBuilder()
@@ -3458,7 +3467,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureClusterName azureCluster =
    *       AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]");
@@ -3491,7 +3500,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String azureCluster =
    *       AzureClusterName.of("[PROJECT]", "[LOCATION]", "[AZURE_CLUSTER]").toString();
@@ -3522,7 +3531,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureJsonWebKeysRequest request =
    *       GetAzureJsonWebKeysRequest.newBuilder()
@@ -3553,7 +3562,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureJsonWebKeysRequest request =
    *       GetAzureJsonWebKeysRequest.newBuilder()
@@ -3587,7 +3596,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   AzureServerConfigName name = AzureServerConfigName.of("[PROJECT]", "[LOCATION]");
    *   AzureServerConfig response = azureClustersClient.getAzureServerConfig(name);
@@ -3624,7 +3633,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   String name = AzureServerConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AzureServerConfig response = azureClustersClient.getAzureServerConfig(name);
@@ -3659,7 +3668,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureServerConfigRequest request =
    *       GetAzureServerConfigRequest.newBuilder()
@@ -3690,7 +3699,7 @@ public class AzureClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AzureClustersClient azureClustersClient = AzureClustersClient.create()) {
    *   GetAzureServerConfigRequest request =
    *       GetAzureServerConfigRequest.newBuilder()

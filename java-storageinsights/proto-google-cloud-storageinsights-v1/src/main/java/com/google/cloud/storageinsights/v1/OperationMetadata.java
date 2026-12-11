@@ -81,7 +81,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Output only. The time the operation was created.
+   * Output only. Operation create time.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -98,7 +98,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Output only. The time the operation was created.
+   * Output only. Operation create time.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -115,7 +115,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Output only. The time the operation was created.
+   * Output only. Operation create time.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -133,7 +133,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Output only. The time the operation finished running.
+   * Output only. Operation end time.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -150,7 +150,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Output only. The time the operation finished running.
+   * Output only. Operation end time.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -167,7 +167,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Output only. The time the operation finished running.
+   * Output only. Operation end time.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -346,7 +346,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
    * <pre>
    * Output only. Identifies whether the user has requested cancellation
    * of the operation. Operations that have been cancelled successfully
-   * have [Operation.error][] value with a
+   * have an [Operation.error][] value with a
    * [google.rpc.Status.code][google.rpc.Status.code] of 1, corresponding to
    * `Code.CANCELLED`.
    * </pre>
@@ -906,7 +906,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -923,7 +923,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -946,7 +946,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -971,7 +971,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -993,7 +993,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -1023,7 +1023,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -1045,7 +1045,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -1062,7 +1062,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -1083,7 +1083,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation was created.
+     * Output only. Operation create time.
      * </pre>
      *
      * <code>
@@ -1118,7 +1118,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1134,7 +1134,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1154,7 +1154,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1178,7 +1178,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1199,7 +1199,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1228,7 +1228,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1249,7 +1249,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1265,7 +1265,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1283,7 +1283,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Output only. The time the operation finished running.
+     * Output only. Operation end time.
      * </pre>
      *
      * <code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -1647,7 +1647,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      * <pre>
      * Output only. Identifies whether the user has requested cancellation
      * of the operation. Operations that have been cancelled successfully
-     * have [Operation.error][] value with a
+     * have an [Operation.error][] value with a
      * [google.rpc.Status.code][google.rpc.Status.code] of 1, corresponding to
      * `Code.CANCELLED`.
      * </pre>
@@ -1667,7 +1667,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      * <pre>
      * Output only. Identifies whether the user has requested cancellation
      * of the operation. Operations that have been cancelled successfully
-     * have [Operation.error][] value with a
+     * have an [Operation.error][] value with a
      * [google.rpc.Status.code][google.rpc.Status.code] of 1, corresponding to
      * `Code.CANCELLED`.
      * </pre>
@@ -1691,7 +1691,7 @@ public final class OperationMetadata extends com.google.protobuf.GeneratedMessag
      * <pre>
      * Output only. Identifies whether the user has requested cancellation
      * of the operation. Operations that have been cancelled successfully
-     * have [Operation.error][] value with a
+     * have an [Operation.error][] value with a
      * [google.rpc.Status.code][google.rpc.Status.code] of 1, corresponding to
      * `Code.CANCELLED`.
      * </pre>

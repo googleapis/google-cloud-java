@@ -55,7 +55,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
  *   TagValueName parent = TagValueName.of("[TAG_VALUE]");
  *   TagHold tagHold = TagHold.newBuilder().build();
@@ -81,7 +81,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTagHoldAsync(CreateTagHoldRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTagHoldAsync(TagValueName parent, TagHold tagHold)
  *           <li><p> createTagHoldAsync(String parent, TagHold tagHold)
@@ -101,7 +101,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTagHoldAsync(DeleteTagHoldRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTagHoldAsync(TagHoldName name)
  *           <li><p> deleteTagHoldAsync(String name)
@@ -138,8 +138,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TagHoldsSettings to create().
  * For example:
@@ -151,12 +152,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TagHoldsSettings tagHoldsSettings =
  *     TagHoldsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TagHoldsClient tagHoldsClient = TagHoldsClient.create(tagHoldsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagHoldsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -166,10 +170,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TagHoldsSettings tagHoldsSettings =
  *     TagHoldsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TagHoldsClient tagHoldsClient = TagHoldsClient.create(tagHoldsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagHoldsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -180,9 +187,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TagHoldsSettings tagHoldsSettings = TagHoldsSettings.newHttpJsonBuilder().build();
  * TagHoldsClient tagHoldsClient = TagHoldsClient.create(tagHoldsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagHoldsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -273,7 +282,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   TagValueName parent = TagValueName.of("[TAG_VALUE]");
    *   TagHold tagHold = TagHold.newBuilder().build();
@@ -308,7 +317,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   String parent = TagValueName.of("[TAG_VALUE]").toString();
    *   TagHold tagHold = TagHold.newBuilder().build();
@@ -340,7 +349,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   CreateTagHoldRequest request =
    *       CreateTagHoldRequest.newBuilder()
@@ -372,7 +381,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   CreateTagHoldRequest request =
    *       CreateTagHoldRequest.newBuilder()
@@ -404,7 +413,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   CreateTagHoldRequest request =
    *       CreateTagHoldRequest.newBuilder()
@@ -433,7 +442,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   TagHoldName name = TagHoldName.of("[TAG_VALUE]", "[TAG_HOLD]");
    *   tagHoldsClient.deleteTagHoldAsync(name).get();
@@ -462,7 +471,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   String name = TagHoldName.of("[TAG_VALUE]", "[TAG_HOLD]").toString();
    *   tagHoldsClient.deleteTagHoldAsync(name).get();
@@ -489,7 +498,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   DeleteTagHoldRequest request =
    *       DeleteTagHoldRequest.newBuilder()
@@ -519,7 +528,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   DeleteTagHoldRequest request =
    *       DeleteTagHoldRequest.newBuilder()
@@ -549,7 +558,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   DeleteTagHoldRequest request =
    *       DeleteTagHoldRequest.newBuilder()
@@ -577,7 +586,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   TagValueName parent = TagValueName.of("[TAG_VALUE]");
    *   for (TagHold element : tagHoldsClient.listTagHolds(parent).iterateAll()) {
@@ -609,7 +618,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   String parent = TagValueName.of("[TAG_VALUE]").toString();
    *   for (TagHold element : tagHoldsClient.listTagHolds(parent).iterateAll()) {
@@ -638,7 +647,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   ListTagHoldsRequest request =
    *       ListTagHoldsRequest.newBuilder()
@@ -671,7 +680,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   ListTagHoldsRequest request =
    *       ListTagHoldsRequest.newBuilder()
@@ -704,7 +713,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   ListTagHoldsRequest request =
    *       ListTagHoldsRequest.newBuilder()

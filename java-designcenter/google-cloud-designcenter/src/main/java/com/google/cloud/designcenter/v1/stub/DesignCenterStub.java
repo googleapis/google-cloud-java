@@ -77,8 +77,12 @@ import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCRequ
 import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCResponse;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportResponse;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.FetchFrameworksRequest;
 import com.google.cloud.designcenter.v1.FetchFrameworksResponse;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.GenerateApplicationIaCRequest;
@@ -533,6 +537,14 @@ public abstract class DesignCenterStub implements BackgroundResource {
         "Not implemented: listSharedTemplateRevisionsCallable()");
   }
 
+  public UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: fetchSharedTemplateRevisionAssessmentReportCallable()");
+  }
+
   public OperationCallable<
           CreateCatalogTemplateRevisionRequest, CatalogTemplateRevision, OperationMetadata>
       createCatalogTemplateRevisionOperationCallable() {
@@ -563,6 +575,14 @@ public abstract class DesignCenterStub implements BackgroundResource {
       listCatalogTemplateRevisionsCallable() {
     throw new UnsupportedOperationException(
         "Not implemented: listCatalogTemplateRevisionsCallable()");
+  }
+
+  public UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: fetchCatalogTemplateRevisionAssessmentReportCallable()");
   }
 
   public OperationCallable<DeleteCatalogTemplateRevisionRequest, Empty, OperationMetadata>

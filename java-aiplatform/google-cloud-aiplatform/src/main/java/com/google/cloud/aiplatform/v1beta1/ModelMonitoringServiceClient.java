@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
  *     ModelMonitoringServiceClient.create()) {
  *   ModelMonitorName name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -90,7 +90,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createModelMonitorAsync(CreateModelMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createModelMonitorAsync(LocationName parent, ModelMonitor modelMonitor)
  *           <li><p> createModelMonitorAsync(String parent, ModelMonitor modelMonitor)
@@ -110,7 +110,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateModelMonitorAsync(UpdateModelMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateModelMonitorAsync(ModelMonitor modelMonitor, FieldMask updateMask)
  *      </ul>
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteModelMonitorAsync(DeleteModelMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteModelMonitorAsync(ModelMonitorName name)
  *           <li><p> deleteModelMonitorAsync(String name)
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteModelMonitoringJobAsync(DeleteModelMonitoringJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteModelMonitoringJobAsync(ModelMonitoringJobName name)
  *           <li><p> deleteModelMonitoringJobAsync(String name)
@@ -376,8 +376,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ModelMonitoringServiceSettings
  * to create(). For example:
@@ -389,13 +390,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ModelMonitoringServiceSettings modelMonitoringServiceSettings =
  *     ModelMonitoringServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ModelMonitoringServiceClient modelMonitoringServiceClient =
  *     ModelMonitoringServiceClient.create(modelMonitoringServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelMonitoringServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -405,11 +409,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ModelMonitoringServiceSettings modelMonitoringServiceSettings =
  *     ModelMonitoringServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ModelMonitoringServiceClient modelMonitoringServiceClient =
  *     ModelMonitoringServiceClient.create(modelMonitoringServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelMonitoringServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -489,7 +496,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -525,7 +532,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -561,7 +568,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitorRequest request =
@@ -593,7 +600,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitorRequest request =
@@ -626,7 +633,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitorRequest request =
@@ -657,7 +664,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitor modelMonitor = ModelMonitor.newBuilder().build();
@@ -693,7 +700,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   UpdateModelMonitorRequest request =
@@ -724,7 +731,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   UpdateModelMonitorRequest request =
@@ -756,7 +763,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   UpdateModelMonitorRequest request =
@@ -786,7 +793,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -815,7 +822,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -843,7 +850,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitorRequest request =
@@ -872,7 +879,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitorRequest request =
@@ -901,7 +908,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -935,7 +942,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -967,7 +974,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitorsRequest request =
@@ -1003,7 +1010,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitorsRequest request =
@@ -1039,7 +1046,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitorsRequest request =
@@ -1082,7 +1089,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -1114,7 +1121,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -1144,7 +1151,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitorRequest request =
@@ -1175,7 +1182,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitorRequest request =
@@ -1206,7 +1213,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitorRequest request =
@@ -1236,7 +1243,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -1272,7 +1279,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -1308,7 +1315,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitoringJobRequest request =
@@ -1341,7 +1348,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitoringJobRequest request =
@@ -1374,7 +1381,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitoringJobName name =
@@ -1407,7 +1414,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name =
@@ -1439,7 +1446,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitoringJobRequest request =
@@ -1471,7 +1478,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitoringJobRequest request =
@@ -1507,7 +1514,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -1545,7 +1552,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -1580,7 +1587,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitoringJobsRequest request =
@@ -1621,7 +1628,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitoringJobsRequest request =
@@ -1661,7 +1668,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitoringJobsRequest request =
@@ -1705,7 +1712,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitoringJobName name =
@@ -1739,7 +1746,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name =
@@ -1772,7 +1779,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitoringJobRequest request =
@@ -1805,7 +1812,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitoringJobRequest request =
@@ -1840,7 +1847,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitoringJobRequest request =
@@ -1873,7 +1880,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName modelMonitor =
@@ -1909,7 +1916,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String modelMonitor =
@@ -1943,7 +1950,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringStatsRequest request =
@@ -1981,7 +1988,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringStatsRequest request =
@@ -2021,7 +2028,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringStatsRequest request =
@@ -2065,7 +2072,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName modelMonitor =
@@ -2101,7 +2108,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String modelMonitor =
@@ -2135,7 +2142,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringAlertsRequest request =
@@ -2175,7 +2182,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringAlertsRequest request =
@@ -2217,7 +2224,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringAlertsRequest request =
@@ -2264,7 +2271,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2298,7 +2305,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2333,7 +2340,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2374,7 +2381,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2400,7 +2407,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2428,7 +2435,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2464,7 +2471,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2499,7 +2506,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2533,7 +2540,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2571,7 +2578,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -2610,7 +2617,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   TestIamPermissionsRequest request =

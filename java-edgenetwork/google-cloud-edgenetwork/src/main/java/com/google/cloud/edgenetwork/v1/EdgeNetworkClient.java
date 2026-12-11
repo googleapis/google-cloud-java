@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
  *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
  *   InitializeZoneResponse response = edgeNetworkClient.initializeZone(name);
@@ -201,7 +201,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createNetworkAsync(CreateNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNetworkAsync(ZoneName parent, Network network, String networkId)
  *           <li><p> createNetworkAsync(String parent, Network network, String networkId)
@@ -221,7 +221,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteNetworkAsync(DeleteNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNetworkAsync(NetworkName name)
  *           <li><p> deleteNetworkAsync(String name)
@@ -280,7 +280,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSubnetAsync(CreateSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSubnetAsync(ZoneName parent, Subnet subnet, String subnetId)
  *           <li><p> createSubnetAsync(String parent, Subnet subnet, String subnetId)
@@ -300,7 +300,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSubnetAsync(UpdateSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSubnetAsync(Subnet subnet, FieldMask updateMask)
  *      </ul>
@@ -319,7 +319,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSubnetAsync(DeleteSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSubnetAsync(SubnetName name)
  *           <li><p> deleteSubnetAsync(String name)
@@ -436,7 +436,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createInterconnectAttachmentAsync(CreateInterconnectAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInterconnectAttachmentAsync(ZoneName parent, InterconnectAttachment interconnectAttachment, String interconnectAttachmentId)
  *           <li><p> createInterconnectAttachmentAsync(String parent, InterconnectAttachment interconnectAttachment, String interconnectAttachmentId)
@@ -456,7 +456,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteInterconnectAttachmentAsync(DeleteInterconnectAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInterconnectAttachmentAsync(InterconnectAttachmentName name)
  *           <li><p> deleteInterconnectAttachmentAsync(String name)
@@ -534,7 +534,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRouterAsync(CreateRouterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRouterAsync(ZoneName parent, Router router, String routerId)
  *           <li><p> createRouterAsync(String parent, Router router, String routerId)
@@ -554,7 +554,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRouterAsync(UpdateRouterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRouterAsync(Router router, FieldMask updateMask)
  *      </ul>
@@ -573,7 +573,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRouterAsync(DeleteRouterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRouterAsync(RouterName name)
  *           <li><p> deleteRouterAsync(String name)
@@ -619,8 +619,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EdgeNetworkSettings to
  * create(). For example:
@@ -632,12 +633,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EdgeNetworkSettings edgeNetworkSettings =
  *     EdgeNetworkSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create(edgeNetworkSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * edgeNetworkClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -647,10 +651,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EdgeNetworkSettings edgeNetworkSettings =
  *     EdgeNetworkSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create(edgeNetworkSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * edgeNetworkClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -661,9 +668,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EdgeNetworkSettings edgeNetworkSettings = EdgeNetworkSettings.newHttpJsonBuilder().build();
  * EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create(edgeNetworkSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * edgeNetworkClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -754,7 +763,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   InitializeZoneResponse response = edgeNetworkClient.initializeZone(name);
@@ -781,7 +790,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   InitializeZoneResponse response = edgeNetworkClient.initializeZone(name);
@@ -807,7 +816,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   InitializeZoneRequest request =
    *       InitializeZoneRequest.newBuilder()
@@ -835,7 +844,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   InitializeZoneRequest request =
    *       InitializeZoneRequest.newBuilder()
@@ -864,7 +873,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Zone element : edgeNetworkClient.listZones(parent).iterateAll()) {
@@ -895,7 +904,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Zone element : edgeNetworkClient.listZones(parent).iterateAll()) {
@@ -925,7 +934,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListZonesRequest request =
    *       ListZonesRequest.newBuilder()
@@ -961,7 +970,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListZonesRequest request =
    *       ListZonesRequest.newBuilder()
@@ -997,7 +1006,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListZonesRequest request =
    *       ListZonesRequest.newBuilder()
@@ -1040,7 +1049,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   Zone response = edgeNetworkClient.getZone(name);
@@ -1069,7 +1078,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   Zone response = edgeNetworkClient.getZone(name);
@@ -1097,7 +1106,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetZoneRequest request =
    *       GetZoneRequest.newBuilder()
@@ -1127,7 +1136,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetZoneRequest request =
    *       GetZoneRequest.newBuilder()
@@ -1157,7 +1166,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   for (Network element : edgeNetworkClient.listNetworks(parent).iterateAll()) {
@@ -1188,7 +1197,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   for (Network element : edgeNetworkClient.listNetworks(parent).iterateAll()) {
@@ -1216,7 +1225,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListNetworksRequest request =
    *       ListNetworksRequest.newBuilder()
@@ -1250,7 +1259,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListNetworksRequest request =
    *       ListNetworksRequest.newBuilder()
@@ -1284,7 +1293,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListNetworksRequest request =
    *       ListNetworksRequest.newBuilder()
@@ -1324,7 +1333,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   NetworkName name = NetworkName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[NETWORK]");
    *   Network response = edgeNetworkClient.getNetwork(name);
@@ -1351,7 +1360,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = NetworkName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[NETWORK]").toString();
    *   Network response = edgeNetworkClient.getNetwork(name);
@@ -1377,7 +1386,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetNetworkRequest request =
    *       GetNetworkRequest.newBuilder()
@@ -1405,7 +1414,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetNetworkRequest request =
    *       GetNetworkRequest.newBuilder()
@@ -1432,7 +1441,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   NetworkName name = NetworkName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[NETWORK]");
    *   DiagnoseNetworkResponse response = edgeNetworkClient.diagnoseNetwork(name);
@@ -1459,7 +1468,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = NetworkName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[NETWORK]").toString();
    *   DiagnoseNetworkResponse response = edgeNetworkClient.diagnoseNetwork(name);
@@ -1485,7 +1494,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DiagnoseNetworkRequest request =
    *       DiagnoseNetworkRequest.newBuilder()
@@ -1513,7 +1522,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DiagnoseNetworkRequest request =
    *       DiagnoseNetworkRequest.newBuilder()
@@ -1542,7 +1551,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   Network network = Network.newBuilder().build();
@@ -1579,7 +1588,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   Network network = Network.newBuilder().build();
@@ -1616,7 +1625,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateNetworkRequest request =
    *       CreateNetworkRequest.newBuilder()
@@ -1648,7 +1657,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateNetworkRequest request =
    *       CreateNetworkRequest.newBuilder()
@@ -1680,7 +1689,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateNetworkRequest request =
    *       CreateNetworkRequest.newBuilder()
@@ -1710,7 +1719,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   NetworkName name = NetworkName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[NETWORK]");
    *   edgeNetworkClient.deleteNetworkAsync(name).get();
@@ -1738,7 +1747,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = NetworkName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[NETWORK]").toString();
    *   edgeNetworkClient.deleteNetworkAsync(name).get();
@@ -1764,7 +1773,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteNetworkRequest request =
    *       DeleteNetworkRequest.newBuilder()
@@ -1794,7 +1803,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteNetworkRequest request =
    *       DeleteNetworkRequest.newBuilder()
@@ -1824,7 +1833,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteNetworkRequest request =
    *       DeleteNetworkRequest.newBuilder()
@@ -1852,7 +1861,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   for (Subnet element : edgeNetworkClient.listSubnets(parent).iterateAll()) {
@@ -1883,7 +1892,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   for (Subnet element : edgeNetworkClient.listSubnets(parent).iterateAll()) {
@@ -1911,7 +1920,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -1945,7 +1954,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -1979,7 +1988,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -2019,7 +2028,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   SubnetName name = SubnetName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[SUBNET]");
    *   Subnet response = edgeNetworkClient.getSubnet(name);
@@ -2046,7 +2055,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = SubnetName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[SUBNET]").toString();
    *   Subnet response = edgeNetworkClient.getSubnet(name);
@@ -2072,7 +2081,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetSubnetRequest request =
    *       GetSubnetRequest.newBuilder()
@@ -2100,7 +2109,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetSubnetRequest request =
    *       GetSubnetRequest.newBuilder()
@@ -2127,7 +2136,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   Subnet subnet = Subnet.newBuilder().build();
@@ -2164,7 +2173,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   Subnet subnet = Subnet.newBuilder().build();
@@ -2201,7 +2210,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateSubnetRequest request =
    *       CreateSubnetRequest.newBuilder()
@@ -2233,7 +2242,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateSubnetRequest request =
    *       CreateSubnetRequest.newBuilder()
@@ -2265,7 +2274,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateSubnetRequest request =
    *       CreateSubnetRequest.newBuilder()
@@ -2295,7 +2304,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   Subnet subnet = Subnet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2328,7 +2337,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -2359,7 +2368,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -2390,7 +2399,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -2419,7 +2428,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   SubnetName name = SubnetName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[SUBNET]");
    *   edgeNetworkClient.deleteSubnetAsync(name).get();
@@ -2447,7 +2456,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = SubnetName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[SUBNET]").toString();
    *   edgeNetworkClient.deleteSubnetAsync(name).get();
@@ -2473,7 +2482,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteSubnetRequest request =
    *       DeleteSubnetRequest.newBuilder()
@@ -2503,7 +2512,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteSubnetRequest request =
    *       DeleteSubnetRequest.newBuilder()
@@ -2533,7 +2542,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteSubnetRequest request =
    *       DeleteSubnetRequest.newBuilder()
@@ -2561,7 +2570,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   for (Interconnect element : edgeNetworkClient.listInterconnects(parent).iterateAll()) {
@@ -2592,7 +2601,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   for (Interconnect element : edgeNetworkClient.listInterconnects(parent).iterateAll()) {
@@ -2621,7 +2630,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListInterconnectsRequest request =
    *       ListInterconnectsRequest.newBuilder()
@@ -2655,7 +2664,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListInterconnectsRequest request =
    *       ListInterconnectsRequest.newBuilder()
@@ -2690,7 +2699,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListInterconnectsRequest request =
    *       ListInterconnectsRequest.newBuilder()
@@ -2732,7 +2741,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   InterconnectName name =
    *       InterconnectName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[INTERCONNECT]");
@@ -2760,7 +2769,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name =
    *       InterconnectName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[INTERCONNECT]").toString();
@@ -2787,7 +2796,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetInterconnectRequest request =
    *       GetInterconnectRequest.newBuilder()
@@ -2817,7 +2826,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetInterconnectRequest request =
    *       GetInterconnectRequest.newBuilder()
@@ -2847,7 +2856,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   InterconnectName name =
    *       InterconnectName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[INTERCONNECT]");
@@ -2877,7 +2886,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name =
    *       InterconnectName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[INTERCONNECT]").toString();
@@ -2905,7 +2914,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DiagnoseInterconnectRequest request =
    *       DiagnoseInterconnectRequest.newBuilder()
@@ -2936,7 +2945,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DiagnoseInterconnectRequest request =
    *       DiagnoseInterconnectRequest.newBuilder()
@@ -2967,7 +2976,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   for (InterconnectAttachment element :
@@ -3000,7 +3009,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   for (InterconnectAttachment element :
@@ -3030,7 +3039,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListInterconnectAttachmentsRequest request =
    *       ListInterconnectAttachmentsRequest.newBuilder()
@@ -3066,7 +3075,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListInterconnectAttachmentsRequest request =
    *       ListInterconnectAttachmentsRequest.newBuilder()
@@ -3102,7 +3111,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListInterconnectAttachmentsRequest request =
    *       ListInterconnectAttachmentsRequest.newBuilder()
@@ -3145,7 +3154,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   InterconnectAttachmentName name =
    *       InterconnectAttachmentName.of(
@@ -3177,7 +3186,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name =
    *       InterconnectAttachmentName.of(
@@ -3207,7 +3216,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetInterconnectAttachmentRequest request =
    *       GetInterconnectAttachmentRequest.newBuilder()
@@ -3239,7 +3248,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetInterconnectAttachmentRequest request =
    *       GetInterconnectAttachmentRequest.newBuilder()
@@ -3271,7 +3280,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   InterconnectAttachment interconnectAttachment = InterconnectAttachment.newBuilder().build();
@@ -3316,7 +3325,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   InterconnectAttachment interconnectAttachment = InterconnectAttachment.newBuilder().build();
@@ -3361,7 +3370,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateInterconnectAttachmentRequest request =
    *       CreateInterconnectAttachmentRequest.newBuilder()
@@ -3394,7 +3403,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateInterconnectAttachmentRequest request =
    *       CreateInterconnectAttachmentRequest.newBuilder()
@@ -3427,7 +3436,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateInterconnectAttachmentRequest request =
    *       CreateInterconnectAttachmentRequest.newBuilder()
@@ -3459,7 +3468,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   InterconnectAttachmentName name =
    *       InterconnectAttachmentName.of(
@@ -3491,7 +3500,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name =
    *       InterconnectAttachmentName.of(
@@ -3522,7 +3531,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteInterconnectAttachmentRequest request =
    *       DeleteInterconnectAttachmentRequest.newBuilder()
@@ -3555,7 +3564,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteInterconnectAttachmentRequest request =
    *       DeleteInterconnectAttachmentRequest.newBuilder()
@@ -3588,7 +3597,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteInterconnectAttachmentRequest request =
    *       DeleteInterconnectAttachmentRequest.newBuilder()
@@ -3621,7 +3630,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   for (Router element : edgeNetworkClient.listRouters(parent).iterateAll()) {
@@ -3652,7 +3661,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   for (Router element : edgeNetworkClient.listRouters(parent).iterateAll()) {
@@ -3680,7 +3689,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListRoutersRequest request =
    *       ListRoutersRequest.newBuilder()
@@ -3714,7 +3723,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListRoutersRequest request =
    *       ListRoutersRequest.newBuilder()
@@ -3748,7 +3757,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListRoutersRequest request =
    *       ListRoutersRequest.newBuilder()
@@ -3788,7 +3797,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   RouterName name = RouterName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[ROUTER]");
    *   Router response = edgeNetworkClient.getRouter(name);
@@ -3815,7 +3824,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = RouterName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[ROUTER]").toString();
    *   Router response = edgeNetworkClient.getRouter(name);
@@ -3841,7 +3850,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetRouterRequest request =
    *       GetRouterRequest.newBuilder()
@@ -3869,7 +3878,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetRouterRequest request =
    *       GetRouterRequest.newBuilder()
@@ -3896,7 +3905,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   RouterName name = RouterName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[ROUTER]");
    *   DiagnoseRouterResponse response = edgeNetworkClient.diagnoseRouter(name);
@@ -3923,7 +3932,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = RouterName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[ROUTER]").toString();
    *   DiagnoseRouterResponse response = edgeNetworkClient.diagnoseRouter(name);
@@ -3949,7 +3958,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DiagnoseRouterRequest request =
    *       DiagnoseRouterRequest.newBuilder()
@@ -3977,7 +3986,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DiagnoseRouterRequest request =
    *       DiagnoseRouterRequest.newBuilder()
@@ -4006,7 +4015,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ZoneName parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
    *   Router router = Router.newBuilder().build();
@@ -4043,7 +4052,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String parent = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
    *   Router router = Router.newBuilder().build();
@@ -4080,7 +4089,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateRouterRequest request =
    *       CreateRouterRequest.newBuilder()
@@ -4112,7 +4121,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateRouterRequest request =
    *       CreateRouterRequest.newBuilder()
@@ -4144,7 +4153,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   CreateRouterRequest request =
    *       CreateRouterRequest.newBuilder()
@@ -4174,7 +4183,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   Router router = Router.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4207,7 +4216,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   UpdateRouterRequest request =
    *       UpdateRouterRequest.newBuilder()
@@ -4238,7 +4247,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   UpdateRouterRequest request =
    *       UpdateRouterRequest.newBuilder()
@@ -4269,7 +4278,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   UpdateRouterRequest request =
    *       UpdateRouterRequest.newBuilder()
@@ -4298,7 +4307,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   RouterName name = RouterName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[ROUTER]");
    *   edgeNetworkClient.deleteRouterAsync(name).get();
@@ -4326,7 +4335,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   String name = RouterName.of("[PROJECT]", "[LOCATION]", "[ZONE]", "[ROUTER]").toString();
    *   edgeNetworkClient.deleteRouterAsync(name).get();
@@ -4352,7 +4361,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteRouterRequest request =
    *       DeleteRouterRequest.newBuilder()
@@ -4382,7 +4391,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteRouterRequest request =
    *       DeleteRouterRequest.newBuilder()
@@ -4412,7 +4421,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   DeleteRouterRequest request =
    *       DeleteRouterRequest.newBuilder()
@@ -4440,7 +4449,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4473,7 +4482,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4507,7 +4516,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4546,7 +4555,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = edgeNetworkClient.getLocation(request);
@@ -4571,7 +4580,7 @@ public class EdgeNetworkClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = edgeNetworkClient.getLocationCallable().futureCall(request);

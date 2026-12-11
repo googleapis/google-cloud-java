@@ -55,8 +55,10 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     parent_ = "";
     pageToken_ = "";
     adReviewCenterAdId_ = com.google.protobuf.LazyStringArrayList.emptyList();
+    adReviewCenterAds_ = com.google.protobuf.LazyStringArrayList.emptyList();
     searchText_ = com.google.protobuf.LazyStringArrayList.emptyList();
     buyerAccountId_ = emptyLongList();
+    programmaticBuyers_ = com.google.protobuf.LazyStringArrayList.emptyList();
     adResponseId_ = com.google.protobuf.LazyStringArrayList.emptyList();
     advertiserDisplayNames_ = com.google.protobuf.LazyStringArrayList.emptyList();
     languageCodes_ = com.google.protobuf.LazyStringArrayList.emptyList();
@@ -452,15 +454,20 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @return A list containing the adReviewCenterAdId.
    */
+  @java.lang.Deprecated
   public com.google.protobuf.ProtocolStringList getAdReviewCenterAdIdList() {
     return adReviewCenterAdId_;
   }
@@ -469,15 +476,20 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @return The count of adReviewCenterAdId.
    */
+  @java.lang.Deprecated
   public int getAdReviewCenterAdIdCount() {
     return adReviewCenterAdId_.size();
   }
@@ -486,16 +498,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @param index The index of the element to return.
    * @return The adReviewCenterAdId at the given index.
    */
+  @java.lang.Deprecated
   public java.lang.String getAdReviewCenterAdId(int index) {
     return adReviewCenterAdId_.get(index);
   }
@@ -504,18 +521,115 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @param index The index of the value to return.
    * @return The bytes of the adReviewCenterAdId at the given index.
    */
+  @java.lang.Deprecated
   public com.google.protobuf.ByteString getAdReviewCenterAdIdBytes(int index) {
     return adReviewCenterAdId_.getByteString(index);
+  }
+
+  public static final int AD_REVIEW_CENTER_ADS_FIELD_NUMBER = 19;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList adReviewCenterAds_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the adReviewCenterAds.
+   */
+  public com.google.protobuf.ProtocolStringList getAdReviewCenterAdsList() {
+    return adReviewCenterAds_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of adReviewCenterAds.
+   */
+  public int getAdReviewCenterAdsCount() {
+    return adReviewCenterAds_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The adReviewCenterAds at the given index.
+   */
+  public java.lang.String getAdReviewCenterAds(int index) {
+    return adReviewCenterAds_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the adReviewCenterAds at the given index.
+   */
+  public com.google.protobuf.ByteString getAdReviewCenterAdsBytes(int index) {
+    return adReviewCenterAds_.getByteString(index);
   }
 
   public static final int DATE_TIME_RANGE_FIELD_NUMBER = 6;
@@ -669,16 +783,22 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. If provided, restrict the search to creatives belonging to one of
-   * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-   * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+   * Optional. Deprecated: Use `programmatic_buyers` instead.
+   * If provided, restrict the search to creatives belonging to one of the given
+   * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+   * IDs can be found using the `ProgrammaticBuyerService`.
    * </pre>
    *
-   * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>
+   * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
    * @return A list containing the buyerAccountId.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public java.util.List<java.lang.Long> getBuyerAccountIdList() {
     return buyerAccountId_;
   }
@@ -687,15 +807,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. If provided, restrict the search to creatives belonging to one of
-   * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-   * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+   * Optional. Deprecated: Use `programmatic_buyers` instead.
+   * If provided, restrict the search to creatives belonging to one of the given
+   * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+   * IDs can be found using the `ProgrammaticBuyerService`.
    * </pre>
    *
-   * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>
+   * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
    * @return The count of buyerAccountId.
    */
+  @java.lang.Deprecated
   public int getBuyerAccountIdCount() {
     return buyerAccountId_.size();
   }
@@ -704,21 +830,115 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Optional. If provided, restrict the search to creatives belonging to one of
-   * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-   * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+   * Optional. Deprecated: Use `programmatic_buyers` instead.
+   * If provided, restrict the search to creatives belonging to one of the given
+   * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+   * IDs can be found using the `ProgrammaticBuyerService`.
    * </pre>
    *
-   * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>
+   * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
    * @param index The index of the element to return.
    * @return The buyerAccountId at the given index.
    */
+  @java.lang.Deprecated
   public long getBuyerAccountId(int index) {
     return buyerAccountId_.getLong(index);
   }
 
   private int buyerAccountIdMemoizedSerializedSize = -1;
+
+  public static final int PROGRAMMATIC_BUYERS_FIELD_NUMBER = 20;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList programmaticBuyers_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the programmaticBuyers.
+   */
+  public com.google.protobuf.ProtocolStringList getProgrammaticBuyersList() {
+    return programmaticBuyers_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of programmaticBuyers.
+   */
+  public int getProgrammaticBuyersCount() {
+    return programmaticBuyers_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The programmaticBuyers at the given index.
+   */
+  public java.lang.String getProgrammaticBuyers(int index) {
+    return programmaticBuyers_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the programmaticBuyers at the given index.
+   */
+  public com.google.protobuf.ByteString getProgrammaticBuyersBytes(int index) {
+    return programmaticBuyers_.getByteString(index);
+  }
 
   public static final int AD_RESPONSE_ID_FIELD_NUMBER = 10;
 
@@ -1472,6 +1692,12 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     for (int i = 0; i < labelIds_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 18, labelIds_.getRaw(i));
     }
+    for (int i = 0; i < adReviewCenterAds_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 19, adReviewCenterAds_.getRaw(i));
+    }
+    for (int i = 0; i < programmaticBuyers_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 20, programmaticBuyers_.getRaw(i));
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -1603,6 +1829,22 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       size += dataSize;
       size += 2 * getLabelIdsList().size();
     }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < adReviewCenterAds_.size(); i++) {
+        dataSize += computeStringSizeNoTag(adReviewCenterAds_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getAdReviewCenterAdsList().size();
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < programmaticBuyers_.size(); i++) {
+        dataSize += computeStringSizeNoTag(programmaticBuyers_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getProgrammaticBuyersList().size();
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -1623,12 +1865,14 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     if (getPageSize() != other.getPageSize()) return false;
     if (!getPageToken().equals(other.getPageToken())) return false;
     if (!getAdReviewCenterAdIdList().equals(other.getAdReviewCenterAdIdList())) return false;
+    if (!getAdReviewCenterAdsList().equals(other.getAdReviewCenterAdsList())) return false;
     if (hasDateTimeRange() != other.hasDateTimeRange()) return false;
     if (hasDateTimeRange()) {
       if (!getDateTimeRange().equals(other.getDateTimeRange())) return false;
     }
     if (!getSearchTextList().equals(other.getSearchTextList())) return false;
     if (!getBuyerAccountIdList().equals(other.getBuyerAccountIdList())) return false;
+    if (!getProgrammaticBuyersList().equals(other.getProgrammaticBuyersList())) return false;
     if (!getAdResponseIdList().equals(other.getAdResponseIdList())) return false;
     if (!getAdvertiserDisplayNamesList().equals(other.getAdvertiserDisplayNamesList()))
       return false;
@@ -1674,6 +1918,10 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       hash = (37 * hash) + AD_REVIEW_CENTER_AD_ID_FIELD_NUMBER;
       hash = (53 * hash) + getAdReviewCenterAdIdList().hashCode();
     }
+    if (getAdReviewCenterAdsCount() > 0) {
+      hash = (37 * hash) + AD_REVIEW_CENTER_ADS_FIELD_NUMBER;
+      hash = (53 * hash) + getAdReviewCenterAdsList().hashCode();
+    }
     if (hasDateTimeRange()) {
       hash = (37 * hash) + DATE_TIME_RANGE_FIELD_NUMBER;
       hash = (53 * hash) + getDateTimeRange().hashCode();
@@ -1685,6 +1933,10 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     if (getBuyerAccountIdCount() > 0) {
       hash = (37 * hash) + BUYER_ACCOUNT_ID_FIELD_NUMBER;
       hash = (53 * hash) + getBuyerAccountIdList().hashCode();
+    }
+    if (getProgrammaticBuyersCount() > 0) {
+      hash = (37 * hash) + PROGRAMMATIC_BUYERS_FIELD_NUMBER;
+      hash = (53 * hash) + getProgrammaticBuyersList().hashCode();
     }
     if (getAdResponseIdCount() > 0) {
       hash = (37 * hash) + AD_RESPONSE_ID_FIELD_NUMBER;
@@ -1888,6 +2140,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       pageSize_ = 0;
       pageToken_ = "";
       adReviewCenterAdId_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      adReviewCenterAds_ = com.google.protobuf.LazyStringArrayList.emptyList();
       dateTimeRange_ = null;
       if (dateTimeRangeBuilder_ != null) {
         dateTimeRangeBuilder_.dispose();
@@ -1895,6 +2148,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       searchText_ = com.google.protobuf.LazyStringArrayList.emptyList();
       buyerAccountId_ = emptyLongList();
+      programmaticBuyers_ = com.google.protobuf.LazyStringArrayList.emptyList();
       adResponseId_ = com.google.protobuf.LazyStringArrayList.emptyList();
       advertiserDisplayNames_ = com.google.protobuf.LazyStringArrayList.emptyList();
       languageCodes_ = com.google.protobuf.LazyStringArrayList.emptyList();
@@ -1956,53 +2210,61 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
         adReviewCenterAdId_.makeImmutable();
         result.adReviewCenterAdId_ = adReviewCenterAdId_;
       }
-      int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000040) != 0)) {
+        adReviewCenterAds_.makeImmutable();
+        result.adReviewCenterAds_ = adReviewCenterAds_;
+      }
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000080) != 0)) {
         result.dateTimeRange_ =
             dateTimeRangeBuilder_ == null ? dateTimeRange_ : dateTimeRangeBuilder_.build();
         to_bitField0_ |= 0x00000001;
       }
-      if (((from_bitField0_ & 0x00000080) != 0)) {
+      if (((from_bitField0_ & 0x00000100) != 0)) {
         searchText_.makeImmutable();
         result.searchText_ = searchText_;
       }
-      if (((from_bitField0_ & 0x00000100) != 0)) {
+      if (((from_bitField0_ & 0x00000200) != 0)) {
         buyerAccountId_.makeImmutable();
         result.buyerAccountId_ = buyerAccountId_;
       }
-      if (((from_bitField0_ & 0x00000200) != 0)) {
+      if (((from_bitField0_ & 0x00000400) != 0)) {
+        programmaticBuyers_.makeImmutable();
+        result.programmaticBuyers_ = programmaticBuyers_;
+      }
+      if (((from_bitField0_ & 0x00000800) != 0)) {
         adResponseId_.makeImmutable();
         result.adResponseId_ = adResponseId_;
       }
-      if (((from_bitField0_ & 0x00000400) != 0)) {
+      if (((from_bitField0_ & 0x00001000) != 0)) {
         advertiserDisplayNames_.makeImmutable();
         result.advertiserDisplayNames_ = advertiserDisplayNames_;
       }
-      if (((from_bitField0_ & 0x00000800) != 0)) {
+      if (((from_bitField0_ & 0x00002000) != 0)) {
         languageCodes_.makeImmutable();
         result.languageCodes_ = languageCodes_;
       }
-      if (((from_bitField0_ & 0x00001000) != 0)) {
+      if (((from_bitField0_ & 0x00004000) != 0)) {
         regionCodes_.makeImmutable();
         result.regionCodes_ = regionCodes_;
       }
-      if (((from_bitField0_ & 0x00002000) != 0)) {
+      if (((from_bitField0_ & 0x00008000) != 0)) {
         adTypes_.makeImmutable();
         result.adTypes_ = adTypes_;
       }
-      if (((from_bitField0_ & 0x00004000) != 0)) {
+      if (((from_bitField0_ & 0x00010000) != 0)) {
         advertiserApps_.makeImmutable();
         result.advertiserApps_ = advertiserApps_;
       }
-      if (((from_bitField0_ & 0x00008000) != 0)) {
+      if (((from_bitField0_ & 0x00020000) != 0)) {
         publisherDomains_.makeImmutable();
         result.publisherDomains_ = publisherDomains_;
       }
-      if (((from_bitField0_ & 0x00010000) != 0)) {
+      if (((from_bitField0_ & 0x00040000) != 0)) {
         result.newInLastDays_ = newInLastDays_;
         to_bitField0_ |= 0x00000002;
       }
-      if (((from_bitField0_ & 0x00020000) != 0)) {
+      if (((from_bitField0_ & 0x00080000) != 0)) {
         labelIds_.makeImmutable();
         result.labelIds_ = labelIds_;
       }
@@ -2051,13 +2313,23 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
         }
         onChanged();
       }
+      if (!other.adReviewCenterAds_.isEmpty()) {
+        if (adReviewCenterAds_.isEmpty()) {
+          adReviewCenterAds_ = other.adReviewCenterAds_;
+          bitField0_ |= 0x00000040;
+        } else {
+          ensureAdReviewCenterAdsIsMutable();
+          adReviewCenterAds_.addAll(other.adReviewCenterAds_);
+        }
+        onChanged();
+      }
       if (other.hasDateTimeRange()) {
         mergeDateTimeRange(other.getDateTimeRange());
       }
       if (!other.searchText_.isEmpty()) {
         if (searchText_.isEmpty()) {
           searchText_ = other.searchText_;
-          bitField0_ |= 0x00000080;
+          bitField0_ |= 0x00000100;
         } else {
           ensureSearchTextIsMutable();
           searchText_.addAll(other.searchText_);
@@ -2068,17 +2340,27 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
         if (buyerAccountId_.isEmpty()) {
           buyerAccountId_ = other.buyerAccountId_;
           buyerAccountId_.makeImmutable();
-          bitField0_ |= 0x00000100;
+          bitField0_ |= 0x00000200;
         } else {
           ensureBuyerAccountIdIsMutable();
           buyerAccountId_.addAll(other.buyerAccountId_);
         }
         onChanged();
       }
+      if (!other.programmaticBuyers_.isEmpty()) {
+        if (programmaticBuyers_.isEmpty()) {
+          programmaticBuyers_ = other.programmaticBuyers_;
+          bitField0_ |= 0x00000400;
+        } else {
+          ensureProgrammaticBuyersIsMutable();
+          programmaticBuyers_.addAll(other.programmaticBuyers_);
+        }
+        onChanged();
+      }
       if (!other.adResponseId_.isEmpty()) {
         if (adResponseId_.isEmpty()) {
           adResponseId_ = other.adResponseId_;
-          bitField0_ |= 0x00000200;
+          bitField0_ |= 0x00000800;
         } else {
           ensureAdResponseIdIsMutable();
           adResponseId_.addAll(other.adResponseId_);
@@ -2088,7 +2370,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!other.advertiserDisplayNames_.isEmpty()) {
         if (advertiserDisplayNames_.isEmpty()) {
           advertiserDisplayNames_ = other.advertiserDisplayNames_;
-          bitField0_ |= 0x00000400;
+          bitField0_ |= 0x00001000;
         } else {
           ensureAdvertiserDisplayNamesIsMutable();
           advertiserDisplayNames_.addAll(other.advertiserDisplayNames_);
@@ -2098,7 +2380,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!other.languageCodes_.isEmpty()) {
         if (languageCodes_.isEmpty()) {
           languageCodes_ = other.languageCodes_;
-          bitField0_ |= 0x00000800;
+          bitField0_ |= 0x00002000;
         } else {
           ensureLanguageCodesIsMutable();
           languageCodes_.addAll(other.languageCodes_);
@@ -2108,7 +2390,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!other.regionCodes_.isEmpty()) {
         if (regionCodes_.isEmpty()) {
           regionCodes_ = other.regionCodes_;
-          bitField0_ |= 0x00001000;
+          bitField0_ |= 0x00004000;
         } else {
           ensureRegionCodesIsMutable();
           regionCodes_.addAll(other.regionCodes_);
@@ -2119,7 +2401,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
         if (adTypes_.isEmpty()) {
           adTypes_ = other.adTypes_;
           adTypes_.makeImmutable();
-          bitField0_ |= 0x00002000;
+          bitField0_ |= 0x00008000;
         } else {
           ensureAdTypesIsMutable();
           adTypes_.addAll(other.adTypes_);
@@ -2129,7 +2411,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!other.advertiserApps_.isEmpty()) {
         if (advertiserApps_.isEmpty()) {
           advertiserApps_ = other.advertiserApps_;
-          bitField0_ |= 0x00004000;
+          bitField0_ |= 0x00010000;
         } else {
           ensureAdvertiserAppsIsMutable();
           advertiserApps_.addAll(other.advertiserApps_);
@@ -2139,7 +2421,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!other.publisherDomains_.isEmpty()) {
         if (publisherDomains_.isEmpty()) {
           publisherDomains_ = other.publisherDomains_;
-          bitField0_ |= 0x00008000;
+          bitField0_ |= 0x00020000;
         } else {
           ensurePublisherDomainsIsMutable();
           publisherDomains_.addAll(other.publisherDomains_);
@@ -2152,7 +2434,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!other.labelIds_.isEmpty()) {
         if (labelIds_.isEmpty()) {
           labelIds_ = other.labelIds_;
-          bitField0_ |= 0x00020000;
+          bitField0_ |= 0x00080000;
         } else {
           ensureLabelIdsIsMutable();
           labelIds_.addAll(other.labelIds_);
@@ -2237,7 +2519,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
               {
                 input.readMessage(
                     internalGetDateTimeRangeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 50
             case 58:
@@ -2335,7 +2617,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
             case 136:
               {
                 newInLastDays_ = input.readInt32();
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 136
             case 146:
@@ -2345,6 +2627,20 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
                 labelIds_.add(s);
                 break;
               } // case 146
+            case 154:
+              {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureAdReviewCenterAdsIsMutable();
+                adReviewCenterAds_.add(s);
+                break;
+              } // case 154
+            case 162:
+              {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureProgrammaticBuyersIsMutable();
+                programmaticBuyers_.add(s);
+                break;
+              } // case 162
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -3063,15 +3359,20 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @return A list containing the adReviewCenterAdId.
      */
+    @java.lang.Deprecated
     public com.google.protobuf.ProtocolStringList getAdReviewCenterAdIdList() {
       adReviewCenterAdId_.makeImmutable();
       return adReviewCenterAdId_;
@@ -3081,15 +3382,20 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @return The count of adReviewCenterAdId.
      */
+    @java.lang.Deprecated
     public int getAdReviewCenterAdIdCount() {
       return adReviewCenterAdId_.size();
     }
@@ -3098,16 +3404,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @param index The index of the element to return.
      * @return The adReviewCenterAdId at the given index.
      */
+    @java.lang.Deprecated
     public java.lang.String getAdReviewCenterAdId(int index) {
       return adReviewCenterAdId_.get(index);
     }
@@ -3116,16 +3427,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @param index The index of the value to return.
      * @return The bytes of the adReviewCenterAdId at the given index.
      */
+    @java.lang.Deprecated
     public com.google.protobuf.ByteString getAdReviewCenterAdIdBytes(int index) {
       return adReviewCenterAdId_.getByteString(index);
     }
@@ -3134,17 +3450,22 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @param index The index to set the value at.
      * @param value The adReviewCenterAdId to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setAdReviewCenterAdId(int index, java.lang.String value) {
       if (value == null) {
         throw new NullPointerException();
@@ -3160,16 +3481,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @param value The adReviewCenterAdId to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAdReviewCenterAdId(java.lang.String value) {
       if (value == null) {
         throw new NullPointerException();
@@ -3185,16 +3511,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @param values The adReviewCenterAdId to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAllAdReviewCenterAdId(java.lang.Iterable<java.lang.String> values) {
       ensureAdReviewCenterAdIdIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, adReviewCenterAdId_);
@@ -3207,15 +3538,20 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder clearAdReviewCenterAdId() {
       adReviewCenterAdId_ = com.google.protobuf.LazyStringArrayList.emptyList();
       bitField0_ = (bitField0_ & ~0x00000020);
@@ -3228,16 +3564,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-     * no other filter can be set (other than page size and page token).
+     * Optional. Deprecated: Use `ad_review_center_ads` instead.
+     * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+     * filter can be set (other than page size and page token).
      * </pre>
      *
-     * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * <code>
+     * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
      * @param value The bytes of the adReviewCenterAdId to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAdReviewCenterAdIdBytes(com.google.protobuf.ByteString value) {
       if (value == null) {
         throw new NullPointerException();
@@ -3246,6 +3587,243 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       ensureAdReviewCenterAdIdIsMutable();
       adReviewCenterAdId_.add(value);
       bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList adReviewCenterAds_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    private void ensureAdReviewCenterAdsIsMutable() {
+      if (!adReviewCenterAds_.isModifiable()) {
+        adReviewCenterAds_ = new com.google.protobuf.LazyStringArrayList(adReviewCenterAds_);
+      }
+      bitField0_ |= 0x00000040;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return A list containing the adReviewCenterAds.
+     */
+    public com.google.protobuf.ProtocolStringList getAdReviewCenterAdsList() {
+      adReviewCenterAds_.makeImmutable();
+      return adReviewCenterAds_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The count of adReviewCenterAds.
+     */
+    public int getAdReviewCenterAdsCount() {
+      return adReviewCenterAds_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The adReviewCenterAds at the given index.
+     */
+    public java.lang.String getAdReviewCenterAds(int index) {
+      return adReviewCenterAds_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the adReviewCenterAds at the given index.
+     */
+    public com.google.protobuf.ByteString getAdReviewCenterAdsBytes(int index) {
+      return adReviewCenterAds_.getByteString(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The adReviewCenterAds to set.
+     * @return This builder for chaining.
+     */
+    public Builder setAdReviewCenterAds(int index, java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureAdReviewCenterAdsIsMutable();
+      adReviewCenterAds_.set(index, value);
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The adReviewCenterAds to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAdReviewCenterAds(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureAdReviewCenterAdsIsMutable();
+      adReviewCenterAds_.add(value);
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param values The adReviewCenterAds to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllAdReviewCenterAds(java.lang.Iterable<java.lang.String> values) {
+      ensureAdReviewCenterAdsIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, adReviewCenterAds_);
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearAdReviewCenterAds() {
+      adReviewCenterAds_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000040);
+      ;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Only return ads with the given
+     * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+     * provided, no other filter can be set (other than page size and page token).
+     * Format:
+     * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes of the adReviewCenterAds to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAdReviewCenterAdsBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      ensureAdReviewCenterAdsIsMutable();
+      adReviewCenterAds_.add(value);
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -3272,7 +3850,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      * @return Whether the dateTimeRange field is set.
      */
     public boolean hasDateTimeRange() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000080) != 0);
     }
 
     /**
@@ -3320,7 +3898,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       } else {
         dateTimeRangeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -3343,7 +3921,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       } else {
         dateTimeRangeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -3362,7 +3940,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder mergeDateTimeRange(com.google.type.Interval value) {
       if (dateTimeRangeBuilder_ == null) {
-        if (((bitField0_ & 0x00000040) != 0)
+        if (((bitField0_ & 0x00000080) != 0)
             && dateTimeRange_ != null
             && dateTimeRange_ != com.google.type.Interval.getDefaultInstance()) {
           getDateTimeRangeBuilder().mergeFrom(value);
@@ -3373,7 +3951,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
         dateTimeRangeBuilder_.mergeFrom(value);
       }
       if (dateTimeRange_ != null) {
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         onChanged();
       }
       return this;
@@ -3392,7 +3970,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      * </code>
      */
     public Builder clearDateTimeRange() {
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000080);
       dateTimeRange_ = null;
       if (dateTimeRangeBuilder_ != null) {
         dateTimeRangeBuilder_.dispose();
@@ -3415,7 +3993,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      * </code>
      */
     public com.google.type.Interval.Builder getDateTimeRangeBuilder() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       onChanged();
       return internalGetDateTimeRangeFieldBuilder().getBuilder();
     }
@@ -3478,7 +4056,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!searchText_.isModifiable()) {
         searchText_ = new com.google.protobuf.LazyStringArrayList(searchText_);
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
     }
 
     /**
@@ -3583,7 +4161,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureSearchTextIsMutable();
       searchText_.set(index, value);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -3610,7 +4188,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureSearchTextIsMutable();
       searchText_.add(value);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -3634,7 +4212,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllSearchText(java.lang.Iterable<java.lang.String> values) {
       ensureSearchTextIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, searchText_);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -3656,7 +4234,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearSearchText() {
       searchText_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000100);
       ;
       onChanged();
       return this;
@@ -3685,7 +4263,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureSearchTextIsMutable();
       searchText_.add(value);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -3696,22 +4274,28 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!buyerAccountId_.isModifiable()) {
         buyerAccountId_ = makeMutableCopy(buyerAccountId_);
       }
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
     }
 
     /**
      *
      *
      * <pre>
-     * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
      * @return A list containing the buyerAccountId.
      */
+    @java.lang.Deprecated
     public java.util.List<java.lang.Long> getBuyerAccountIdList() {
       buyerAccountId_.makeImmutable();
       return buyerAccountId_;
@@ -3721,15 +4305,21 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
      * @return The count of buyerAccountId.
      */
+    @java.lang.Deprecated
     public int getBuyerAccountIdCount() {
       return buyerAccountId_.size();
     }
@@ -3738,16 +4328,22 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
      * @param index The index of the element to return.
      * @return The buyerAccountId at the given index.
      */
+    @java.lang.Deprecated
     public long getBuyerAccountId(int index) {
       return buyerAccountId_.getLong(index);
     }
@@ -3756,22 +4352,28 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
      * @param index The index to set the value at.
      * @param value The buyerAccountId to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setBuyerAccountId(int index, long value) {
 
       ensureBuyerAccountIdIsMutable();
       buyerAccountId_.setLong(index, value);
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -3780,21 +4382,27 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
      * @param value The buyerAccountId to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addBuyerAccountId(long value) {
 
       ensureBuyerAccountIdIsMutable();
       buyerAccountId_.addLong(value);
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -3803,20 +4411,174 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
      * @param values The buyerAccountId to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAllBuyerAccountId(java.lang.Iterable<? extends java.lang.Long> values) {
       ensureBuyerAccountIdIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, buyerAccountId_);
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use `programmatic_buyers` instead.
+     * If provided, restrict the search to creatives belonging to one of the given
+     * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+     * IDs can be found using the `ProgrammaticBuyerService`.
+     * </pre>
+     *
+     * <code>
+     * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+     *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearBuyerAccountId() {
+      buyerAccountId_ = emptyLongList();
+      bitField0_ = (bitField0_ & ~0x00000200);
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList programmaticBuyers_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    private void ensureProgrammaticBuyersIsMutable() {
+      if (!programmaticBuyers_.isModifiable()) {
+        programmaticBuyers_ = new com.google.protobuf.LazyStringArrayList(programmaticBuyers_);
+      }
+      bitField0_ |= 0x00000400;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return A list containing the programmaticBuyers.
+     */
+    public com.google.protobuf.ProtocolStringList getProgrammaticBuyersList() {
+      programmaticBuyers_.makeImmutable();
+      return programmaticBuyers_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The count of programmaticBuyers.
+     */
+    public int getProgrammaticBuyersCount() {
+      return programmaticBuyers_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The programmaticBuyers at the given index.
+     */
+    public java.lang.String getProgrammaticBuyers(int index) {
+      return programmaticBuyers_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the programmaticBuyers at the given index.
+     */
+    public com.google.protobuf.ByteString getProgrammaticBuyersBytes(int index) {
+      return programmaticBuyers_.getByteString(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The programmaticBuyers to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProgrammaticBuyers(int index, java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureProgrammaticBuyersIsMutable();
+      programmaticBuyers_.set(index, value);
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -3826,17 +4588,103 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      *
      * <pre>
      * Optional. If provided, restrict the search to creatives belonging to one of
-     * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-     * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
      * </pre>
      *
-     * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The programmaticBuyers to add.
+     * @return This builder for chaining.
+     */
+    public Builder addProgrammaticBuyers(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureProgrammaticBuyersIsMutable();
+      programmaticBuyers_.add(value);
+      bitField0_ |= 0x00000400;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param values The programmaticBuyers to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllProgrammaticBuyers(java.lang.Iterable<java.lang.String> values) {
+      ensureProgrammaticBuyersIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, programmaticBuyers_);
+      bitField0_ |= 0x00000400;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
      *
      * @return This builder for chaining.
      */
-    public Builder clearBuyerAccountId() {
-      buyerAccountId_ = emptyLongList();
-      bitField0_ = (bitField0_ & ~0x00000100);
+    public Builder clearProgrammaticBuyers() {
+      programmaticBuyers_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000400);
+      ;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If provided, restrict the search to creatives belonging to one of
+     * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+     * instances. Only applicable to RTB creatives. Format:
+     * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes of the programmaticBuyers to add.
+     * @return This builder for chaining.
+     */
+    public Builder addProgrammaticBuyersBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      ensureProgrammaticBuyersIsMutable();
+      programmaticBuyers_.add(value);
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -3848,7 +4696,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!adResponseId_.isModifiable()) {
         adResponseId_ = new com.google.protobuf.LazyStringArrayList(adResponseId_);
       }
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
     }
 
     /**
@@ -3943,7 +4791,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureAdResponseIdIsMutable();
       adResponseId_.set(index, value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -3968,7 +4816,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureAdResponseIdIsMutable();
       adResponseId_.add(value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -3990,7 +4838,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllAdResponseId(java.lang.Iterable<java.lang.String> values) {
       ensureAdResponseIdIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, adResponseId_);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -4010,7 +4858,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearAdResponseId() {
       adResponseId_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000800);
       ;
       onChanged();
       return this;
@@ -4037,7 +4885,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureAdResponseIdIsMutable();
       adResponseId_.add(value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -4050,7 +4898,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
         advertiserDisplayNames_ =
             new com.google.protobuf.LazyStringArrayList(advertiserDisplayNames_);
       }
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00001000;
     }
 
     /**
@@ -4150,7 +4998,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureAdvertiserDisplayNamesIsMutable();
       advertiserDisplayNames_.set(index, value);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -4176,7 +5024,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureAdvertiserDisplayNamesIsMutable();
       advertiserDisplayNames_.add(value);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -4199,7 +5047,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllAdvertiserDisplayNames(java.lang.Iterable<java.lang.String> values) {
       ensureAdvertiserDisplayNamesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, advertiserDisplayNames_);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -4220,7 +5068,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearAdvertiserDisplayNames() {
       advertiserDisplayNames_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000400);
+      bitField0_ = (bitField0_ & ~0x00001000);
       ;
       onChanged();
       return this;
@@ -4248,7 +5096,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureAdvertiserDisplayNamesIsMutable();
       advertiserDisplayNames_.add(value);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -4260,7 +5108,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!languageCodes_.isModifiable()) {
         languageCodes_ = new com.google.protobuf.LazyStringArrayList(languageCodes_);
       }
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00002000;
     }
 
     /**
@@ -4350,7 +5198,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureLanguageCodesIsMutable();
       languageCodes_.set(index, value);
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -4374,7 +5222,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureLanguageCodesIsMutable();
       languageCodes_.add(value);
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -4395,7 +5243,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllLanguageCodes(java.lang.Iterable<java.lang.String> values) {
       ensureLanguageCodesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, languageCodes_);
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -4414,7 +5262,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearLanguageCodes() {
       languageCodes_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000800);
+      bitField0_ = (bitField0_ & ~0x00002000);
       ;
       onChanged();
       return this;
@@ -4440,7 +5288,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureLanguageCodesIsMutable();
       languageCodes_.add(value);
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -4452,7 +5300,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!regionCodes_.isModifiable()) {
         regionCodes_ = new com.google.protobuf.LazyStringArrayList(regionCodes_);
       }
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00004000;
     }
 
     /**
@@ -4542,7 +5390,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureRegionCodesIsMutable();
       regionCodes_.set(index, value);
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -4566,7 +5414,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureRegionCodesIsMutable();
       regionCodes_.add(value);
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -4587,7 +5435,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllRegionCodes(java.lang.Iterable<java.lang.String> values) {
       ensureRegionCodesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, regionCodes_);
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -4606,7 +5454,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearRegionCodes() {
       regionCodes_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00001000);
+      bitField0_ = (bitField0_ & ~0x00004000);
       ;
       onChanged();
       return this;
@@ -4632,7 +5480,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureRegionCodesIsMutable();
       regionCodes_.add(value);
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -4643,7 +5491,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!adTypes_.isModifiable()) {
         adTypes_ = makeMutableCopy(adTypes_);
       }
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00008000;
     }
 
     /**
@@ -4801,7 +5649,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearAdTypes() {
       adTypes_ = emptyIntList();
-      bitField0_ = (bitField0_ & ~0x00002000);
+      bitField0_ = (bitField0_ & ~0x00008000);
       onChanged();
       return this;
     }
@@ -4920,7 +5768,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!advertiserApps_.isModifiable()) {
         advertiserApps_ = new com.google.protobuf.LazyStringArrayList(advertiserApps_);
       }
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00010000;
     }
 
     /**
@@ -5010,7 +5858,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureAdvertiserAppsIsMutable();
       advertiserApps_.set(index, value);
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -5034,7 +5882,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureAdvertiserAppsIsMutable();
       advertiserApps_.add(value);
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -5055,7 +5903,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllAdvertiserApps(java.lang.Iterable<java.lang.String> values) {
       ensureAdvertiserAppsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, advertiserApps_);
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -5074,7 +5922,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearAdvertiserApps() {
       advertiserApps_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00004000);
+      bitField0_ = (bitField0_ & ~0x00010000);
       ;
       onChanged();
       return this;
@@ -5100,7 +5948,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureAdvertiserAppsIsMutable();
       advertiserApps_.add(value);
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -5112,7 +5960,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!publisherDomains_.isModifiable()) {
         publisherDomains_ = new com.google.protobuf.LazyStringArrayList(publisherDomains_);
       }
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00020000;
     }
 
     /**
@@ -5207,7 +6055,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensurePublisherDomainsIsMutable();
       publisherDomains_.set(index, value);
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5232,7 +6080,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensurePublisherDomainsIsMutable();
       publisherDomains_.add(value);
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5254,7 +6102,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllPublisherDomains(java.lang.Iterable<java.lang.String> values) {
       ensurePublisherDomainsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, publisherDomains_);
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5274,7 +6122,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearPublisherDomains() {
       publisherDomains_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00008000);
+      bitField0_ = (bitField0_ & ~0x00020000);
       ;
       onChanged();
       return this;
@@ -5301,7 +6149,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensurePublisherDomainsIsMutable();
       publisherDomains_.add(value);
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5323,7 +6171,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     @java.lang.Override
     public boolean hasNewInLastDays() {
-      return ((bitField0_ & 0x00010000) != 0);
+      return ((bitField0_ & 0x00040000) != 0);
     }
 
     /**
@@ -5361,7 +6209,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder setNewInLastDays(int value) {
 
       newInLastDays_ = value;
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -5380,7 +6228,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      * @return This builder for chaining.
      */
     public Builder clearNewInLastDays() {
-      bitField0_ = (bitField0_ & ~0x00010000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       newInLastDays_ = 0;
       onChanged();
       return this;
@@ -5393,7 +6241,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       if (!labelIds_.isModifiable()) {
         labelIds_ = new com.google.protobuf.LazyStringArrayList(labelIds_);
       }
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00080000;
     }
 
     /**
@@ -5483,7 +6331,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureLabelIdsIsMutable();
       labelIds_.set(index, value);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -5507,7 +6355,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       }
       ensureLabelIdsIsMutable();
       labelIds_.add(value);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -5528,7 +6376,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
     public Builder addAllLabelIds(java.lang.Iterable<java.lang.String> values) {
       ensureLabelIdsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, labelIds_);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -5547,7 +6395,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
      */
     public Builder clearLabelIds() {
       labelIds_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00080000);
       ;
       onChanged();
       return this;
@@ -5573,7 +6421,7 @@ public final class SearchAdReviewCenterAdsRequest extends com.google.protobuf.Ge
       checkByteStringIsUtf8(value);
       ensureLabelIdsIsMutable();
       labelIds_.add(value);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }

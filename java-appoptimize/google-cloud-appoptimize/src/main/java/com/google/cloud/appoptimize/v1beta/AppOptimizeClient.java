@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
  *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
  *   Report response = appOptimizeClient.getReport(name);
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReportAsync(CreateReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReportAsync(LocationName parent, Report report, String reportId)
  *           <li><p> createReportAsync(String parent, Report report, String reportId)
@@ -210,8 +210,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AppOptimizeSettings to
  * create(). For example:
@@ -223,12 +224,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AppOptimizeSettings appOptimizeSettings =
  *     AppOptimizeSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AppOptimizeClient appOptimizeClient = AppOptimizeClient.create(appOptimizeSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appOptimizeClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -238,10 +242,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AppOptimizeSettings appOptimizeSettings =
  *     AppOptimizeSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AppOptimizeClient appOptimizeClient = AppOptimizeClient.create(appOptimizeSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appOptimizeClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -252,9 +259,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AppOptimizeSettings appOptimizeSettings = AppOptimizeSettings.newHttpJsonBuilder().build();
  * AppOptimizeClient appOptimizeClient = AppOptimizeClient.create(appOptimizeSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appOptimizeClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -349,7 +358,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Report report = Report.newBuilder().build();
@@ -394,7 +403,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Report report = Report.newBuilder().build();
@@ -439,7 +448,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -473,7 +482,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -507,7 +516,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -536,7 +545,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
    *   Report response = appOptimizeClient.getReport(name);
@@ -564,7 +573,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]").toString();
    *   Report response = appOptimizeClient.getReport(name);
@@ -591,7 +600,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -619,7 +628,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -646,7 +655,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Report element : appOptimizeClient.listReports(parent).iterateAll()) {
@@ -678,7 +687,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Report element : appOptimizeClient.listReports(parent).iterateAll()) {
@@ -707,7 +716,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -739,7 +748,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -771,7 +780,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -809,7 +818,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
    *   appOptimizeClient.deleteReport(name);
@@ -837,7 +846,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]").toString();
    *   appOptimizeClient.deleteReport(name);
@@ -864,7 +873,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -893,7 +902,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -921,7 +930,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
    *   for (ListValue element : appOptimizeClient.readReport(name).iterateAll()) {
@@ -951,7 +960,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]").toString();
    *   for (ListValue element : appOptimizeClient.readReport(name).iterateAll()) {
@@ -980,7 +989,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReadReportRequest request =
    *       ReadReportRequest.newBuilder()
@@ -1012,7 +1021,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReadReportRequest request =
    *       ReadReportRequest.newBuilder()
@@ -1043,7 +1052,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReadReportRequest request =
    *       ReadReportRequest.newBuilder()
@@ -1094,7 +1103,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1140,7 +1149,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1187,7 +1196,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1226,7 +1235,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = appOptimizeClient.getLocation(request);
@@ -1251,7 +1260,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = appOptimizeClient.getLocationCallable().futureCall(request);

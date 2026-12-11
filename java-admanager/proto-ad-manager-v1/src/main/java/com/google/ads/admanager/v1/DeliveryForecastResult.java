@@ -24,7 +24,8 @@ package com.google.ads.admanager.v1;
  *
  *
  * <pre>
- * The forecast of delivery for a list of [ProposalLineItem][] or
+ * The forecast of delivery for a list of
+ * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
  * [LineItem][google.ads.admanager.v1.LineItem] objects to be reserved at the
  * same time.
  * </pre>
@@ -331,7 +332,8 @@ public final class DeliveryForecastResult extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
-   * The forecast of delivery for a list of [ProposalLineItem][] or
+   * The forecast of delivery for a list of
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem] objects to be reserved at the
    * same time.
    * </pre>

@@ -30,7 +30,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CaseAttachmentServiceClient caseAttachmentServiceClient =
  *     CaseAttachmentServiceClient.create()) {
  *   AttachmentName name =
@@ -51,7 +51,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
  *   CaseName name = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
  *   Case response = caseServiceClient.getCase(name);
@@ -69,7 +69,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CommentServiceClient commentServiceClient = CommentServiceClient.create()) {
  *   CaseName parent = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
  *   Comment comment = Comment.newBuilder().build();
@@ -88,7 +88,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeedServiceClient feedServiceClient = FeedServiceClient.create()) {
  *   CaseName parent = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
  *   for (FeedItem element : feedServiceClient.showFeed(parent).iterateAll()) {
@@ -108,7 +108,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
  *     SupportEventSubscriptionServiceClient.create()) {
  *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");

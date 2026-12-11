@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
  *   AppName name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
  *   App response = agentServiceClient.getApp(name);
@@ -122,7 +122,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAppAsync(CreateAppRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAppAsync(LocationName parent, App app)
  *           <li><p> createAppAsync(String parent, App app)
@@ -162,7 +162,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAppAsync(DeleteAppRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAppAsync(AppName name)
  *           <li><p> deleteAppAsync(String name)
@@ -182,7 +182,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportAppAsync(ExportAppRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportAppAsync(AppName name)
  *           <li><p> exportAppAsync(String name)
@@ -202,7 +202,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importAppAsync(ImportAppRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importAppAsync(LocationName parent, String displayName, String appId)
  *           <li><p> importAppAsync(String parent, String displayName, String appId)
@@ -513,7 +513,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> batchDeleteConversationsAsync(BatchDeleteConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchDeleteConversationsAsync(AppName parent)
  *           <li><p> batchDeleteConversationsAsync(String parent)
@@ -961,7 +961,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreAppVersionAsync(RestoreAppVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreAppVersionAsync(AppVersionName name)
  *           <li><p> restoreAppVersionAsync(String name)
@@ -1048,8 +1048,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AgentServiceSettings to
  * create(). For example:
@@ -1061,12 +1062,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AgentServiceSettings agentServiceSettings =
  *     AgentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AgentServiceClient agentServiceClient = AgentServiceClient.create(agentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1076,10 +1080,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AgentServiceSettings agentServiceSettings =
  *     AgentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AgentServiceClient agentServiceClient = AgentServiceClient.create(agentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1090,9 +1097,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AgentServiceSettings agentServiceSettings = AgentServiceSettings.newHttpJsonBuilder().build();
  * AgentServiceClient agentServiceClient = AgentServiceClient.create(agentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1183,7 +1192,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (App element : agentServiceClient.listApps(parent).iterateAll()) {
@@ -1212,7 +1221,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (App element : agentServiceClient.listApps(parent).iterateAll()) {
@@ -1240,7 +1249,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAppsRequest request =
    *       ListAppsRequest.newBuilder()
@@ -1274,7 +1283,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAppsRequest request =
    *       ListAppsRequest.newBuilder()
@@ -1307,7 +1316,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAppsRequest request =
    *       ListAppsRequest.newBuilder()
@@ -1347,7 +1356,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   App response = agentServiceClient.getApp(name);
@@ -1374,7 +1383,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   App response = agentServiceClient.getApp(name);
@@ -1400,7 +1409,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetAppRequest request =
    *       GetAppRequest.newBuilder()
@@ -1428,7 +1437,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetAppRequest request =
    *       GetAppRequest.newBuilder()
@@ -1455,7 +1464,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   App app = App.newBuilder().build();
@@ -1488,7 +1497,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   App app = App.newBuilder().build();
@@ -1516,7 +1525,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   App app = App.newBuilder().build();
@@ -1554,7 +1563,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   App app = App.newBuilder().build();
@@ -1588,7 +1597,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAppRequest request =
    *       CreateAppRequest.newBuilder()
@@ -1618,7 +1627,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAppRequest request =
    *       CreateAppRequest.newBuilder()
@@ -1649,7 +1658,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAppRequest request =
    *       CreateAppRequest.newBuilder()
@@ -1678,7 +1687,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   App app = App.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1708,7 +1717,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateAppRequest request =
    *       UpdateAppRequest.newBuilder()
@@ -1737,7 +1746,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateAppRequest request =
    *       UpdateAppRequest.newBuilder()
@@ -1765,7 +1774,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   agentServiceClient.deleteAppAsync(name).get();
@@ -1792,7 +1801,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   agentServiceClient.deleteAppAsync(name).get();
@@ -1818,7 +1827,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAppRequest request =
    *       DeleteAppRequest.newBuilder()
@@ -1847,7 +1856,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAppRequest request =
    *       DeleteAppRequest.newBuilder()
@@ -1877,7 +1886,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAppRequest request =
    *       DeleteAppRequest.newBuilder()
@@ -1905,7 +1914,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   ExportAppResponse response = agentServiceClient.exportAppAsync(name).get();
@@ -1933,7 +1942,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   ExportAppResponse response = agentServiceClient.exportAppAsync(name).get();
@@ -1959,7 +1968,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ExportAppRequest request =
    *       ExportAppRequest.newBuilder()
@@ -1991,7 +2000,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ExportAppRequest request =
    *       ExportAppRequest.newBuilder()
@@ -2023,7 +2032,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ExportAppRequest request =
    *       ExportAppRequest.newBuilder()
@@ -2053,7 +2062,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String displayName = "displayName1714148973";
@@ -2105,7 +2114,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String displayName = "displayName1714148973";
@@ -2157,7 +2166,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ImportAppRequest request =
    *       ImportAppRequest.newBuilder()
@@ -2190,7 +2199,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ImportAppRequest request =
    *       ImportAppRequest.newBuilder()
@@ -2223,7 +2232,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ImportAppRequest request =
    *       ImportAppRequest.newBuilder()
@@ -2254,7 +2263,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Agent element : agentServiceClient.listAgents(parent).iterateAll()) {
@@ -2283,7 +2292,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Agent element : agentServiceClient.listAgents(parent).iterateAll()) {
@@ -2311,7 +2320,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAgentsRequest request =
    *       ListAgentsRequest.newBuilder()
@@ -2345,7 +2354,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAgentsRequest request =
    *       ListAgentsRequest.newBuilder()
@@ -2378,7 +2387,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAgentsRequest request =
    *       ListAgentsRequest.newBuilder()
@@ -2418,7 +2427,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AgentName name = AgentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[AGENT]");
    *   Agent response = agentServiceClient.getAgent(name);
@@ -2445,7 +2454,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AgentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[AGENT]").toString();
    *   Agent response = agentServiceClient.getAgent(name);
@@ -2471,7 +2480,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetAgentRequest request =
    *       GetAgentRequest.newBuilder()
@@ -2499,7 +2508,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetAgentRequest request =
    *       GetAgentRequest.newBuilder()
@@ -2526,7 +2535,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Agent agent = Agent.newBuilder().build();
@@ -2558,7 +2567,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Agent agent = Agent.newBuilder().build();
@@ -2587,7 +2596,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Agent agent = Agent.newBuilder().build();
@@ -2624,7 +2633,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Agent agent = Agent.newBuilder().build();
@@ -2661,7 +2670,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAgentRequest request =
    *       CreateAgentRequest.newBuilder()
@@ -2691,7 +2700,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAgentRequest request =
    *       CreateAgentRequest.newBuilder()
@@ -2720,7 +2729,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   Agent agent = Agent.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2750,7 +2759,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateAgentRequest request =
    *       UpdateAgentRequest.newBuilder()
@@ -2779,7 +2788,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateAgentRequest request =
    *       UpdateAgentRequest.newBuilder()
@@ -2807,7 +2816,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AgentName name = AgentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[AGENT]");
    *   agentServiceClient.deleteAgent(name);
@@ -2834,7 +2843,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AgentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[AGENT]").toString();
    *   agentServiceClient.deleteAgent(name);
@@ -2860,7 +2869,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAgentRequest request =
    *       DeleteAgentRequest.newBuilder()
@@ -2890,7 +2899,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAgentRequest request =
    *       DeleteAgentRequest.newBuilder()
@@ -2919,7 +2928,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Example element : agentServiceClient.listExamples(parent).iterateAll()) {
@@ -2950,7 +2959,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Example element : agentServiceClient.listExamples(parent).iterateAll()) {
@@ -2978,7 +2987,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -3012,7 +3021,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -3047,7 +3056,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -3087,7 +3096,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ExampleName name = ExampleName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EXAMPLE]");
    *   Example response = agentServiceClient.getExample(name);
@@ -3114,7 +3123,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ExampleName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EXAMPLE]").toString();
    *   Example response = agentServiceClient.getExample(name);
@@ -3140,7 +3149,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetExampleRequest request =
    *       GetExampleRequest.newBuilder()
@@ -3168,7 +3177,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetExampleRequest request =
    *       GetExampleRequest.newBuilder()
@@ -3195,7 +3204,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Example example = Example.newBuilder().build();
@@ -3227,7 +3236,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Example example = Example.newBuilder().build();
@@ -3256,7 +3265,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Example example = Example.newBuilder().build();
@@ -3293,7 +3302,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Example example = Example.newBuilder().build();
@@ -3330,7 +3339,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateExampleRequest request =
    *       CreateExampleRequest.newBuilder()
@@ -3360,7 +3369,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateExampleRequest request =
    *       CreateExampleRequest.newBuilder()
@@ -3389,7 +3398,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   Example example = Example.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3419,7 +3428,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateExampleRequest request =
    *       UpdateExampleRequest.newBuilder()
@@ -3448,7 +3457,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateExampleRequest request =
    *       UpdateExampleRequest.newBuilder()
@@ -3476,7 +3485,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ExampleName name = ExampleName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EXAMPLE]");
    *   agentServiceClient.deleteExample(name);
@@ -3503,7 +3512,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ExampleName.of("[PROJECT]", "[LOCATION]", "[APP]", "[EXAMPLE]").toString();
    *   agentServiceClient.deleteExample(name);
@@ -3529,7 +3538,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteExampleRequest request =
    *       DeleteExampleRequest.newBuilder()
@@ -3558,7 +3567,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteExampleRequest request =
    *       DeleteExampleRequest.newBuilder()
@@ -3586,7 +3595,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Tool element : agentServiceClient.listTools(parent).iterateAll()) {
@@ -3615,7 +3624,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Tool element : agentServiceClient.listTools(parent).iterateAll()) {
@@ -3643,7 +3652,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListToolsRequest request =
    *       ListToolsRequest.newBuilder()
@@ -3677,7 +3686,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListToolsRequest request =
    *       ListToolsRequest.newBuilder()
@@ -3710,7 +3719,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListToolsRequest request =
    *       ListToolsRequest.newBuilder()
@@ -3750,7 +3759,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ToolName name = ToolName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOL]");
    *   Tool response = agentServiceClient.getTool(name);
@@ -3777,7 +3786,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ToolName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOL]").toString();
    *   Tool response = agentServiceClient.getTool(name);
@@ -3803,7 +3812,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetToolRequest request =
    *       GetToolRequest.newBuilder()
@@ -3831,7 +3840,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetToolRequest request =
    *       GetToolRequest.newBuilder()
@@ -3858,7 +3867,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Conversation element : agentServiceClient.listConversations(parent).iterateAll()) {
@@ -3889,7 +3898,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Conversation element : agentServiceClient.listConversations(parent).iterateAll()) {
@@ -3918,7 +3927,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListConversationsRequest request =
    *       ListConversationsRequest.newBuilder()
@@ -3952,7 +3961,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListConversationsRequest request =
    *       ListConversationsRequest.newBuilder()
@@ -3987,7 +3996,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListConversationsRequest request =
    *       ListConversationsRequest.newBuilder()
@@ -4029,7 +4038,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ConversationName name =
    *       ConversationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CONVERSATION]");
@@ -4057,7 +4066,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name =
    *       ConversationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CONVERSATION]").toString();
@@ -4084,7 +4093,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetConversationRequest request =
    *       GetConversationRequest.newBuilder()
@@ -4114,7 +4123,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetConversationRequest request =
    *       GetConversationRequest.newBuilder()
@@ -4144,7 +4153,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ConversationName name =
    *       ConversationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CONVERSATION]");
@@ -4174,7 +4183,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name =
    *       ConversationName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CONVERSATION]").toString();
@@ -4202,7 +4211,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteConversationRequest request =
    *       DeleteConversationRequest.newBuilder()
@@ -4232,7 +4241,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteConversationRequest request =
    *       DeleteConversationRequest.newBuilder()
@@ -4261,7 +4270,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   BatchDeleteConversationsResponse response =
@@ -4293,7 +4302,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   BatchDeleteConversationsResponse response =
@@ -4323,7 +4332,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   BatchDeleteConversationsRequest request =
    *       BatchDeleteConversationsRequest.newBuilder()
@@ -4354,7 +4363,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   BatchDeleteConversationsRequest request =
    *       BatchDeleteConversationsRequest.newBuilder()
@@ -4385,7 +4394,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   BatchDeleteConversationsRequest request =
    *       BatchDeleteConversationsRequest.newBuilder()
@@ -4415,7 +4424,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Tool tool = Tool.newBuilder().build();
@@ -4447,7 +4456,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Tool tool = Tool.newBuilder().build();
@@ -4476,7 +4485,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Tool tool = Tool.newBuilder().build();
@@ -4513,7 +4522,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Tool tool = Tool.newBuilder().build();
@@ -4546,7 +4555,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateToolRequest request =
    *       CreateToolRequest.newBuilder()
@@ -4576,7 +4585,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateToolRequest request =
    *       CreateToolRequest.newBuilder()
@@ -4605,7 +4614,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   Tool tool = Tool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4635,7 +4644,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateToolRequest request =
    *       UpdateToolRequest.newBuilder()
@@ -4664,7 +4673,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateToolRequest request =
    *       UpdateToolRequest.newBuilder()
@@ -4692,7 +4701,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ToolName name = ToolName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOL]");
    *   agentServiceClient.deleteTool(name);
@@ -4719,7 +4728,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ToolName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOL]").toString();
    *   agentServiceClient.deleteTool(name);
@@ -4745,7 +4754,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteToolRequest request =
    *       DeleteToolRequest.newBuilder()
@@ -4775,7 +4784,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteToolRequest request =
    *       DeleteToolRequest.newBuilder()
@@ -4804,7 +4813,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Guardrail element : agentServiceClient.listGuardrails(parent).iterateAll()) {
@@ -4835,7 +4844,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Guardrail element : agentServiceClient.listGuardrails(parent).iterateAll()) {
@@ -4863,7 +4872,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListGuardrailsRequest request =
    *       ListGuardrailsRequest.newBuilder()
@@ -4897,7 +4906,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListGuardrailsRequest request =
    *       ListGuardrailsRequest.newBuilder()
@@ -4932,7 +4941,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListGuardrailsRequest request =
    *       ListGuardrailsRequest.newBuilder()
@@ -4973,7 +4982,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GuardrailName name = GuardrailName.of("[PROJECT]", "[LOCATION]", "[APP]", "[GUARDRAIL]");
    *   Guardrail response = agentServiceClient.getGuardrail(name);
@@ -5000,7 +5009,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = GuardrailName.of("[PROJECT]", "[LOCATION]", "[APP]", "[GUARDRAIL]").toString();
    *   Guardrail response = agentServiceClient.getGuardrail(name);
@@ -5026,7 +5035,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetGuardrailRequest request =
    *       GetGuardrailRequest.newBuilder()
@@ -5055,7 +5064,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetGuardrailRequest request =
    *       GetGuardrailRequest.newBuilder()
@@ -5083,7 +5092,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Guardrail guardrail = Guardrail.newBuilder().build();
@@ -5115,7 +5124,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Guardrail guardrail = Guardrail.newBuilder().build();
@@ -5144,7 +5153,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Guardrail guardrail = Guardrail.newBuilder().build();
@@ -5182,7 +5191,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Guardrail guardrail = Guardrail.newBuilder().build();
@@ -5219,7 +5228,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateGuardrailRequest request =
    *       CreateGuardrailRequest.newBuilder()
@@ -5249,7 +5258,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateGuardrailRequest request =
    *       CreateGuardrailRequest.newBuilder()
@@ -5279,7 +5288,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   Guardrail guardrail = Guardrail.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5312,7 +5321,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateGuardrailRequest request =
    *       UpdateGuardrailRequest.newBuilder()
@@ -5341,7 +5350,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateGuardrailRequest request =
    *       UpdateGuardrailRequest.newBuilder()
@@ -5370,7 +5379,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GuardrailName name = GuardrailName.of("[PROJECT]", "[LOCATION]", "[APP]", "[GUARDRAIL]");
    *   agentServiceClient.deleteGuardrail(name);
@@ -5397,7 +5406,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = GuardrailName.of("[PROJECT]", "[LOCATION]", "[APP]", "[GUARDRAIL]").toString();
    *   agentServiceClient.deleteGuardrail(name);
@@ -5423,7 +5432,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteGuardrailRequest request =
    *       DeleteGuardrailRequest.newBuilder()
@@ -5454,7 +5463,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteGuardrailRequest request =
    *       DeleteGuardrailRequest.newBuilder()
@@ -5484,7 +5493,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Deployment element : agentServiceClient.listDeployments(parent).iterateAll()) {
@@ -5516,7 +5525,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Deployment element : agentServiceClient.listDeployments(parent).iterateAll()) {
@@ -5545,7 +5554,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -5578,7 +5587,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -5612,7 +5621,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -5653,7 +5662,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[DEPLOYMENT]");
    *   Deployment response = agentServiceClient.getDeployment(name);
@@ -5681,7 +5690,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[DEPLOYMENT]").toString();
@@ -5709,7 +5718,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -5738,7 +5747,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -5766,7 +5775,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -5799,7 +5808,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -5829,7 +5838,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -5868,7 +5877,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -5907,7 +5916,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -5937,7 +5946,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -5967,7 +5976,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   Deployment deployment = Deployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5999,7 +6008,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -6028,7 +6037,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -6057,7 +6066,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[DEPLOYMENT]");
    *   agentServiceClient.deleteDeployment(name);
@@ -6085,7 +6094,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[APP]", "[DEPLOYMENT]").toString();
@@ -6113,7 +6122,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -6143,7 +6152,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -6172,7 +6181,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Toolset element : agentServiceClient.listToolsets(parent).iterateAll()) {
@@ -6203,7 +6212,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Toolset element : agentServiceClient.listToolsets(parent).iterateAll()) {
@@ -6231,7 +6240,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListToolsetsRequest request =
    *       ListToolsetsRequest.newBuilder()
@@ -6265,7 +6274,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListToolsetsRequest request =
    *       ListToolsetsRequest.newBuilder()
@@ -6300,7 +6309,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListToolsetsRequest request =
    *       ListToolsetsRequest.newBuilder()
@@ -6340,7 +6349,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ToolsetName name = ToolsetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOLSET]");
    *   Toolset response = agentServiceClient.getToolset(name);
@@ -6367,7 +6376,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ToolsetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOLSET]").toString();
    *   Toolset response = agentServiceClient.getToolset(name);
@@ -6393,7 +6402,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetToolsetRequest request =
    *       GetToolsetRequest.newBuilder()
@@ -6421,7 +6430,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetToolsetRequest request =
    *       GetToolsetRequest.newBuilder()
@@ -6448,7 +6457,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Toolset toolset = Toolset.newBuilder().build();
@@ -6480,7 +6489,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Toolset toolset = Toolset.newBuilder().build();
@@ -6509,7 +6518,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   Toolset toolset = Toolset.newBuilder().build();
@@ -6546,7 +6555,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   Toolset toolset = Toolset.newBuilder().build();
@@ -6583,7 +6592,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateToolsetRequest request =
    *       CreateToolsetRequest.newBuilder()
@@ -6613,7 +6622,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateToolsetRequest request =
    *       CreateToolsetRequest.newBuilder()
@@ -6642,7 +6651,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   Toolset toolset = Toolset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6672,7 +6681,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateToolsetRequest request =
    *       UpdateToolsetRequest.newBuilder()
@@ -6701,7 +6710,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   UpdateToolsetRequest request =
    *       UpdateToolsetRequest.newBuilder()
@@ -6729,7 +6738,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ToolsetName name = ToolsetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOLSET]");
    *   agentServiceClient.deleteToolset(name);
@@ -6756,7 +6765,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ToolsetName.of("[PROJECT]", "[LOCATION]", "[APP]", "[TOOLSET]").toString();
    *   agentServiceClient.deleteToolset(name);
@@ -6782,7 +6791,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteToolsetRequest request =
    *       DeleteToolsetRequest.newBuilder()
@@ -6812,7 +6821,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteToolsetRequest request =
    *       DeleteToolsetRequest.newBuilder()
@@ -6841,7 +6850,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (AppVersion element : agentServiceClient.listAppVersions(parent).iterateAll()) {
@@ -6872,7 +6881,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (AppVersion element : agentServiceClient.listAppVersions(parent).iterateAll()) {
@@ -6900,7 +6909,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAppVersionsRequest request =
    *       ListAppVersionsRequest.newBuilder()
@@ -6934,7 +6943,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAppVersionsRequest request =
    *       ListAppVersionsRequest.newBuilder()
@@ -6969,7 +6978,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListAppVersionsRequest request =
    *       ListAppVersionsRequest.newBuilder()
@@ -7011,7 +7020,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppVersionName name = AppVersionName.of("[PROJECT]", "[LOCATION]", "[APP]", "[VERSION]");
    *   AppVersion response = agentServiceClient.getAppVersion(name);
@@ -7038,7 +7047,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AppVersionName.of("[PROJECT]", "[LOCATION]", "[APP]", "[VERSION]").toString();
    *   AppVersion response = agentServiceClient.getAppVersion(name);
@@ -7064,7 +7073,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetAppVersionRequest request =
    *       GetAppVersionRequest.newBuilder()
@@ -7093,7 +7102,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetAppVersionRequest request =
    *       GetAppVersionRequest.newBuilder()
@@ -7121,7 +7130,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   AppVersion appVersion = AppVersion.newBuilder().build();
@@ -7153,7 +7162,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   AppVersion appVersion = AppVersion.newBuilder().build();
@@ -7182,7 +7191,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   AppVersion appVersion = AppVersion.newBuilder().build();
@@ -7220,7 +7229,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   AppVersion appVersion = AppVersion.newBuilder().build();
@@ -7258,7 +7267,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAppVersionRequest request =
    *       CreateAppVersionRequest.newBuilder()
@@ -7288,7 +7297,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   CreateAppVersionRequest request =
    *       CreateAppVersionRequest.newBuilder()
@@ -7318,7 +7327,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppVersionName name = AppVersionName.of("[PROJECT]", "[LOCATION]", "[APP]", "[VERSION]");
    *   agentServiceClient.deleteAppVersion(name);
@@ -7345,7 +7354,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AppVersionName.of("[PROJECT]", "[LOCATION]", "[APP]", "[VERSION]").toString();
    *   agentServiceClient.deleteAppVersion(name);
@@ -7371,7 +7380,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAppVersionRequest request =
    *       DeleteAppVersionRequest.newBuilder()
@@ -7401,7 +7410,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   DeleteAppVersionRequest request =
    *       DeleteAppVersionRequest.newBuilder()
@@ -7431,7 +7440,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppVersionName name = AppVersionName.of("[PROJECT]", "[LOCATION]", "[APP]", "[VERSION]");
    *   RestoreAppVersionResponse response = agentServiceClient.restoreAppVersionAsync(name).get();
@@ -7462,7 +7471,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = AppVersionName.of("[PROJECT]", "[LOCATION]", "[APP]", "[VERSION]").toString();
    *   RestoreAppVersionResponse response = agentServiceClient.restoreAppVersionAsync(name).get();
@@ -7490,7 +7499,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   RestoreAppVersionRequest request =
    *       RestoreAppVersionRequest.newBuilder()
@@ -7521,7 +7530,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   RestoreAppVersionRequest request =
    *       RestoreAppVersionRequest.newBuilder()
@@ -7553,7 +7562,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   RestoreAppVersionRequest request =
    *       RestoreAppVersionRequest.newBuilder()
@@ -7582,7 +7591,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   AppName parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]");
    *   for (Changelog element : agentServiceClient.listChangelogs(parent).iterateAll()) {
@@ -7613,7 +7622,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String parent = AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString();
    *   for (Changelog element : agentServiceClient.listChangelogs(parent).iterateAll()) {
@@ -7641,7 +7650,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListChangelogsRequest request =
    *       ListChangelogsRequest.newBuilder()
@@ -7675,7 +7684,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListChangelogsRequest request =
    *       ListChangelogsRequest.newBuilder()
@@ -7710,7 +7719,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListChangelogsRequest request =
    *       ListChangelogsRequest.newBuilder()
@@ -7751,7 +7760,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ChangelogName name = ChangelogName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CHANGELOG]");
    *   Changelog response = agentServiceClient.getChangelog(name);
@@ -7778,7 +7787,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   String name = ChangelogName.of("[PROJECT]", "[LOCATION]", "[APP]", "[CHANGELOG]").toString();
    *   Changelog response = agentServiceClient.getChangelog(name);
@@ -7804,7 +7813,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetChangelogRequest request =
    *       GetChangelogRequest.newBuilder()
@@ -7833,7 +7842,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetChangelogRequest request =
    *       GetChangelogRequest.newBuilder()
@@ -7873,7 +7882,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7918,7 +7927,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7964,7 +7973,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -8003,7 +8012,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = agentServiceClient.getLocation(request);
@@ -8028,7 +8037,7 @@ public class AgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentServiceClient agentServiceClient = AgentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = agentServiceClient.getLocationCallable().futureCall(request);

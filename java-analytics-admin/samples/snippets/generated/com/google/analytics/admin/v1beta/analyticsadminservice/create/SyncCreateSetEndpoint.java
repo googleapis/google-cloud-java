@@ -19,7 +19,6 @@ package com.google.analytics.admin.v1beta.samples;
 // [START analyticsadmin_v1beta_generated_AnalyticsAdminService_Create_SetEndpoint_sync]
 import com.google.analytics.admin.v1beta.AnalyticsAdminServiceClient;
 import com.google.analytics.admin.v1beta.AnalyticsAdminServiceSettings;
-import com.google.analytics.admin.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AnalyticsAdminServiceSettings analyticsAdminServiceSettings =
         AnalyticsAdminServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     AnalyticsAdminServiceClient analyticsAdminServiceClient =
         AnalyticsAdminServiceClient.create(analyticsAdminServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    analyticsAdminServiceClient.close();
   }
 }
 // [END analyticsadmin_v1beta_generated_AnalyticsAdminService_Create_SetEndpoint_sync]

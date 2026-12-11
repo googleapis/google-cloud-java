@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
  *     ViewabilityProviderServiceClient.create()) {
  *   ViewabilityProviderName name =
@@ -181,8 +181,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ViewabilityProviderServiceSettings to create(). For example:
@@ -194,13 +195,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ViewabilityProviderServiceSettings viewabilityProviderServiceSettings =
  *     ViewabilityProviderServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ViewabilityProviderServiceClient viewabilityProviderServiceClient =
  *     ViewabilityProviderServiceClient.create(viewabilityProviderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * viewabilityProviderServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -210,11 +214,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ViewabilityProviderServiceSettings viewabilityProviderServiceSettings =
  *     ViewabilityProviderServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ViewabilityProviderServiceClient viewabilityProviderServiceClient =
  *     ViewabilityProviderServiceClient.create(viewabilityProviderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * viewabilityProviderServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -283,7 +290,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   ViewabilityProviderName name =
@@ -316,7 +323,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   String name =
@@ -347,7 +354,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   GetViewabilityProviderRequest request =
@@ -378,7 +385,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   GetViewabilityProviderRequest request =
@@ -409,7 +416,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -445,7 +452,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -478,7 +485,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   ListViewabilityProvidersRequest request =
@@ -516,7 +523,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   ListViewabilityProvidersRequest request =
@@ -555,7 +562,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   ListViewabilityProvidersRequest request =
@@ -599,7 +606,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -637,7 +644,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -675,7 +682,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   CreateViewabilityProviderRequest request =
@@ -707,7 +714,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   CreateViewabilityProviderRequest request =
@@ -738,7 +745,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -778,7 +785,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -818,7 +825,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   BatchCreateViewabilityProvidersRequest request =
@@ -850,7 +857,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   BatchCreateViewabilityProvidersRequest request =
@@ -884,7 +891,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   ViewabilityProvider viewabilityProvider = ViewabilityProvider.newBuilder().build();
@@ -924,7 +931,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   UpdateViewabilityProviderRequest request =
@@ -956,7 +963,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   UpdateViewabilityProviderRequest request =
@@ -987,7 +994,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1027,7 +1034,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1067,7 +1074,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   BatchUpdateViewabilityProvidersRequest request =
@@ -1099,7 +1106,7 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
    *     ViewabilityProviderServiceClient.create()) {
    *   BatchUpdateViewabilityProvidersRequest request =

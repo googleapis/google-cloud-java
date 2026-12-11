@@ -78,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
  *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
  *   Cluster response = cloudRedisClusterClient.getCluster(name);
@@ -193,7 +193,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateClusterAsync(UpdateClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateClusterAsync(Cluster cluster, FieldMask updateMask)
  *      </ul>
@@ -214,7 +214,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAclPolicyAsync(UpdateAclPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAclPolicyAsync(AclPolicy aclPolicy, FieldMask updateMask)
  *      </ul>
@@ -233,7 +233,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteClusterAsync(DeleteClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteClusterAsync(ClusterName name)
  *           <li><p> deleteClusterAsync(String name)
@@ -253,7 +253,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAclPolicyAsync(DeleteAclPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAclPolicyAsync(AclPolicyName name)
  *           <li><p> deleteAclPolicyAsync(String name)
@@ -313,7 +313,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createClusterAsync(CreateClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createClusterAsync(LocationName parent, Cluster cluster, String clusterId)
  *           <li><p> createClusterAsync(String parent, Cluster cluster, String clusterId)
@@ -390,7 +390,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> rescheduleClusterMaintenanceAsync(RescheduleClusterMaintenanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rescheduleClusterMaintenanceAsync(ClusterName name, RescheduleClusterMaintenanceRequest.RescheduleType rescheduleType, Timestamp scheduleTime)
  *           <li><p> rescheduleClusterMaintenanceAsync(String name, RescheduleClusterMaintenanceRequest.RescheduleType rescheduleType, Timestamp scheduleTime)
@@ -489,7 +489,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -524,7 +524,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> backupClusterAsync(BackupClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> backupClusterAsync(ClusterName name)
  *           <li><p> backupClusterAsync(String name)
@@ -622,7 +622,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addTokenAuthUserAsync(AddTokenAuthUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addTokenAuthUserAsync(ClusterName cluster, TokenAuthUserName tokenAuthUser)
  *           <li><p> addTokenAuthUserAsync(ClusterName cluster, String tokenAuthUser)
@@ -644,7 +644,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTokenAuthUserAsync(DeleteTokenAuthUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTokenAuthUserAsync(TokenAuthUserName name)
  *           <li><p> deleteTokenAuthUserAsync(String name)
@@ -664,7 +664,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAuthTokenAsync(AddAuthTokenRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAuthTokenAsync(TokenAuthUserName tokenAuthUser, AuthToken authToken)
  *           <li><p> addAuthTokenAsync(String tokenAuthUser, AuthToken authToken)
@@ -684,7 +684,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAuthTokenAsync(DeleteAuthTokenRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAuthTokenAsync(AuthTokenName name)
  *           <li><p> deleteAuthTokenAsync(String name)
@@ -730,8 +730,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudRedisClusterSettings to
  * create(). For example:
@@ -743,13 +744,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudRedisClusterSettings cloudRedisClusterSettings =
  *     CloudRedisClusterSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudRedisClusterClient cloudRedisClusterClient =
  *     CloudRedisClusterClient.create(cloudRedisClusterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudRedisClusterClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -759,11 +763,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudRedisClusterSettings cloudRedisClusterSettings =
  *     CloudRedisClusterSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudRedisClusterClient cloudRedisClusterClient =
  *     CloudRedisClusterClient.create(cloudRedisClusterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudRedisClusterClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -774,11 +781,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudRedisClusterSettings cloudRedisClusterSettings =
  *     CloudRedisClusterSettings.newHttpJsonBuilder().build();
  * CloudRedisClusterClient cloudRedisClusterClient =
  *     CloudRedisClusterClient.create(cloudRedisClusterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudRedisClusterClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -881,7 +890,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Cluster element : cloudRedisClusterClient.listClusters(parent).iterateAll()) {
@@ -923,7 +932,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Cluster element : cloudRedisClusterClient.listClusters(parent).iterateAll()) {
@@ -962,7 +971,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -1004,7 +1013,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -1047,7 +1056,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -1096,7 +1105,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AclPolicy element : cloudRedisClusterClient.listAclPolicies(parent).iterateAll()) {
@@ -1139,7 +1148,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AclPolicy element : cloudRedisClusterClient.listAclPolicies(parent).iterateAll()) {
@@ -1179,7 +1188,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAclPoliciesRequest request =
    *       ListAclPoliciesRequest.newBuilder()
@@ -1221,7 +1230,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAclPoliciesRequest request =
    *       ListAclPoliciesRequest.newBuilder()
@@ -1264,7 +1273,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAclPoliciesRequest request =
    *       ListAclPoliciesRequest.newBuilder()
@@ -1304,7 +1313,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   Cluster response = cloudRedisClusterClient.getCluster(name);
@@ -1333,7 +1342,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   Cluster response = cloudRedisClusterClient.getCluster(name);
@@ -1361,7 +1370,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -1389,7 +1398,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -1416,7 +1425,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AclPolicyName name = AclPolicyName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]");
    *   AclPolicy response = cloudRedisClusterClient.getAclPolicy(name);
@@ -1445,7 +1454,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = AclPolicyName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]").toString();
    *   AclPolicy response = cloudRedisClusterClient.getAclPolicy(name);
@@ -1473,7 +1482,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetAclPolicyRequest request =
    *       GetAclPolicyRequest.newBuilder()
@@ -1501,7 +1510,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetAclPolicyRequest request =
    *       GetAclPolicyRequest.newBuilder()
@@ -1533,7 +1542,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   Cluster cluster = Cluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1570,7 +1579,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -1604,7 +1613,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -1639,7 +1648,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -1677,7 +1686,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AclPolicy aclPolicy = AclPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1722,7 +1731,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   UpdateAclPolicyRequest request =
    *       UpdateAclPolicyRequest.newBuilder()
@@ -1761,7 +1770,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   UpdateAclPolicyRequest request =
    *       UpdateAclPolicyRequest.newBuilder()
@@ -1800,7 +1809,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   UpdateAclPolicyRequest request =
    *       UpdateAclPolicyRequest.newBuilder()
@@ -1830,7 +1839,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   cloudRedisClusterClient.deleteClusterAsync(name).get();
@@ -1859,7 +1868,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   cloudRedisClusterClient.deleteClusterAsync(name).get();
@@ -1887,7 +1896,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -1916,7 +1925,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -1946,7 +1955,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -1976,7 +1985,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AclPolicyName name = AclPolicyName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]");
    *   cloudRedisClusterClient.deleteAclPolicyAsync(name).get();
@@ -2007,7 +2016,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = AclPolicyName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]").toString();
    *   cloudRedisClusterClient.deleteAclPolicyAsync(name).get();
@@ -2036,7 +2045,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteAclPolicyRequest request =
    *       DeleteAclPolicyRequest.newBuilder()
@@ -2068,7 +2077,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteAclPolicyRequest request =
    *       DeleteAclPolicyRequest.newBuilder()
@@ -2100,7 +2109,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteAclPolicyRequest request =
    *       DeleteAclPolicyRequest.newBuilder()
@@ -2130,7 +2139,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AclPolicyRevisionName name =
    *       AclPolicyRevisionName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]", "[REVISION]");
@@ -2162,7 +2171,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       AclPolicyRevisionName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]", "[REVISION]")
@@ -2193,7 +2202,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetAclPolicyRevisionRequest request =
    *       GetAclPolicyRevisionRequest.newBuilder()
@@ -2223,7 +2232,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetAclPolicyRevisionRequest request =
    *       GetAclPolicyRevisionRequest.newBuilder()
@@ -2254,7 +2263,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AclPolicyName parent = AclPolicyName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]");
    *   for (AclPolicyRevision element :
@@ -2288,7 +2297,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = AclPolicyName.of("[PROJECT]", "[LOCATION]", "[ACL_POLICY]").toString();
    *   for (AclPolicyRevision element :
@@ -2319,7 +2328,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAclPolicyRevisionsRequest request =
    *       ListAclPolicyRevisionsRequest.newBuilder()
@@ -2353,7 +2362,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAclPolicyRevisionsRequest request =
    *       ListAclPolicyRevisionsRequest.newBuilder()
@@ -2386,7 +2395,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAclPolicyRevisionsRequest request =
    *       ListAclPolicyRevisionsRequest.newBuilder()
@@ -2432,7 +2441,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Cluster cluster = Cluster.newBuilder().build();
@@ -2485,7 +2494,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Cluster cluster = Cluster.newBuilder().build();
@@ -2538,7 +2547,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -2575,7 +2584,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -2613,7 +2622,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -2645,7 +2654,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AclPolicy aclPolicy = AclPolicy.newBuilder().build();
@@ -2693,7 +2702,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AclPolicy aclPolicy = AclPolicy.newBuilder().build();
@@ -2740,7 +2749,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   CreateAclPolicyRequest request =
    *       CreateAclPolicyRequest.newBuilder()
@@ -2772,7 +2781,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   CreateAclPolicyRequest request =
    *       CreateAclPolicyRequest.newBuilder()
@@ -2803,7 +2812,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   CertificateAuthorityName name =
    *       CertificateAuthorityName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
@@ -2836,7 +2845,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = CertificateAuthorityName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   CertificateAuthority response = cloudRedisClusterClient.getClusterCertificateAuthority(name);
@@ -2865,7 +2874,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetClusterCertificateAuthorityRequest request =
    *       GetClusterCertificateAuthorityRequest.newBuilder()
@@ -2896,7 +2905,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetClusterCertificateAuthorityRequest request =
    *       GetClusterCertificateAuthorityRequest.newBuilder()
@@ -2926,7 +2935,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   SharedRegionalCertificateAuthorityName name =
    *       SharedRegionalCertificateAuthorityName.of("[PROJECT]", "[LOCATION]");
@@ -2960,7 +2969,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = SharedRegionalCertificateAuthorityName.of("[PROJECT]", "[LOCATION]").toString();
    *   SharedRegionalCertificateAuthority response =
@@ -2991,7 +3000,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetSharedRegionalCertificateAuthorityRequest request =
    *       GetSharedRegionalCertificateAuthorityRequest.newBuilder()
@@ -3022,7 +3031,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetSharedRegionalCertificateAuthorityRequest request =
    *       GetSharedRegionalCertificateAuthorityRequest.newBuilder()
@@ -3055,7 +3064,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   RescheduleClusterMaintenanceRequest.RescheduleType rescheduleType =
@@ -3101,7 +3110,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   RescheduleClusterMaintenanceRequest.RescheduleType rescheduleType =
@@ -3147,7 +3156,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   RescheduleClusterMaintenanceRequest request =
    *       RescheduleClusterMaintenanceRequest.newBuilder()
@@ -3177,7 +3186,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   RescheduleClusterMaintenanceRequest request =
    *       RescheduleClusterMaintenanceRequest.newBuilder()
@@ -3209,7 +3218,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   RescheduleClusterMaintenanceRequest request =
    *       RescheduleClusterMaintenanceRequest.newBuilder()
@@ -3243,7 +3252,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupCollection element :
@@ -3281,7 +3290,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupCollection element :
@@ -3316,7 +3325,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListBackupCollectionsRequest request =
    *       ListBackupCollectionsRequest.newBuilder()
@@ -3354,7 +3363,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListBackupCollectionsRequest request =
    *       ListBackupCollectionsRequest.newBuilder()
@@ -3391,7 +3400,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListBackupCollectionsRequest request =
    *       ListBackupCollectionsRequest.newBuilder()
@@ -3431,7 +3440,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupCollectionName name =
    *       BackupCollectionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]");
@@ -3463,7 +3472,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       BackupCollectionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]").toString();
@@ -3493,7 +3502,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetBackupCollectionRequest request =
    *       GetBackupCollectionRequest.newBuilder()
@@ -3523,7 +3532,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetBackupCollectionRequest request =
    *       GetBackupCollectionRequest.newBuilder()
@@ -3554,7 +3563,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupCollectionName parent =
    *       BackupCollectionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]");
@@ -3587,7 +3596,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent =
    *       BackupCollectionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]").toString();
@@ -3617,7 +3626,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3651,7 +3660,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3686,7 +3695,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3726,7 +3735,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]", "[BACKUP]");
    *   Backup response = cloudRedisClusterClient.getBackup(name);
@@ -3754,7 +3763,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]", "[BACKUP]").toString();
@@ -3782,7 +3791,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -3812,7 +3821,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -3841,7 +3850,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]", "[BACKUP]");
    *   cloudRedisClusterClient.deleteBackupAsync(name).get();
@@ -3869,7 +3878,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_COLLECTION]", "[BACKUP]").toString();
@@ -3897,7 +3906,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -3928,7 +3937,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -3959,7 +3968,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -3990,7 +3999,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ExportBackupRequest request =
    *       ExportBackupRequest.newBuilder()
@@ -4020,7 +4029,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ExportBackupRequest request =
    *       ExportBackupRequest.newBuilder()
@@ -4050,7 +4059,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ExportBackupRequest request =
    *       ExportBackupRequest.newBuilder()
@@ -4088,7 +4097,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   Cluster response = cloudRedisClusterClient.backupClusterAsync(name).get();
@@ -4125,7 +4134,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   Cluster response = cloudRedisClusterClient.backupClusterAsync(name).get();
@@ -4161,7 +4170,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupClusterRequest request =
    *       BackupClusterRequest.newBuilder()
@@ -4199,7 +4208,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupClusterRequest request =
    *       BackupClusterRequest.newBuilder()
@@ -4238,7 +4247,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   BackupClusterRequest request =
    *       BackupClusterRequest.newBuilder()
@@ -4268,7 +4277,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   for (TokenAuthUser element :
@@ -4301,7 +4310,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   for (TokenAuthUser element :
@@ -4332,7 +4341,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListTokenAuthUsersRequest request =
    *       ListTokenAuthUsersRequest.newBuilder()
@@ -4368,7 +4377,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListTokenAuthUsersRequest request =
    *       ListTokenAuthUsersRequest.newBuilder()
@@ -4403,7 +4412,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListTokenAuthUsersRequest request =
    *       ListTokenAuthUsersRequest.newBuilder()
@@ -4445,7 +4454,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   TokenAuthUserName name =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]");
@@ -4475,7 +4484,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]")
@@ -4505,7 +4514,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetTokenAuthUserRequest request =
    *       GetTokenAuthUserRequest.newBuilder()
@@ -4535,7 +4544,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetTokenAuthUserRequest request =
    *       GetTokenAuthUserRequest.newBuilder()
@@ -4565,7 +4574,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   TokenAuthUserName parent =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]");
@@ -4598,7 +4607,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String parent =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]")
@@ -4629,7 +4638,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAuthTokensRequest request =
    *       ListAuthTokensRequest.newBuilder()
@@ -4665,7 +4674,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAuthTokensRequest request =
    *       ListAuthTokensRequest.newBuilder()
@@ -4702,7 +4711,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListAuthTokensRequest request =
    *       ListAuthTokensRequest.newBuilder()
@@ -4746,7 +4755,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AuthTokenName name =
    *       AuthTokenName.of(
@@ -4776,7 +4785,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       AuthTokenName.of(
@@ -4806,7 +4815,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetAuthTokenRequest request =
    *       GetAuthTokenRequest.newBuilder()
@@ -4841,7 +4850,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetAuthTokenRequest request =
    *       GetAuthTokenRequest.newBuilder()
@@ -4876,7 +4885,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName cluster = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   TokenAuthUserName tokenAuthUser =
@@ -4912,7 +4921,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ClusterName cluster = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   String tokenAuthUser =
@@ -4949,7 +4958,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String cluster = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   TokenAuthUserName tokenAuthUser =
@@ -4985,7 +4994,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String cluster = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   String tokenAuthUser =
@@ -5022,7 +5031,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AddTokenAuthUserRequest request =
    *       AddTokenAuthUserRequest.newBuilder()
@@ -5054,7 +5063,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AddTokenAuthUserRequest request =
    *       AddTokenAuthUserRequest.newBuilder()
@@ -5086,7 +5095,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AddTokenAuthUserRequest request =
    *       AddTokenAuthUserRequest.newBuilder()
@@ -5117,7 +5126,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   TokenAuthUserName name =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]");
@@ -5149,7 +5158,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]")
@@ -5179,7 +5188,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteTokenAuthUserRequest request =
    *       DeleteTokenAuthUserRequest.newBuilder()
@@ -5212,7 +5221,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteTokenAuthUserRequest request =
    *       DeleteTokenAuthUserRequest.newBuilder()
@@ -5245,7 +5254,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteTokenAuthUserRequest request =
    *       DeleteTokenAuthUserRequest.newBuilder()
@@ -5277,7 +5286,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   TokenAuthUserName tokenAuthUser =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]");
@@ -5314,7 +5323,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String tokenAuthUser =
    *       TokenAuthUserName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[TOKEN_AUTH_USER]")
@@ -5352,7 +5361,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AddAuthTokenRequest request =
    *       AddAuthTokenRequest.newBuilder()
@@ -5384,7 +5393,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AddAuthTokenRequest request =
    *       AddAuthTokenRequest.newBuilder()
@@ -5416,7 +5425,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AddAuthTokenRequest request =
    *       AddAuthTokenRequest.newBuilder()
@@ -5447,7 +5456,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   AuthTokenName name =
    *       AuthTokenName.of(
@@ -5479,7 +5488,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   String name =
    *       AuthTokenName.of(
@@ -5510,7 +5519,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteAuthTokenRequest request =
    *       DeleteAuthTokenRequest.newBuilder()
@@ -5546,7 +5555,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteAuthTokenRequest request =
    *       DeleteAuthTokenRequest.newBuilder()
@@ -5582,7 +5591,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   DeleteAuthTokenRequest request =
    *       DeleteAuthTokenRequest.newBuilder()
@@ -5617,7 +5626,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5650,7 +5659,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5684,7 +5693,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5724,7 +5733,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = cloudRedisClusterClient.getLocation(request);
@@ -5749,7 +5758,7 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudRedisClusterClient cloudRedisClusterClient = CloudRedisClusterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =

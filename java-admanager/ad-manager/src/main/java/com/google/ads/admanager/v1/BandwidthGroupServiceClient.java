@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
  *     BandwidthGroupServiceClient.create()) {
  *   BandwidthGroupName name = BandwidthGroupName.of("[NETWORK_CODE]", "[BANDWIDTH_GROUP]");
@@ -109,8 +109,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BandwidthGroupServiceSettings
  * to create(). For example:
@@ -122,13 +123,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BandwidthGroupServiceSettings bandwidthGroupServiceSettings =
  *     BandwidthGroupServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BandwidthGroupServiceClient bandwidthGroupServiceClient =
  *     BandwidthGroupServiceClient.create(bandwidthGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bandwidthGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -138,11 +142,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BandwidthGroupServiceSettings bandwidthGroupServiceSettings =
  *     BandwidthGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BandwidthGroupServiceClient bandwidthGroupServiceClient =
  *     BandwidthGroupServiceClient.create(bandwidthGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bandwidthGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -209,7 +216,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   BandwidthGroupName name = BandwidthGroupName.of("[NETWORK_CODE]", "[BANDWIDTH_GROUP]");
@@ -240,7 +247,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   String name = BandwidthGroupName.of("[NETWORK_CODE]", "[BANDWIDTH_GROUP]").toString();
@@ -268,7 +275,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   GetBandwidthGroupRequest request =
@@ -297,7 +304,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   GetBandwidthGroupRequest request =
@@ -326,7 +333,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -360,7 +367,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -392,7 +399,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   ListBandwidthGroupsRequest request =
@@ -430,7 +437,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   ListBandwidthGroupsRequest request =
@@ -467,7 +474,7 @@ public class BandwidthGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
    *     BandwidthGroupServiceClient.create()) {
    *   ListBandwidthGroupsRequest request =

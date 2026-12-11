@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationSecurityProfileGroupServiceClient
  *     organizationSecurityProfileGroupServiceClient =
  *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -132,7 +132,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSecurityProfileGroupAsync(CreateSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSecurityProfileGroupAsync(LocationName parent, SecurityProfileGroup securityProfileGroup, String securityProfileGroupId)
  *           <li><p> createSecurityProfileGroupAsync(OrganizationLocationName parent, SecurityProfileGroup securityProfileGroup, String securityProfileGroupId)
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSecurityProfileGroupAsync(UpdateSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSecurityProfileGroupAsync(SecurityProfileGroup securityProfileGroup, FieldMask updateMask)
  *      </ul>
@@ -172,7 +172,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSecurityProfileGroupAsync(DeleteSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSecurityProfileGroupAsync(SecurityProfileGroupName name)
  *           <li><p> deleteSecurityProfileGroupAsync(String name)
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSecurityProfileAsync(CreateSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSecurityProfileAsync(LocationName parent, SecurityProfile securityProfile, String securityProfileId)
  *           <li><p> createSecurityProfileAsync(OrganizationLocationName parent, SecurityProfile securityProfile, String securityProfileId)
@@ -253,7 +253,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSecurityProfileAsync(UpdateSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSecurityProfileAsync(SecurityProfile securityProfile, FieldMask updateMask)
  *      </ul>
@@ -272,7 +272,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSecurityProfileAsync(DeleteSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSecurityProfileAsync(SecurityProfileName name)
  *           <li><p> deleteSecurityProfileAsync(String name)
@@ -364,8 +364,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OrganizationSecurityProfileGroupServiceSettings to create(). For example:
@@ -377,7 +378,8 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrganizationSecurityProfileGroupServiceSettings
  *     organizationSecurityProfileGroupServiceSettings =
  *         OrganizationSecurityProfileGroupServiceSettings.newBuilder()
@@ -386,6 +388,8 @@ import org.jspecify.annotations.Nullable;
  * OrganizationSecurityProfileGroupServiceClient organizationSecurityProfileGroupServiceClient =
  *     OrganizationSecurityProfileGroupServiceClient.create(
  *         organizationSecurityProfileGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationSecurityProfileGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -395,7 +399,8 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrganizationSecurityProfileGroupServiceSettings
  *     organizationSecurityProfileGroupServiceSettings =
  *         OrganizationSecurityProfileGroupServiceSettings.newBuilder()
@@ -404,6 +409,8 @@ import org.jspecify.annotations.Nullable;
  * OrganizationSecurityProfileGroupServiceClient organizationSecurityProfileGroupServiceClient =
  *     OrganizationSecurityProfileGroupServiceClient.create(
  *         organizationSecurityProfileGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationSecurityProfileGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -490,7 +497,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -529,7 +536,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -568,7 +575,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -604,7 +611,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -642,7 +649,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -680,7 +687,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -724,7 +731,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -760,7 +767,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -794,7 +801,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -829,7 +836,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -865,7 +872,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -913,7 +920,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -961,7 +968,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1007,7 +1014,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1043,7 +1050,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1079,7 +1086,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1114,7 +1121,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1156,7 +1163,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1191,7 +1198,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1226,7 +1233,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1260,7 +1267,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1295,7 +1302,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1329,7 +1336,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1364,7 +1371,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1401,7 +1408,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1438,7 +1445,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1475,7 +1482,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1512,7 +1519,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1546,7 +1553,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1584,7 +1591,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1621,7 +1628,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1665,7 +1672,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1700,7 +1707,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1734,7 +1741,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1768,7 +1775,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1804,7 +1811,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1848,7 +1855,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1894,7 +1901,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1938,7 +1945,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1972,7 +1979,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2007,7 +2014,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2042,7 +2049,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2083,7 +2090,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2116,7 +2123,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2150,7 +2157,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2184,7 +2191,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2219,7 +2226,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2252,7 +2259,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2287,7 +2294,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2324,7 +2331,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2373,7 +2380,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2421,7 +2428,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2471,7 +2478,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2513,7 +2520,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2540,7 +2547,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2569,7 +2576,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2606,7 +2613,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2642,7 +2649,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2677,7 +2684,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2716,7 +2723,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2756,7 +2763,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {

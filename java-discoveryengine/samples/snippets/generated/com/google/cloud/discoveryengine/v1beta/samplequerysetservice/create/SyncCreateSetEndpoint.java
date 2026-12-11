@@ -19,7 +19,6 @@ package com.google.cloud.discoveryengine.v1beta.samples;
 // [START discoveryengine_v1beta_generated_SampleQuerySetService_Create_SetEndpoint_sync]
 import com.google.cloud.discoveryengine.v1beta.SampleQuerySetServiceClient;
 import com.google.cloud.discoveryengine.v1beta.SampleQuerySetServiceSettings;
-import com.google.cloud.discoveryengine.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SampleQuerySetServiceSettings sampleQuerySetServiceSettings =
         SampleQuerySetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     SampleQuerySetServiceClient sampleQuerySetServiceClient =
         SampleQuerySetServiceClient.create(sampleQuerySetServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    sampleQuerySetServiceClient.close();
   }
 }
 // [END discoveryengine_v1beta_generated_SampleQuerySetService_Create_SetEndpoint_sync]

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
  *   AdUnitName name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]");
  *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -254,8 +254,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AdUnitServiceSettings to
  * create(). For example:
@@ -267,12 +268,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdUnitServiceSettings adUnitServiceSettings =
  *     AdUnitServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create(adUnitServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adUnitServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -282,10 +286,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdUnitServiceSettings adUnitServiceSettings =
  *     AdUnitServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create(adUnitServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adUnitServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -352,7 +359,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   AdUnitName name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]");
    *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -380,7 +387,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString();
    *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -407,7 +414,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   GetAdUnitRequest request =
    *       GetAdUnitRequest.newBuilder()
@@ -435,7 +442,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   GetAdUnitRequest request =
    *       GetAdUnitRequest.newBuilder()
@@ -462,7 +469,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (AdUnit element : adUnitServiceClient.listAdUnits(parent).iterateAll()) {
@@ -494,7 +501,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (AdUnit element : adUnitServiceClient.listAdUnits(parent).iterateAll()) {
@@ -523,7 +530,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitsRequest request =
    *       ListAdUnitsRequest.newBuilder()
@@ -558,7 +565,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitsRequest request =
    *       ListAdUnitsRequest.newBuilder()
@@ -593,7 +600,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitsRequest request =
    *       ListAdUnitsRequest.newBuilder()
@@ -634,7 +641,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (AdUnitSize element : adUnitServiceClient.listAdUnitSizes(parent).iterateAll()) {
@@ -666,7 +673,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (AdUnitSize element : adUnitServiceClient.listAdUnitSizes(parent).iterateAll()) {
@@ -695,7 +702,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitSizesRequest request =
    *       ListAdUnitSizesRequest.newBuilder()
@@ -730,7 +737,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitSizesRequest request =
    *       ListAdUnitSizesRequest.newBuilder()
@@ -766,7 +773,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitSizesRequest request =
    *       ListAdUnitSizesRequest.newBuilder()
@@ -809,7 +816,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   AdUnit adUnit = AdUnit.newBuilder().build();
@@ -842,7 +849,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   AdUnit adUnit = AdUnit.newBuilder().build();
@@ -872,7 +879,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   CreateAdUnitRequest request =
    *       CreateAdUnitRequest.newBuilder()
@@ -901,7 +908,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   CreateAdUnitRequest request =
    *       CreateAdUnitRequest.newBuilder()
@@ -929,7 +936,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   AdUnit adUnit = AdUnit.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -960,7 +967,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   UpdateAdUnitRequest request =
    *       UpdateAdUnitRequest.newBuilder()
@@ -989,7 +996,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   UpdateAdUnitRequest request =
    *       UpdateAdUnitRequest.newBuilder()
@@ -1017,7 +1024,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateAdUnitRequest> requests = new ArrayList<>();
@@ -1054,7 +1061,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateAdUnitRequest> requests = new ArrayList<>();
@@ -1088,7 +1095,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchCreateAdUnitsRequest request =
    *       BatchCreateAdUnitsRequest.newBuilder()
@@ -1117,7 +1124,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchCreateAdUnitsRequest request =
    *       BatchCreateAdUnitsRequest.newBuilder()
@@ -1147,7 +1154,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateAdUnitRequest> requests = new ArrayList<>();
@@ -1184,7 +1191,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateAdUnitRequest> requests = new ArrayList<>();
@@ -1218,7 +1225,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchUpdateAdUnitsRequest request =
    *       BatchUpdateAdUnitsRequest.newBuilder()
@@ -1247,7 +1254,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchUpdateAdUnitsRequest request =
    *       BatchUpdateAdUnitsRequest.newBuilder()
@@ -1277,7 +1284,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1312,7 +1319,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1344,7 +1351,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchActivateAdUnitsRequest request =
    *       BatchActivateAdUnitsRequest.newBuilder()
@@ -1374,7 +1381,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchActivateAdUnitsRequest request =
    *       BatchActivateAdUnitsRequest.newBuilder()
@@ -1404,7 +1411,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1439,7 +1446,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1471,7 +1478,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchDeactivateAdUnitsRequest request =
    *       BatchDeactivateAdUnitsRequest.newBuilder()
@@ -1501,7 +1508,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchDeactivateAdUnitsRequest request =
    *       BatchDeactivateAdUnitsRequest.newBuilder()
@@ -1531,7 +1538,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1565,7 +1572,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1595,7 +1602,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchArchiveAdUnitsRequest request =
    *       BatchArchiveAdUnitsRequest.newBuilder()
@@ -1624,7 +1631,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchArchiveAdUnitsRequest request =
    *       BatchArchiveAdUnitsRequest.newBuilder()

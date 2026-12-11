@@ -82,6 +82,9 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   @Deprecated public static final int MAX_CHANNEL_COUNT = 10;
 
   private transient TransportChannelProvider channelProvider = null;
+  // Tracks only caller-supplied channelProvider so toBuilder() does not carry over an
+  // auto-generated provider whose baked-in endpoint or telemetry configurator may become stale.
+  private transient TransportChannelProvider customChannelProvider = null;
 
   private final String namespace;
   private final String databaseId;
@@ -151,7 +154,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
       this.databaseId = options.databaseId;
       this.requestTags = options.requestTags;
       this.openTelemetryOptions = options.openTelemetryOptions;
-      this.channelProvider = options.channelProvider;
+      this.channelProvider = options.customChannelProvider;
       this.host = options.getHost();
       this.transportOptions = options.getTransportOptions();
     }
@@ -333,6 +336,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
               "Only GRPC channels are allowed for " + API_SHORT_NAME + ".");
         }
         this.channelProvider = builder.channelProvider;
+        this.customChannelProvider = builder.channelProvider;
       }
     }
   }

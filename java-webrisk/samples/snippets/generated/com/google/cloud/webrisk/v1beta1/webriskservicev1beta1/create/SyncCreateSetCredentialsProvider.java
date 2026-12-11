@@ -18,9 +18,9 @@ package com.google.cloud.webrisk.v1beta1.samples;
 
 // [START webrisk_v1beta1_generated_WebRiskServiceV1Beta1_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.webrisk.v1beta1.WebRiskServiceV1Beta1Client;
 import com.google.cloud.webrisk.v1beta1.WebRiskServiceV1Beta1Settings;
-import com.google.cloud.webrisk.v1beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     WebRiskServiceV1Beta1Settings webRiskServiceV1Beta1Settings =
         WebRiskServiceV1Beta1Settings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
         WebRiskServiceV1Beta1Client.create(webRiskServiceV1Beta1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    webRiskServiceV1Beta1Client.close();
   }
 }
 // [END webrisk_v1beta1_generated_WebRiskServiceV1Beta1_Create_SetCredentialsProvider_sync]

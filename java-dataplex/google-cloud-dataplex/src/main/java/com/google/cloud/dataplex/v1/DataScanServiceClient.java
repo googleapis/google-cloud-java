@@ -64,7 +64,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
  *   DataScanName name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]");
  *   DataScan response = dataScanServiceClient.getDataScan(name);
@@ -90,7 +90,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataScanAsync(CreateDataScanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataScanAsync(LocationName parent, DataScan dataScan, String dataScanId)
  *           <li><p> createDataScanAsync(String parent, DataScan dataScan, String dataScanId)
@@ -110,7 +110,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataScanAsync(UpdateDataScanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataScanAsync(DataScan dataScan, FieldMask updateMask)
  *      </ul>
@@ -129,7 +129,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDataScanAsync(DeleteDataScanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataScanAsync(DataScanName name)
  *           <li><p> deleteDataScanAsync(String name)
@@ -356,8 +356,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataScanServiceSettings to
  * create(). For example:
@@ -369,13 +370,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataScanServiceSettings dataScanServiceSettings =
  *     DataScanServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataScanServiceClient dataScanServiceClient =
  *     DataScanServiceClient.create(dataScanServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataScanServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -385,11 +389,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataScanServiceSettings dataScanServiceSettings =
  *     DataScanServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataScanServiceClient dataScanServiceClient =
  *     DataScanServiceClient.create(dataScanServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataScanServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -400,11 +407,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataScanServiceSettings dataScanServiceSettings =
  *     DataScanServiceSettings.newHttpJsonBuilder().build();
  * DataScanServiceClient dataScanServiceClient =
  *     DataScanServiceClient.create(dataScanServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataScanServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -496,7 +505,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataScan dataScan = DataScan.newBuilder().build();
@@ -545,7 +554,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataScan dataScan = DataScan.newBuilder().build();
@@ -594,7 +603,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   CreateDataScanRequest request =
    *       CreateDataScanRequest.newBuilder()
@@ -626,7 +635,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   CreateDataScanRequest request =
    *       CreateDataScanRequest.newBuilder()
@@ -658,7 +667,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   CreateDataScanRequest request =
    *       CreateDataScanRequest.newBuilder()
@@ -689,7 +698,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScan dataScan = DataScan.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -720,7 +729,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   UpdateDataScanRequest request =
    *       UpdateDataScanRequest.newBuilder()
@@ -751,7 +760,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   UpdateDataScanRequest request =
    *       UpdateDataScanRequest.newBuilder()
@@ -782,7 +791,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   UpdateDataScanRequest request =
    *       UpdateDataScanRequest.newBuilder()
@@ -812,7 +821,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScanName name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]");
    *   dataScanServiceClient.deleteDataScanAsync(name).get();
@@ -843,7 +852,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]").toString();
    *   dataScanServiceClient.deleteDataScanAsync(name).get();
@@ -872,7 +881,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DeleteDataScanRequest request =
    *       DeleteDataScanRequest.newBuilder()
@@ -902,7 +911,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DeleteDataScanRequest request =
    *       DeleteDataScanRequest.newBuilder()
@@ -932,7 +941,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DeleteDataScanRequest request =
    *       DeleteDataScanRequest.newBuilder()
@@ -961,7 +970,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScanName name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]");
    *   DataScan response = dataScanServiceClient.getDataScan(name);
@@ -991,7 +1000,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]").toString();
    *   DataScan response = dataScanServiceClient.getDataScan(name);
@@ -1020,7 +1029,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetDataScanRequest request =
    *       GetDataScanRequest.newBuilder()
@@ -1048,7 +1057,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetDataScanRequest request =
    *       GetDataScanRequest.newBuilder()
@@ -1075,7 +1084,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataScan element : dataScanServiceClient.listDataScans(parent).iterateAll()) {
@@ -1109,7 +1118,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataScan element : dataScanServiceClient.listDataScans(parent).iterateAll()) {
@@ -1140,7 +1149,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListDataScansRequest request =
    *       ListDataScansRequest.newBuilder()
@@ -1174,7 +1183,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListDataScansRequest request =
    *       ListDataScansRequest.newBuilder()
@@ -1209,7 +1218,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListDataScansRequest request =
    *       ListDataScansRequest.newBuilder()
@@ -1250,7 +1259,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScanName name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]");
    *   RunDataScanResponse response = dataScanServiceClient.runDataScan(name);
@@ -1281,7 +1290,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String name = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]").toString();
    *   RunDataScanResponse response = dataScanServiceClient.runDataScan(name);
@@ -1311,7 +1320,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   RunDataScanRequest request =
    *       RunDataScanRequest.newBuilder()
@@ -1339,7 +1348,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   RunDataScanRequest request =
    *       RunDataScanRequest.newBuilder()
@@ -1367,7 +1376,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScanJobName name = DataScanJobName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]", "[JOB]");
    *   DataScanJob response = dataScanServiceClient.getDataScanJob(name);
@@ -1397,7 +1406,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String name = DataScanJobName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]", "[JOB]").toString();
    *   DataScanJob response = dataScanServiceClient.getDataScanJob(name);
@@ -1426,7 +1435,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetDataScanJobRequest request =
    *       GetDataScanJobRequest.newBuilder()
@@ -1455,7 +1464,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetDataScanJobRequest request =
    *       GetDataScanJobRequest.newBuilder()
@@ -1484,7 +1493,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScanName parent = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]");
    *   for (DataScanJob element : dataScanServiceClient.listDataScanJobs(parent).iterateAll()) {
@@ -1518,7 +1527,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String parent = DataScanName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]").toString();
    *   for (DataScanJob element : dataScanServiceClient.listDataScanJobs(parent).iterateAll()) {
@@ -1550,7 +1559,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListDataScanJobsRequest request =
    *       ListDataScanJobsRequest.newBuilder()
@@ -1583,7 +1592,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListDataScanJobsRequest request =
    *       ListDataScanJobsRequest.newBuilder()
@@ -1617,7 +1626,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListDataScanJobsRequest request =
    *       ListDataScanJobsRequest.newBuilder()
@@ -1658,7 +1667,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   DataScanJobName name = DataScanJobName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]", "[JOB]");
    *   CancelDataScanJobResponse response = dataScanServiceClient.cancelDataScanJob(name);
@@ -1690,7 +1699,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String name = DataScanJobName.of("[PROJECT]", "[LOCATION]", "[DATASCAN]", "[JOB]").toString();
    *   CancelDataScanJobResponse response = dataScanServiceClient.cancelDataScanJob(name);
@@ -1719,7 +1728,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   CancelDataScanJobRequest request =
    *       CancelDataScanJobRequest.newBuilder()
@@ -1748,7 +1757,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   CancelDataScanJobRequest request =
    *       CancelDataScanJobRequest.newBuilder()
@@ -1780,7 +1789,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   String name = "name3373707";
    *   GenerateDataQualityRulesResponse response =
@@ -1816,7 +1825,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GenerateDataQualityRulesRequest request =
    *       GenerateDataQualityRulesRequest.newBuilder().setName("name3373707").build();
@@ -1846,7 +1855,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GenerateDataQualityRulesRequest request =
    *       GenerateDataQualityRulesRequest.newBuilder().setName("name3373707").build();
@@ -1885,7 +1894,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1930,7 +1939,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1976,7 +1985,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2016,7 +2025,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataScanServiceClient.getLocation(request);
@@ -2041,7 +2050,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = dataScanServiceClient.getLocationCallable().futureCall(request);
@@ -2067,7 +2076,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2099,7 +2108,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2129,7 +2138,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2159,7 +2168,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2192,7 +2201,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2226,7 +2235,7 @@ public class DataScanServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataScanServiceClient dataScanServiceClient = DataScanServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

@@ -105,8 +105,12 @@ import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCRequ
 import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCResponse;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportResponse;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.FetchFrameworksRequest;
 import com.google.cloud.designcenter.v1.FetchFrameworksResponse;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.Framework;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportResponse;
@@ -230,8 +234,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getSpace:
  *
  * <pre>{@code
@@ -239,7 +243,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DesignCenterStubSettings.Builder designCenterSettingsBuilder =
  *     DesignCenterStubSettings.newBuilder();
  * designCenterSettingsBuilder
@@ -261,20 +265,22 @@ import org.jspecify.annotations.Nullable;
  * DesignCenterStubSettings designCenterSettings = designCenterSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for snapshotApplicationTemplate:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * snapshotApplicationTemplate:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DesignCenterStubSettings.Builder designCenterSettingsBuilder =
  *     DesignCenterStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -422,6 +428,10 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
           ListSharedTemplateRevisionsResponse,
           ListSharedTemplateRevisionsPagedResponse>
       listSharedTemplateRevisionsSettings;
+  private final UnaryCallSettings<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportSettings;
   private final UnaryCallSettings<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionSettings;
   private final OperationCallSettings<
@@ -434,6 +444,10 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
           ListCatalogTemplateRevisionsResponse,
           ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsSettings;
+  private final UnaryCallSettings<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportSettings;
   private final UnaryCallSettings<DeleteCatalogTemplateRevisionRequest, Operation>
       deleteCatalogTemplateRevisionSettings;
   private final OperationCallSettings<
@@ -1880,6 +1894,17 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
     return listSharedTemplateRevisionsSettings;
   }
 
+  /**
+   * Returns the object with the settings used for calls to
+   * fetchSharedTemplateRevisionAssessmentReport.
+   */
+  public UnaryCallSettings<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportSettings() {
+    return fetchSharedTemplateRevisionAssessmentReportSettings;
+  }
+
   /** Returns the object with the settings used for calls to createCatalogTemplateRevision. */
   public UnaryCallSettings<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionSettings() {
@@ -1906,6 +1931,17 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
           ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsSettings() {
     return listCatalogTemplateRevisionsSettings;
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * fetchCatalogTemplateRevisionAssessmentReport.
+   */
+  public UnaryCallSettings<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportSettings() {
+    return fetchCatalogTemplateRevisionAssessmentReportSettings;
   }
 
   /** Returns the object with the settings used for calls to deleteCatalogTemplateRevision. */
@@ -2391,6 +2427,8 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
     getSharedTemplateRevisionSettings = settingsBuilder.getSharedTemplateRevisionSettings().build();
     listSharedTemplateRevisionsSettings =
         settingsBuilder.listSharedTemplateRevisionsSettings().build();
+    fetchSharedTemplateRevisionAssessmentReportSettings =
+        settingsBuilder.fetchSharedTemplateRevisionAssessmentReportSettings().build();
     createCatalogTemplateRevisionSettings =
         settingsBuilder.createCatalogTemplateRevisionSettings().build();
     createCatalogTemplateRevisionOperationSettings =
@@ -2399,6 +2437,8 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
         settingsBuilder.getCatalogTemplateRevisionSettings().build();
     listCatalogTemplateRevisionsSettings =
         settingsBuilder.listCatalogTemplateRevisionsSettings().build();
+    fetchCatalogTemplateRevisionAssessmentReportSettings =
+        settingsBuilder.fetchCatalogTemplateRevisionAssessmentReportSettings().build();
     deleteCatalogTemplateRevisionSettings =
         settingsBuilder.deleteCatalogTemplateRevisionSettings().build();
     deleteCatalogTemplateRevisionOperationSettings =
@@ -2615,6 +2655,10 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
             ListSharedTemplateRevisionsResponse,
             ListSharedTemplateRevisionsPagedResponse>
         listSharedTemplateRevisionsSettings;
+    private final UnaryCallSettings.Builder<
+            FetchSharedTemplateRevisionAssessmentReportRequest,
+            FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReportSettings;
     private final UnaryCallSettings.Builder<CreateCatalogTemplateRevisionRequest, Operation>
         createCatalogTemplateRevisionSettings;
     private final OperationCallSettings.Builder<
@@ -2628,6 +2672,10 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
             ListCatalogTemplateRevisionsResponse,
             ListCatalogTemplateRevisionsPagedResponse>
         listCatalogTemplateRevisionsSettings;
+    private final UnaryCallSettings.Builder<
+            FetchCatalogTemplateRevisionAssessmentReportRequest,
+            FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReportSettings;
     private final UnaryCallSettings.Builder<DeleteCatalogTemplateRevisionRequest, Operation>
         deleteCatalogTemplateRevisionSettings;
     private final OperationCallSettings.Builder<
@@ -2872,11 +2920,15 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
       getSharedTemplateRevisionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listSharedTemplateRevisionsSettings =
           PagedCallSettings.newBuilder(LIST_SHARED_TEMPLATE_REVISIONS_PAGE_STR_FACT);
+      fetchSharedTemplateRevisionAssessmentReportSettings =
+          UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCatalogTemplateRevisionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCatalogTemplateRevisionOperationSettings = OperationCallSettings.newBuilder();
       getCatalogTemplateRevisionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listCatalogTemplateRevisionsSettings =
           PagedCallSettings.newBuilder(LIST_CATALOG_TEMPLATE_REVISIONS_PAGE_STR_FACT);
+      fetchCatalogTemplateRevisionAssessmentReportSettings =
+          UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteCatalogTemplateRevisionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteCatalogTemplateRevisionOperationSettings = OperationCallSettings.newBuilder();
       createApplicationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -2979,9 +3031,11 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
               listSharedTemplatesSettings,
               getSharedTemplateRevisionSettings,
               listSharedTemplateRevisionsSettings,
+              fetchSharedTemplateRevisionAssessmentReportSettings,
               createCatalogTemplateRevisionSettings,
               getCatalogTemplateRevisionSettings,
               listCatalogTemplateRevisionsSettings,
+              fetchCatalogTemplateRevisionAssessmentReportSettings,
               deleteCatalogTemplateRevisionSettings,
               createApplicationSettings,
               getApplicationSettings,
@@ -3091,6 +3145,8 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
       getSharedTemplateRevisionSettings = settings.getSharedTemplateRevisionSettings.toBuilder();
       listSharedTemplateRevisionsSettings =
           settings.listSharedTemplateRevisionsSettings.toBuilder();
+      fetchSharedTemplateRevisionAssessmentReportSettings =
+          settings.fetchSharedTemplateRevisionAssessmentReportSettings.toBuilder();
       createCatalogTemplateRevisionSettings =
           settings.createCatalogTemplateRevisionSettings.toBuilder();
       createCatalogTemplateRevisionOperationSettings =
@@ -3098,6 +3154,8 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
       getCatalogTemplateRevisionSettings = settings.getCatalogTemplateRevisionSettings.toBuilder();
       listCatalogTemplateRevisionsSettings =
           settings.listCatalogTemplateRevisionsSettings.toBuilder();
+      fetchCatalogTemplateRevisionAssessmentReportSettings =
+          settings.fetchCatalogTemplateRevisionAssessmentReportSettings.toBuilder();
       deleteCatalogTemplateRevisionSettings =
           settings.deleteCatalogTemplateRevisionSettings.toBuilder();
       deleteCatalogTemplateRevisionOperationSettings =
@@ -3214,9 +3272,11 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
               listSharedTemplatesSettings,
               getSharedTemplateRevisionSettings,
               listSharedTemplateRevisionsSettings,
+              fetchSharedTemplateRevisionAssessmentReportSettings,
               createCatalogTemplateRevisionSettings,
               getCatalogTemplateRevisionSettings,
               listCatalogTemplateRevisionsSettings,
+              fetchCatalogTemplateRevisionAssessmentReportSettings,
               deleteCatalogTemplateRevisionSettings,
               createApplicationSettings,
               getApplicationSettings,
@@ -3523,6 +3583,11 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
+          .fetchSharedTemplateRevisionAssessmentReportSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
           .createCatalogTemplateRevisionSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_2_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_2_params"));
@@ -3534,6 +3599,11 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
 
       builder
           .listCatalogTemplateRevisionsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .fetchCatalogTemplateRevisionAssessmentReportSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -4606,6 +4676,17 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
       return listSharedTemplateRevisionsSettings;
     }
 
+    /**
+     * Returns the builder for the settings used for calls to
+     * fetchSharedTemplateRevisionAssessmentReport.
+     */
+    public UnaryCallSettings.Builder<
+            FetchSharedTemplateRevisionAssessmentReportRequest,
+            FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReportSettings() {
+      return fetchSharedTemplateRevisionAssessmentReportSettings;
+    }
+
     /** Returns the builder for the settings used for calls to createCatalogTemplateRevision. */
     public UnaryCallSettings.Builder<CreateCatalogTemplateRevisionRequest, Operation>
         createCatalogTemplateRevisionSettings() {
@@ -4632,6 +4713,17 @@ public class DesignCenterStubSettings extends StubSettings<DesignCenterStubSetti
             ListCatalogTemplateRevisionsPagedResponse>
         listCatalogTemplateRevisionsSettings() {
       return listCatalogTemplateRevisionsSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * fetchCatalogTemplateRevisionAssessmentReport.
+     */
+    public UnaryCallSettings.Builder<
+            FetchCatalogTemplateRevisionAssessmentReportRequest,
+            FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReportSettings() {
+      return fetchCatalogTemplateRevisionAssessmentReportSettings;
     }
 
     /** Returns the builder for the settings used for calls to deleteCatalogTemplateRevision. */

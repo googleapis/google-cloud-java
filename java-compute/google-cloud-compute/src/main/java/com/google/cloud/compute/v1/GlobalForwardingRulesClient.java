@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GlobalForwardingRulesClient globalForwardingRulesClient =
  *     GlobalForwardingRulesClient.create()) {
  *   String project = "project-309310695";
@@ -78,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteGlobalForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String forwardingRule)
  *      </ul>
@@ -115,7 +115,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertGlobalForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, ForwardingRule forwardingRuleResource)
  *      </ul>
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchGlobalForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String forwardingRule, ForwardingRule forwardingRuleResource)
  *      </ul>
@@ -172,7 +172,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsGlobalForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String resource, GlobalSetLabelsRequest globalSetLabelsRequestResource)
  *      </ul>
@@ -191,7 +191,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setTargetAsync(SetTargetGlobalForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setTargetAsync(String project, String forwardingRule, TargetReference targetReferenceResource)
  *      </ul>
@@ -207,8 +207,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GlobalForwardingRulesSettings
  * to create(). For example:
@@ -220,13 +221,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GlobalForwardingRulesSettings globalForwardingRulesSettings =
  *     GlobalForwardingRulesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GlobalForwardingRulesClient globalForwardingRulesClient =
  *     GlobalForwardingRulesClient.create(globalForwardingRulesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * globalForwardingRulesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -236,11 +240,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GlobalForwardingRulesSettings globalForwardingRulesSettings =
  *     GlobalForwardingRulesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GlobalForwardingRulesClient globalForwardingRulesClient =
  *     GlobalForwardingRulesClient.create(globalForwardingRulesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * globalForwardingRulesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -307,7 +314,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -341,7 +348,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   DeleteGlobalForwardingRuleRequest request =
@@ -373,7 +380,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   DeleteGlobalForwardingRuleRequest request =
@@ -405,7 +412,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   DeleteGlobalForwardingRuleRequest request =
@@ -437,7 +444,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -471,7 +478,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   GetGlobalForwardingRuleRequest request =
@@ -503,7 +510,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   GetGlobalForwardingRuleRequest request =
@@ -535,7 +542,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -571,7 +578,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   InsertGlobalForwardingRuleRequest request =
@@ -604,7 +611,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   InsertGlobalForwardingRuleRequest request =
@@ -637,7 +644,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   InsertGlobalForwardingRuleRequest request =
@@ -668,7 +675,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -698,7 +705,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   ListGlobalForwardingRulesRequest request =
@@ -733,7 +740,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   ListGlobalForwardingRulesRequest request =
@@ -769,7 +776,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   ListGlobalForwardingRulesRequest request =
@@ -812,7 +819,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -854,7 +861,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   PatchGlobalForwardingRuleRequest request =
@@ -889,7 +896,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   PatchGlobalForwardingRuleRequest request =
@@ -924,7 +931,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   PatchGlobalForwardingRuleRequest request =
@@ -956,7 +963,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -998,7 +1005,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   SetLabelsGlobalForwardingRuleRequest request =
@@ -1031,7 +1038,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   SetLabelsGlobalForwardingRuleRequest request =
@@ -1064,7 +1071,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   SetLabelsGlobalForwardingRuleRequest request =
@@ -1096,7 +1103,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   String project = "project-309310695";
@@ -1137,7 +1144,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   SetTargetGlobalForwardingRuleRequest request =
@@ -1171,7 +1178,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   SetTargetGlobalForwardingRuleRequest request =
@@ -1205,7 +1212,7 @@ public class GlobalForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalForwardingRulesClient globalForwardingRulesClient =
    *     GlobalForwardingRulesClient.create()) {
    *   SetTargetGlobalForwardingRuleRequest request =

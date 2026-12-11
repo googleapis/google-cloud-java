@@ -35,10 +35,11 @@ import org.jspecify.annotations.NullMarked;
  * A FixedSizeCollection object wraps multiple API list method responses into a single collection
  * with a fixed number of elements.
  *
- * <p>Callers can iterate over the FixedSizeCollection object to get all elements in the collection.
- * The number of elements is guaranteed to be equal to the value of the collectionSize parameter
- * passed to expandPage(), unless the API has no more elements to return. The FixedSizeCollection
- * object also provides methods to retrieve additional FixedSizeCollections using the page token.
+ * <p>Callers can iterate over {@link #getValues()} to read all elements in the collection. The
+ * number of elements is guaranteed to be equal to the value of the {@code collectionSize} parameter
+ * passed to {@link PagedListResponse#expandToFixedSizeCollection(int)}, unless the API has no more
+ * elements to return. The FixedSizeCollection object also provides methods to retrieve additional
+ * FixedSizeCollections using the page token.
  */
 @NullMarked
 public interface FixedSizeCollection<ResourceT> {

@@ -41,7 +41,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
  *     CheckoutSettingsServiceClient.create()) {
  *   CheckoutSettingsName name = CheckoutSettingsName.of("[ACCOUNT]", "[PROGRAM]");
@@ -140,8 +140,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CheckoutSettingsServiceSettings to create(). For example:
@@ -153,13 +154,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CheckoutSettingsServiceSettings checkoutSettingsServiceSettings =
  *     CheckoutSettingsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CheckoutSettingsServiceClient checkoutSettingsServiceClient =
  *     CheckoutSettingsServiceClient.create(checkoutSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * checkoutSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -169,11 +173,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CheckoutSettingsServiceSettings checkoutSettingsServiceSettings =
  *     CheckoutSettingsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CheckoutSettingsServiceClient checkoutSettingsServiceClient =
  *     CheckoutSettingsServiceClient.create(checkoutSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * checkoutSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -184,11 +191,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CheckoutSettingsServiceSettings checkoutSettingsServiceSettings =
  *     CheckoutSettingsServiceSettings.newHttpJsonBuilder().build();
  * CheckoutSettingsServiceClient checkoutSettingsServiceClient =
  *     CheckoutSettingsServiceClient.create(checkoutSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * checkoutSettingsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -257,7 +266,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   CheckoutSettingsName name = CheckoutSettingsName.of("[ACCOUNT]", "[PROGRAM]");
@@ -289,7 +298,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   String name = CheckoutSettingsName.of("[ACCOUNT]", "[PROGRAM]").toString();
@@ -319,7 +328,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   GetCheckoutSettingsRequest request =
@@ -349,7 +358,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   GetCheckoutSettingsRequest request =
@@ -379,7 +388,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   ProgramName parent = ProgramName.of("[ACCOUNT]", "[PROGRAM]");
@@ -414,7 +423,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   String parent = ProgramName.of("[ACCOUNT]", "[PROGRAM]").toString();
@@ -449,7 +458,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   CreateCheckoutSettingsRequest request =
@@ -479,7 +488,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   CreateCheckoutSettingsRequest request =
@@ -510,7 +519,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   CheckoutSettings checkoutSettings = CheckoutSettings.newBuilder().build();
@@ -549,7 +558,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   UpdateCheckoutSettingsRequest request =
@@ -579,7 +588,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   UpdateCheckoutSettingsRequest request =
@@ -610,7 +619,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   CheckoutSettingsName name = CheckoutSettingsName.of("[ACCOUNT]", "[PROGRAM]");
@@ -641,7 +650,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   String name = CheckoutSettingsName.of("[ACCOUNT]", "[PROGRAM]").toString();
@@ -670,7 +679,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   DeleteCheckoutSettingsRequest request =
@@ -699,7 +708,7 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
    *     CheckoutSettingsServiceClient.create()) {
    *   DeleteCheckoutSettingsRequest request =

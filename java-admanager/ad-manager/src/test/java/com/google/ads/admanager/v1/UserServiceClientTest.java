@@ -82,7 +82,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -134,7 +133,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -286,7 +284,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -340,7 +337,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -656,7 +652,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -670,7 +665,6 @@ public class UserServiceClientTest {
     User user =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -710,7 +704,6 @@ public class UserServiceClientTest {
       User user =
           User.newBuilder()
               .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-              .setUserId(-147132913)
               .setDisplayName("displayName1714148973")
               .setEmail("email96619420")
               .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())

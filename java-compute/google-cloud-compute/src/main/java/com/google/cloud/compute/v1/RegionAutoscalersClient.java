@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -78,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionAutoscalerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String autoscaler)
  *      </ul>
@@ -115,7 +115,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionAutoscalerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, Autoscaler autoscalerResource)
  *      </ul>
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionAutoscalerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, Autoscaler autoscalerResource)
  *      </ul>
@@ -190,7 +190,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAsync(UpdateRegionAutoscalerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String region, Autoscaler autoscalerResource)
  *      </ul>
@@ -206,8 +206,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionAutoscalersSettings to
  * create(). For example:
@@ -219,13 +220,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionAutoscalersSettings regionAutoscalersSettings =
  *     RegionAutoscalersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionAutoscalersClient regionAutoscalersClient =
  *     RegionAutoscalersClient.create(regionAutoscalersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionAutoscalersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -235,11 +239,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionAutoscalersSettings regionAutoscalersSettings =
  *     RegionAutoscalersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionAutoscalersClient regionAutoscalersClient =
  *     RegionAutoscalersClient.create(regionAutoscalersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionAutoscalersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -306,7 +313,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -342,7 +349,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   DeleteRegionAutoscalerRequest request =
    *       DeleteRegionAutoscalerRequest.newBuilder()
@@ -374,7 +381,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   DeleteRegionAutoscalerRequest request =
    *       DeleteRegionAutoscalerRequest.newBuilder()
@@ -406,7 +413,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   DeleteRegionAutoscalerRequest request =
    *       DeleteRegionAutoscalerRequest.newBuilder()
@@ -436,7 +443,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -471,7 +478,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   GetRegionAutoscalerRequest request =
    *       GetRegionAutoscalerRequest.newBuilder()
@@ -501,7 +508,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   GetRegionAutoscalerRequest request =
    *       GetRegionAutoscalerRequest.newBuilder()
@@ -530,7 +537,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -567,7 +574,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   InsertRegionAutoscalerRequest request =
    *       InsertRegionAutoscalerRequest.newBuilder()
@@ -599,7 +606,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   InsertRegionAutoscalerRequest request =
    *       InsertRegionAutoscalerRequest.newBuilder()
@@ -631,7 +638,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   InsertRegionAutoscalerRequest request =
    *       InsertRegionAutoscalerRequest.newBuilder()
@@ -661,7 +668,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -692,7 +699,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   ListRegionAutoscalersRequest request =
    *       ListRegionAutoscalersRequest.newBuilder()
@@ -727,7 +734,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   ListRegionAutoscalersRequest request =
    *       ListRegionAutoscalersRequest.newBuilder()
@@ -762,7 +769,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   ListRegionAutoscalersRequest request =
    *       ListRegionAutoscalersRequest.newBuilder()
@@ -804,7 +811,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -842,7 +849,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   PatchRegionAutoscalerRequest request =
    *       PatchRegionAutoscalerRequest.newBuilder()
@@ -876,7 +883,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   PatchRegionAutoscalerRequest request =
    *       PatchRegionAutoscalerRequest.newBuilder()
@@ -910,7 +917,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   PatchRegionAutoscalerRequest request =
    *       PatchRegionAutoscalerRequest.newBuilder()
@@ -941,7 +948,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -986,7 +993,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   TestIamPermissionsRegionAutoscalerRequest request =
    *       TestIamPermissionsRegionAutoscalerRequest.newBuilder()
@@ -1018,7 +1025,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   TestIamPermissionsRegionAutoscalerRequest request =
    *       TestIamPermissionsRegionAutoscalerRequest.newBuilder()
@@ -1050,7 +1057,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1087,7 +1094,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   UpdateRegionAutoscalerRequest request =
    *       UpdateRegionAutoscalerRequest.newBuilder()
@@ -1120,7 +1127,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   UpdateRegionAutoscalerRequest request =
    *       UpdateRegionAutoscalerRequest.newBuilder()
@@ -1153,7 +1160,7 @@ public class RegionAutoscalersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionAutoscalersClient regionAutoscalersClient = RegionAutoscalersClient.create()) {
    *   UpdateRegionAutoscalerRequest request =
    *       UpdateRegionAutoscalerRequest.newBuilder()

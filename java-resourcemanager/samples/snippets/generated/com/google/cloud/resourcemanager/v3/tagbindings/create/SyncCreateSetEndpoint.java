@@ -19,7 +19,6 @@ package com.google.cloud.resourcemanager.v3.samples;
 // [START cloudresourcemanager_v3_generated_TagBindings_Create_SetEndpoint_sync]
 import com.google.cloud.resourcemanager.v3.TagBindingsClient;
 import com.google.cloud.resourcemanager.v3.TagBindingsSettings;
-import com.google.cloud.resourcemanager.v3.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     TagBindingsSettings tagBindingsSettings =
         TagBindingsSettings.newBuilder().setEndpoint(myEndpoint).build();
     TagBindingsClient tagBindingsClient = TagBindingsClient.create(tagBindingsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    tagBindingsClient.close();
   }
 }
 // [END cloudresourcemanager_v3_generated_TagBindings_Create_SetEndpoint_sync]

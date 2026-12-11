@@ -18,9 +18,9 @@ package com.google.cloud.dialogflow.v2beta1.samples;
 
 // [START dialogflow_v2beta1_generated_ConversationProfiles_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.dialogflow.v2beta1.ConversationProfilesClient;
 import com.google.cloud.dialogflow.v2beta1.ConversationProfilesSettings;
-import com.google.cloud.dialogflow.v2beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ConversationProfilesSettings conversationProfilesSettings =
         ConversationProfilesSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ConversationProfilesClient conversationProfilesClient =
         ConversationProfilesClient.create(conversationProfilesSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    conversationProfilesClient.close();
   }
 }
 // [END dialogflow_v2beta1_generated_ConversationProfiles_Create_SetCredentialsProvider_sync]

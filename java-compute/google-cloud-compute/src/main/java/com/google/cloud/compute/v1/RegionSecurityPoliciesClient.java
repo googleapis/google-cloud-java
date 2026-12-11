@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
  *     RegionSecurityPoliciesClient.create()) {
  *   String project = "project-309310695";
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addRuleAsync(AddRuleRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addRuleAsync(String project, String region, String securityPolicy, SecurityPolicyRule securityPolicyRuleResource)
  *      </ul>
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String securityPolicy)
  *      </ul>
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, SecurityPolicy securityPolicyResource)
  *      </ul>
@@ -191,7 +191,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String securityPolicy, SecurityPolicy securityPolicyResource)
  *      </ul>
@@ -210,7 +210,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchRuleAsync(PatchRuleRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchRuleAsync(String project, String region, String securityPolicy, SecurityPolicyRule securityPolicyRuleResource)
  *      </ul>
@@ -229,7 +229,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeRuleAsync(RemoveRuleRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeRuleAsync(String project, String region, String securityPolicy)
  *      </ul>
@@ -248,7 +248,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsRegionSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String region, String resource, RegionSetLabelsRequest regionSetLabelsRequestResource)
  *      </ul>
@@ -264,8 +264,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionSecurityPoliciesSettings
  * to create(). For example:
@@ -277,13 +278,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionSecurityPoliciesSettings regionSecurityPoliciesSettings =
  *     RegionSecurityPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionSecurityPoliciesClient regionSecurityPoliciesClient =
  *     RegionSecurityPoliciesClient.create(regionSecurityPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionSecurityPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -293,11 +297,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionSecurityPoliciesSettings regionSecurityPoliciesSettings =
  *     RegionSecurityPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionSecurityPoliciesClient regionSecurityPoliciesClient =
  *     RegionSecurityPoliciesClient.create(regionSecurityPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionSecurityPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -365,7 +372,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -411,7 +418,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   AddRuleRegionSecurityPolicyRequest request =
@@ -445,7 +452,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   AddRuleRegionSecurityPolicyRequest request =
@@ -479,7 +486,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   AddRuleRegionSecurityPolicyRequest request =
@@ -512,7 +519,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -550,7 +557,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   DeleteRegionSecurityPolicyRequest request =
@@ -583,7 +590,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   DeleteRegionSecurityPolicyRequest request =
@@ -616,7 +623,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   DeleteRegionSecurityPolicyRequest request =
@@ -648,7 +655,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -684,7 +691,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   GetRegionSecurityPolicyRequest request =
@@ -715,7 +722,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   GetRegionSecurityPolicyRequest request =
@@ -746,7 +753,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -783,7 +790,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   GetRuleRegionSecurityPolicyRequest request =
@@ -815,7 +822,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   GetRuleRegionSecurityPolicyRequest request =
@@ -848,7 +855,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -886,7 +893,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   InsertRegionSecurityPolicyRequest request =
@@ -920,7 +927,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   InsertRegionSecurityPolicyRequest request =
@@ -954,7 +961,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   InsertRegionSecurityPolicyRequest request =
@@ -987,7 +994,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1023,7 +1030,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   ListRegionSecurityPoliciesRequest request =
@@ -1059,7 +1066,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   ListRegionSecurityPoliciesRequest request =
@@ -1096,7 +1103,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   ListRegionSecurityPoliciesRequest request =
@@ -1141,7 +1148,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1187,7 +1194,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   PatchRegionSecurityPolicyRequest request =
@@ -1225,7 +1232,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   PatchRegionSecurityPolicyRequest request =
@@ -1263,7 +1270,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   PatchRegionSecurityPolicyRequest request =
@@ -1298,7 +1305,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1345,7 +1352,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   PatchRuleRegionSecurityPolicyRequest request =
@@ -1382,7 +1389,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   PatchRuleRegionSecurityPolicyRequest request =
@@ -1419,7 +1426,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   PatchRuleRegionSecurityPolicyRequest request =
@@ -1454,7 +1461,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1492,7 +1499,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   RemoveRuleRegionSecurityPolicyRequest request =
@@ -1525,7 +1532,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   RemoveRuleRegionSecurityPolicyRequest request =
@@ -1558,7 +1565,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   RemoveRuleRegionSecurityPolicyRequest request =
@@ -1592,7 +1599,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1640,7 +1647,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   SetLabelsRegionSecurityPolicyRequest request =
@@ -1675,7 +1682,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   SetLabelsRegionSecurityPolicyRequest request =
@@ -1710,7 +1717,7 @@ public class RegionSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSecurityPoliciesClient regionSecurityPoliciesClient =
    *     RegionSecurityPoliciesClient.create()) {
    *   SetLabelsRegionSecurityPolicyRequest request =

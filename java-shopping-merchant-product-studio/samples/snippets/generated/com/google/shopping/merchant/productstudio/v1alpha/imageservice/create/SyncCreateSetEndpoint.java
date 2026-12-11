@@ -19,7 +19,6 @@ package com.google.shopping.merchant.productstudio.v1alpha.samples;
 // [START merchantapi_v1alpha_generated_ImageService_Create_SetEndpoint_sync]
 import com.google.shopping.merchant.productstudio.v1alpha.ImageServiceClient;
 import com.google.shopping.merchant.productstudio.v1alpha.ImageServiceSettings;
-import com.google.shopping.merchant.productstudio.v1alpha.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ImageServiceSettings imageServiceSettings =
         ImageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ImageServiceClient imageServiceClient = ImageServiceClient.create(imageServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    imageServiceClient.close();
   }
 }
 // [END merchantapi_v1alpha_generated_ImageService_Create_SetEndpoint_sync]

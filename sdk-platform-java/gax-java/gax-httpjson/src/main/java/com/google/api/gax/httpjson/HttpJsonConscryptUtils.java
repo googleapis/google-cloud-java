@@ -35,12 +35,15 @@ import java.security.Provider;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.conscrypt.Conscrypt;
+import org.jspecify.annotations.Nullable;
 
 /** Utility class for creating and configuring {@link NetHttpTransport} instances. */
 @InternalApi
 public class HttpJsonConscryptUtils {
 
   private static final Logger LOG = Logger.getLogger(HttpJsonConscryptUtils.class.getName());
+
+  static final String DISABLE_CONSCRYPT_PROPERTY = "com.google.api.gax.httpjson.disableConscrypt";
 
   /**
    * Default TLS 1.3 named groups configured when Conscrypt security provider is present, organized
@@ -89,15 +92,17 @@ public class HttpJsonConscryptUtils {
 
   /**
    * Configures the given {@link NetHttpTransport.Builder} with Conscrypt as the security provider
-   * by default if Conscrypt is available. Users can customize the {@link NetHttpTransport.Builder}
-   * to use a different security provider.
+   * by default if Conscrypt is enabled and available. Skips Conscrypt and leaves the builder
+   * unchanged if {@code -Dcom.google.api.gax.httpjson.disableConscrypt=true} is set or if Conscrypt
+   * is unavailable. Users can customize the {@link NetHttpTransport.Builder} to use a different
+   * security provider.
    *
    * @param builder the {@link NetHttpTransport.Builder} to configure
    * @return the configured {@link NetHttpTransport.Builder}
    */
   public static NetHttpTransport.Builder configureConscryptSecurityProvider(
       NetHttpTransport.Builder builder) {
-    Provider conscryptProvider = ConscryptProviderHolder.INSTANCE;
+    Provider conscryptProvider = getConscryptProvider();
     if (conscryptProvider == null) {
       return builder;
     }
@@ -125,12 +130,53 @@ public class HttpJsonConscryptUtils {
   }
 
   /**
-   * Returns the Conscrypt {@link Provider} instance, or {@code null} if Conscrypt is unavailable.
+   * Returns the Conscrypt {@link Provider} instance, or {@code null} if Conscrypt is disabled via
+   * {@code -Dcom.google.api.gax.httpjson.disableConscrypt=true} or unavailable.
    *
-   * @return the Conscrypt provider or null
+   * @return the Conscrypt provider or {@code null}
    */
-  static Provider getConscryptProvider() {
+  public static @Nullable Provider getConscryptProvider() {
+    // Check opt-out before touching ConscryptProviderHolder so disabled JVMs never load Conscrypt.
+    if (isDisabledBySystemProperty()) {
+      return null;
+    }
     return ConscryptProviderHolder.INSTANCE;
+  }
+
+  static boolean isDisabledBySystemProperty() {
+    String rawValue = getSystemProperty(DISABLE_CONSCRYPT_PROPERTY);
+    if (rawValue == null) {
+      return false;
+    }
+    String trimmed = rawValue.trim();
+    if (trimmed.isEmpty() || "false".equalsIgnoreCase(trimmed)) {
+      return false;
+    }
+    if ("true".equalsIgnoreCase(trimmed)) {
+      LOG.log(
+          Level.FINE,
+          "Conscrypt disabled via system property "
+              + DISABLE_CONSCRYPT_PROPERTY
+              + ". Using JVM default TLS provider.");
+      return true;
+    }
+    LOG.log(
+        Level.FINE,
+        "Ignoring unrecognized boolean value \""
+            + rawValue
+            + "\" for system property "
+            + DISABLE_CONSCRYPT_PROPERTY
+            + ". Expected \"true\" or \"false\".");
+    return false;
+  }
+
+  private static String getSystemProperty(String name) {
+    try {
+      return System.getProperty(name);
+    } catch (SecurityException e) {
+      LOG.log(Level.FINE, "SecurityException reading system property " + name, e);
+      return null;
+    }
   }
 
   private HttpJsonConscryptUtils() {}

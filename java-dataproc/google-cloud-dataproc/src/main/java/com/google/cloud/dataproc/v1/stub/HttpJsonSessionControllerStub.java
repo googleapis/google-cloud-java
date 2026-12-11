@@ -17,6 +17,15 @@
 package com.google.cloud.dataproc.v1.stub;
 
 import static com.google.cloud.dataproc.v1.SessionControllerClient.ListSessionsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationExecutorStageSummaryPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationExecutorsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationJobsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationNativeSqlQueriesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationSqlQueriesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStageAttemptTasksPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStageAttemptsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStagesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationsPagedResponse;
 
 import com.google.api.HttpRule;
 import com.google.api.core.InternalApi;
@@ -34,13 +43,57 @@ import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.OperationCallable;
 import com.google.api.gax.rpc.RequestParamsBuilder;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationEnvironmentInfoRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationEnvironmentInfoResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationJobRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationJobResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationNativeBuildInfoRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationNativeBuildInfoResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationNativeSqlQueryRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationNativeSqlQueryResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationSqlQueryRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationSqlQueryResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationSqlSparkPlanGraphRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationSqlSparkPlanGraphResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationStageAttemptRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationStageAttemptResponse;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationStageRddOperationGraphRequest;
+import com.google.cloud.dataproc.v1.AccessSessionSparkApplicationStageRddOperationGraphResponse;
 import com.google.cloud.dataproc.v1.CreateSessionRequest;
 import com.google.cloud.dataproc.v1.DeleteSessionRequest;
 import com.google.cloud.dataproc.v1.GetSessionRequest;
 import com.google.cloud.dataproc.v1.ListSessionsRequest;
 import com.google.cloud.dataproc.v1.ListSessionsResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationExecutorStageSummaryRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationExecutorStageSummaryResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationExecutorsRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationExecutorsResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationJobsRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationJobsResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationNativeSqlQueriesRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationNativeSqlQueriesResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationSqlQueriesRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationSqlQueriesResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationStageAttemptTasksRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationStageAttemptTasksResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationStageAttemptsRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationStageAttemptsResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationStagesRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationStagesResponse;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationsRequest;
+import com.google.cloud.dataproc.v1.SearchSessionSparkApplicationsResponse;
 import com.google.cloud.dataproc.v1.Session;
 import com.google.cloud.dataproc.v1.SessionOperationMetadata;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationExecutorsRequest;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationExecutorsResponse;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationJobsRequest;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationJobsResponse;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationStageAttemptTasksRequest;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationStageAttemptTasksResponse;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationStagesRequest;
+import com.google.cloud.dataproc.v1.SummarizeSessionSparkApplicationStagesResponse;
 import com.google.cloud.dataproc.v1.TerminateSessionRequest;
 import com.google.common.collect.ImmutableMap;
 import com.google.iam.v1.GetIamPolicyRequest;
@@ -264,6 +317,1039 @@ public class HttpJsonSessionControllerStub extends SessionControllerStub {
                       HttpJsonOperationSnapshot.create(response))
               .build();
 
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsResponse>
+      searchSessionSparkApplicationsMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplications")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<SearchSessionSparkApplicationsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*/locations/*/sessions/*}/sparkApplications:search",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<SearchSessionSparkApplicationsResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+      accessSessionSparkApplicationMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplication")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<AccessSessionSparkApplicationRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:access",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<AccessSessionSparkApplicationResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsResponse>
+      searchSessionSparkApplicationJobsMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationJobs")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationJobsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchJobs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationJobsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationJobsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "jobIds", request.getJobIdsList());
+                            if (request.hasJobStatus()) {
+                              serializer.putQueryParam(
+                                  fields, "jobStatus", request.getJobStatusValue());
+                            }
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<SearchSessionSparkApplicationJobsResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationJobsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+      accessSessionSparkApplicationJobMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationJob")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<AccessSessionSparkApplicationJobRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessJob",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationJobRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationJobRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "jobId", request.getJobId());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<AccessSessionSparkApplicationJobResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationJobResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationStagesRequest, SearchSessionSparkApplicationStagesResponse>
+      searchSessionSparkApplicationStagesMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationStagesRequest,
+                  SearchSessionSparkApplicationStagesResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationStages")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationStagesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchStages",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationStagesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationStagesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "stageIds", request.getStageIdsList());
+                            serializer.putQueryParam(
+                                fields, "stageStatus", request.getStageStatusValue());
+                            serializer.putQueryParam(
+                                fields, "summaryMetricsMask", request.getSummaryMetricsMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationStagesResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationStagesResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationStageAttemptsRequest,
+          SearchSessionSparkApplicationStageAttemptsResponse>
+      searchSessionSparkApplicationStageAttemptsMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationStageAttemptsRequest,
+                  SearchSessionSparkApplicationStageAttemptsResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationStageAttempts")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationStageAttemptsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchStageAttempts",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationStageAttemptsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationStageAttemptsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "stageId", request.getStageId());
+                            serializer.putQueryParam(
+                                fields, "summaryMetricsMask", request.getSummaryMetricsMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationStageAttemptsResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationStageAttemptsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationStageAttemptRequest,
+          AccessSessionSparkApplicationStageAttemptResponse>
+      accessSessionSparkApplicationStageAttemptMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationStageAttemptRequest,
+                  AccessSessionSparkApplicationStageAttemptResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationStageAttempt")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationStageAttemptRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessStageAttempt",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationStageAttemptRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationStageAttemptRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(
+                                fields, "stageAttemptId", request.getStageAttemptId());
+                            serializer.putQueryParam(fields, "stageId", request.getStageId());
+                            serializer.putQueryParam(
+                                fields, "summaryMetricsMask", request.getSummaryMetricsMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationStageAttemptResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationStageAttemptResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationStageAttemptTasksRequest,
+          SearchSessionSparkApplicationStageAttemptTasksResponse>
+      searchSessionSparkApplicationStageAttemptTasksMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationStageAttemptTasksRequest,
+                  SearchSessionSparkApplicationStageAttemptTasksResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationStageAttemptTasks")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationStageAttemptTasksRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchStageAttemptTasks",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SearchSessionSparkApplicationStageAttemptTasksRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SearchSessionSparkApplicationStageAttemptTasksRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(
+                                fields, "stageAttemptId", request.getStageAttemptId());
+                            serializer.putQueryParam(fields, "stageId", request.getStageId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationStageAttemptTasksResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationStageAttemptTasksResponse
+                              .getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationExecutorsRequest,
+          SearchSessionSparkApplicationExecutorsResponse>
+      searchSessionSparkApplicationExecutorsMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationExecutorsRequest,
+                  SearchSessionSparkApplicationExecutorsResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationExecutors")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationExecutorsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchExecutors",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationExecutorsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationExecutorsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(
+                                fields, "executorStatus", request.getExecutorStatusValue());
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationExecutorsResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationExecutorsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationExecutorStageSummaryRequest,
+          SearchSessionSparkApplicationExecutorStageSummaryResponse>
+      searchSessionSparkApplicationExecutorStageSummaryMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationExecutorStageSummaryRequest,
+                  SearchSessionSparkApplicationExecutorStageSummaryResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationExecutorStageSummary")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationExecutorStageSummaryRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchExecutorStageSummary",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SearchSessionSparkApplicationExecutorStageSummaryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SearchSessionSparkApplicationExecutorStageSummaryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(
+                                fields, "stageAttemptId", request.getStageAttemptId());
+                            serializer.putQueryParam(fields, "stageId", request.getStageId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationExecutorStageSummaryResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationExecutorStageSummaryResponse
+                              .getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationSqlQueriesRequest,
+          SearchSessionSparkApplicationSqlQueriesResponse>
+      searchSessionSparkApplicationSqlQueriesMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationSqlQueriesRequest,
+                  SearchSessionSparkApplicationSqlQueriesResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationSqlQueries")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationSqlQueriesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchSqlQueries",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationSqlQueriesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchSessionSparkApplicationSqlQueriesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "details", request.getDetails());
+                            serializer.putQueryParam(
+                                fields, "operationIds", request.getOperationIdsList());
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(
+                                fields, "planDescription", request.getPlanDescription());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationSqlQueriesResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationSqlQueriesResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationSqlQueryRequest,
+          AccessSessionSparkApplicationSqlQueryResponse>
+      accessSessionSparkApplicationSqlQueryMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationSqlQueryRequest,
+                  AccessSessionSparkApplicationSqlQueryResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationSqlQuery")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationSqlQueryRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessSqlQuery",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationSqlQueryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationSqlQueryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "details", request.getDetails());
+                            serializer.putQueryParam(
+                                fields, "executionId", request.getExecutionId());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(
+                                fields, "planDescription", request.getPlanDescription());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationSqlQueryResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationSqlQueryResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+          AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+      accessSessionSparkApplicationSqlSparkPlanGraphMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+                  AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationSqlSparkPlanGraph")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationSqlSparkPlanGraphRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessSqlPlan",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    AccessSessionSparkApplicationSqlSparkPlanGraphRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    AccessSessionSparkApplicationSqlSparkPlanGraphRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(
+                                fields, "executionId", request.getExecutionId());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationSqlSparkPlanGraphResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationSqlSparkPlanGraphResponse
+                              .getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationStageRddOperationGraphRequest,
+          AccessSessionSparkApplicationStageRddOperationGraphResponse>
+      accessSessionSparkApplicationStageRddOperationGraphMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationStageRddOperationGraphRequest,
+                  AccessSessionSparkApplicationStageRddOperationGraphResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationStageRddOperationGraph")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationStageRddOperationGraphRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessStageRddGraph",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    AccessSessionSparkApplicationStageRddOperationGraphRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    AccessSessionSparkApplicationStageRddOperationGraphRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "stageId", request.getStageId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationStageRddOperationGraphResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationStageRddOperationGraphResponse
+                              .getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationEnvironmentInfoRequest,
+          AccessSessionSparkApplicationEnvironmentInfoResponse>
+      accessSessionSparkApplicationEnvironmentInfoMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationEnvironmentInfoRequest,
+                  AccessSessionSparkApplicationEnvironmentInfoResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationEnvironmentInfo")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationEnvironmentInfoRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessEnvironmentInfo",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationEnvironmentInfoRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationEnvironmentInfoRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationEnvironmentInfoResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationEnvironmentInfoResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SummarizeSessionSparkApplicationJobsRequest, SummarizeSessionSparkApplicationJobsResponse>
+      summarizeSessionSparkApplicationJobsMethodDescriptor =
+          ApiMethodDescriptor
+              .<SummarizeSessionSparkApplicationJobsRequest,
+                  SummarizeSessionSparkApplicationJobsResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SummarizeSessionSparkApplicationJobs")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SummarizeSessionSparkApplicationJobsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:summarizeJobs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SummarizeSessionSparkApplicationJobsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SummarizeSessionSparkApplicationJobsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "jobIds", request.getJobIdsList());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SummarizeSessionSparkApplicationJobsResponse>newBuilder()
+                      .setDefaultInstance(
+                          SummarizeSessionSparkApplicationJobsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SummarizeSessionSparkApplicationStagesRequest,
+          SummarizeSessionSparkApplicationStagesResponse>
+      summarizeSessionSparkApplicationStagesMethodDescriptor =
+          ApiMethodDescriptor
+              .<SummarizeSessionSparkApplicationStagesRequest,
+                  SummarizeSessionSparkApplicationStagesResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SummarizeSessionSparkApplicationStages")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SummarizeSessionSparkApplicationStagesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:summarizeStages",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SummarizeSessionSparkApplicationStagesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SummarizeSessionSparkApplicationStagesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "stageIds", request.getStageIdsList());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SummarizeSessionSparkApplicationStagesResponse>newBuilder()
+                      .setDefaultInstance(
+                          SummarizeSessionSparkApplicationStagesResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+          SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+      summarizeSessionSparkApplicationStageAttemptTasksMethodDescriptor =
+          ApiMethodDescriptor
+              .<SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+                  SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SummarizeSessionSparkApplicationStageAttemptTasks")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SummarizeSessionSparkApplicationStageAttemptTasksRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:summarizeStageAttemptTasks",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SummarizeSessionSparkApplicationStageAttemptTasksRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SummarizeSessionSparkApplicationStageAttemptTasksRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(
+                                fields, "stageAttemptId", request.getStageAttemptId());
+                            serializer.putQueryParam(fields, "stageId", request.getStageId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SummarizeSessionSparkApplicationStageAttemptTasksResponse>newBuilder()
+                      .setDefaultInstance(
+                          SummarizeSessionSparkApplicationStageAttemptTasksResponse
+                              .getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SummarizeSessionSparkApplicationExecutorsRequest,
+          SummarizeSessionSparkApplicationExecutorsResponse>
+      summarizeSessionSparkApplicationExecutorsMethodDescriptor =
+          ApiMethodDescriptor
+              .<SummarizeSessionSparkApplicationExecutorsRequest,
+                  SummarizeSessionSparkApplicationExecutorsResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SummarizeSessionSparkApplicationExecutors")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SummarizeSessionSparkApplicationExecutorsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:summarizeExecutors",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SummarizeSessionSparkApplicationExecutorsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SummarizeSessionSparkApplicationExecutorsRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SummarizeSessionSparkApplicationExecutorsResponse>newBuilder()
+                      .setDefaultInstance(
+                          SummarizeSessionSparkApplicationExecutorsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          SearchSessionSparkApplicationNativeSqlQueriesRequest,
+          SearchSessionSparkApplicationNativeSqlQueriesResponse>
+      searchSessionSparkApplicationNativeSqlQueriesMethodDescriptor =
+          ApiMethodDescriptor
+              .<SearchSessionSparkApplicationNativeSqlQueriesRequest,
+                  SearchSessionSparkApplicationNativeSqlQueriesResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/SearchSessionSparkApplicationNativeSqlQueries")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<SearchSessionSparkApplicationNativeSqlQueriesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:searchNativeSqlQueries",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SearchSessionSparkApplicationNativeSqlQueriesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    SearchSessionSparkApplicationNativeSqlQueriesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<SearchSessionSparkApplicationNativeSqlQueriesResponse>newBuilder()
+                      .setDefaultInstance(
+                          SearchSessionSparkApplicationNativeSqlQueriesResponse
+                              .getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationNativeSqlQueryRequest,
+          AccessSessionSparkApplicationNativeSqlQueryResponse>
+      accessSessionSparkApplicationNativeSqlQueryMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationNativeSqlQueryRequest,
+                  AccessSessionSparkApplicationNativeSqlQueryResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationNativeSqlQuery")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationNativeSqlQueryRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessNativeSqlQuery",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationNativeSqlQueryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationNativeSqlQueryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(
+                                fields, "executionId", request.getExecutionId());
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationNativeSqlQueryResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationNativeSqlQueryResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          AccessSessionSparkApplicationNativeBuildInfoRequest,
+          AccessSessionSparkApplicationNativeBuildInfoResponse>
+      accessSessionSparkApplicationNativeBuildInfoMethodDescriptor =
+          ApiMethodDescriptor
+              .<AccessSessionSparkApplicationNativeBuildInfoRequest,
+                  AccessSessionSparkApplicationNativeBuildInfoResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataproc.v1.SessionController/AccessSessionSparkApplicationNativeBuildInfo")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<AccessSessionSparkApplicationNativeBuildInfoRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/sessions/*/sparkApplications/*}:accessNativeBuildInfo",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationNativeBuildInfoRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AccessSessionSparkApplicationNativeBuildInfoRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "parent", request.getParent());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<AccessSessionSparkApplicationNativeBuildInfoResponse>newBuilder()
+                      .setDefaultInstance(
+                          AccessSessionSparkApplicationNativeBuildInfoResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
   private static final ApiMethodDescriptor<SetIamPolicyRequest, Policy>
       setIamPolicyMethodDescriptor =
           ApiMethodDescriptor.<SetIamPolicyRequest, Policy>newBuilder()
@@ -409,6 +1495,122 @@ public class HttpJsonSessionControllerStub extends SessionControllerStub {
   private final UnaryCallable<DeleteSessionRequest, Operation> deleteSessionCallable;
   private final OperationCallable<DeleteSessionRequest, Session, SessionOperationMetadata>
       deleteSessionOperationCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsResponse>
+      searchSessionSparkApplicationsCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsPagedResponse>
+      searchSessionSparkApplicationsPagedCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+      accessSessionSparkApplicationCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsResponse>
+      searchSessionSparkApplicationJobsCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsPagedResponse>
+      searchSessionSparkApplicationJobsPagedCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+      accessSessionSparkApplicationJobCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationStagesRequest, SearchSessionSparkApplicationStagesResponse>
+      searchSessionSparkApplicationStagesCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationStagesRequest,
+          SearchSessionSparkApplicationStagesPagedResponse>
+      searchSessionSparkApplicationStagesPagedCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptsRequest,
+          SearchSessionSparkApplicationStageAttemptsResponse>
+      searchSessionSparkApplicationStageAttemptsCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptsRequest,
+          SearchSessionSparkApplicationStageAttemptsPagedResponse>
+      searchSessionSparkApplicationStageAttemptsPagedCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationStageAttemptRequest,
+          AccessSessionSparkApplicationStageAttemptResponse>
+      accessSessionSparkApplicationStageAttemptCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptTasksRequest,
+          SearchSessionSparkApplicationStageAttemptTasksResponse>
+      searchSessionSparkApplicationStageAttemptTasksCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptTasksRequest,
+          SearchSessionSparkApplicationStageAttemptTasksPagedResponse>
+      searchSessionSparkApplicationStageAttemptTasksPagedCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationExecutorsRequest,
+          SearchSessionSparkApplicationExecutorsResponse>
+      searchSessionSparkApplicationExecutorsCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationExecutorsRequest,
+          SearchSessionSparkApplicationExecutorsPagedResponse>
+      searchSessionSparkApplicationExecutorsPagedCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationExecutorStageSummaryRequest,
+          SearchSessionSparkApplicationExecutorStageSummaryResponse>
+      searchSessionSparkApplicationExecutorStageSummaryCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationExecutorStageSummaryRequest,
+          SearchSessionSparkApplicationExecutorStageSummaryPagedResponse>
+      searchSessionSparkApplicationExecutorStageSummaryPagedCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationSqlQueriesRequest,
+          SearchSessionSparkApplicationSqlQueriesResponse>
+      searchSessionSparkApplicationSqlQueriesCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationSqlQueriesRequest,
+          SearchSessionSparkApplicationSqlQueriesPagedResponse>
+      searchSessionSparkApplicationSqlQueriesPagedCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationSqlQueryRequest,
+          AccessSessionSparkApplicationSqlQueryResponse>
+      accessSessionSparkApplicationSqlQueryCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+          AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+      accessSessionSparkApplicationSqlSparkPlanGraphCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationStageRddOperationGraphRequest,
+          AccessSessionSparkApplicationStageRddOperationGraphResponse>
+      accessSessionSparkApplicationStageRddOperationGraphCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationEnvironmentInfoRequest,
+          AccessSessionSparkApplicationEnvironmentInfoResponse>
+      accessSessionSparkApplicationEnvironmentInfoCallable;
+  private final UnaryCallable<
+          SummarizeSessionSparkApplicationJobsRequest, SummarizeSessionSparkApplicationJobsResponse>
+      summarizeSessionSparkApplicationJobsCallable;
+  private final UnaryCallable<
+          SummarizeSessionSparkApplicationStagesRequest,
+          SummarizeSessionSparkApplicationStagesResponse>
+      summarizeSessionSparkApplicationStagesCallable;
+  private final UnaryCallable<
+          SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+          SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+      summarizeSessionSparkApplicationStageAttemptTasksCallable;
+  private final UnaryCallable<
+          SummarizeSessionSparkApplicationExecutorsRequest,
+          SummarizeSessionSparkApplicationExecutorsResponse>
+      summarizeSessionSparkApplicationExecutorsCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationNativeSqlQueriesRequest,
+          SearchSessionSparkApplicationNativeSqlQueriesResponse>
+      searchSessionSparkApplicationNativeSqlQueriesCallable;
+  private final UnaryCallable<
+          SearchSessionSparkApplicationNativeSqlQueriesRequest,
+          SearchSessionSparkApplicationNativeSqlQueriesPagedResponse>
+      searchSessionSparkApplicationNativeSqlQueriesPagedCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationNativeSqlQueryRequest,
+          AccessSessionSparkApplicationNativeSqlQueryResponse>
+      accessSessionSparkApplicationNativeSqlQueryCallable;
+  private final UnaryCallable<
+          AccessSessionSparkApplicationNativeBuildInfoRequest,
+          AccessSessionSparkApplicationNativeBuildInfoResponse>
+      accessSessionSparkApplicationNativeBuildInfoCallable;
   private final UnaryCallable<SetIamPolicyRequest, Policy> setIamPolicyCallable;
   private final UnaryCallable<GetIamPolicyRequest, Policy> getIamPolicyCallable;
   private final UnaryCallable<TestIamPermissionsRequest, TestIamPermissionsResponse>
@@ -560,6 +1762,397 @@ public class HttpJsonSessionControllerStub extends SessionControllerStub {
                 })
             .setResourceNameExtractor(request -> request.getName())
             .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsResponse>
+        searchSessionSparkApplicationsTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+        accessSessionSparkApplicationTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsResponse>
+        searchSessionSparkApplicationJobsTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationJobsRequest,
+                    SearchSessionSparkApplicationJobsResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationJobsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+        accessSessionSparkApplicationJobTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationJobMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationStagesRequest, SearchSessionSparkApplicationStagesResponse>
+        searchSessionSparkApplicationStagesTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationStagesRequest,
+                    SearchSessionSparkApplicationStagesResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationStagesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationStageAttemptsRequest,
+            SearchSessionSparkApplicationStageAttemptsResponse>
+        searchSessionSparkApplicationStageAttemptsTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationStageAttemptsRequest,
+                    SearchSessionSparkApplicationStageAttemptsResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationStageAttemptsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationStageAttemptRequest,
+            AccessSessionSparkApplicationStageAttemptResponse>
+        accessSessionSparkApplicationStageAttemptTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationStageAttemptRequest,
+                    AccessSessionSparkApplicationStageAttemptResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationStageAttemptMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationStageAttemptTasksRequest,
+            SearchSessionSparkApplicationStageAttemptTasksResponse>
+        searchSessionSparkApplicationStageAttemptTasksTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationStageAttemptTasksRequest,
+                    SearchSessionSparkApplicationStageAttemptTasksResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationStageAttemptTasksMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationExecutorsRequest,
+            SearchSessionSparkApplicationExecutorsResponse>
+        searchSessionSparkApplicationExecutorsTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationExecutorsRequest,
+                    SearchSessionSparkApplicationExecutorsResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationExecutorsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationExecutorStageSummaryRequest,
+            SearchSessionSparkApplicationExecutorStageSummaryResponse>
+        searchSessionSparkApplicationExecutorStageSummaryTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationExecutorStageSummaryRequest,
+                    SearchSessionSparkApplicationExecutorStageSummaryResponse>
+                    newBuilder()
+                .setMethodDescriptor(
+                    searchSessionSparkApplicationExecutorStageSummaryMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationSqlQueriesRequest,
+            SearchSessionSparkApplicationSqlQueriesResponse>
+        searchSessionSparkApplicationSqlQueriesTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationSqlQueriesRequest,
+                    SearchSessionSparkApplicationSqlQueriesResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationSqlQueriesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationSqlQueryRequest,
+            AccessSessionSparkApplicationSqlQueryResponse>
+        accessSessionSparkApplicationSqlQueryTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationSqlQueryRequest,
+                    AccessSessionSparkApplicationSqlQueryResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationSqlQueryMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+            AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+        accessSessionSparkApplicationSqlSparkPlanGraphTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+                    AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationSqlSparkPlanGraphMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationStageRddOperationGraphRequest,
+            AccessSessionSparkApplicationStageRddOperationGraphResponse>
+        accessSessionSparkApplicationStageRddOperationGraphTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationStageRddOperationGraphRequest,
+                    AccessSessionSparkApplicationStageRddOperationGraphResponse>
+                    newBuilder()
+                .setMethodDescriptor(
+                    accessSessionSparkApplicationStageRddOperationGraphMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationEnvironmentInfoRequest,
+            AccessSessionSparkApplicationEnvironmentInfoResponse>
+        accessSessionSparkApplicationEnvironmentInfoTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationEnvironmentInfoRequest,
+                    AccessSessionSparkApplicationEnvironmentInfoResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationEnvironmentInfoMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SummarizeSessionSparkApplicationJobsRequest,
+            SummarizeSessionSparkApplicationJobsResponse>
+        summarizeSessionSparkApplicationJobsTransportSettings =
+            HttpJsonCallSettings
+                .<SummarizeSessionSparkApplicationJobsRequest,
+                    SummarizeSessionSparkApplicationJobsResponse>
+                    newBuilder()
+                .setMethodDescriptor(summarizeSessionSparkApplicationJobsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SummarizeSessionSparkApplicationStagesRequest,
+            SummarizeSessionSparkApplicationStagesResponse>
+        summarizeSessionSparkApplicationStagesTransportSettings =
+            HttpJsonCallSettings
+                .<SummarizeSessionSparkApplicationStagesRequest,
+                    SummarizeSessionSparkApplicationStagesResponse>
+                    newBuilder()
+                .setMethodDescriptor(summarizeSessionSparkApplicationStagesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+            SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+        summarizeSessionSparkApplicationStageAttemptTasksTransportSettings =
+            HttpJsonCallSettings
+                .<SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+                    SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+                    newBuilder()
+                .setMethodDescriptor(
+                    summarizeSessionSparkApplicationStageAttemptTasksMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SummarizeSessionSparkApplicationExecutorsRequest,
+            SummarizeSessionSparkApplicationExecutorsResponse>
+        summarizeSessionSparkApplicationExecutorsTransportSettings =
+            HttpJsonCallSettings
+                .<SummarizeSessionSparkApplicationExecutorsRequest,
+                    SummarizeSessionSparkApplicationExecutorsResponse>
+                    newBuilder()
+                .setMethodDescriptor(summarizeSessionSparkApplicationExecutorsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            SearchSessionSparkApplicationNativeSqlQueriesRequest,
+            SearchSessionSparkApplicationNativeSqlQueriesResponse>
+        searchSessionSparkApplicationNativeSqlQueriesTransportSettings =
+            HttpJsonCallSettings
+                .<SearchSessionSparkApplicationNativeSqlQueriesRequest,
+                    SearchSessionSparkApplicationNativeSqlQueriesResponse>
+                    newBuilder()
+                .setMethodDescriptor(searchSessionSparkApplicationNativeSqlQueriesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationNativeSqlQueryRequest,
+            AccessSessionSparkApplicationNativeSqlQueryResponse>
+        accessSessionSparkApplicationNativeSqlQueryTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationNativeSqlQueryRequest,
+                    AccessSessionSparkApplicationNativeSqlQueryResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationNativeSqlQueryMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            AccessSessionSparkApplicationNativeBuildInfoRequest,
+            AccessSessionSparkApplicationNativeBuildInfoResponse>
+        accessSessionSparkApplicationNativeBuildInfoTransportSettings =
+            HttpJsonCallSettings
+                .<AccessSessionSparkApplicationNativeBuildInfoRequest,
+                    AccessSessionSparkApplicationNativeBuildInfoResponse>
+                    newBuilder()
+                .setMethodDescriptor(accessSessionSparkApplicationNativeBuildInfoMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
     HttpJsonCallSettings<SetIamPolicyRequest, Policy> setIamPolicyTransportSettings =
         HttpJsonCallSettings.<SetIamPolicyRequest, Policy>newBuilder()
             .setMethodDescriptor(setIamPolicyMethodDescriptor)
@@ -634,6 +2227,161 @@ public class HttpJsonSessionControllerStub extends SessionControllerStub {
             settings.deleteSessionOperationSettings(),
             clientContext,
             httpJsonOperationsStub);
+    this.searchSessionSparkApplicationsCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationsTransportSettings,
+            settings.searchSessionSparkApplicationsSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationsPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationsTransportSettings,
+            settings.searchSessionSparkApplicationsSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationTransportSettings,
+            settings.accessSessionSparkApplicationSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationJobsCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationJobsTransportSettings,
+            settings.searchSessionSparkApplicationJobsSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationJobsPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationJobsTransportSettings,
+            settings.searchSessionSparkApplicationJobsSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationJobCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationJobTransportSettings,
+            settings.accessSessionSparkApplicationJobSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationStagesCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationStagesTransportSettings,
+            settings.searchSessionSparkApplicationStagesSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationStagesPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationStagesTransportSettings,
+            settings.searchSessionSparkApplicationStagesSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationStageAttemptsCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationStageAttemptsTransportSettings,
+            settings.searchSessionSparkApplicationStageAttemptsSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationStageAttemptsPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationStageAttemptsTransportSettings,
+            settings.searchSessionSparkApplicationStageAttemptsSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationStageAttemptCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationStageAttemptTransportSettings,
+            settings.accessSessionSparkApplicationStageAttemptSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationStageAttemptTasksCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationStageAttemptTasksTransportSettings,
+            settings.searchSessionSparkApplicationStageAttemptTasksSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationStageAttemptTasksPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationStageAttemptTasksTransportSettings,
+            settings.searchSessionSparkApplicationStageAttemptTasksSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationExecutorsCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationExecutorsTransportSettings,
+            settings.searchSessionSparkApplicationExecutorsSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationExecutorsPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationExecutorsTransportSettings,
+            settings.searchSessionSparkApplicationExecutorsSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationExecutorStageSummaryCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationExecutorStageSummaryTransportSettings,
+            settings.searchSessionSparkApplicationExecutorStageSummarySettings(),
+            clientContext);
+    this.searchSessionSparkApplicationExecutorStageSummaryPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationExecutorStageSummaryTransportSettings,
+            settings.searchSessionSparkApplicationExecutorStageSummarySettings(),
+            clientContext);
+    this.searchSessionSparkApplicationSqlQueriesCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationSqlQueriesTransportSettings,
+            settings.searchSessionSparkApplicationSqlQueriesSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationSqlQueriesPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationSqlQueriesTransportSettings,
+            settings.searchSessionSparkApplicationSqlQueriesSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationSqlQueryCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationSqlQueryTransportSettings,
+            settings.accessSessionSparkApplicationSqlQuerySettings(),
+            clientContext);
+    this.accessSessionSparkApplicationSqlSparkPlanGraphCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationSqlSparkPlanGraphTransportSettings,
+            settings.accessSessionSparkApplicationSqlSparkPlanGraphSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationStageRddOperationGraphCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationStageRddOperationGraphTransportSettings,
+            settings.accessSessionSparkApplicationStageRddOperationGraphSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationEnvironmentInfoCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationEnvironmentInfoTransportSettings,
+            settings.accessSessionSparkApplicationEnvironmentInfoSettings(),
+            clientContext);
+    this.summarizeSessionSparkApplicationJobsCallable =
+        callableFactory.createUnaryCallable(
+            summarizeSessionSparkApplicationJobsTransportSettings,
+            settings.summarizeSessionSparkApplicationJobsSettings(),
+            clientContext);
+    this.summarizeSessionSparkApplicationStagesCallable =
+        callableFactory.createUnaryCallable(
+            summarizeSessionSparkApplicationStagesTransportSettings,
+            settings.summarizeSessionSparkApplicationStagesSettings(),
+            clientContext);
+    this.summarizeSessionSparkApplicationStageAttemptTasksCallable =
+        callableFactory.createUnaryCallable(
+            summarizeSessionSparkApplicationStageAttemptTasksTransportSettings,
+            settings.summarizeSessionSparkApplicationStageAttemptTasksSettings(),
+            clientContext);
+    this.summarizeSessionSparkApplicationExecutorsCallable =
+        callableFactory.createUnaryCallable(
+            summarizeSessionSparkApplicationExecutorsTransportSettings,
+            settings.summarizeSessionSparkApplicationExecutorsSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationNativeSqlQueriesCallable =
+        callableFactory.createUnaryCallable(
+            searchSessionSparkApplicationNativeSqlQueriesTransportSettings,
+            settings.searchSessionSparkApplicationNativeSqlQueriesSettings(),
+            clientContext);
+    this.searchSessionSparkApplicationNativeSqlQueriesPagedCallable =
+        callableFactory.createPagedCallable(
+            searchSessionSparkApplicationNativeSqlQueriesTransportSettings,
+            settings.searchSessionSparkApplicationNativeSqlQueriesSettings(),
+            clientContext);
+    this.accessSessionSparkApplicationNativeSqlQueryCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationNativeSqlQueryTransportSettings,
+            settings.accessSessionSparkApplicationNativeSqlQuerySettings(),
+            clientContext);
+    this.accessSessionSparkApplicationNativeBuildInfoCallable =
+        callableFactory.createUnaryCallable(
+            accessSessionSparkApplicationNativeBuildInfoTransportSettings,
+            settings.accessSessionSparkApplicationNativeBuildInfoSettings(),
+            clientContext);
     this.setIamPolicyCallable =
         callableFactory.createUnaryCallable(
             setIamPolicyTransportSettings, settings.setIamPolicySettings(), clientContext);
@@ -658,6 +2406,28 @@ public class HttpJsonSessionControllerStub extends SessionControllerStub {
     methodDescriptors.add(listSessionsMethodDescriptor);
     methodDescriptors.add(terminateSessionMethodDescriptor);
     methodDescriptors.add(deleteSessionMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationsMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationJobsMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationJobMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationStagesMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationStageAttemptsMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationStageAttemptMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationStageAttemptTasksMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationExecutorsMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationExecutorStageSummaryMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationSqlQueriesMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationSqlQueryMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationSqlSparkPlanGraphMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationStageRddOperationGraphMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationEnvironmentInfoMethodDescriptor);
+    methodDescriptors.add(summarizeSessionSparkApplicationJobsMethodDescriptor);
+    methodDescriptors.add(summarizeSessionSparkApplicationStagesMethodDescriptor);
+    methodDescriptors.add(summarizeSessionSparkApplicationStageAttemptTasksMethodDescriptor);
+    methodDescriptors.add(summarizeSessionSparkApplicationExecutorsMethodDescriptor);
+    methodDescriptors.add(searchSessionSparkApplicationNativeSqlQueriesMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationNativeSqlQueryMethodDescriptor);
+    methodDescriptors.add(accessSessionSparkApplicationNativeBuildInfoMethodDescriptor);
     methodDescriptors.add(setIamPolicyMethodDescriptor);
     methodDescriptors.add(getIamPolicyMethodDescriptor);
     methodDescriptors.add(testIamPermissionsMethodDescriptor);
@@ -714,6 +2484,245 @@ public class HttpJsonSessionControllerStub extends SessionControllerStub {
   public OperationCallable<DeleteSessionRequest, Session, SessionOperationMetadata>
       deleteSessionOperationCallable() {
     return deleteSessionOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsResponse>
+      searchSessionSparkApplicationsCallable() {
+    return searchSessionSparkApplicationsCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationsRequest, SearchSessionSparkApplicationsPagedResponse>
+      searchSessionSparkApplicationsPagedCallable() {
+    return searchSessionSparkApplicationsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+      accessSessionSparkApplicationCallable() {
+    return accessSessionSparkApplicationCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsResponse>
+      searchSessionSparkApplicationJobsCallable() {
+    return searchSessionSparkApplicationJobsCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationJobsRequest, SearchSessionSparkApplicationJobsPagedResponse>
+      searchSessionSparkApplicationJobsPagedCallable() {
+    return searchSessionSparkApplicationJobsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+      accessSessionSparkApplicationJobCallable() {
+    return accessSessionSparkApplicationJobCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationStagesRequest, SearchSessionSparkApplicationStagesResponse>
+      searchSessionSparkApplicationStagesCallable() {
+    return searchSessionSparkApplicationStagesCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationStagesRequest,
+          SearchSessionSparkApplicationStagesPagedResponse>
+      searchSessionSparkApplicationStagesPagedCallable() {
+    return searchSessionSparkApplicationStagesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptsRequest,
+          SearchSessionSparkApplicationStageAttemptsResponse>
+      searchSessionSparkApplicationStageAttemptsCallable() {
+    return searchSessionSparkApplicationStageAttemptsCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptsRequest,
+          SearchSessionSparkApplicationStageAttemptsPagedResponse>
+      searchSessionSparkApplicationStageAttemptsPagedCallable() {
+    return searchSessionSparkApplicationStageAttemptsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationStageAttemptRequest,
+          AccessSessionSparkApplicationStageAttemptResponse>
+      accessSessionSparkApplicationStageAttemptCallable() {
+    return accessSessionSparkApplicationStageAttemptCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptTasksRequest,
+          SearchSessionSparkApplicationStageAttemptTasksResponse>
+      searchSessionSparkApplicationStageAttemptTasksCallable() {
+    return searchSessionSparkApplicationStageAttemptTasksCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationStageAttemptTasksRequest,
+          SearchSessionSparkApplicationStageAttemptTasksPagedResponse>
+      searchSessionSparkApplicationStageAttemptTasksPagedCallable() {
+    return searchSessionSparkApplicationStageAttemptTasksPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationExecutorsRequest,
+          SearchSessionSparkApplicationExecutorsResponse>
+      searchSessionSparkApplicationExecutorsCallable() {
+    return searchSessionSparkApplicationExecutorsCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationExecutorsRequest,
+          SearchSessionSparkApplicationExecutorsPagedResponse>
+      searchSessionSparkApplicationExecutorsPagedCallable() {
+    return searchSessionSparkApplicationExecutorsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationExecutorStageSummaryRequest,
+          SearchSessionSparkApplicationExecutorStageSummaryResponse>
+      searchSessionSparkApplicationExecutorStageSummaryCallable() {
+    return searchSessionSparkApplicationExecutorStageSummaryCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationExecutorStageSummaryRequest,
+          SearchSessionSparkApplicationExecutorStageSummaryPagedResponse>
+      searchSessionSparkApplicationExecutorStageSummaryPagedCallable() {
+    return searchSessionSparkApplicationExecutorStageSummaryPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationSqlQueriesRequest,
+          SearchSessionSparkApplicationSqlQueriesResponse>
+      searchSessionSparkApplicationSqlQueriesCallable() {
+    return searchSessionSparkApplicationSqlQueriesCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationSqlQueriesRequest,
+          SearchSessionSparkApplicationSqlQueriesPagedResponse>
+      searchSessionSparkApplicationSqlQueriesPagedCallable() {
+    return searchSessionSparkApplicationSqlQueriesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationSqlQueryRequest,
+          AccessSessionSparkApplicationSqlQueryResponse>
+      accessSessionSparkApplicationSqlQueryCallable() {
+    return accessSessionSparkApplicationSqlQueryCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+          AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+      accessSessionSparkApplicationSqlSparkPlanGraphCallable() {
+    return accessSessionSparkApplicationSqlSparkPlanGraphCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationStageRddOperationGraphRequest,
+          AccessSessionSparkApplicationStageRddOperationGraphResponse>
+      accessSessionSparkApplicationStageRddOperationGraphCallable() {
+    return accessSessionSparkApplicationStageRddOperationGraphCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationEnvironmentInfoRequest,
+          AccessSessionSparkApplicationEnvironmentInfoResponse>
+      accessSessionSparkApplicationEnvironmentInfoCallable() {
+    return accessSessionSparkApplicationEnvironmentInfoCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SummarizeSessionSparkApplicationJobsRequest, SummarizeSessionSparkApplicationJobsResponse>
+      summarizeSessionSparkApplicationJobsCallable() {
+    return summarizeSessionSparkApplicationJobsCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SummarizeSessionSparkApplicationStagesRequest,
+          SummarizeSessionSparkApplicationStagesResponse>
+      summarizeSessionSparkApplicationStagesCallable() {
+    return summarizeSessionSparkApplicationStagesCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+          SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+      summarizeSessionSparkApplicationStageAttemptTasksCallable() {
+    return summarizeSessionSparkApplicationStageAttemptTasksCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SummarizeSessionSparkApplicationExecutorsRequest,
+          SummarizeSessionSparkApplicationExecutorsResponse>
+      summarizeSessionSparkApplicationExecutorsCallable() {
+    return summarizeSessionSparkApplicationExecutorsCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationNativeSqlQueriesRequest,
+          SearchSessionSparkApplicationNativeSqlQueriesResponse>
+      searchSessionSparkApplicationNativeSqlQueriesCallable() {
+    return searchSessionSparkApplicationNativeSqlQueriesCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          SearchSessionSparkApplicationNativeSqlQueriesRequest,
+          SearchSessionSparkApplicationNativeSqlQueriesPagedResponse>
+      searchSessionSparkApplicationNativeSqlQueriesPagedCallable() {
+    return searchSessionSparkApplicationNativeSqlQueriesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationNativeSqlQueryRequest,
+          AccessSessionSparkApplicationNativeSqlQueryResponse>
+      accessSessionSparkApplicationNativeSqlQueryCallable() {
+    return accessSessionSparkApplicationNativeSqlQueryCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          AccessSessionSparkApplicationNativeBuildInfoRequest,
+          AccessSessionSparkApplicationNativeBuildInfoResponse>
+      accessSessionSparkApplicationNativeBuildInfoCallable() {
+    return accessSessionSparkApplicationNativeBuildInfoCallable;
   }
 
   @Override

@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
  *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
  *   DataAgent response = dataAgentServiceClient.getDataAgent(name);
@@ -146,7 +146,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataAgentAsync(CreateDataAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataAgentAsync(LocationName parent, DataAgent dataAgent, String dataAgentId)
  *           <li><p> createDataAgentAsync(String parent, DataAgent dataAgent, String dataAgentId)
@@ -185,7 +185,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataAgentAsync(UpdateDataAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataAgentAsync(DataAgent dataAgent, FieldMask updateMask)
  *      </ul>
@@ -222,7 +222,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDataAgentAsync(DeleteDataAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataAgentAsync(DataAgentName name)
  *           <li><p> deleteDataAgentAsync(String name)
@@ -299,7 +299,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setAgentOpsObservabilityAsync(SetAgentOpsObservabilityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setAgentOpsObservabilityAsync(LocationName parent, boolean telemetryEnabled, String dataSourceType)
  *           <li><p> setAgentOpsObservabilityAsync(String parent, boolean telemetryEnabled, String dataSourceType)
@@ -366,8 +366,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataAgentServiceSettings to
  * create(). For example:
@@ -379,13 +380,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataAgentServiceSettings dataAgentServiceSettings =
  *     DataAgentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataAgentServiceClient dataAgentServiceClient =
  *     DataAgentServiceClient.create(dataAgentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAgentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -395,11 +399,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataAgentServiceSettings dataAgentServiceSettings =
  *     DataAgentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataAgentServiceClient dataAgentServiceClient =
  *     DataAgentServiceClient.create(dataAgentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAgentServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -410,11 +417,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataAgentServiceSettings dataAgentServiceSettings =
  *     DataAgentServiceSettings.newHttpJsonBuilder().build();
  * DataAgentServiceClient dataAgentServiceClient =
  *     DataAgentServiceClient.create(dataAgentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAgentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -507,7 +516,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataAgent element : dataAgentServiceClient.listDataAgents(parent).iterateAll()) {
@@ -538,7 +547,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataAgent element : dataAgentServiceClient.listDataAgents(parent).iterateAll()) {
@@ -566,7 +575,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListDataAgentsRequest request =
    *       ListDataAgentsRequest.newBuilder()
@@ -601,7 +610,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListDataAgentsRequest request =
    *       ListDataAgentsRequest.newBuilder()
@@ -637,7 +646,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListDataAgentsRequest request =
    *       ListDataAgentsRequest.newBuilder()
@@ -680,7 +689,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataAgent element :
@@ -713,7 +722,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataAgent element :
@@ -743,7 +752,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListAccessibleDataAgentsRequest request =
    *       ListAccessibleDataAgentsRequest.newBuilder()
@@ -780,7 +789,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListAccessibleDataAgentsRequest request =
    *       ListAccessibleDataAgentsRequest.newBuilder()
@@ -816,7 +825,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListAccessibleDataAgentsRequest request =
    *       ListAccessibleDataAgentsRequest.newBuilder()
@@ -859,7 +868,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   DataAgent response = dataAgentServiceClient.getDataAgent(name);
@@ -886,7 +895,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]").toString();
    *   DataAgent response = dataAgentServiceClient.getDataAgent(name);
@@ -912,7 +921,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetDataAgentRequest request =
    *       GetDataAgentRequest.newBuilder()
@@ -940,7 +949,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetDataAgentRequest request =
    *       GetDataAgentRequest.newBuilder()
@@ -968,7 +977,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -1007,7 +1016,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -1046,7 +1055,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1078,7 +1087,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1110,7 +1119,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1141,7 +1150,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -1180,7 +1189,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -1219,7 +1228,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1250,7 +1259,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1281,7 +1290,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1319,7 +1328,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1350,7 +1359,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1381,7 +1390,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1411,7 +1420,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1448,7 +1457,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1478,7 +1487,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1508,7 +1517,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   dataAgentServiceClient.deleteDataAgentAsync(name).get();
@@ -1536,7 +1545,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]").toString();
    *   dataAgentServiceClient.deleteDataAgentAsync(name).get();
@@ -1562,7 +1571,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1592,7 +1601,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1622,7 +1631,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1651,7 +1660,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   dataAgentServiceClient.deleteDataAgentSync(name);
@@ -1678,7 +1687,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]").toString();
    *   dataAgentServiceClient.deleteDataAgentSync(name);
@@ -1704,7 +1713,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1733,7 +1742,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1762,7 +1771,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ResourceName resource = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   Policy response = dataAgentServiceClient.getIamPolicy(resource);
@@ -1792,7 +1801,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String resource = ProjectName.of("[PROJECT]").toString();
    *   Policy response = dataAgentServiceClient.getIamPolicy(resource);
@@ -1819,7 +1828,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1848,7 +1857,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1876,7 +1885,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ResourceName resource = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   Policy response = dataAgentServiceClient.setIamPolicy(resource);
@@ -1906,7 +1915,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String resource = ProjectName.of("[PROJECT]").toString();
    *   Policy response = dataAgentServiceClient.setIamPolicy(resource);
@@ -1933,7 +1942,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1963,7 +1972,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1992,7 +2001,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   boolean telemetryEnabled = true;
@@ -2035,7 +2044,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   boolean telemetryEnabled = true;
@@ -2078,7 +2087,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetAgentOpsObservabilityRequest request =
    *       SetAgentOpsObservabilityRequest.newBuilder()
@@ -2112,7 +2121,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetAgentOpsObservabilityRequest request =
    *       SetAgentOpsObservabilityRequest.newBuilder()
@@ -2148,7 +2157,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetAgentOpsObservabilityRequest request =
    *       SetAgentOpsObservabilityRequest.newBuilder()
@@ -2181,7 +2190,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String dataSourceType = "dataSourceType-1241406145";
@@ -2217,7 +2226,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String dataSourceType = "dataSourceType-1241406145";
@@ -2253,7 +2262,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   RetrieveAgentOpsObservabilityRequest request =
    *       RetrieveAgentOpsObservabilityRequest.newBuilder()
@@ -2284,7 +2293,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   RetrieveAgentOpsObservabilityRequest request =
    *       RetrieveAgentOpsObservabilityRequest.newBuilder()
@@ -2327,7 +2336,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2372,7 +2381,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2418,7 +2427,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2458,7 +2467,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataAgentServiceClient.getLocation(request);
@@ -2483,7 +2492,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = dataAgentServiceClient.getLocationCallable().futureCall(request);

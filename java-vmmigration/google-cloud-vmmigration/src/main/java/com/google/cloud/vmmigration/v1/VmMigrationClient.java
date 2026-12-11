@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
  *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
  *   Source response = vmMigrationClient.getSource(name);
@@ -121,7 +121,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSourceAsync(CreateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSourceAsync(LocationName parent, Source source, String sourceId)
  *           <li><p> createSourceAsync(String parent, Source source, String sourceId)
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSourceAsync(UpdateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSourceAsync(Source source, FieldMask updateMask)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSourceAsync(DeleteSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSourceAsync(SourceName name)
  *           <li><p> deleteSourceAsync(String name)
@@ -258,7 +258,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createUtilizationReportAsync(CreateUtilizationReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createUtilizationReportAsync(SourceName parent, UtilizationReport utilizationReport, String utilizationReportId)
  *           <li><p> createUtilizationReportAsync(String parent, UtilizationReport utilizationReport, String utilizationReportId)
@@ -278,7 +278,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteUtilizationReportAsync(DeleteUtilizationReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteUtilizationReportAsync(UtilizationReportName name)
  *           <li><p> deleteUtilizationReportAsync(String name)
@@ -337,7 +337,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDatacenterConnectorAsync(CreateDatacenterConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatacenterConnectorAsync(SourceName parent, DatacenterConnector datacenterConnector, String datacenterConnectorId)
  *           <li><p> createDatacenterConnectorAsync(String parent, DatacenterConnector datacenterConnector, String datacenterConnectorId)
@@ -357,7 +357,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDatacenterConnectorAsync(DeleteDatacenterConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatacenterConnectorAsync(DatacenterConnectorName name)
  *           <li><p> deleteDatacenterConnectorAsync(String name)
@@ -392,7 +392,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMigratingVmAsync(CreateMigratingVmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMigratingVmAsync(SourceName parent, MigratingVm migratingVm, String migratingVmId)
  *           <li><p> createMigratingVmAsync(String parent, MigratingVm migratingVm, String migratingVmId)
@@ -451,7 +451,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMigratingVmAsync(UpdateMigratingVmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMigratingVmAsync(MigratingVm migratingVm, FieldMask updateMask)
  *      </ul>
@@ -470,7 +470,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMigratingVmAsync(DeleteMigratingVmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMigratingVmAsync(MigratingVmName name)
  *           <li><p> deleteMigratingVmAsync(String name)
@@ -490,7 +490,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startMigrationAsync(StartMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startMigrationAsync(MigratingVmName migratingVm)
  *           <li><p> startMigrationAsync(String migratingVm)
@@ -540,7 +540,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> finalizeMigrationAsync(FinalizeMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> finalizeMigrationAsync(MigratingVmName migratingVm)
  *           <li><p> finalizeMigrationAsync(String migratingVm)
@@ -575,7 +575,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCloneJobAsync(CreateCloneJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCloneJobAsync(MigratingVmName parent, CloneJob cloneJob, String cloneJobId)
  *           <li><p> createCloneJobAsync(String parent, CloneJob cloneJob, String cloneJobId)
@@ -595,7 +595,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cancelCloneJobAsync(CancelCloneJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelCloneJobAsync(CloneJobName name)
  *           <li><p> cancelCloneJobAsync(String name)
@@ -654,7 +654,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCutoverJobAsync(CreateCutoverJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCutoverJobAsync(MigratingVmName parent, CutoverJob cutoverJob, String cutoverJobId)
  *           <li><p> createCutoverJobAsync(String parent, CutoverJob cutoverJob, String cutoverJobId)
@@ -674,7 +674,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cancelCutoverJobAsync(CancelCutoverJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelCutoverJobAsync(CutoverJobName name)
  *           <li><p> cancelCutoverJobAsync(String name)
@@ -772,7 +772,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGroupAsync(CreateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGroupAsync(LocationName parent, Group group, String groupId)
  *           <li><p> createGroupAsync(String parent, Group group, String groupId)
@@ -792,7 +792,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGroupAsync(UpdateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGroupAsync(Group group, FieldMask updateMask)
  *      </ul>
@@ -811,7 +811,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGroupAsync(DeleteGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGroupAsync(GroupName name)
  *           <li><p> deleteGroupAsync(String name)
@@ -831,7 +831,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addGroupMigrationAsync(AddGroupMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addGroupMigrationAsync(GroupName group)
  *           <li><p> addGroupMigrationAsync(String group)
@@ -851,7 +851,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeGroupMigrationAsync(RemoveGroupMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeGroupMigrationAsync(GroupName group)
  *           <li><p> removeGroupMigrationAsync(String group)
@@ -913,7 +913,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTargetProjectAsync(CreateTargetProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTargetProjectAsync(LocationName parent, TargetProject targetProject, String targetProjectId)
  *           <li><p> createTargetProjectAsync(String parent, TargetProject targetProject, String targetProjectId)
@@ -934,7 +934,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTargetProjectAsync(UpdateTargetProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTargetProjectAsync(TargetProject targetProject, FieldMask updateMask)
  *      </ul>
@@ -954,7 +954,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTargetProjectAsync(DeleteTargetProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTargetProjectAsync(TargetProjectName name)
  *           <li><p> deleteTargetProjectAsync(String name)
@@ -1052,7 +1052,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createImageImportAsync(CreateImageImportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createImageImportAsync(LocationName parent, ImageImport imageImport, String imageImportId)
  *           <li><p> createImageImportAsync(String parent, ImageImport imageImport, String imageImportId)
@@ -1072,7 +1072,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteImageImportAsync(DeleteImageImportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteImageImportAsync(ImageImportName name)
  *           <li><p> deleteImageImportAsync(String name)
@@ -1131,7 +1131,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cancelImageImportJobAsync(CancelImageImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelImageImportJobAsync(ImageImportJobName name)
  *           <li><p> cancelImageImportJobAsync(String name)
@@ -1151,7 +1151,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDiskMigrationJobAsync(CreateDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDiskMigrationJobAsync(SourceName parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId)
  *           <li><p> createDiskMigrationJobAsync(String parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId)
@@ -1210,7 +1210,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDiskMigrationJobAsync(UpdateDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDiskMigrationJobAsync(DiskMigrationJob diskMigrationJob, FieldMask updateMask)
  *      </ul>
@@ -1229,7 +1229,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDiskMigrationJobAsync(DeleteDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDiskMigrationJobAsync(DiskMigrationJobName name)
  *           <li><p> deleteDiskMigrationJobAsync(String name)
@@ -1249,7 +1249,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runDiskMigrationJobAsync(RunDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runDiskMigrationJobAsync(DiskMigrationJobName name)
  *           <li><p> runDiskMigrationJobAsync(String name)
@@ -1310,8 +1310,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VmMigrationSettings to
  * create(). For example:
@@ -1323,12 +1324,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VmMigrationSettings vmMigrationSettings =
  *     VmMigrationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmMigrationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1338,10 +1342,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VmMigrationSettings vmMigrationSettings =
  *     VmMigrationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmMigrationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1352,9 +1359,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * VmMigrationSettings vmMigrationSettings = VmMigrationSettings.newHttpJsonBuilder().build();
  * VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmMigrationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1445,7 +1454,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Source element : vmMigrationClient.listSources(parent).iterateAll()) {
@@ -1476,7 +1485,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Source element : vmMigrationClient.listSources(parent).iterateAll()) {
@@ -1504,7 +1513,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -1538,7 +1547,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -1572,7 +1581,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -1612,7 +1621,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   Source response = vmMigrationClient.getSource(name);
@@ -1639,7 +1648,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   Source response = vmMigrationClient.getSource(name);
@@ -1665,7 +1674,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -1693,7 +1702,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -1720,7 +1729,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Source source = Source.newBuilder().build();
@@ -1756,7 +1765,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Source source = Source.newBuilder().build();
@@ -1792,7 +1801,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -1824,7 +1833,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -1856,7 +1865,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -1886,7 +1895,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   Source source = Source.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1919,7 +1928,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -1950,7 +1959,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -1981,7 +1990,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -2010,7 +2019,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   vmMigrationClient.deleteSourceAsync(name).get();
@@ -2038,7 +2047,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   vmMigrationClient.deleteSourceAsync(name).get();
@@ -2064,7 +2073,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -2094,7 +2103,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -2124,7 +2133,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -2155,7 +2164,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   FetchInventoryResponse response = vmMigrationClient.fetchInventory(source);
@@ -2187,7 +2196,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   FetchInventoryResponse response = vmMigrationClient.fetchInventory(source);
@@ -2216,7 +2225,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchInventoryRequest request =
    *       FetchInventoryRequest.newBuilder()
@@ -2248,7 +2257,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchInventoryRequest request =
    *       FetchInventoryRequest.newBuilder()
@@ -2281,7 +2290,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   FetchStorageInventoryRequest.StorageType type =
@@ -2321,7 +2330,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   FetchStorageInventoryRequest.StorageType type =
@@ -2358,7 +2367,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchStorageInventoryRequest request =
    *       FetchStorageInventoryRequest.newBuilder()
@@ -2396,7 +2405,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchStorageInventoryRequest request =
    *       FetchStorageInventoryRequest.newBuilder()
@@ -2433,7 +2442,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchStorageInventoryRequest request =
    *       FetchStorageInventoryRequest.newBuilder()
@@ -2474,7 +2483,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (UtilizationReport element :
@@ -2507,7 +2516,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (UtilizationReport element :
@@ -2537,7 +2546,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListUtilizationReportsRequest request =
    *       ListUtilizationReportsRequest.newBuilder()
@@ -2574,7 +2583,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListUtilizationReportsRequest request =
    *       ListUtilizationReportsRequest.newBuilder()
@@ -2610,7 +2619,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListUtilizationReportsRequest request =
    *       ListUtilizationReportsRequest.newBuilder()
@@ -2653,7 +2662,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UtilizationReportName name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]");
@@ -2683,7 +2692,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]")
@@ -2712,7 +2721,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetUtilizationReportRequest request =
    *       GetUtilizationReportRequest.newBuilder()
@@ -2744,7 +2753,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetUtilizationReportRequest request =
    *       GetUtilizationReportRequest.newBuilder()
@@ -2777,7 +2786,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   UtilizationReport utilizationReport = UtilizationReport.newBuilder().build();
@@ -2821,7 +2830,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   UtilizationReport utilizationReport = UtilizationReport.newBuilder().build();
@@ -2863,7 +2872,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateUtilizationReportRequest request =
    *       CreateUtilizationReportRequest.newBuilder()
@@ -2895,7 +2904,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateUtilizationReportRequest request =
    *       CreateUtilizationReportRequest.newBuilder()
@@ -2928,7 +2937,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateUtilizationReportRequest request =
    *       CreateUtilizationReportRequest.newBuilder()
@@ -2960,7 +2969,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UtilizationReportName name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]");
@@ -2991,7 +3000,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]")
@@ -3020,7 +3029,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteUtilizationReportRequest request =
    *       DeleteUtilizationReportRequest.newBuilder()
@@ -3053,7 +3062,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteUtilizationReportRequest request =
    *       DeleteUtilizationReportRequest.newBuilder()
@@ -3086,7 +3095,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteUtilizationReportRequest request =
    *       DeleteUtilizationReportRequest.newBuilder()
@@ -3119,7 +3128,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (DatacenterConnector element :
@@ -3152,7 +3161,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (DatacenterConnector element :
@@ -3182,7 +3191,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDatacenterConnectorsRequest request =
    *       ListDatacenterConnectorsRequest.newBuilder()
@@ -3218,7 +3227,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDatacenterConnectorsRequest request =
    *       ListDatacenterConnectorsRequest.newBuilder()
@@ -3253,7 +3262,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDatacenterConnectorsRequest request =
    *       ListDatacenterConnectorsRequest.newBuilder()
@@ -3295,7 +3304,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DatacenterConnectorName name =
    *       DatacenterConnectorName.of(
@@ -3326,7 +3335,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DatacenterConnectorName.of(
@@ -3356,7 +3365,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDatacenterConnectorRequest request =
    *       GetDatacenterConnectorRequest.newBuilder()
@@ -3387,7 +3396,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDatacenterConnectorRequest request =
    *       GetDatacenterConnectorRequest.newBuilder()
@@ -3419,7 +3428,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   DatacenterConnector datacenterConnector = DatacenterConnector.newBuilder().build();
@@ -3463,7 +3472,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   DatacenterConnector datacenterConnector = DatacenterConnector.newBuilder().build();
@@ -3505,7 +3514,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDatacenterConnectorRequest request =
    *       CreateDatacenterConnectorRequest.newBuilder()
@@ -3538,7 +3547,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDatacenterConnectorRequest request =
    *       CreateDatacenterConnectorRequest.newBuilder()
@@ -3571,7 +3580,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDatacenterConnectorRequest request =
    *       CreateDatacenterConnectorRequest.newBuilder()
@@ -3603,7 +3612,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DatacenterConnectorName name =
    *       DatacenterConnectorName.of(
@@ -3635,7 +3644,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DatacenterConnectorName.of(
@@ -3666,7 +3675,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDatacenterConnectorRequest request =
    *       DeleteDatacenterConnectorRequest.newBuilder()
@@ -3699,7 +3708,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDatacenterConnectorRequest request =
    *       DeleteDatacenterConnectorRequest.newBuilder()
@@ -3732,7 +3741,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDatacenterConnectorRequest request =
    *       DeleteDatacenterConnectorRequest.newBuilder()
@@ -3765,7 +3774,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpgradeApplianceRequest request =
    *       UpgradeApplianceRequest.newBuilder()
@@ -3798,7 +3807,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpgradeApplianceRequest request =
    *       UpgradeApplianceRequest.newBuilder()
@@ -3832,7 +3841,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpgradeApplianceRequest request =
    *       UpgradeApplianceRequest.newBuilder()
@@ -3864,7 +3873,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   MigratingVm migratingVm = MigratingVm.newBuilder().build();
@@ -3901,7 +3910,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   MigratingVm migratingVm = MigratingVm.newBuilder().build();
@@ -3938,7 +3947,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateMigratingVmRequest request =
    *       CreateMigratingVmRequest.newBuilder()
@@ -3970,7 +3979,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateMigratingVmRequest request =
    *       CreateMigratingVmRequest.newBuilder()
@@ -4002,7 +4011,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateMigratingVmRequest request =
    *       CreateMigratingVmRequest.newBuilder()
@@ -4033,7 +4042,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (MigratingVm element : vmMigrationClient.listMigratingVms(parent).iterateAll()) {
@@ -4064,7 +4073,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (MigratingVm element : vmMigrationClient.listMigratingVms(parent).iterateAll()) {
@@ -4093,7 +4102,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListMigratingVmsRequest request =
    *       ListMigratingVmsRequest.newBuilder()
@@ -4128,7 +4137,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListMigratingVmsRequest request =
    *       ListMigratingVmsRequest.newBuilder()
@@ -4164,7 +4173,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListMigratingVmsRequest request =
    *       ListMigratingVmsRequest.newBuilder()
@@ -4207,7 +4216,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4235,7 +4244,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4262,7 +4271,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetMigratingVmRequest request =
    *       GetMigratingVmRequest.newBuilder()
@@ -4293,7 +4302,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetMigratingVmRequest request =
    *       GetMigratingVmRequest.newBuilder()
@@ -4324,7 +4333,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVm migratingVm = MigratingVm.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4361,7 +4370,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateMigratingVmRequest request =
    *       UpdateMigratingVmRequest.newBuilder()
@@ -4392,7 +4401,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateMigratingVmRequest request =
    *       UpdateMigratingVmRequest.newBuilder()
@@ -4423,7 +4432,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateMigratingVmRequest request =
    *       UpdateMigratingVmRequest.newBuilder()
@@ -4453,7 +4462,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4484,7 +4493,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4511,7 +4520,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteMigratingVmRequest request =
    *       DeleteMigratingVmRequest.newBuilder()
@@ -4542,7 +4551,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteMigratingVmRequest request =
    *       DeleteMigratingVmRequest.newBuilder()
@@ -4573,7 +4582,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteMigratingVmRequest request =
    *       DeleteMigratingVmRequest.newBuilder()
@@ -4604,7 +4613,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4636,7 +4645,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4666,7 +4675,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   StartMigrationRequest request =
    *       StartMigrationRequest.newBuilder()
@@ -4698,7 +4707,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   StartMigrationRequest request =
    *       StartMigrationRequest.newBuilder()
@@ -4730,7 +4739,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   StartMigrationRequest request =
    *       StartMigrationRequest.newBuilder()
@@ -4762,7 +4771,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ResumeMigrationRequest request =
    *       ResumeMigrationRequest.newBuilder()
@@ -4796,7 +4805,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ResumeMigrationRequest request =
    *       ResumeMigrationRequest.newBuilder()
@@ -4830,7 +4839,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ResumeMigrationRequest request =
    *       ResumeMigrationRequest.newBuilder()
@@ -4860,7 +4869,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   PauseMigrationRequest request =
    *       PauseMigrationRequest.newBuilder()
@@ -4892,7 +4901,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   PauseMigrationRequest request =
    *       PauseMigrationRequest.newBuilder()
@@ -4924,7 +4933,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   PauseMigrationRequest request =
    *       PauseMigrationRequest.newBuilder()
@@ -4954,7 +4963,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4987,7 +4996,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5018,7 +5027,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FinalizeMigrationRequest request =
    *       FinalizeMigrationRequest.newBuilder()
@@ -5050,7 +5059,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FinalizeMigrationRequest request =
    *       FinalizeMigrationRequest.newBuilder()
@@ -5083,7 +5092,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FinalizeMigrationRequest request =
    *       FinalizeMigrationRequest.newBuilder()
@@ -5113,7 +5122,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ExtendMigrationRequest request =
    *       ExtendMigrationRequest.newBuilder()
@@ -5144,7 +5153,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ExtendMigrationRequest request =
    *       ExtendMigrationRequest.newBuilder()
@@ -5175,7 +5184,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ExtendMigrationRequest request =
    *       ExtendMigrationRequest.newBuilder()
@@ -5204,7 +5213,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -5241,7 +5250,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5278,7 +5287,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCloneJobRequest request =
    *       CreateCloneJobRequest.newBuilder()
@@ -5312,7 +5321,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCloneJobRequest request =
    *       CreateCloneJobRequest.newBuilder()
@@ -5346,7 +5355,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCloneJobRequest request =
    *       CreateCloneJobRequest.newBuilder()
@@ -5378,7 +5387,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CloneJobName name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]");
@@ -5407,7 +5416,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]")
@@ -5436,7 +5445,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCloneJobRequest request =
    *       CancelCloneJobRequest.newBuilder()
@@ -5468,7 +5477,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCloneJobRequest request =
    *       CancelCloneJobRequest.newBuilder()
@@ -5500,7 +5509,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCloneJobRequest request =
    *       CancelCloneJobRequest.newBuilder()
@@ -5530,7 +5539,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -5562,7 +5571,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5591,7 +5600,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCloneJobsRequest request =
    *       ListCloneJobsRequest.newBuilder()
@@ -5627,7 +5636,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCloneJobsRequest request =
    *       ListCloneJobsRequest.newBuilder()
@@ -5664,7 +5673,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCloneJobsRequest request =
    *       ListCloneJobsRequest.newBuilder()
@@ -5706,7 +5715,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CloneJobName name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]");
@@ -5734,7 +5743,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]")
@@ -5762,7 +5771,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCloneJobRequest request =
    *       GetCloneJobRequest.newBuilder()
@@ -5793,7 +5802,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCloneJobRequest request =
    *       GetCloneJobRequest.newBuilder()
@@ -5824,7 +5833,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -5863,7 +5872,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5902,7 +5911,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCutoverJobRequest request =
    *       CreateCutoverJobRequest.newBuilder()
@@ -5937,7 +5946,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCutoverJobRequest request =
    *       CreateCutoverJobRequest.newBuilder()
@@ -5972,7 +5981,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCutoverJobRequest request =
    *       CreateCutoverJobRequest.newBuilder()
@@ -6005,7 +6014,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CutoverJobName name =
    *       CutoverJobName.of(
@@ -6035,7 +6044,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CutoverJobName.of(
@@ -6065,7 +6074,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCutoverJobRequest request =
    *       CancelCutoverJobRequest.newBuilder()
@@ -6097,7 +6106,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCutoverJobRequest request =
    *       CancelCutoverJobRequest.newBuilder()
@@ -6130,7 +6139,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCutoverJobRequest request =
    *       CancelCutoverJobRequest.newBuilder()
@@ -6161,7 +6170,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -6193,7 +6202,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -6222,7 +6231,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCutoverJobsRequest request =
    *       ListCutoverJobsRequest.newBuilder()
@@ -6258,7 +6267,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCutoverJobsRequest request =
    *       ListCutoverJobsRequest.newBuilder()
@@ -6295,7 +6304,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCutoverJobsRequest request =
    *       ListCutoverJobsRequest.newBuilder()
@@ -6339,7 +6348,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CutoverJobName name =
    *       CutoverJobName.of(
@@ -6368,7 +6377,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CutoverJobName.of(
@@ -6397,7 +6406,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCutoverJobRequest request =
    *       GetCutoverJobRequest.newBuilder()
@@ -6428,7 +6437,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCutoverJobRequest request =
    *       GetCutoverJobRequest.newBuilder()
@@ -6458,7 +6467,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Group element : vmMigrationClient.listGroups(parent).iterateAll()) {
@@ -6487,7 +6496,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Group element : vmMigrationClient.listGroups(parent).iterateAll()) {
@@ -6515,7 +6524,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -6549,7 +6558,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -6582,7 +6591,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -6622,7 +6631,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = vmMigrationClient.getGroup(name);
@@ -6649,7 +6658,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = vmMigrationClient.getGroup(name);
@@ -6675,7 +6684,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -6703,7 +6712,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -6730,7 +6739,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Group group = Group.newBuilder().build();
@@ -6766,7 +6775,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Group group = Group.newBuilder().build();
@@ -6802,7 +6811,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -6834,7 +6843,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -6866,7 +6875,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -6896,7 +6905,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   Group group = Group.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6929,7 +6938,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -6960,7 +6969,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -6991,7 +7000,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -7020,7 +7029,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   vmMigrationClient.deleteGroupAsync(name).get();
@@ -7048,7 +7057,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   vmMigrationClient.deleteGroupAsync(name).get();
@@ -7074,7 +7083,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -7104,7 +7113,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -7134,7 +7143,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -7162,7 +7171,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   AddGroupMigrationResponse response = vmMigrationClient.addGroupMigrationAsync(group).get();
@@ -7192,7 +7201,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   AddGroupMigrationResponse response = vmMigrationClient.addGroupMigrationAsync(group).get();
@@ -7220,7 +7229,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   AddGroupMigrationRequest request =
    *       AddGroupMigrationRequest.newBuilder()
@@ -7252,7 +7261,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   AddGroupMigrationRequest request =
    *       AddGroupMigrationRequest.newBuilder()
@@ -7285,7 +7294,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   AddGroupMigrationRequest request =
    *       AddGroupMigrationRequest.newBuilder()
@@ -7316,7 +7325,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   RemoveGroupMigrationResponse response =
@@ -7347,7 +7356,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   RemoveGroupMigrationResponse response =
@@ -7376,7 +7385,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RemoveGroupMigrationRequest request =
    *       RemoveGroupMigrationRequest.newBuilder()
@@ -7409,7 +7418,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RemoveGroupMigrationRequest request =
    *       RemoveGroupMigrationRequest.newBuilder()
@@ -7442,7 +7451,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RemoveGroupMigrationRequest request =
    *       RemoveGroupMigrationRequest.newBuilder()
@@ -7477,7 +7486,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TargetProject element : vmMigrationClient.listTargetProjects(parent).iterateAll()) {
@@ -7511,7 +7520,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (TargetProject element : vmMigrationClient.listTargetProjects(parent).iterateAll()) {
@@ -7543,7 +7552,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListTargetProjectsRequest request =
    *       ListTargetProjectsRequest.newBuilder()
@@ -7581,7 +7590,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListTargetProjectsRequest request =
    *       ListTargetProjectsRequest.newBuilder()
@@ -7619,7 +7628,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListTargetProjectsRequest request =
    *       ListTargetProjectsRequest.newBuilder()
@@ -7664,7 +7673,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   TargetProjectName name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]");
    *   TargetProject response = vmMigrationClient.getTargetProject(name);
@@ -7694,7 +7703,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]").toString();
    *   TargetProject response = vmMigrationClient.getTargetProject(name);
@@ -7723,7 +7732,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetTargetProjectRequest request =
    *       GetTargetProjectRequest.newBuilder()
@@ -7755,7 +7764,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetTargetProjectRequest request =
    *       GetTargetProjectRequest.newBuilder()
@@ -7787,7 +7796,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   TargetProject targetProject = TargetProject.newBuilder().build();
@@ -7827,7 +7836,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TargetProject targetProject = TargetProject.newBuilder().build();
@@ -7867,7 +7876,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateTargetProjectRequest request =
    *       CreateTargetProjectRequest.newBuilder()
@@ -7902,7 +7911,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateTargetProjectRequest request =
    *       CreateTargetProjectRequest.newBuilder()
@@ -7937,7 +7946,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateTargetProjectRequest request =
    *       CreateTargetProjectRequest.newBuilder()
@@ -7971,7 +7980,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   TargetProject targetProject = TargetProject.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8011,7 +8020,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateTargetProjectRequest request =
    *       UpdateTargetProjectRequest.newBuilder()
@@ -8045,7 +8054,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateTargetProjectRequest request =
    *       UpdateTargetProjectRequest.newBuilder()
@@ -8079,7 +8088,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateTargetProjectRequest request =
    *       UpdateTargetProjectRequest.newBuilder()
@@ -8112,7 +8121,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   TargetProjectName name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]");
    *   vmMigrationClient.deleteTargetProjectAsync(name).get();
@@ -8145,7 +8154,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]").toString();
    *   vmMigrationClient.deleteTargetProjectAsync(name).get();
@@ -8175,7 +8184,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteTargetProjectRequest request =
    *       DeleteTargetProjectRequest.newBuilder()
@@ -8209,7 +8218,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteTargetProjectRequest request =
    *       DeleteTargetProjectRequest.newBuilder()
@@ -8243,7 +8252,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteTargetProjectRequest request =
    *       DeleteTargetProjectRequest.newBuilder()
@@ -8273,7 +8282,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -8307,7 +8316,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -8338,7 +8347,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListReplicationCyclesRequest request =
    *       ListReplicationCyclesRequest.newBuilder()
@@ -8376,7 +8385,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListReplicationCyclesRequest request =
    *       ListReplicationCyclesRequest.newBuilder()
@@ -8413,7 +8422,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListReplicationCyclesRequest request =
    *       ListReplicationCyclesRequest.newBuilder()
@@ -8457,7 +8466,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ReplicationCycleName name =
    *       ReplicationCycleName.of(
@@ -8488,7 +8497,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       ReplicationCycleName.of(
@@ -8518,7 +8527,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetReplicationCycleRequest request =
    *       GetReplicationCycleRequest.newBuilder()
@@ -8553,7 +8562,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetReplicationCycleRequest request =
    *       GetReplicationCycleRequest.newBuilder()
@@ -8589,7 +8598,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ImageImport element : vmMigrationClient.listImageImports(parent).iterateAll()) {
@@ -8620,7 +8629,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ImageImport element : vmMigrationClient.listImageImports(parent).iterateAll()) {
@@ -8649,7 +8658,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportsRequest request =
    *       ListImageImportsRequest.newBuilder()
@@ -8683,7 +8692,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportsRequest request =
    *       ListImageImportsRequest.newBuilder()
@@ -8718,7 +8727,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportsRequest request =
    *       ListImageImportsRequest.newBuilder()
@@ -8760,7 +8769,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportName name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   ImageImport response = vmMigrationClient.getImageImport(name);
@@ -8787,7 +8796,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   ImageImport response = vmMigrationClient.getImageImport(name);
@@ -8813,7 +8822,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportRequest request =
    *       GetImageImportRequest.newBuilder()
@@ -8841,7 +8850,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportRequest request =
    *       GetImageImportRequest.newBuilder()
@@ -8869,7 +8878,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ImageImport imageImport = ImageImport.newBuilder().build();
@@ -8908,7 +8917,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ImageImport imageImport = ImageImport.newBuilder().build();
@@ -8947,7 +8956,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateImageImportRequest request =
    *       CreateImageImportRequest.newBuilder()
@@ -8979,7 +8988,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateImageImportRequest request =
    *       CreateImageImportRequest.newBuilder()
@@ -9011,7 +9020,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateImageImportRequest request =
    *       CreateImageImportRequest.newBuilder()
@@ -9042,7 +9051,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportName name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   vmMigrationClient.deleteImageImportAsync(name).get();
@@ -9072,7 +9081,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   vmMigrationClient.deleteImageImportAsync(name).get();
@@ -9098,7 +9107,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteImageImportRequest request =
    *       DeleteImageImportRequest.newBuilder()
@@ -9128,7 +9137,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteImageImportRequest request =
    *       DeleteImageImportRequest.newBuilder()
@@ -9158,7 +9167,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteImageImportRequest request =
    *       DeleteImageImportRequest.newBuilder()
@@ -9187,7 +9196,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportName parent = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   for (ImageImportJob element : vmMigrationClient.listImageImportJobs(parent).iterateAll()) {
@@ -9219,7 +9228,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   for (ImageImportJob element : vmMigrationClient.listImageImportJobs(parent).iterateAll()) {
@@ -9248,7 +9257,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportJobsRequest request =
    *       ListImageImportJobsRequest.newBuilder()
@@ -9283,7 +9292,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportJobsRequest request =
    *       ListImageImportJobsRequest.newBuilder()
@@ -9318,7 +9327,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportJobsRequest request =
    *       ListImageImportJobsRequest.newBuilder()
@@ -9360,7 +9369,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportJobName name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]");
@@ -9390,7 +9399,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]").toString();
@@ -9417,7 +9426,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportJobRequest request =
    *       GetImageImportJobRequest.newBuilder()
@@ -9446,7 +9455,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportJobRequest request =
    *       GetImageImportJobRequest.newBuilder()
@@ -9475,7 +9484,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportJobName name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]");
@@ -9507,7 +9516,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]").toString();
@@ -9537,7 +9546,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelImageImportJobRequest request =
    *       CancelImageImportJobRequest.newBuilder()
@@ -9568,7 +9577,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelImageImportJobRequest request =
    *       CancelImageImportJobRequest.newBuilder()
@@ -9599,7 +9608,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelImageImportJobRequest request =
    *       CancelImageImportJobRequest.newBuilder()
@@ -9629,7 +9638,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   DiskMigrationJob diskMigrationJob = DiskMigrationJob.newBuilder().build();
@@ -9670,7 +9679,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   DiskMigrationJob diskMigrationJob = DiskMigrationJob.newBuilder().build();
@@ -9711,7 +9720,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDiskMigrationJobRequest request =
    *       CreateDiskMigrationJobRequest.newBuilder()
@@ -9743,7 +9752,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDiskMigrationJobRequest request =
    *       CreateDiskMigrationJobRequest.newBuilder()
@@ -9775,7 +9784,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDiskMigrationJobRequest request =
    *       CreateDiskMigrationJobRequest.newBuilder()
@@ -9807,7 +9816,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (DiskMigrationJob element :
@@ -9840,7 +9849,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (DiskMigrationJob element :
@@ -9870,7 +9879,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDiskMigrationJobsRequest request =
    *       ListDiskMigrationJobsRequest.newBuilder()
@@ -9906,7 +9915,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDiskMigrationJobsRequest request =
    *       ListDiskMigrationJobsRequest.newBuilder()
@@ -9941,7 +9950,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDiskMigrationJobsRequest request =
    *       ListDiskMigrationJobsRequest.newBuilder()
@@ -9983,7 +9992,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJobName name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]");
@@ -10013,7 +10022,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]")
@@ -10042,7 +10051,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDiskMigrationJobRequest request =
    *       GetDiskMigrationJobRequest.newBuilder()
@@ -10073,7 +10082,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDiskMigrationJobRequest request =
    *       GetDiskMigrationJobRequest.newBuilder()
@@ -10105,7 +10114,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJob diskMigrationJob = DiskMigrationJob.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10143,7 +10152,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateDiskMigrationJobRequest request =
    *       UpdateDiskMigrationJobRequest.newBuilder()
@@ -10174,7 +10183,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateDiskMigrationJobRequest request =
    *       UpdateDiskMigrationJobRequest.newBuilder()
@@ -10205,7 +10214,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateDiskMigrationJobRequest request =
    *       UpdateDiskMigrationJobRequest.newBuilder()
@@ -10236,7 +10245,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJobName name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]");
@@ -10267,7 +10276,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]")
@@ -10296,7 +10305,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDiskMigrationJobRequest request =
    *       DeleteDiskMigrationJobRequest.newBuilder()
@@ -10328,7 +10337,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDiskMigrationJobRequest request =
    *       DeleteDiskMigrationJobRequest.newBuilder()
@@ -10360,7 +10369,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDiskMigrationJobRequest request =
    *       DeleteDiskMigrationJobRequest.newBuilder()
@@ -10392,7 +10401,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJobName name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]");
@@ -10423,7 +10432,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]")
@@ -10453,7 +10462,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RunDiskMigrationJobRequest request =
    *       RunDiskMigrationJobRequest.newBuilder()
@@ -10486,7 +10495,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RunDiskMigrationJobRequest request =
    *       RunDiskMigrationJobRequest.newBuilder()
@@ -10519,7 +10528,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RunDiskMigrationJobRequest request =
    *       RunDiskMigrationJobRequest.newBuilder()
@@ -10550,7 +10559,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelDiskMigrationJobRequest request =
    *       CancelDiskMigrationJobRequest.newBuilder()
@@ -10583,7 +10592,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelDiskMigrationJobRequest request =
    *       CancelDiskMigrationJobRequest.newBuilder()
@@ -10616,7 +10625,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelDiskMigrationJobRequest request =
    *       CancelDiskMigrationJobRequest.newBuilder()
@@ -10648,7 +10657,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10681,7 +10690,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10715,7 +10724,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10754,7 +10763,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = vmMigrationClient.getLocation(request);
@@ -10779,7 +10788,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = vmMigrationClient.getLocationCallable().futureCall(request);

@@ -156,4 +156,32 @@ public interface ClearingHouseDetailsOrBuilder
    * @return The settlementMode.
    */
   com.google.cloud.universalledger.v1.SettlementMode getSettlementMode();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this
+   * clearinghouse's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The currencyOperatorId.
+   */
+  java.lang.String getCurrencyOperatorId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this
+   * clearinghouse's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for currencyOperatorId.
+   */
+  com.google.protobuf.ByteString getCurrencyOperatorIdBytes();
 }

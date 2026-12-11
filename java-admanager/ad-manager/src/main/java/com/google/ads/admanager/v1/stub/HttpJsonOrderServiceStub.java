@@ -18,8 +18,6 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.OrderServiceClient.ListOrdersPagedResponse;
 
-import com.google.ads.admanager.v1.BatchApproveAndOverbookOrdersRequest;
-import com.google.ads.admanager.v1.BatchApproveAndOverbookOrdersResponse;
 import com.google.ads.admanager.v1.BatchApproveOrdersRequest;
 import com.google.ads.admanager.v1.BatchApproveOrdersResponse;
 import com.google.ads.admanager.v1.BatchApproveOrdersWithoutReservationRequest;
@@ -36,16 +34,12 @@ import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChange
 import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChangesResponse;
 import com.google.ads.admanager.v1.BatchPauseOrdersRequest;
 import com.google.ads.admanager.v1.BatchPauseOrdersResponse;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookOrdersRequest;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookOrdersResponse;
 import com.google.ads.admanager.v1.BatchResumeOrdersRequest;
 import com.google.ads.admanager.v1.BatchResumeOrdersResponse;
 import com.google.ads.admanager.v1.BatchRetractOrdersRequest;
 import com.google.ads.admanager.v1.BatchRetractOrdersResponse;
 import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesRequest;
 import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesResponse;
-import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookRequest;
-import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookResponse;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalResponse;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservationChangesRequest;
@@ -275,48 +269,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
               .build();
 
   private static final ApiMethodDescriptor<
-          BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersMethodDescriptor =
-          ApiMethodDescriptor
-              .<BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-                  newBuilder()
-              .setFullMethodName(
-                  "google.ads.admanager.v1.OrderService/BatchApproveAndOverbookOrders")
-              .setHttpMethod("POST")
-              .setType(ApiMethodDescriptor.MethodType.UNARY)
-              .setRequestFormatter(
-                  ProtoMessageRequestFormatter.<BatchApproveAndOverbookOrdersRequest>newBuilder()
-                      .setPath(
-                          "/v1/{parent=networks/*}/orders:batchApproveAndOverbook",
-                          request -> {
-                            Map<String, String> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchApproveAndOverbookOrdersRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putPathParam(fields, "parent", request.getParent());
-                            return fields;
-                          })
-                      .setQueryParamsExtractor(
-                          request -> {
-                            Map<String, List<String>> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchApproveAndOverbookOrdersRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
-                            return fields;
-                          })
-                      .setRequestBodyExtractor(
-                          request ->
-                              ProtoRestSerializer.create()
-                                  .toBody("*", request.toBuilder().clearParent().build(), true))
-                      .build())
-              .setResponseParser(
-                  ProtoMessageResponseParser.<BatchApproveAndOverbookOrdersResponse>newBuilder()
-                      .setDefaultInstance(
-                          BatchApproveAndOverbookOrdersResponse.getDefaultInstance())
-                      .setDefaultTypeRegistry(typeRegistry)
-                      .build())
-              .build();
-
-  private static final ApiMethodDescriptor<
           BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalMethodDescriptor =
           ApiMethodDescriptor
@@ -353,52 +305,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<BatchSubmitOrdersForApprovalResponse>newBuilder()
                       .setDefaultInstance(BatchSubmitOrdersForApprovalResponse.getDefaultInstance())
-                      .setDefaultTypeRegistry(typeRegistry)
-                      .build())
-              .build();
-
-  private static final ApiMethodDescriptor<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookMethodDescriptor =
-          ApiMethodDescriptor
-              .<BatchSubmitOrdersForApprovalAndOverbookRequest,
-                  BatchSubmitOrdersForApprovalAndOverbookResponse>
-                  newBuilder()
-              .setFullMethodName(
-                  "google.ads.admanager.v1.OrderService/BatchSubmitOrdersForApprovalAndOverbook")
-              .setHttpMethod("POST")
-              .setType(ApiMethodDescriptor.MethodType.UNARY)
-              .setRequestFormatter(
-                  ProtoMessageRequestFormatter
-                      .<BatchSubmitOrdersForApprovalAndOverbookRequest>newBuilder()
-                      .setPath(
-                          "/v1/{parent=networks/*}/orders:batchSubmitForApprovalAndOverbook",
-                          request -> {
-                            Map<String, String> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchSubmitOrdersForApprovalAndOverbookRequest>
-                                serializer = ProtoRestSerializer.create();
-                            serializer.putPathParam(fields, "parent", request.getParent());
-                            return fields;
-                          })
-                      .setQueryParamsExtractor(
-                          request -> {
-                            Map<String, List<String>> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchSubmitOrdersForApprovalAndOverbookRequest>
-                                serializer = ProtoRestSerializer.create();
-                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
-                            return fields;
-                          })
-                      .setRequestBodyExtractor(
-                          request ->
-                              ProtoRestSerializer.create()
-                                  .toBody("*", request.toBuilder().clearParent().build(), true))
-                      .build())
-              .setResponseParser(
-                  ProtoMessageResponseParser
-                      .<BatchSubmitOrdersForApprovalAndOverbookResponse>newBuilder()
-                      .setDefaultInstance(
-                          BatchSubmitOrdersForApprovalAndOverbookResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -522,47 +428,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<BatchResumeOrdersResponse>newBuilder()
                       .setDefaultInstance(BatchResumeOrdersResponse.getDefaultInstance())
-                      .setDefaultTypeRegistry(typeRegistry)
-                      .build())
-              .build();
-
-  private static final ApiMethodDescriptor<
-          BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersMethodDescriptor =
-          ApiMethodDescriptor
-              .<BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-                  newBuilder()
-              .setFullMethodName(
-                  "google.ads.admanager.v1.OrderService/BatchResumeAndOverbookOrders")
-              .setHttpMethod("POST")
-              .setType(ApiMethodDescriptor.MethodType.UNARY)
-              .setRequestFormatter(
-                  ProtoMessageRequestFormatter.<BatchResumeAndOverbookOrdersRequest>newBuilder()
-                      .setPath(
-                          "/v1/{parent=networks/*}/orders:batchResumeAndOverbook",
-                          request -> {
-                            Map<String, String> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchResumeAndOverbookOrdersRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putPathParam(fields, "parent", request.getParent());
-                            return fields;
-                          })
-                      .setQueryParamsExtractor(
-                          request -> {
-                            Map<String, List<String>> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchResumeAndOverbookOrdersRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
-                            return fields;
-                          })
-                      .setRequestBodyExtractor(
-                          request ->
-                              ProtoRestSerializer.create()
-                                  .toBody("*", request.toBuilder().clearParent().build(), true))
-                      .build())
-              .setResponseParser(
-                  ProtoMessageResponseParser.<BatchResumeAndOverbookOrdersResponse>newBuilder()
-                      .setDefaultInstance(BatchResumeAndOverbookOrdersResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -906,15 +771,8 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
   private final UnaryCallable<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
       batchApproveOrdersCallable;
   private final UnaryCallable<
-          BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersCallable;
-  private final UnaryCallable<
           BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalCallable;
-  private final UnaryCallable<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookCallable;
   private final UnaryCallable<
           BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
           BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
@@ -923,9 +781,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
       batchPauseOrdersCallable;
   private final UnaryCallable<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersCallable;
-  private final UnaryCallable<
-          BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersCallable;
   private final UnaryCallable<
           BatchApproveOrdersWithoutReservationRequest, BatchApproveOrdersWithoutReservationResponse>
       batchApproveOrdersWithoutReservationCallable;
@@ -1053,46 +908,12 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
                     })
                 .setResourceNameExtractor(request -> request.getParent())
                 .build();
-    HttpJsonCallSettings<
-            BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-        batchApproveAndOverbookOrdersTransportSettings =
-            HttpJsonCallSettings
-                .<BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-                    newBuilder()
-                .setMethodDescriptor(batchApproveAndOverbookOrdersMethodDescriptor)
-                .setTypeRegistry(typeRegistry)
-                .setParamsExtractor(
-                    request -> {
-                      RequestParamsBuilder builder = RequestParamsBuilder.create();
-                      builder.add("parent", String.valueOf(request.getParent()));
-                      return builder.build();
-                    })
-                .setResourceNameExtractor(request -> request.getParent())
-                .build();
     HttpJsonCallSettings<BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
         batchSubmitOrdersForApprovalTransportSettings =
             HttpJsonCallSettings
                 .<BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
                     newBuilder()
                 .setMethodDescriptor(batchSubmitOrdersForApprovalMethodDescriptor)
-                .setTypeRegistry(typeRegistry)
-                .setParamsExtractor(
-                    request -> {
-                      RequestParamsBuilder builder = RequestParamsBuilder.create();
-                      builder.add("parent", String.valueOf(request.getParent()));
-                      return builder.build();
-                    })
-                .setResourceNameExtractor(request -> request.getParent())
-                .build();
-    HttpJsonCallSettings<
-            BatchSubmitOrdersForApprovalAndOverbookRequest,
-            BatchSubmitOrdersForApprovalAndOverbookResponse>
-        batchSubmitOrdersForApprovalAndOverbookTransportSettings =
-            HttpJsonCallSettings
-                .<BatchSubmitOrdersForApprovalAndOverbookRequest,
-                    BatchSubmitOrdersForApprovalAndOverbookResponse>
-                    newBuilder()
-                .setMethodDescriptor(batchSubmitOrdersForApprovalAndOverbookMethodDescriptor)
                 .setTypeRegistry(typeRegistry)
                 .setParamsExtractor(
                     request -> {
@@ -1138,21 +959,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
         batchResumeOrdersTransportSettings =
             HttpJsonCallSettings.<BatchResumeOrdersRequest, BatchResumeOrdersResponse>newBuilder()
                 .setMethodDescriptor(batchResumeOrdersMethodDescriptor)
-                .setTypeRegistry(typeRegistry)
-                .setParamsExtractor(
-                    request -> {
-                      RequestParamsBuilder builder = RequestParamsBuilder.create();
-                      builder.add("parent", String.valueOf(request.getParent()));
-                      return builder.build();
-                    })
-                .setResourceNameExtractor(request -> request.getParent())
-                .build();
-    HttpJsonCallSettings<BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-        batchResumeAndOverbookOrdersTransportSettings =
-            HttpJsonCallSettings
-                .<BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-                    newBuilder()
-                .setMethodDescriptor(batchResumeAndOverbookOrdersMethodDescriptor)
                 .setTypeRegistry(typeRegistry)
                 .setParamsExtractor(
                     request -> {
@@ -1308,20 +1114,10 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
             batchApproveOrdersTransportSettings,
             settings.batchApproveOrdersSettings(),
             clientContext);
-    this.batchApproveAndOverbookOrdersCallable =
-        callableFactory.createUnaryCallable(
-            batchApproveAndOverbookOrdersTransportSettings,
-            settings.batchApproveAndOverbookOrdersSettings(),
-            clientContext);
     this.batchSubmitOrdersForApprovalCallable =
         callableFactory.createUnaryCallable(
             batchSubmitOrdersForApprovalTransportSettings,
             settings.batchSubmitOrdersForApprovalSettings(),
-            clientContext);
-    this.batchSubmitOrdersForApprovalAndOverbookCallable =
-        callableFactory.createUnaryCallable(
-            batchSubmitOrdersForApprovalAndOverbookTransportSettings,
-            settings.batchSubmitOrdersForApprovalAndOverbookSettings(),
             clientContext);
     this.batchSubmitOrdersForApprovalWithoutReservationChangesCallable =
         callableFactory.createUnaryCallable(
@@ -1335,11 +1131,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
         callableFactory.createUnaryCallable(
             batchResumeOrdersTransportSettings,
             settings.batchResumeOrdersSettings(),
-            clientContext);
-    this.batchResumeAndOverbookOrdersCallable =
-        callableFactory.createUnaryCallable(
-            batchResumeAndOverbookOrdersTransportSettings,
-            settings.batchResumeAndOverbookOrdersSettings(),
             clientContext);
     this.batchApproveOrdersWithoutReservationCallable =
         callableFactory.createUnaryCallable(
@@ -1394,13 +1185,10 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
     methodDescriptors.add(batchCreateOrdersMethodDescriptor);
     methodDescriptors.add(batchUpdateOrdersMethodDescriptor);
     methodDescriptors.add(batchApproveOrdersMethodDescriptor);
-    methodDescriptors.add(batchApproveAndOverbookOrdersMethodDescriptor);
     methodDescriptors.add(batchSubmitOrdersForApprovalMethodDescriptor);
-    methodDescriptors.add(batchSubmitOrdersForApprovalAndOverbookMethodDescriptor);
     methodDescriptors.add(batchSubmitOrdersForApprovalWithoutReservationChangesMethodDescriptor);
     methodDescriptors.add(batchPauseOrdersMethodDescriptor);
     methodDescriptors.add(batchResumeOrdersMethodDescriptor);
-    methodDescriptors.add(batchResumeAndOverbookOrdersMethodDescriptor);
     methodDescriptors.add(batchApproveOrdersWithoutReservationMethodDescriptor);
     methodDescriptors.add(batchArchiveOrdersMethodDescriptor);
     methodDescriptors.add(batchUnarchiveOrdersMethodDescriptor);
@@ -1446,23 +1234,9 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
   }
 
   @Override
-  public UnaryCallable<BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersCallable() {
-    return batchApproveAndOverbookOrdersCallable;
-  }
-
-  @Override
   public UnaryCallable<BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalCallable() {
     return batchSubmitOrdersForApprovalCallable;
-  }
-
-  @Override
-  public UnaryCallable<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookCallable() {
-    return batchSubmitOrdersForApprovalAndOverbookCallable;
   }
 
   @Override
@@ -1483,12 +1257,6 @@ public class HttpJsonOrderServiceStub extends OrderServiceStub {
   public UnaryCallable<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersCallable() {
     return batchResumeOrdersCallable;
-  }
-
-  @Override
-  public UnaryCallable<BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersCallable() {
-    return batchResumeAndOverbookOrdersCallable;
   }
 
   @Override

@@ -19,7 +19,6 @@ package com.google.cloud.retail.v2alpha.samples;
 // [START retail_v2alpha_generated_GenerativeQuestionService_Create_SetEndpoint_sync]
 import com.google.cloud.retail.v2alpha.GenerativeQuestionServiceClient;
 import com.google.cloud.retail.v2alpha.GenerativeQuestionServiceSettings;
-import com.google.cloud.retail.v2alpha.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     GenerativeQuestionServiceSettings generativeQuestionServiceSettings =
         GenerativeQuestionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     GenerativeQuestionServiceClient generativeQuestionServiceClient =
         GenerativeQuestionServiceClient.create(generativeQuestionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    generativeQuestionServiceClient.close();
   }
 }
 // [END retail_v2alpha_generated_GenerativeQuestionService_Create_SetEndpoint_sync]

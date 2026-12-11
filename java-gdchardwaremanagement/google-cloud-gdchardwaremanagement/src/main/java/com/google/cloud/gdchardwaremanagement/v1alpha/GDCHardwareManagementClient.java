@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create()) {
  *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -124,7 +124,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOrderAsync(CreateOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOrderAsync(LocationName parent, Order order, String orderId)
  *           <li><p> createOrderAsync(String parent, Order order, String orderId)
@@ -144,7 +144,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateOrderAsync(UpdateOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOrderAsync(Order order, FieldMask updateMask)
  *      </ul>
@@ -163,7 +163,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOrderAsync(DeleteOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOrderAsync(OrderName name)
  *           <li><p> deleteOrderAsync(String name)
@@ -183,7 +183,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> submitOrderAsync(SubmitOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> submitOrderAsync(OrderName name)
  *           <li><p> submitOrderAsync(String name)
@@ -203,7 +203,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cancelOrderAsync(CancelOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelOrderAsync(OrderName name)
  *           <li><p> cancelOrderAsync(String name)
@@ -262,7 +262,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSiteAsync(CreateSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSiteAsync(LocationName parent, Site site, String siteId)
  *           <li><p> createSiteAsync(String parent, Site site, String siteId)
@@ -282,7 +282,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSiteAsync(UpdateSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSiteAsync(Site site, FieldMask updateMask)
  *      </ul>
@@ -301,7 +301,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSiteAsync(DeleteSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSiteAsync(SiteName name)
  *           <li><p> deleteSiteAsync(String name)
@@ -360,7 +360,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHardwareGroupAsync(CreateHardwareGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHardwareGroupAsync(OrderName parent, HardwareGroup hardwareGroup, String hardwareGroupId)
  *           <li><p> createHardwareGroupAsync(String parent, HardwareGroup hardwareGroup, String hardwareGroupId)
@@ -380,7 +380,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateHardwareGroupAsync(UpdateHardwareGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHardwareGroupAsync(HardwareGroup hardwareGroup, FieldMask updateMask)
  *      </ul>
@@ -399,7 +399,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteHardwareGroupAsync(DeleteHardwareGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHardwareGroupAsync(HardwareGroupName name)
  *           <li><p> deleteHardwareGroupAsync(String name)
@@ -458,7 +458,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHardwareAsync(CreateHardwareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHardwareAsync(LocationName parent, Hardware hardware, String hardwareId)
  *           <li><p> createHardwareAsync(String parent, Hardware hardware, String hardwareId)
@@ -478,7 +478,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateHardwareAsync(UpdateHardwareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHardwareAsync(Hardware hardware, FieldMask updateMask)
  *      </ul>
@@ -497,7 +497,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteHardwareAsync(DeleteHardwareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHardwareAsync(HardwareName name)
  *           <li><p> deleteHardwareAsync(String name)
@@ -556,7 +556,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCommentAsync(CreateCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCommentAsync(OrderName parent, Comment comment, String commentId)
  *           <li><p> createCommentAsync(String parent, Comment comment, String commentId)
@@ -712,7 +712,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createZoneAsync(CreateZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createZoneAsync(LocationName parent, Zone zone, String zoneId)
  *           <li><p> createZoneAsync(String parent, Zone zone, String zoneId)
@@ -732,7 +732,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateZoneAsync(UpdateZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateZoneAsync(Zone zone, FieldMask updateMask)
  *      </ul>
@@ -751,7 +751,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteZoneAsync(DeleteZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteZoneAsync(ZoneName name)
  *           <li><p> deleteZoneAsync(String name)
@@ -771,7 +771,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> signalZoneStateAsync(SignalZoneStateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> signalZoneStateAsync(ZoneName name, SignalZoneStateRequest.StateSignal stateSignal)
  *           <li><p> signalZoneStateAsync(String name, SignalZoneStateRequest.StateSignal stateSignal)
@@ -831,8 +831,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GDCHardwareManagementSettings
  * to create(). For example:
@@ -844,13 +845,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GDCHardwareManagementSettings gDCHardwareManagementSettings =
  *     GDCHardwareManagementSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gDCHardwareManagementClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -860,11 +864,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GDCHardwareManagementSettings gDCHardwareManagementSettings =
  *     GDCHardwareManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gDCHardwareManagementClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -875,11 +882,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GDCHardwareManagementSettings gDCHardwareManagementSettings =
  *     GDCHardwareManagementSettings.newHttpJsonBuilder().build();
  * GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gDCHardwareManagementClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -972,7 +981,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1005,7 +1014,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1037,7 +1046,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListOrdersRequest request =
@@ -1072,7 +1081,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListOrdersRequest request =
@@ -1107,7 +1116,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListOrdersRequest request =
@@ -1149,7 +1158,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1177,7 +1186,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1204,7 +1213,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetOrderRequest request =
@@ -1233,7 +1242,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetOrderRequest request =
@@ -1261,7 +1270,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1303,7 +1312,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1345,7 +1354,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateOrderRequest request =
@@ -1378,7 +1387,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateOrderRequest request =
@@ -1411,7 +1420,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateOrderRequest request =
@@ -1443,7 +1452,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Order order = Order.newBuilder().build();
@@ -1477,7 +1486,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateOrderRequest request =
@@ -1509,7 +1518,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateOrderRequest request =
@@ -1541,7 +1550,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateOrderRequest request =
@@ -1572,7 +1581,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1602,7 +1611,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1630,7 +1639,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteOrderRequest request =
@@ -1662,7 +1671,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteOrderRequest request =
@@ -1694,7 +1703,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteOrderRequest request =
@@ -1725,7 +1734,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1755,7 +1764,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1783,7 +1792,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SubmitOrderRequest request =
@@ -1814,7 +1823,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SubmitOrderRequest request =
@@ -1845,7 +1854,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SubmitOrderRequest request =
@@ -1875,7 +1884,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1905,7 +1914,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1933,7 +1942,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CancelOrderRequest request =
@@ -1964,7 +1973,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CancelOrderRequest request =
@@ -1995,7 +2004,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CancelOrderRequest request =
@@ -2025,7 +2034,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2058,7 +2067,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2090,7 +2099,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSitesRequest request =
@@ -2125,7 +2134,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSitesRequest request =
@@ -2160,7 +2169,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSitesRequest request =
@@ -2201,7 +2210,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SiteName name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]");
@@ -2230,7 +2239,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]").toString();
@@ -2258,7 +2267,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSiteRequest request =
@@ -2287,7 +2296,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSiteRequest request =
@@ -2315,7 +2324,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2357,7 +2366,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2395,7 +2404,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateSiteRequest request =
@@ -2427,7 +2436,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateSiteRequest request =
@@ -2460,7 +2469,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateSiteRequest request =
@@ -2492,7 +2501,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Site site = Site.newBuilder().build();
@@ -2526,7 +2535,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateSiteRequest request =
@@ -2557,7 +2566,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateSiteRequest request =
@@ -2589,7 +2598,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateSiteRequest request =
@@ -2620,7 +2629,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SiteName name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]");
@@ -2649,7 +2658,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]").toString();
@@ -2677,7 +2686,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteSiteRequest request =
@@ -2708,7 +2717,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteSiteRequest request =
@@ -2739,7 +2748,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteSiteRequest request =
@@ -2769,7 +2778,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -2803,7 +2812,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -2835,7 +2844,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareGroupsRequest request =
@@ -2872,7 +2881,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareGroupsRequest request =
@@ -2908,7 +2917,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareGroupsRequest request =
@@ -2951,7 +2960,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareGroupName name =
@@ -2981,7 +2990,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name =
@@ -3010,7 +3019,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareGroupRequest request =
@@ -3041,7 +3050,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareGroupRequest request =
@@ -3072,7 +3081,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -3118,7 +3127,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -3164,7 +3173,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareGroupRequest request =
@@ -3197,7 +3206,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareGroupRequest request =
@@ -3230,7 +3239,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareGroupRequest request =
@@ -3262,7 +3271,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareGroup hardwareGroup = HardwareGroup.newBuilder().build();
@@ -3300,7 +3309,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareGroupRequest request =
@@ -3332,7 +3341,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareGroupRequest request =
@@ -3364,7 +3373,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareGroupRequest request =
@@ -3395,7 +3404,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareGroupName name =
@@ -3428,7 +3437,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name =
@@ -3458,7 +3467,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareGroupRequest request =
@@ -3491,7 +3500,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareGroupRequest request =
@@ -3524,7 +3533,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareGroupRequest request =
@@ -3556,7 +3565,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3591,7 +3600,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3623,7 +3632,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareRequest request =
@@ -3658,7 +3667,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareRequest request =
@@ -3694,7 +3703,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareRequest request =
@@ -3736,7 +3745,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareName name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]");
@@ -3765,7 +3774,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]").toString();
@@ -3793,7 +3802,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareRequest request =
@@ -3822,7 +3831,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareRequest request =
@@ -3851,7 +3860,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3894,7 +3903,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3937,7 +3946,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareRequest request =
@@ -3969,7 +3978,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareRequest request =
@@ -4001,7 +4010,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareRequest request =
@@ -4032,7 +4041,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Hardware hardware = Hardware.newBuilder().build();
@@ -4067,7 +4076,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareRequest request =
@@ -4099,7 +4108,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareRequest request =
@@ -4131,7 +4140,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareRequest request =
@@ -4162,7 +4171,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareName name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]");
@@ -4192,7 +4201,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]").toString();
@@ -4220,7 +4229,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareRequest request =
@@ -4251,7 +4260,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareRequest request =
@@ -4282,7 +4291,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareRequest request =
@@ -4312,7 +4321,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -4345,7 +4354,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -4375,7 +4384,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListCommentsRequest request =
@@ -4410,7 +4419,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListCommentsRequest request =
@@ -4446,7 +4455,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListCommentsRequest request =
@@ -4488,7 +4497,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CommentName name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]");
@@ -4517,7 +4526,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]").toString();
@@ -4545,7 +4554,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetCommentRequest request =
@@ -4574,7 +4583,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetCommentRequest request =
@@ -4603,7 +4612,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -4646,7 +4655,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -4689,7 +4698,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateCommentRequest request =
@@ -4722,7 +4731,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateCommentRequest request =
@@ -4755,7 +4764,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateCommentRequest request =
@@ -4790,7 +4799,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CommentName name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]");
@@ -4829,7 +4838,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]").toString();
@@ -4865,7 +4874,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RecordActionOnCommentRequest request =
@@ -4897,7 +4906,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RecordActionOnCommentRequest request =
@@ -4927,7 +4936,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -4961,7 +4970,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -4993,7 +5002,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListChangeLogEntriesRequest request =
@@ -5030,7 +5039,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListChangeLogEntriesRequest request =
@@ -5066,7 +5075,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListChangeLogEntriesRequest request =
@@ -5109,7 +5118,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ChangeLogEntryName name =
@@ -5141,7 +5150,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name =
@@ -5171,7 +5180,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetChangeLogEntryRequest request =
@@ -5202,7 +5211,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetChangeLogEntryRequest request =
@@ -5233,7 +5242,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5266,7 +5275,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5298,7 +5307,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSkusRequest request =
@@ -5333,7 +5342,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSkusRequest request =
@@ -5368,7 +5377,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSkusRequest request =
@@ -5409,7 +5418,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SkuName name = SkuName.of("[PROJECT]", "[LOCATION]", "[SKU]");
@@ -5438,7 +5447,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = SkuName.of("[PROJECT]", "[LOCATION]", "[SKU]").toString();
@@ -5466,7 +5475,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSkuRequest request =
@@ -5495,7 +5504,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSkuRequest request =
@@ -5523,7 +5532,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5556,7 +5565,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5588,7 +5597,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListZonesRequest request =
@@ -5623,7 +5632,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListZonesRequest request =
@@ -5658,7 +5667,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListZonesRequest request =
@@ -5699,7 +5708,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
@@ -5728,7 +5737,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
@@ -5756,7 +5765,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetZoneRequest request =
@@ -5785,7 +5794,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetZoneRequest request =
@@ -5813,7 +5822,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5855,7 +5864,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5893,7 +5902,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateZoneRequest request =
@@ -5925,7 +5934,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateZoneRequest request =
@@ -5958,7 +5967,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateZoneRequest request =
@@ -5990,7 +5999,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Zone zone = Zone.newBuilder().build();
@@ -6024,7 +6033,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateZoneRequest request =
@@ -6055,7 +6064,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateZoneRequest request =
@@ -6087,7 +6096,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateZoneRequest request =
@@ -6118,7 +6127,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
@@ -6147,7 +6156,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
@@ -6175,7 +6184,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteZoneRequest request =
@@ -6206,7 +6215,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteZoneRequest request =
@@ -6237,7 +6246,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteZoneRequest request =
@@ -6267,7 +6276,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
@@ -6304,7 +6313,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
@@ -6338,7 +6347,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SignalZoneStateRequest request =
@@ -6371,7 +6380,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SignalZoneStateRequest request =
@@ -6404,7 +6413,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SignalZoneStateRequest request =
@@ -6436,7 +6445,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -6473,7 +6482,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -6510,7 +6519,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RequestOrderDateChangeRequest request =
@@ -6541,7 +6550,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RequestOrderDateChangeRequest request =
@@ -6572,7 +6581,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RequestOrderDateChangeRequest request =
@@ -6603,7 +6612,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -6637,7 +6646,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -6672,7 +6681,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -6713,7 +6722,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -6739,7 +6748,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

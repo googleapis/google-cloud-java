@@ -19,7 +19,6 @@ package com.google.cloud.discoveryengine.v1.samples;
 // [START discoveryengine_v1_generated_IdentityMappingStoreService_Create_SetEndpoint_sync]
 import com.google.cloud.discoveryengine.v1.IdentityMappingStoreServiceClient;
 import com.google.cloud.discoveryengine.v1.IdentityMappingStoreServiceSettings;
-import com.google.cloud.discoveryengine.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     IdentityMappingStoreServiceSettings identityMappingStoreServiceSettings =
         IdentityMappingStoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
         IdentityMappingStoreServiceClient.create(identityMappingStoreServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    identityMappingStoreServiceClient.close();
   }
 }
 // [END discoveryengine_v1_generated_IdentityMappingStoreService_Create_SetEndpoint_sync]

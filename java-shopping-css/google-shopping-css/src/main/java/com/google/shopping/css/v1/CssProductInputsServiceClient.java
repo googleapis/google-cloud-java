@@ -41,7 +41,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create()) {
  *   InsertCssProductInputRequest request =
@@ -124,8 +124,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CssProductInputsServiceSettings to create(). For example:
@@ -137,13 +138,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CssProductInputsServiceSettings cssProductInputsServiceSettings =
  *     CssProductInputsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create(cssProductInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cssProductInputsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -153,11 +157,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CssProductInputsServiceSettings cssProductInputsServiceSettings =
  *     CssProductInputsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create(cssProductInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cssProductInputsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -168,11 +175,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CssProductInputsServiceSettings cssProductInputsServiceSettings =
  *     CssProductInputsServiceSettings.newHttpJsonBuilder().build();
  * CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create(cssProductInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cssProductInputsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -245,7 +254,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   InsertCssProductInputRequest request =
@@ -281,7 +290,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   InsertCssProductInputRequest request =
@@ -316,7 +325,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   CssProductInput cssProductInput = CssProductInput.newBuilder().build();
@@ -364,7 +373,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   UpdateCssProductInputRequest request =
@@ -397,7 +406,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   UpdateCssProductInputRequest request =
@@ -430,7 +439,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   CssProductInputName name = CssProductInputName.of("[ACCOUNT]", "[CSS_PRODUCT_INPUT]");
@@ -465,7 +474,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   String name = CssProductInputName.of("[ACCOUNT]", "[CSS_PRODUCT_INPUT]").toString();
@@ -498,7 +507,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   DeleteCssProductInputRequest request =
@@ -530,7 +539,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   DeleteCssProductInputRequest request =

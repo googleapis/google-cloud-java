@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
  *   AddressGroupName name =
  *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -130,7 +130,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAddressGroupAsync(CreateAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAddressGroupAsync(LocationName parent, AddressGroup addressGroup, String addressGroupId)
  *           <li><p> createAddressGroupAsync(OrganizationLocationName parent, AddressGroup addressGroup, String addressGroupId)
@@ -151,7 +151,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAddressGroupAsync(UpdateAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAddressGroupAsync(AddressGroup addressGroup, FieldMask updateMask)
  *      </ul>
@@ -170,7 +170,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAddressGroupItemsAsync(AddAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAddressGroupItemsAsync(AddressGroupName addressGroup, List&lt;String&gt; items)
  *           <li><p> addAddressGroupItemsAsync(String addressGroup, List&lt;String&gt; items)
@@ -190,7 +190,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeAddressGroupItemsAsync(RemoveAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAddressGroupItemsAsync(AddressGroupName addressGroup, List&lt;String&gt; items)
  *           <li><p> removeAddressGroupItemsAsync(String addressGroup, List&lt;String&gt; items)
@@ -210,7 +210,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cloneAddressGroupItemsAsync(CloneAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cloneAddressGroupItemsAsync(AddressGroupName addressGroup, AddressGroupName sourceAddressGroup)
  *           <li><p> cloneAddressGroupItemsAsync(AddressGroupName addressGroup, String sourceAddressGroup)
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAddressGroupAsync(DeleteAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAddressGroupAsync(AddressGroupName name)
  *           <li><p> deleteAddressGroupAsync(String name)
@@ -344,8 +344,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AddressGroupServiceSettings to
  * create(). For example:
@@ -357,13 +358,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AddressGroupServiceSettings addressGroupServiceSettings =
  *     AddressGroupServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AddressGroupServiceClient addressGroupServiceClient =
  *     AddressGroupServiceClient.create(addressGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * addressGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -373,11 +377,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AddressGroupServiceSettings addressGroupServiceSettings =
  *     AddressGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AddressGroupServiceClient addressGroupServiceClient =
  *     AddressGroupServiceClient.create(addressGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * addressGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -455,7 +462,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AddressGroup element :
@@ -488,7 +495,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AddressGroup element :
@@ -519,7 +526,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
    *       ListAddressGroupsRequest.newBuilder()
@@ -553,7 +560,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
    *       ListAddressGroupsRequest.newBuilder()
@@ -587,7 +594,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
    *       ListAddressGroupsRequest.newBuilder()
@@ -628,7 +635,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName name =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -658,7 +665,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String name =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -688,7 +695,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   GetAddressGroupRequest request =
    *       GetAddressGroupRequest.newBuilder()
@@ -719,7 +726,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   GetAddressGroupRequest request =
    *       GetAddressGroupRequest.newBuilder()
@@ -750,7 +757,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AddressGroup addressGroup = AddressGroup.newBuilder().build();
@@ -792,7 +799,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   AddressGroup addressGroup = AddressGroup.newBuilder().build();
@@ -834,7 +841,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AddressGroup addressGroup = AddressGroup.newBuilder().build();
@@ -876,7 +883,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
    *       CreateAddressGroupRequest.newBuilder()
@@ -908,7 +915,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
    *       CreateAddressGroupRequest.newBuilder()
@@ -940,7 +947,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
    *       CreateAddressGroupRequest.newBuilder()
@@ -971,7 +978,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroup addressGroup = AddressGroup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1008,7 +1015,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
    *       UpdateAddressGroupRequest.newBuilder()
@@ -1039,7 +1046,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
    *       UpdateAddressGroupRequest.newBuilder()
@@ -1070,7 +1077,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
    *       UpdateAddressGroupRequest.newBuilder()
@@ -1100,7 +1107,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1137,7 +1144,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1175,7 +1182,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
    *       AddAddressGroupItemsRequest.newBuilder()
@@ -1209,7 +1216,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
    *       AddAddressGroupItemsRequest.newBuilder()
@@ -1243,7 +1250,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
    *       AddAddressGroupItemsRequest.newBuilder()
@@ -1277,7 +1284,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1314,7 +1321,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1352,7 +1359,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
    *       RemoveAddressGroupItemsRequest.newBuilder()
@@ -1386,7 +1393,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
    *       RemoveAddressGroupItemsRequest.newBuilder()
@@ -1420,7 +1427,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
    *       RemoveAddressGroupItemsRequest.newBuilder()
@@ -1454,7 +1461,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1496,7 +1503,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1538,7 +1545,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1581,7 +1588,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1624,7 +1631,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
    *       CloneAddressGroupItemsRequest.newBuilder()
@@ -1661,7 +1668,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
    *       CloneAddressGroupItemsRequest.newBuilder()
@@ -1698,7 +1705,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
    *       CloneAddressGroupItemsRequest.newBuilder()
@@ -1735,7 +1742,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName name =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1768,7 +1775,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String name =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1799,7 +1806,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
    *       DeleteAddressGroupRequest.newBuilder()
@@ -1832,7 +1839,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
    *       DeleteAddressGroupRequest.newBuilder()
@@ -1865,7 +1872,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
    *       DeleteAddressGroupRequest.newBuilder()
@@ -1897,7 +1904,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1933,7 +1940,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   String addressGroup =
    *       AddressGroupName.ofProjectLocationAddressGroupName(
@@ -1968,7 +1975,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
    *       ListAddressGroupReferencesRequest.newBuilder()
@@ -2005,7 +2012,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
    *       ListAddressGroupReferencesRequest.newBuilder()
@@ -2043,7 +2050,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
    *       ListAddressGroupReferencesRequest.newBuilder()
@@ -2099,7 +2106,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2144,7 +2151,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2190,7 +2197,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2230,7 +2237,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = addressGroupServiceClient.getLocation(request);
@@ -2255,7 +2262,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -2282,7 +2289,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2317,7 +2324,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2351,7 +2358,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2384,7 +2391,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2421,7 +2428,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2458,7 +2465,7 @@ public class AddressGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressGroupServiceClient addressGroupServiceClient = AddressGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

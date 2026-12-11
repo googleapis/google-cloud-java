@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create()) {
  *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -486,8 +486,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * MarketingplatformAdminServiceSettings to create(). For example:
@@ -499,13 +500,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
  *     MarketingplatformAdminServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * marketingplatformAdminServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -515,11 +519,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
  *     MarketingplatformAdminServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * marketingplatformAdminServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -530,11 +537,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
  *     MarketingplatformAdminServiceSettings.newHttpJsonBuilder().build();
  * MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * marketingplatformAdminServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -606,7 +615,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -634,7 +643,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = OrganizationName.of("[ORGANIZATION]").toString();
@@ -661,7 +670,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetOrganizationRequest request =
@@ -690,7 +699,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetOrganizationRequest request =
@@ -719,7 +728,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListOrganizationsRequest request =
@@ -752,7 +761,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListOrganizationsRequest request =
@@ -785,7 +794,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListOrganizationsRequest request =
@@ -828,7 +837,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   FindSalesPartnerManagedClientsRequest request =
@@ -863,7 +872,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   FindSalesPartnerManagedClientsRequest request =
@@ -898,7 +907,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -934,7 +943,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -967,7 +976,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAnalyticsAccountLinksRequest request =
@@ -1003,7 +1012,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAnalyticsAccountLinksRequest request =
@@ -1041,7 +1050,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAnalyticsAccountLinksRequest request =
@@ -1086,7 +1095,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1127,7 +1136,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1168,7 +1177,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAnalyticsAccountLinkRequest request =
@@ -1204,7 +1213,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAnalyticsAccountLinkRequest request =
@@ -1241,7 +1250,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   AnalyticsAccountLinkName name =
@@ -1277,7 +1286,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name =
@@ -1311,7 +1320,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteAnalyticsAccountLinkRequest request =
@@ -1346,7 +1355,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteAnalyticsAccountLinkRequest request =
@@ -1380,7 +1389,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String analyticsAccountLink = "analyticsAccountLink-397570975";
@@ -1413,7 +1422,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   SetPropertyServiceLevelRequest request =
@@ -1446,7 +1455,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   SetPropertyServiceLevelRequest request =
@@ -1485,7 +1494,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String organization = "organization1178922291";
@@ -1522,7 +1531,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ReportPropertyUsageRequest request =
@@ -1560,7 +1569,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ReportPropertyUsageRequest request =
@@ -1591,7 +1600,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -1620,7 +1629,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -1648,7 +1657,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupRequest request =
@@ -1677,7 +1686,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupRequest request =
@@ -1706,7 +1715,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1740,7 +1749,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1771,7 +1780,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupsRequest request =
@@ -1805,7 +1814,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupsRequest request =
@@ -1839,7 +1848,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupsRequest request =
@@ -1880,7 +1889,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1914,7 +1923,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1945,7 +1954,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupRequest request =
@@ -1975,7 +1984,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupRequest request =
@@ -2005,7 +2014,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroup userGroup = UserGroup.newBuilder().build();
@@ -2041,7 +2050,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupRequest request =
@@ -2071,7 +2080,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupRequest request =
@@ -2101,7 +2110,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -2130,7 +2139,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -2158,7 +2167,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupRequest request =
@@ -2187,7 +2196,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupRequest request =
@@ -2216,7 +2225,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupMemberName name =
@@ -2248,7 +2257,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupMemberName.of("[ORGANIZATION]", "[USER_GROUP]", "[MEMBER]").toString();
@@ -2277,7 +2286,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupMemberRequest request =
@@ -2307,7 +2316,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupMemberRequest request =
@@ -2338,7 +2347,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -2373,7 +2382,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -2405,7 +2414,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupMembersRequest request =
@@ -2440,7 +2449,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupMembersRequest request =
@@ -2476,7 +2485,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupMembersRequest request =
@@ -2517,7 +2526,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -2553,7 +2562,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -2589,7 +2598,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupMemberRequest request =
@@ -2619,7 +2628,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupMemberRequest request =
@@ -2650,7 +2659,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupMember userGroupMember = UserGroupMember.newBuilder().build();
@@ -2687,7 +2696,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupMemberRequest request =
@@ -2717,7 +2726,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupMemberRequest request =
@@ -2748,7 +2757,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupMemberName name =
@@ -2780,7 +2789,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupMemberName.of("[ORGANIZATION]", "[USER_GROUP]", "[MEMBER]").toString();
@@ -2809,7 +2818,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupMemberRequest request =
@@ -2839,7 +2848,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupMemberRequest request =
@@ -2869,7 +2878,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   AdminAccessBindingName name =
@@ -2901,7 +2910,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name =
@@ -2931,7 +2940,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetAdminAccessBindingRequest request =
@@ -2962,7 +2971,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetAdminAccessBindingRequest request =
@@ -2993,7 +3002,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -3028,7 +3037,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -3060,7 +3069,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAdminAccessBindingsRequest request =
@@ -3095,7 +3104,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAdminAccessBindingsRequest request =
@@ -3131,7 +3140,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAdminAccessBindingsRequest request =
@@ -3172,7 +3181,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -3209,7 +3218,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -3246,7 +3255,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAdminAccessBindingRequest request =
@@ -3278,7 +3287,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAdminAccessBindingRequest request =
@@ -3311,7 +3320,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   AdminAccessBinding adminAccessBinding = AdminAccessBinding.newBuilder().build();
@@ -3349,7 +3358,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateAdminAccessBindingRequest request =
@@ -3381,7 +3390,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateAdminAccessBindingRequest request =

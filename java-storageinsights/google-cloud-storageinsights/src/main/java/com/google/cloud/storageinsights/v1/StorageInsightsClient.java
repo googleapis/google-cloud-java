@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
  *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
  *   ReportConfig response = storageInsightsClient.getReportConfig(name);
@@ -77,7 +77,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListReportConfigs</td>
- *      <td><p> Lists ReportConfigs in a given project and location.</td>
+ *      <td><p> Lists the inventory report configurations in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -97,7 +97,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> GetReportConfig</td>
- *      <td><p> Gets details of a single ReportConfig.</td>
+ *      <td><p> Gets the inventory report configuration in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -116,7 +116,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CreateReportConfig</td>
- *      <td><p> Creates a new ReportConfig in a given project and location.</td>
+ *      <td><p> Creates a new inventory report configuration in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateReportConfig</td>
- *      <td><p> Updates the parameters of a single ReportConfig.</td>
+ *      <td><p> Updates an existing inventory report configuration in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> DeleteReportConfig</td>
- *      <td><p> Deletes a single ReportConfig.</td>
+ *      <td><p> Deletes an existing inventory report configuration in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -172,7 +172,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListReportDetails</td>
- *      <td><p> Lists ReportDetails in a given project and location.</td>
+ *      <td><p> Lists the inventory reports in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -192,7 +192,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> GetReportDetail</td>
- *      <td><p> Gets details of a single ReportDetail.</td>
+ *      <td><p> Gets an existing inventory report in a given project for a given location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -256,7 +256,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDatasetConfigAsync(CreateDatasetConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatasetConfigAsync(LocationName parent, DatasetConfig datasetConfig, String datasetConfigId)
  *           <li><p> createDatasetConfigAsync(String parent, DatasetConfig datasetConfig, String datasetConfigId)
@@ -276,7 +276,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDatasetConfigAsync(UpdateDatasetConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDatasetConfigAsync(DatasetConfig datasetConfig, FieldMask updateMask)
  *      </ul>
@@ -295,7 +295,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDatasetConfigAsync(DeleteDatasetConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatasetConfigAsync(DatasetConfigName name)
  *           <li><p> deleteDatasetConfigAsync(String name)
@@ -315,7 +315,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> linkDatasetAsync(LinkDatasetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> linkDatasetAsync(DatasetConfigName name)
  *           <li><p> linkDatasetAsync(String name)
@@ -335,7 +335,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> unlinkDatasetAsync(UnlinkDatasetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> unlinkDatasetAsync(DatasetConfigName name)
  *           <li><p> unlinkDatasetAsync(String name)
@@ -349,7 +349,9 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -381,8 +383,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of StorageInsightsSettings to
  * create(). For example:
@@ -394,13 +397,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * StorageInsightsSettings storageInsightsSettings =
  *     StorageInsightsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * StorageInsightsClient storageInsightsClient =
  *     StorageInsightsClient.create(storageInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageInsightsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -410,11 +416,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * StorageInsightsSettings storageInsightsSettings =
  *     StorageInsightsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * StorageInsightsClient storageInsightsClient =
  *     StorageInsightsClient.create(storageInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageInsightsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -425,11 +434,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * StorageInsightsSettings storageInsightsSettings =
  *     StorageInsightsSettings.newHttpJsonBuilder().build();
  * StorageInsightsClient storageInsightsClient =
  *     StorageInsightsClient.create(storageInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageInsightsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -512,7 +523,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportConfigs in a given project and location.
+   * Lists the inventory report configurations in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -521,7 +532,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ReportConfig element : storageInsightsClient.listReportConfigs(parent).iterateAll()) {
@@ -530,7 +541,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for ListReportConfigsRequest
+   * @param parent Required. Parent value for `ListReportConfigsRequest`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListReportConfigsPagedResponse listReportConfigs(@Nullable LocationName parent) {
@@ -543,7 +554,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportConfigs in a given project and location.
+   * Lists the inventory report configurations in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -552,7 +563,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ReportConfig element : storageInsightsClient.listReportConfigs(parent).iterateAll()) {
@@ -561,7 +572,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for ListReportConfigsRequest
+   * @param parent Required. Parent value for `ListReportConfigsRequest`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListReportConfigsPagedResponse listReportConfigs(String parent) {
@@ -572,7 +583,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportConfigs in a given project and location.
+   * Lists the inventory report configurations in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -581,7 +592,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -606,7 +617,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportConfigs in a given project and location.
+   * Lists the inventory report configurations in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -615,7 +626,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -641,7 +652,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportConfigs in a given project and location.
+   * Lists the inventory report configurations in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -650,7 +661,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -683,7 +694,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportConfig.
+   * Gets the inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -692,7 +703,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   ReportConfig response = storageInsightsClient.getReportConfig(name);
@@ -710,7 +721,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportConfig.
+   * Gets the inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -719,7 +730,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   ReportConfig response = storageInsightsClient.getReportConfig(name);
@@ -736,7 +747,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportConfig.
+   * Gets the inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -745,7 +756,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetReportConfigRequest request =
    *       GetReportConfigRequest.newBuilder()
@@ -764,7 +775,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportConfig.
+   * Gets the inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -773,7 +784,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetReportConfigRequest request =
    *       GetReportConfigRequest.newBuilder()
@@ -792,7 +803,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ReportConfig in a given project and location.
+   * Creates a new inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -801,7 +812,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
@@ -825,7 +836,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ReportConfig in a given project and location.
+   * Creates a new inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -834,7 +845,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
@@ -857,7 +868,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ReportConfig in a given project and location.
+   * Creates a new inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -866,7 +877,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -887,7 +898,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ReportConfig in a given project and location.
+   * Creates a new inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -896,7 +907,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -917,7 +928,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ReportConfig.
+   * Updates an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -926,7 +937,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -935,10 +946,10 @@ public class StorageInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param reportConfig Required. The resource being updated
-   * @param updateMask Required. Field mask is used to specify the fields to be overwritten in the
-   *     ReportConfig resource by the update. The fields specified in the update_mask are relative
-   *     to the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields will be overwritten.
+   * @param updateMask Required. A mask specifying a list of fields to be updated in the
+   *     [`ReportConfig`][StorageInsights.UpdateReportConfigRequest.ReportConfig] resource. The
+   *     fields specified in the `update_mask` are relative to the resource, not the full request. A
+   *     field is overwritten if it is in the mask. The `update_mask` is required.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ReportConfig updateReportConfig(ReportConfig reportConfig, FieldMask updateMask) {
@@ -952,7 +963,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ReportConfig.
+   * Updates an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -961,7 +972,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UpdateReportConfigRequest request =
    *       UpdateReportConfigRequest.newBuilder()
@@ -982,7 +993,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ReportConfig.
+   * Updates an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -991,7 +1002,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UpdateReportConfigRequest request =
    *       UpdateReportConfigRequest.newBuilder()
@@ -1012,7 +1023,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ReportConfig.
+   * Deletes an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1021,7 +1032,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   storageInsightsClient.deleteReportConfig(name);
@@ -1041,7 +1052,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ReportConfig.
+   * Deletes an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1050,7 +1061,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   storageInsightsClient.deleteReportConfig(name);
@@ -1068,7 +1079,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ReportConfig.
+   * Deletes an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1077,7 +1088,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -1098,7 +1109,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ReportConfig.
+   * Deletes an existing inventory report configuration in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1107,7 +1118,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -1128,7 +1139,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportDetails in a given project and location.
+   * Lists the inventory reports in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1137,7 +1148,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ReportConfigName parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   for (ReportDetail element : storageInsightsClient.listReportDetails(parent).iterateAll()) {
@@ -1146,7 +1157,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for ListReportDetailsRequest
+   * @param parent Required. Parent value for `ListReportDetailsRequest`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListReportDetailsPagedResponse listReportDetails(@Nullable ReportConfigName parent) {
@@ -1159,7 +1170,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportDetails in a given project and location.
+   * Lists the inventory reports in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1168,7 +1179,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   for (ReportDetail element : storageInsightsClient.listReportDetails(parent).iterateAll()) {
@@ -1177,7 +1188,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for ListReportDetailsRequest
+   * @param parent Required. Parent value for `ListReportDetailsRequest`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListReportDetailsPagedResponse listReportDetails(String parent) {
@@ -1188,7 +1199,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportDetails in a given project and location.
+   * Lists the inventory reports in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1197,7 +1208,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListReportDetailsRequest request =
    *       ListReportDetailsRequest.newBuilder()
@@ -1223,7 +1234,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportDetails in a given project and location.
+   * Lists the inventory reports in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1232,7 +1243,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListReportDetailsRequest request =
    *       ListReportDetailsRequest.newBuilder()
@@ -1259,7 +1270,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportDetails in a given project and location.
+   * Lists the inventory reports in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1268,7 +1279,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListReportDetailsRequest request =
    *       ListReportDetailsRequest.newBuilder()
@@ -1302,7 +1313,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportDetail.
+   * Gets an existing inventory report in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1311,7 +1322,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ReportDetailName name =
    *       ReportDetailName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT_DETAIL]");
@@ -1330,7 +1341,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportDetail.
+   * Gets an existing inventory report in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1339,7 +1350,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name =
    *       ReportDetailName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT_DETAIL]")
@@ -1358,7 +1369,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportDetail.
+   * Gets an existing inventory report in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1367,7 +1378,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetReportDetailRequest request =
    *       GetReportDetailRequest.newBuilder()
@@ -1389,7 +1400,7 @@ public class StorageInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportDetail.
+   * Gets an existing inventory report in a given project for a given location.
    *
    * <p>Sample code:
    *
@@ -1398,7 +1409,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetReportDetailRequest request =
    *       GetReportDetailRequest.newBuilder()
@@ -1429,7 +1440,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DatasetConfig element : storageInsightsClient.listDatasetConfigs(parent).iterateAll()) {
@@ -1460,7 +1471,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DatasetConfig element : storageInsightsClient.listDatasetConfigs(parent).iterateAll()) {
@@ -1489,7 +1500,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListDatasetConfigsRequest request =
    *       ListDatasetConfigsRequest.newBuilder()
@@ -1524,7 +1535,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListDatasetConfigsRequest request =
    *       ListDatasetConfigsRequest.newBuilder()
@@ -1559,7 +1570,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListDatasetConfigsRequest request =
    *       ListDatasetConfigsRequest.newBuilder()
@@ -1601,7 +1612,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DatasetConfigName name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]");
    *   DatasetConfig response = storageInsightsClient.getDatasetConfig(name);
@@ -1628,7 +1639,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]").toString();
    *   DatasetConfig response = storageInsightsClient.getDatasetConfig(name);
@@ -1654,7 +1665,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetDatasetConfigRequest request =
    *       GetDatasetConfigRequest.newBuilder()
@@ -1683,7 +1694,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetDatasetConfigRequest request =
    *       GetDatasetConfigRequest.newBuilder()
@@ -1712,7 +1723,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DatasetConfig datasetConfig = DatasetConfig.newBuilder().build();
@@ -1753,7 +1764,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DatasetConfig datasetConfig = DatasetConfig.newBuilder().build();
@@ -1794,7 +1805,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   CreateDatasetConfigRequest request =
    *       CreateDatasetConfigRequest.newBuilder()
@@ -1826,7 +1837,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   CreateDatasetConfigRequest request =
    *       CreateDatasetConfigRequest.newBuilder()
@@ -1858,7 +1869,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   CreateDatasetConfigRequest request =
    *       CreateDatasetConfigRequest.newBuilder()
@@ -1889,7 +1900,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DatasetConfig datasetConfig = DatasetConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1926,7 +1937,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UpdateDatasetConfigRequest request =
    *       UpdateDatasetConfigRequest.newBuilder()
@@ -1957,7 +1968,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UpdateDatasetConfigRequest request =
    *       UpdateDatasetConfigRequest.newBuilder()
@@ -1988,7 +1999,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UpdateDatasetConfigRequest request =
    *       UpdateDatasetConfigRequest.newBuilder()
@@ -2018,7 +2029,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DatasetConfigName name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]");
    *   storageInsightsClient.deleteDatasetConfigAsync(name).get();
@@ -2048,7 +2059,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]").toString();
    *   storageInsightsClient.deleteDatasetConfigAsync(name).get();
@@ -2075,7 +2086,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DeleteDatasetConfigRequest request =
    *       DeleteDatasetConfigRequest.newBuilder()
@@ -2106,7 +2117,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DeleteDatasetConfigRequest request =
    *       DeleteDatasetConfigRequest.newBuilder()
@@ -2137,7 +2148,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DeleteDatasetConfigRequest request =
    *       DeleteDatasetConfigRequest.newBuilder()
@@ -2167,7 +2178,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DatasetConfigName name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]");
    *   LinkDatasetResponse response = storageInsightsClient.linkDatasetAsync(name).get();
@@ -2195,7 +2206,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]").toString();
    *   LinkDatasetResponse response = storageInsightsClient.linkDatasetAsync(name).get();
@@ -2222,7 +2233,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LinkDatasetRequest request =
    *       LinkDatasetRequest.newBuilder()
@@ -2252,7 +2263,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LinkDatasetRequest request =
    *       LinkDatasetRequest.newBuilder()
@@ -2282,7 +2293,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   LinkDatasetRequest request =
    *       LinkDatasetRequest.newBuilder()
@@ -2310,7 +2321,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   DatasetConfigName name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]");
    *   storageInsightsClient.unlinkDatasetAsync(name).get();
@@ -2338,7 +2349,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   String name = DatasetConfigName.of("[PROJECT]", "[LOCATION]", "[DATASET_CONFIG]").toString();
    *   storageInsightsClient.unlinkDatasetAsync(name).get();
@@ -2364,7 +2375,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UnlinkDatasetRequest request =
    *       UnlinkDatasetRequest.newBuilder()
@@ -2394,7 +2405,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UnlinkDatasetRequest request =
    *       UnlinkDatasetRequest.newBuilder()
@@ -2424,7 +2435,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   UnlinkDatasetRequest request =
    *       UnlinkDatasetRequest.newBuilder()
@@ -2446,6 +2457,18 @@ public class StorageInsightsClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2453,7 +2476,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2479,6 +2502,18 @@ public class StorageInsightsClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2486,7 +2521,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2513,6 +2548,18 @@ public class StorageInsightsClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2520,7 +2567,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2560,7 +2607,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = storageInsightsClient.getLocation(request);
@@ -2585,7 +2632,7 @@ public class StorageInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageInsightsClient storageInsightsClient = StorageInsightsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = storageInsightsClient.getLocationCallable().futureCall(request);

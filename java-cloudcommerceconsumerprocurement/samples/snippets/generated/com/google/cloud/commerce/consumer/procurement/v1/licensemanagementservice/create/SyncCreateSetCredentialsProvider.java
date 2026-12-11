@@ -18,9 +18,9 @@ package com.google.cloud.commerce.consumer.procurement.v1.samples;
 
 // [START cloudcommerceconsumerprocurement_v1_generated_LicenseManagementService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.commerce.consumer.procurement.v1.LicenseManagementServiceClient;
 import com.google.cloud.commerce.consumer.procurement.v1.LicenseManagementServiceSettings;
-import com.google.cloud.commerce.consumer.procurement.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     LicenseManagementServiceSettings licenseManagementServiceSettings =
         LicenseManagementServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     LicenseManagementServiceClient licenseManagementServiceClient =
         LicenseManagementServiceClient.create(licenseManagementServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    licenseManagementServiceClient.close();
   }
 }
 // [END cloudcommerceconsumerprocurement_v1_generated_LicenseManagementService_Create_SetCredentialsProvider_sync]

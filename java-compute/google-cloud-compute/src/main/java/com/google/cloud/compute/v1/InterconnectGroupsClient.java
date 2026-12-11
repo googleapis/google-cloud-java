@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
  *   String project = "project-309310695";
  *   String interconnectGroup = "interconnectGroup2103544465";
@@ -77,7 +77,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMembersAsync(CreateMembersInterconnectGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembersAsync(String project, String interconnectGroup, InterconnectGroupsCreateMembersRequest interconnectGroupsCreateMembersRequestResource)
  *      </ul>
@@ -96,7 +96,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteInterconnectGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String interconnectGroup)
  *      </ul>
@@ -169,7 +169,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertInterconnectGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, InterconnectGroup interconnectGroupResource)
  *      </ul>
@@ -207,7 +207,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchInterconnectGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String interconnectGroup, InterconnectGroup interconnectGroupResource)
  *      </ul>
@@ -259,8 +259,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InterconnectGroupsSettings to
  * create(). For example:
@@ -272,13 +273,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InterconnectGroupsSettings interconnectGroupsSettings =
  *     InterconnectGroupsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InterconnectGroupsClient interconnectGroupsClient =
  *     InterconnectGroupsClient.create(interconnectGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interconnectGroupsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -288,11 +292,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InterconnectGroupsSettings interconnectGroupsSettings =
  *     InterconnectGroupsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InterconnectGroupsClient interconnectGroupsClient =
  *     InterconnectGroupsClient.create(interconnectGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interconnectGroupsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -359,7 +366,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String interconnectGroup = "interconnectGroup2103544465";
@@ -403,7 +410,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   CreateMembersInterconnectGroupRequest request =
    *       CreateMembersInterconnectGroupRequest.newBuilder()
@@ -435,7 +442,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   CreateMembersInterconnectGroupRequest request =
    *       CreateMembersInterconnectGroupRequest.newBuilder()
@@ -467,7 +474,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   CreateMembersInterconnectGroupRequest request =
    *       CreateMembersInterconnectGroupRequest.newBuilder()
@@ -499,7 +506,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String interconnectGroup = "interconnectGroup2103544465";
@@ -532,7 +539,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   DeleteInterconnectGroupRequest request =
    *       DeleteInterconnectGroupRequest.newBuilder()
@@ -563,7 +570,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   DeleteInterconnectGroupRequest request =
    *       DeleteInterconnectGroupRequest.newBuilder()
@@ -594,7 +601,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   DeleteInterconnectGroupRequest request =
    *       DeleteInterconnectGroupRequest.newBuilder()
@@ -623,7 +630,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String interconnectGroup = "interconnectGroup2103544465";
@@ -655,7 +662,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   GetInterconnectGroupRequest request =
    *       GetInterconnectGroupRequest.newBuilder()
@@ -684,7 +691,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   GetInterconnectGroupRequest request =
    *       GetInterconnectGroupRequest.newBuilder()
@@ -714,7 +721,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -747,7 +754,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   GetIamPolicyInterconnectGroupRequest request =
    *       GetIamPolicyInterconnectGroupRequest.newBuilder()
@@ -778,7 +785,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   GetIamPolicyInterconnectGroupRequest request =
    *       GetIamPolicyInterconnectGroupRequest.newBuilder()
@@ -808,7 +815,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String interconnectGroup = "interconnectGroup2103544465";
@@ -842,7 +849,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   GetOperationalStatusInterconnectGroupRequest request =
    *       GetOperationalStatusInterconnectGroupRequest.newBuilder()
@@ -873,7 +880,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   GetOperationalStatusInterconnectGroupRequest request =
    *       GetOperationalStatusInterconnectGroupRequest.newBuilder()
@@ -906,7 +913,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   InterconnectGroup interconnectGroupResource = InterconnectGroup.newBuilder().build();
@@ -941,7 +948,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   InsertInterconnectGroupRequest request =
    *       InsertInterconnectGroupRequest.newBuilder()
@@ -973,7 +980,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   InsertInterconnectGroupRequest request =
    *       InsertInterconnectGroupRequest.newBuilder()
@@ -1005,7 +1012,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   InsertInterconnectGroupRequest request =
    *       InsertInterconnectGroupRequest.newBuilder()
@@ -1034,7 +1041,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   for (InterconnectGroup element : interconnectGroupsClient.list(project).iterateAll()) {
@@ -1063,7 +1070,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   ListInterconnectGroupsRequest request =
    *       ListInterconnectGroupsRequest.newBuilder()
@@ -1097,7 +1104,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   ListInterconnectGroupsRequest request =
    *       ListInterconnectGroupsRequest.newBuilder()
@@ -1131,7 +1138,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   ListInterconnectGroupsRequest request =
    *       ListInterconnectGroupsRequest.newBuilder()
@@ -1174,7 +1181,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String interconnectGroup = "interconnectGroup2103544465";
@@ -1214,7 +1221,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   PatchInterconnectGroupRequest request =
    *       PatchInterconnectGroupRequest.newBuilder()
@@ -1248,7 +1255,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   PatchInterconnectGroupRequest request =
    *       PatchInterconnectGroupRequest.newBuilder()
@@ -1282,7 +1289,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   PatchInterconnectGroupRequest request =
    *       PatchInterconnectGroupRequest.newBuilder()
@@ -1313,7 +1320,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -1351,7 +1358,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   SetIamPolicyInterconnectGroupRequest request =
    *       SetIamPolicyInterconnectGroupRequest.newBuilder()
@@ -1381,7 +1388,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   SetIamPolicyInterconnectGroupRequest request =
    *       SetIamPolicyInterconnectGroupRequest.newBuilder()
@@ -1411,7 +1418,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -1450,7 +1457,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   TestIamPermissionsInterconnectGroupRequest request =
    *       TestIamPermissionsInterconnectGroupRequest.newBuilder()
@@ -1481,7 +1488,7 @@ public class InterconnectGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectGroupsClient interconnectGroupsClient = InterconnectGroupsClient.create()) {
    *   TestIamPermissionsInterconnectGroupRequest request =
    *       TestIamPermissionsInterconnectGroupRequest.newBuilder()
