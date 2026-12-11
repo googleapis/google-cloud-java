@@ -166,6 +166,20 @@ public class OpenTelemetryApiTracerTest extends AbstractMockServerTest {
   }
 
   @Test
+  public void testDatabaseMetadataQueryCreatesNoSpans() {
+    // The client reads the database metadata with an internal ExecuteStreamingSql request.
+    // getDialect() returns the result of that query, so the query has finished when it returns.
+    assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+
+    assertEquals(CompletableResultCode.ofSuccess(), spanExporter.flush());
+    for (SpanData span : spanExporter.getFinishedSpanItems()) {
+      assertFalse(
+          "Unexpected span for the database metadata query: " + span.getName(),
+          span.getName().contains("ExecuteStreaming"));
+    }
+  }
+
+  @Test
   public void testExecuteUpdate() {
     assertNotNull(
         client.readWriteTransaction().run(transaction -> transaction.executeUpdate(UPDATE_RANDOM)));

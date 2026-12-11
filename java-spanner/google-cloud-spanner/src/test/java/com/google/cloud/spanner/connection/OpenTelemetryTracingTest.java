@@ -119,16 +119,16 @@ public class OpenTelemetryTracingTest extends AbstractMockServerTest {
     }
     assertEquals(CompletableResultCode.ofSuccess(), spanExporter.flush());
     List<SpanData> spans = spanExporter.getFinishedSpanItems();
-    // There are two query spans: One for getting the database dialect, and one for the actual
-    // test query.
+    // There is one query span for the actual test query. The internal query that reads the database
+    // dialect does not create a span.
     assertEquals(
-        2,
+        1,
         spans.stream()
             .filter(span -> span.getName().equals("CloudSpannerOperation.ExecuteStreamingQuery"))
             .count());
-    // Verify that both do not have any db.statement attribute.
+    // Verify that it does not have any db.statement attribute.
     assertEquals(
-        2,
+        1,
         spans.stream()
             .filter(
                 span ->

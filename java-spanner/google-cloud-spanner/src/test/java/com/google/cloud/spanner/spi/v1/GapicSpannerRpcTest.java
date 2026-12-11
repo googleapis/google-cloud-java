@@ -62,6 +62,7 @@ import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
+import com.google.cloud.spanner.Options;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerException;
@@ -155,6 +156,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
@@ -253,6 +255,7 @@ public class GapicSpannerRpcTest {
   // Headers of every unary ExecuteSql call, which is the RPC that channel priming uses.
   private static final List<Map<String, List<String>>> executeSqlHeaders =
       new CopyOnWriteArrayList<>();
+  private static final Map<String, Boolean> lastRouteToLeaderByMethod = new ConcurrentHashMap<>();
   private static String defaultUserAgent;
   private static Spanner spanner;
   private static boolean isRouteToLeader;
@@ -297,6 +300,14 @@ public class GapicSpannerRpcTest {
                       Metadata headers,
                       ServerCallHandler<ReqT, RespT> next) {
                     lastSeenHeaders = headers;
+                    String routeToLeaderHeaderAll =
+                        headers.get(
+                            Key.of(
+                                "x-goog-spanner-route-to-leader",
+                                Metadata.ASCII_STRING_MARSHALLER));
+                    lastRouteToLeaderByMethod.put(
+                        call.getMethodDescriptor().getBareMethodName(),
+                        "true".equals(routeToLeaderHeaderAll));
                     if (call.getMethodDescriptor().equals(SpannerGrpc.getExecuteSqlMethod())) {
                       executeSqlHeaders.add(copyAsciiHeaders(headers));
                     }
@@ -356,6 +367,7 @@ public class GapicSpannerRpcTest {
     isEndToEndTracing = false;
     isTraceContextPresent = false;
     executeSqlHeaders.clear();
+    lastRouteToLeaderByMethod.clear();
   }
 
   /** Copies all values of every ASCII header, so duplicated headers remain visible. */
@@ -1950,6 +1962,9 @@ public class GapicSpannerRpcTest {
     try (Spanner spanner = options.getService()) {
       final DatabaseClient databaseClient =
           spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the internal database metadata query. It is not traced and therefore has no trace
+      // context header, and must not be the last query that the server sees.
+      databaseClient.getDialect();
 
       try (final ResultSet rs = databaseClient.singleUse().executeQuery(SELECT1AND2)) {
         rs.next();
@@ -2026,6 +2041,7 @@ public class GapicSpannerRpcTest {
     try (Spanner spanner = options.getService()) {
       final DatabaseClient databaseClient =
           spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
       TransactionRunner runner = databaseClient.readWriteTransaction();
       runner.run(
           transaction -> {
@@ -2034,6 +2050,33 @@ public class GapicSpannerRpcTest {
           });
     }
     assertTrue(isRouteToLeader);
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticReadWrite() {
+    final SpannerOptions options =
+        createSpannerOptions().toBuilder().enableLeaderAwareRouting().build();
+    try (Spanner spanner = options.getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+      lastRouteToLeaderByMethod.clear();
+      TransactionRunner runner =
+          databaseClient.readWriteTransaction(
+              Options.readLockMode(
+                  com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode.OPTIMISTIC));
+      runner.run(
+          transaction -> {
+            try (ResultSet rs = transaction.executeQuery(SELECT1AND2)) {
+              while (rs.next()) {}
+            }
+            transaction.executeUpdate(UPDATE_FOO_STATEMENT);
+            return null;
+          });
+    }
+    assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("ExecuteStreamingSql"));
+    assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("ExecuteSql"));
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
   }
 
   @Test

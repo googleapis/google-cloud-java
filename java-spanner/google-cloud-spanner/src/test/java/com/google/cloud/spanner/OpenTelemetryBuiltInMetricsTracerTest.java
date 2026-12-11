@@ -53,6 +53,7 @@ import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.SdkMeterProviderBuilder;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
+import io.opentelemetry.sdk.metrics.data.PointData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -163,6 +164,23 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
             .build()
             .getService();
     client = spanner.getDatabaseClient(DatabaseId.of("test-project", "i", "d"));
+  }
+
+  @Test
+  public void testDatabaseMetadataQueryRecordsNoMetrics() {
+    // The client reads the database metadata with an internal ExecuteStreamingSql request.
+    // getDialect() returns the result of that query, so the query has finished when it returns.
+    assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+
+    // Creating the multiplexed session is recorded, so wait for those metrics first.
+    assertNotNull(getMetricData(metricReader, BuiltInMetricsConstant.OPERATION_COUNT_NAME));
+    for (MetricData metricData : metricReader.collectAllMetrics()) {
+      for (PointData point : metricData.getData().getPoints()) {
+        assertWithMessage("Unexpected metric for the database metadata query: %s", metricData)
+            .that(point.getAttributes().get(BuiltInMetricsConstant.METHOD_KEY))
+            .isNotEqualTo("Spanner.ExecuteStreamingSql");
+      }
+    }
   }
 
   @Test

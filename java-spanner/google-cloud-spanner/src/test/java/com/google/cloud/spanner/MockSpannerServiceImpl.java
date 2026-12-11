@@ -115,6 +115,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
+import javax.annotation.Nullable;
 
 /**
  * In-process mock implementation of a Cloud Spanner server. The user must specify the results the
@@ -364,6 +365,28 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
       options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
       options.put(
           DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect, default transaction isolation level
+     * and default read lock mode of the database, with the given option values in the format that
+     * Spanner returns them, for example {@link DatabaseMetadata#REPEATABLE_READ_VALUE} and {@link
+     * DatabaseMetadata#OPTIMISTIC_VALUE}. A null value means that the option has not been set.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect,
+        @Nullable String defaultIsolationLevelValue,
+        @Nullable String defaultReadLockModeValue) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      if (defaultIsolationLevelValue != null) {
+        options.put(
+            DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      }
+      if (defaultReadLockModeValue != null) {
+        options.put(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, defaultReadLockModeValue);
+      }
       return detectDatabaseMetadataResult(options);
     }
 
@@ -672,11 +695,19 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   private double abortProbability = 0.0010D;
 
   /**
-   * Flip this switch to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be
-   * included in the recorded requests on the mock server. It is ignored by default to prevent tests
-   * that do not expect this request to suddenly start failing.
+   * Whether the {@link DatabaseMetadata#STATEMENT} query is added to the recorded requests of the
+   * mock server. It is not recorded by default, so tests that verify the requests that the server
+   * received do not have to take this background query into account.
    */
-  private boolean includeDetermineDialectStatementInRequests = false;
+  private volatile boolean includeDetermineDialectStatementInRequests = false;
+
+  /**
+   * Whether freezing, simulated execution times, injected errors and simulated aborts are applied
+   * to the {@link DatabaseMetadata#STATEMENT} query. They are not applied by default, so the
+   * background query does not consume a delay or an error that a test set up for its own
+   * statements.
+   */
+  private volatile boolean applyFaultInjectionToDatabaseMetadataStatement = false;
 
   private final Object lock = new Object();
   private Deque<AbstractMessage> requests = new ConcurrentLinkedDeque<>();
@@ -838,12 +869,32 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   }
 
   /**
-   * Set this to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be included in
-   * the recorded requests on the mock server. It is ignored by default to prevent tests that do not
-   * expect this request to suddenly start failing.
+   * Set this to true to add the {@link DatabaseMetadata#STATEMENT} query to the recorded requests
+   * of the mock server. The client executes this query in the background when it creates a
+   * multiplexed session. It is not recorded by default, so tests that verify the requests that the
+   * server received do not have to take it into account.
+   *
+   * <p>This only controls recording. Use {@link
+   * #setApplyFaultInjectionToDatabaseMetadataStatement(boolean)} to also freeze, delay or fail the
+   * query.
    */
   public void setIncludeDetermineDialectStatementInRequests(boolean include) {
     this.includeDetermineDialectStatementInRequests = include;
+  }
+
+  /**
+   * Set this to true to treat the {@link DatabaseMetadata#STATEMENT} query like any other
+   * ExecuteStreamingSql request for fault injection: {@link #freeze()}, {@link #freezeAfter(int)},
+   * {@link #setExecuteStreamingSqlExecutionTime(SimulatedExecutionTime)}, {@link
+   * #addException(Exception)} and simulated aborts then also apply to it. It is exempt from all of
+   * these by default, so the background query does not consume a delay or an error that a test set
+   * up for its own statements.
+   *
+   * <p>A result that is registered for the statement itself, for example with {@link
+   * StatementResult#exception(Statement, StatusRuntimeException)}, is always returned.
+   */
+  public void setApplyFaultInjectionToDatabaseMetadataStatement(boolean apply) {
+    this.applyFaultInjectionToDatabaseMetadataStatement = apply;
   }
 
   /**
@@ -918,16 +969,23 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   }
 
   private void maybeFreezeAndRecordRequest(AbstractMessage request) {
+    maybeFreezeAndRecordRequest(request, /* maybeFreeze= */ true, /* record= */ true);
+  }
+
+  private void maybeFreezeAndRecordRequest(
+      AbstractMessage request, boolean maybeFreeze, boolean record) {
     if (!recordRequests) {
       return;
     }
     synchronized (lock) {
-      if (freezeAfterNumRequests.get() >= 0) {
+      if (maybeFreeze && freezeAfterNumRequests.get() >= 0) {
         if (freezeAfterNumRequests.decrementAndGet() == -1) {
           freeze();
         }
       }
-      requests.add(request);
+      if (record) {
+        requests.add(request);
+      }
     }
   }
 
@@ -1342,10 +1400,17 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   @Override
   public void executeStreamingSql(
       ExecuteSqlRequest request, StreamObserver<PartialResultSet> responseObserver) {
-    if (includeDetermineDialectStatementInRequests
-        || !request.getSql().equals(DatabaseMetadata.STATEMENT.getSql())) {
-      maybeFreezeAndRecordRequest(request);
-    }
+    // The client reads the database metadata in the background when it creates a multiplexed
+    // session. By default, this query is neither recorded nor subject to fault injection, so tests
+    // do not have to take this background query into account.
+    boolean isDatabaseMetadataStatement =
+        request.getSql().equals(DatabaseMetadata.STATEMENT.getSql());
+    boolean applyFaultInjection =
+        !isDatabaseMetadataStatement || applyFaultInjectionToDatabaseMetadataStatement;
+    maybeFreezeAndRecordRequest(
+        request,
+        applyFaultInjection,
+        !isDatabaseMetadataStatement || includeDetermineDialectStatementInRequests);
     Preconditions.checkNotNull(request.getSession());
     Session session = getSession(request.getSession());
     if (session == null) {
@@ -1378,8 +1443,10 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
             break;
         }
       }
-      executeStreamingSqlExecutionTime.simulateExecutionTime(
-          exceptions, stickyGlobalExceptions, freezeLock);
+      if (applyFaultInjection) {
+        executeStreamingSqlExecutionTime.simulateExecutionTime(
+            exceptions, stickyGlobalExceptions, freezeLock);
+      }
       // Get or start transaction
       if (!request.getPartitionToken().isEmpty()) {
         List<ByteString> tokens =
@@ -1393,7 +1460,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               .asRuntimeException();
         }
       }
-      simulateAbort(session, transactionId);
+      if (applyFaultInjection) {
+        simulateAbort(session, transactionId);
+      }
       StatementResult res = getResult(statement);
       switch (res.getType()) {
         case EXCEPTION:
@@ -1405,7 +1474,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               request.getTransaction(),
               request.getResumeToken(),
               responseObserver,
-              getExecuteStreamingSqlExecutionTime(),
+              applyFaultInjection
+                  ? getExecuteStreamingSqlExecutionTime()
+                  : SimulatedExecutionTime.none(),
               session.getMultiplexed());
           break;
         case UPDATE_COUNT:

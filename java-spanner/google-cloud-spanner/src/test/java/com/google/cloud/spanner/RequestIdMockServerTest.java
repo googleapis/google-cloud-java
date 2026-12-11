@@ -184,10 +184,10 @@ public class RequestIdMockServerTest {
 
   @Before
   public void prepareTest() {
-    // Call getClient() to make sure the multiplexed session has been created.
-    // Then clear all requests that were received as part of that so we don't need to include
-    // that in the test verifications.
-    getClient();
+    // Call getClient().getDialect() to make sure the multiplexed session has been created and the
+    // background query that reads the database metadata has finished. Then clear all requests that
+    // were received as part of that so we don't need to include that in the test verifications.
+    getClient().getDialect();
     mockSpanner.reset();
     requestIds.clear();
     ((SpannerImpl) spanner).resetRequestIdCounters();
@@ -660,6 +660,9 @@ public class RequestIdMockServerTest {
     try (Spanner spanner = createSpanner()) {
       otherClientId = ((SpannerImpl) spanner).getRequestIdClientId();
       DatabaseClient client = spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      // Wait for the background query that reads the database metadata, so the order of the
+      // request IDs is deterministic.
+      client.getDialect();
       try (ResultSet resultSet = client.singleUse().executeQuery(SELECT1)) {
         while (resultSet.next()) {}
       }
@@ -683,7 +686,10 @@ public class RequestIdMockServerTest {
             // the requests that we see. Its request ID carries the channel that grpc-gcp selected
             // for the affinity-key path.
             XGoogSpannerRequestId.of(otherClientId, -1, 1, 1),
+            // The query that reads the database metadata. The mock server does not record this
+            // request, but its request ID is sent like for any other request.
             XGoogSpannerRequestId.of(otherClientId, -1, 2, 1),
+            XGoogSpannerRequestId.of(otherClientId, -1, 3, 1),
             XGoogSpannerRequestId.of(getClientId(), -1, 2, 1)),
         actual);
   }
