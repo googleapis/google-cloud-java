@@ -16,12 +16,9 @@
 
 package com.google.cloud.bigquery.jdbc;
 
-import com.google.api.gax.rpc.HeaderProvider;
 import com.google.auth.Credentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
-import com.google.cloud.logging.Logging;
-import com.google.cloud.logging.LoggingOptions;
 import com.google.common.annotations.VisibleForTesting;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
@@ -55,7 +52,6 @@ import java.net.InetSocketAddress;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -108,13 +104,13 @@ class BigQueryJdbcOpenTelemetry {
 
   static class TelemetryConfig {
     final OpenTelemetry openTelemetry;
-    final Logging loggingClient;
+    final GcpLogWriter gcpLogWriter;
     final boolean useDirectGcpLogging;
 
     TelemetryConfig(
-        OpenTelemetry openTelemetry, Logging loggingClient, Boolean useDirectGcpLogging) {
+        OpenTelemetry openTelemetry, GcpLogWriter gcpLogWriter, Boolean useDirectGcpLogging) {
       this.openTelemetry = openTelemetry;
-      this.loggingClient = loggingClient;
+      this.gcpLogWriter = gcpLogWriter;
       this.useDirectGcpLogging = useDirectGcpLogging != null ? useDirectGcpLogging : false;
     }
   }
@@ -189,60 +185,20 @@ class BigQueryJdbcOpenTelemetry {
   public static void registerConnection(
       String connectionId,
       OpenTelemetry openTelemetry,
-      Logging loggingClient,
+      GcpLogWriter gcpLogWriter,
       Boolean useDirectGcpLogging) {
     connectionConfigs.put(
-        connectionId, new TelemetryConfig(openTelemetry, loggingClient, useDirectGcpLogging));
+        connectionId, new TelemetryConfig(openTelemetry, gcpLogWriter, useDirectGcpLogging));
   }
 
   public static void unregisterConnection(String connectionId) {
     TelemetryConfig config = connectionConfigs.remove(connectionId);
-    if (config != null && config.loggingClient != null) {
+    if (config != null && config.gcpLogWriter != null) {
       try {
-        config.loggingClient.close();
+        config.gcpLogWriter.close();
       } catch (Exception e) {
         LOG.warning("Failed to close Logging client during unregister: %s", e.getMessage());
       }
-    }
-  }
-
-  public static Logging createLoggingClient(
-      boolean enableGcpLogExporter,
-      OpenTelemetry customOpenTelemetry,
-      String effectiveCredentials,
-      String effectiveProjectId,
-      Credentials fallbackCredentials,
-      HeaderProvider headerProvider,
-      String universeDomain) {
-
-    if (!enableGcpLogExporter || customOpenTelemetry != null) {
-      return null;
-    }
-
-    try {
-      Credentials credentials;
-      if (effectiveCredentials != null) {
-        credentials =
-            TelemetryTransportConfig.resolveCredentialsFromString(
-                effectiveCredentials, Collections.emptyMap(), null);
-      } else {
-        credentials = fallbackCredentials;
-      }
-
-      LoggingOptions.Builder loggingOptionsBuilder =
-          LoggingOptions.newBuilder().setProjectId(effectiveProjectId);
-      if (credentials != null) {
-        loggingOptionsBuilder.setCredentials(credentials);
-      }
-      if (headerProvider != null) {
-        loggingOptionsBuilder.setHeaderProvider(headerProvider);
-      }
-      if (universeDomain != null) {
-        loggingOptionsBuilder.setUniverseDomain(universeDomain);
-      }
-      return loggingOptionsBuilder.build().getService();
-    } catch (Exception e) {
-      throw new BigQueryJdbcRuntimeException("Failed to initialize Logging client", e);
     }
   }
 
@@ -543,11 +499,18 @@ class BigQueryJdbcOpenTelemetry {
       String protocol)
       throws BigQueryJdbcException {
 
+    Credentials resolvedExporterCredentials = null;
+    String effectiveProjectId = transportConfig.projectId;
+    if (enableGcpTraceExporter) {
+      resolvedExporterCredentials =
+          transportConfig.resolveCredentials(TelemetryTransportConfig.CLOUD_PLATFORM_SCOPE);
+      effectiveProjectId = transportConfig.resolveProjectId(resolvedExporterCredentials);
+    }
+
     Resource resource = Resource.getDefault();
-    if (transportConfig.projectId != null) {
+    if (effectiveProjectId != null) {
       resource =
-          resource.merge(
-              Resource.builder().put("gcp.project_id", transportConfig.projectId).build());
+          resource.merge(Resource.builder().put("gcp.project_id", effectiveProjectId).build());
     }
 
     SdkTracerProviderBuilder tracerProviderBuilder =
@@ -559,8 +522,6 @@ class BigQueryJdbcOpenTelemetry {
                     .build());
 
     if (enableGcpTraceExporter) {
-      Credentials resolvedExporterCredentials =
-          transportConfig.resolveCredentials(TelemetryTransportConfig.CLOUD_PLATFORM_SCOPE);
       ProxyOptions proxyOptions =
           transportConfig.hasProxy() ? createProxyOptions(transportConfig.proxyProperties) : null;
       BigQueryJdbcProxyUtility.SslConfig sslConfig =
@@ -571,7 +532,7 @@ class BigQueryJdbcOpenTelemetry {
               protocol,
               targetUniverseDomain,
               transportConfig.otlpEndpointOverride,
-              transportConfig.projectId,
+              effectiveProjectId,
               resolvedExporterCredentials,
               proxyOptions,
               sslConfig);
