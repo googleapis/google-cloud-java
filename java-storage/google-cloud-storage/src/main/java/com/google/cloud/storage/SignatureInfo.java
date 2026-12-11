@@ -63,6 +63,7 @@ public class SignatureInfo {
   private final Map<String, String> canonicalizedExtensionHeaders;
   private final Map<String, String> queryParams;
   private final URI canonicalizedResource;
+  private final String canonicalizedResourceString;
   private final Storage.SignUrlOption.SignatureVersion signatureVersion;
   private final String accountEmail;
   private final long timestamp;
@@ -76,6 +77,7 @@ public class SignatureInfo {
     this.contentType = builder.contentType;
     this.expiration = builder.expiration;
     this.canonicalizedResource = builder.canonicalizedResource;
+    this.canonicalizedResourceString = builder.canonicalizedResourceString;
     this.signatureVersion = builder.signatureVersion;
     this.accountEmail = builder.accountEmail;
     this.timestamp = builder.timestamp;
@@ -138,7 +140,7 @@ public class SignatureInfo {
               .serialize(canonicalizedExtensionHeaders));
     }
 
-    payload.append(canonicalizedResource);
+    payload.append(canonicalizedResourceString);
 
     return payload.toString();
   }
@@ -161,7 +163,7 @@ public class SignatureInfo {
         new CanonicalExtensionHeadersSerializer(Storage.SignUrlOption.SignatureVersion.V4);
 
     canonicalRequest.append(httpVerb.name()).append(COMPONENT_SEPARATOR);
-    canonicalRequest.append(canonicalizedResource).append(COMPONENT_SEPARATOR);
+    canonicalRequest.append(canonicalizedResourceString).append(COMPONENT_SEPARATOR);
     canonicalRequest.append(constructV4QueryString()).append(COMPONENT_SEPARATOR);
     canonicalRequest
         .append(serializer.serialize(canonicalizedExtensionHeaders))
@@ -309,6 +311,7 @@ public class SignatureInfo {
     private Map<String, String> canonicalizedExtensionHeaders;
     private Map<String, String> queryParams;
     private final URI canonicalizedResource;
+    private final String canonicalizedResourceString;
     private Storage.SignUrlOption.SignatureVersion signatureVersion;
     private String accountEmail;
     private long timestamp;
@@ -322,9 +325,11 @@ public class SignatureInfo {
      * @throws IllegalArgumentException if required field is not provided.
      */
     public Builder(HttpMethod httpVerb, long expiration, URI canonicalizedResource) {
-      this.httpVerb = httpVerb;
-      this.expiration = expiration;
-      this.canonicalizedResource = canonicalizedResource;
+      this(
+          httpVerb,
+          expiration,
+          canonicalizedResource,
+          canonicalizedResource != null ? canonicalizedResource.toString() : null);
     }
 
     public Builder(SignatureInfo signatureInfo) {
@@ -335,9 +340,26 @@ public class SignatureInfo {
       this.canonicalizedExtensionHeaders = signatureInfo.canonicalizedExtensionHeaders;
       this.queryParams = signatureInfo.queryParams;
       this.canonicalizedResource = signatureInfo.canonicalizedResource;
+      this.canonicalizedResourceString = signatureInfo.canonicalizedResourceString;
       this.signatureVersion = signatureInfo.signatureVersion;
       this.accountEmail = signatureInfo.accountEmail;
       this.timestamp = signatureInfo.timestamp;
+    }
+
+    private Builder(
+        HttpMethod httpVerb,
+        long expiration,
+        URI canonicalizedResource,
+        String canonicalizedResourceString) {
+      this.httpVerb = httpVerb;
+      this.expiration = expiration;
+      this.canonicalizedResource = canonicalizedResource;
+      this.canonicalizedResourceString = canonicalizedResourceString;
+    }
+
+    static Builder fromCanonicalizedResourceString(
+        HttpMethod httpVerb, long expiration, String canonicalizedResource) {
+      return new Builder(httpVerb, expiration, null, canonicalizedResource);
     }
 
     public Builder setContentMd5(String contentMd5) {
@@ -386,7 +408,7 @@ public class SignatureInfo {
     /** Creates an {@code SignatureInfo} object from this builder. */
     public SignatureInfo build() {
       checkArgument(httpVerb != null, "Required HTTP method");
-      checkArgument(canonicalizedResource != null, "Required canonicalized resource");
+      checkArgument(canonicalizedResourceString != null, "Required canonicalized resource");
       checkArgument(expiration >= 0, "Expiration must be greater than or equal to zero");
 
       if (Storage.SignUrlOption.SignatureVersion.V4.equals(signatureVersion)) {
