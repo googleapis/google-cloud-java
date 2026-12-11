@@ -25,8 +25,40 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      pull-requests: read
+    outputs:
+      gitignore: ${{ steps.filter.outputs.gitignore }}
+      readme: ${{ steps.filter.outputs.readme }}
+      package_name: ${{ steps.filter.outputs.package_name }}
+    steps:
+    - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+      id: filter
+      with:
+        filters: |
+          gitignore:
+            - '**/*.java'
+            - '.gitignore'
+            - '**/.gitignore'
+            - '.github/workflows/repository_sanity.yaml'
+          readme:
+            - 'generate-readme.py'
+            - '.github/requirements.txt'
+            - 'README.md'
+            - 'java-*/.repo-metadata.json'
+            - 'java-*/pom.xml'
+            - '.github/workflows/repository_sanity.yaml'
+          package_name:
+            - '**/*.java'
+            - '.github/workflows/repository_sanity.yaml'
+
   gitignore_correctness:
     # Generated files should not match .gitignore
+    needs: filter
+    if: ${{ needs.filter.outputs.gitignore == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -53,6 +85,8 @@ jobs:
 
   generate-readme:
     # Ensure generate-readme.py runs fine
+    needs: filter
+    if: ${{ needs.filter.outputs.readme == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -68,6 +102,8 @@ jobs:
     - run: python3 generate-readme.py
 
   package_name_check:
+    needs: filter
+    if: ${{ needs.filter.outputs.package_name == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
