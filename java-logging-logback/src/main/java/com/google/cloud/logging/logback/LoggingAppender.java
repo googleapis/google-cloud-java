@@ -127,7 +127,7 @@ public class LoggingAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
   // Keep this file listed in extra-files in release-please-config.json, or release-please
   // will not update the version below.
   // {x-version-update-start:google-cloud-logging-logback:current}
-  public static final String DEFAULT_INSTRUMENTATION_VERSION = "0.153.0-alpha";
+  public static final String DEFAULT_INSTRUMENTATION_VERSION = "0.154.0-alpha-SNAPSHOT";
   // {x-version-update-end}
   private static boolean instrumentationAdded = false;
   private static final Object instrumentationLock = new Object();
