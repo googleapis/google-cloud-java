@@ -21,6 +21,9 @@ import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.MetricLabels;
@@ -30,11 +33,18 @@ import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
 import io.grpc.Status;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.sdk.metrics.SdkMeterProvider;
+import io.opentelemetry.sdk.metrics.data.MetricData;
+import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.time.Duration;
+import java.util.Collection;
+import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -66,42 +76,70 @@ class MetricAttributesCacheTest {
   }
 
   @Test
-  void tableShapesReuseCachedInstancesAndIgnoreAfeId() {
+  void tableShapesShareSingleCacheEntryAcrossMetrics() {
     MetricAttributesCache cache = new MetricAttributesCache();
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      MetricRegistry registry = new MetricRegistry(cache);
+      InternalRecorderRegistry recorder = registry.newInternalRecorderRegistry(meterProvider);
 
-    Attributes base1 = cache.getTableBase(clientInfo, "my-table", clusterInfo, readRowMethod);
-    Attributes base2 = cache.getTableBase(clientInfo, "my-table", clusterInfo, readRowMethod);
-    assertThat(base2).isSameInstanceAs(base1);
-    assertThat(cache.getTableCacheSize()).isEqualTo(1);
+      // STATUS_STREAMING shared across 4 metrics -> 1 cache entry
+      recorder.attemptLatency.record(
+          clientInfo, "my-table", clusterInfo, readRowMethod, Status.Code.OK, Duration.ofMillis(1));
+      recorder.operationLatency.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Status.Code.OK, Duration.ofMillis(2));
+      recorder.remainingDeadline.record(
+          clientInfo,
+          "my-table",
+          readRowMethod,
+          clusterInfo,
+          Status.Code.OK,
+          Duration.ofMillis(10));
+      recorder.serverLatency.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Status.Code.OK, Duration.ofMillis(1));
+      assertThat(cache.getTableCacheSize()).isEqualTo(1);
 
-    Attributes status1 =
-        cache.getTableStatus(clientInfo, "my-table", clusterInfo, readRowMethod, Status.Code.OK);
-    Attributes status2 =
-        cache.getTableStatus(clientInfo, "my-table", clusterInfo, readRowMethod, Status.Code.OK);
-    assertThat(status2).isSameInstanceAs(status1);
-    assertThat(status1.get(MetricLabels.STATUS_KEY)).isEqualTo("OK");
-    assertThat(cache.getTableCacheSize()).isEqualTo(2);
+      // STATUS shared across 3 metrics -> 1 additional cache entry
+      recorder.connectivityErrorCount.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Status.Code.OK, 0);
+      recorder.firstResponseLantency.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Status.Code.OK, Duration.ofMillis(1));
+      recorder.retryCount.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Status.Code.OK, 0);
+      assertThat(cache.getTableCacheSize()).isEqualTo(2);
 
-    Attributes streaming1 =
-        cache.getTableStatusStreaming(
-            clientInfo, "my-table", clusterInfo, readRowMethod, Status.Code.OK);
-    Attributes streaming2 =
-        cache.getTableStatusStreaming(
-            clientInfo, "my-table", clusterInfo, readRowMethod, Status.Code.OK);
-    assertThat(streaming2).isSameInstanceAs(streaming1);
-    assertThat(streaming1.get(MetricLabels.STREAMING_KEY)).isFalse();
-    assertThat(cache.getTableCacheSize()).isEqualTo(3);
+      // BASE shared across 2 metrics -> 1 additional cache entry
+      recorder.clientBlockingLatency.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Duration.ofMillis(1));
+      recorder.applicationBlockingLatency.record(
+          clientInfo, "my-table", readRowMethod, clusterInfo, Duration.ofMillis(1));
+      assertThat(cache.getTableCacheSize()).isEqualTo(3);
 
-    PeerInfo differentAfeIdPeer = peerInfo.toBuilder().setApplicationFrontendId(9999L).build();
-    Attributes transport1 =
-        cache.getTableStatusStreamingTransport(
-            clientInfo, "my-table", clusterInfo, peerInfo, readRowMethod, Status.Code.OK);
-    Attributes transport2 =
-        cache.getTableStatusStreamingTransport(
-            clientInfo, "my-table", clusterInfo, differentAfeIdPeer, readRowMethod, Status.Code.OK);
-    assertThat(transport2).isSameInstanceAs(transport1);
-    assertThat(transport1.get(MetricLabels.TRANSPORT_SUBZONE)).isEqualTo("us-east4-a-1");
-    assertThat(cache.getTableCacheSize()).isEqualTo(4);
+      // STATUS_STREAMING_TRANSPORT -> 1 additional cache entry, ignoring afe_id differences
+      recorder.attemptLatency2.record(
+          clientInfo,
+          "my-table",
+          peerInfo,
+          clusterInfo,
+          readRowMethod,
+          Status.Code.OK,
+          Duration.ofMillis(1));
+      PeerInfo differentAfeIdPeer = peerInfo.toBuilder().setApplicationFrontendId(9999L).build();
+      Attributes first =
+          cache.getTableStatusStreamingTransport(
+              clientInfo, "my-table", clusterInfo, peerInfo, readRowMethod, Status.Code.OK);
+      Attributes second =
+          cache.getTableStatusStreamingTransport(
+              clientInfo,
+              "my-table",
+              clusterInfo,
+              differentAfeIdPeer,
+              readRowMethod,
+              Status.Code.OK);
+      assertThat(second).isSameInstanceAs(first);
+      assertThat(cache.getTableCacheSize()).isEqualTo(4);
+    }
   }
 
   @Test
@@ -157,65 +195,103 @@ class MetricAttributesCacheTest {
   }
 
   @Test
-  void tableCacheCapFallsBackToUncached() {
+  void tableCacheCapFallsBackToUncachedWithoutDroppingMetrics() {
     MetricAttributesCache cache = new MetricAttributesCache(4, 4);
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      MetricRegistry registry = new MetricRegistry(cache);
+      InternalRecorderRegistry recorder = registry.newInternalRecorderRegistry(meterProvider);
 
-    for (int i = 0; i < 10; i++) {
-      Attributes attrs =
+      for (int i = 0; i < 10; i++) {
+        recorder.attemptLatency.record(
+            clientInfo,
+            "table-" + i,
+            clusterInfo,
+            readRowMethod,
+            Status.Code.OK,
+            Duration.ofMillis(1));
+      }
+
+      assertThat(cache.getTableCacheSize()).isEqualTo(4);
+      assertThat(cache.isTableCacheFull()).isTrue();
+
+      // Cached entry still returns the exact same instance; overflow entry returns a fresh one.
+      Attributes hitA =
           cache.getTableStatusStreaming(
-              clientInfo, "table-" + i, clusterInfo, readRowMethod, Status.Code.OK);
-      assertThat(attrs.get(TableSchema.TABLE_ID_KEY)).isEqualTo("table-" + i);
+              clientInfo, "table-0", clusterInfo, readRowMethod, Status.Code.OK);
+      Attributes hitB =
+          cache.getTableStatusStreaming(
+              clientInfo, "table-0", clusterInfo, readRowMethod, Status.Code.OK);
+      assertThat(hitB).isSameInstanceAs(hitA);
+
+      Attributes overflowA =
+          cache.getTableStatusStreaming(
+              clientInfo, "table-9", clusterInfo, readRowMethod, Status.Code.OK);
+      Attributes overflowB =
+          cache.getTableStatusStreaming(
+              clientInfo, "table-9", clusterInfo, readRowMethod, Status.Code.OK);
+      assertThat(overflowB).isEqualTo(overflowA);
+      assertThat(overflowB).isNotSameInstanceAs(overflowA);
+
+      // Every single table (including all 6 overflow tables) must have its datapoint recorded.
+      Collection<MetricData> metrics = reader.collectAllMetrics();
+      MetricData attemptLatency =
+          metrics.stream()
+              .filter(m -> m.getName().equals(TableAttemptLatency.NAME))
+              .findFirst()
+              .orElseThrow(AssertionError::new);
+      Set<String> recordedTables =
+          attemptLatency.getHistogramData().getPoints().stream()
+              .map(p -> p.getAttributes().get(TableSchema.TABLE_ID_KEY))
+              .collect(Collectors.toSet());
+      assertThat(recordedTables)
+          .containsExactly(
+              "table-0", "table-1", "table-2", "table-3", "table-4", "table-5", "table-6",
+              "table-7", "table-8", "table-9");
     }
-
-    assertThat(cache.getTableCacheSize()).isEqualTo(4);
-    assertThat(cache.isTableCacheFull()).isTrue();
-
-    // Cached entry still returns the exact same instance; overflow entry returns a fresh one.
-    Attributes hitA =
-        cache.getTableStatusStreaming(
-            clientInfo, "table-0", clusterInfo, readRowMethod, Status.Code.OK);
-    Attributes hitB =
-        cache.getTableStatusStreaming(
-            clientInfo, "table-0", clusterInfo, readRowMethod, Status.Code.OK);
-    assertThat(hitB).isSameInstanceAs(hitA);
-
-    Attributes overflowA =
-        cache.getTableStatusStreaming(
-            clientInfo, "table-9", clusterInfo, readRowMethod, Status.Code.OK);
-    Attributes overflowB =
-        cache.getTableStatusStreaming(
-            clientInfo, "table-9", clusterInfo, readRowMethod, Status.Code.OK);
-    assertThat(overflowB).isEqualTo(overflowA);
-    assertThat(overflowB).isNotSameInstanceAs(overflowA);
   }
 
   @Test
-  void transportCacheCapFallsBackToUncached() {
+  void transportCacheCapFallsBackToUncachedWithoutDroppingMetrics() {
     MetricAttributesCache cache = new MetricAttributesCache(4, 3);
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      MetricRegistry registry = new MetricRegistry(cache);
+      InternalRecorderRegistry recorder = registry.newInternalRecorderRegistry(meterProvider);
 
-    for (int i = 0; i < 8; i++) {
-      SessionPoolInfo poolInfo =
-          SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, "table-" + i);
-      Attributes attrs = cache.getClientTransport(poolInfo, peerInfo, readRowMethod);
-      assertThat(attrs.get(MetricLabels.SESSION_NAME)).isEqualTo("table-" + i);
+      for (int i = 0; i < 8; i++) {
+        SessionPoolInfo poolInfo =
+            SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, "table-" + i);
+        recorder.transportLatency.record(poolInfo, peerInfo, readRowMethod, Duration.ofMillis(1));
+      }
+
+      assertThat(cache.getTransportCacheSize()).isEqualTo(3);
+      assertThat(cache.isTransportCacheFull()).isTrue();
+
+      // Varying afe_id on a cached entry still hits the same Attributes instance.
+      SessionPoolInfo cachedPool =
+          SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, "table-0");
+      PeerInfo differentAfePeer = peerInfo.toBuilder().setApplicationFrontendId(42L).build();
+      assertThat(cache.getClientTransport(cachedPool, differentAfePeer, readRowMethod))
+          .isSameInstanceAs(cache.getClientTransport(cachedPool, peerInfo, readRowMethod));
+
+      Collection<MetricData> metrics = reader.collectAllMetrics();
+      MetricData transportLatency =
+          metrics.stream()
+              .filter(m -> m.getName().equals(ClientTransportLatency.NAME))
+              .findFirst()
+              .orElseThrow(AssertionError::new);
+      Set<String> recordedSessions =
+          transportLatency.getHistogramData().getPoints().stream()
+              .map(p -> p.getAttributes().get(MetricLabels.SESSION_NAME))
+              .collect(Collectors.toSet());
+      assertThat(recordedSessions)
+          .containsExactly(
+              "table-0", "table-1", "table-2", "table-3", "table-4", "table-5", "table-6",
+              "table-7");
     }
-
-    assertThat(cache.getTransportCacheSize()).isEqualTo(3);
-    assertThat(cache.isTransportCacheFull()).isTrue();
-
-    // Varying afe_id on a cached entry still hits the same Attributes instance.
-    SessionPoolInfo cachedPool =
-        SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, "table-0");
-    PeerInfo differentAfePeer = peerInfo.toBuilder().setApplicationFrontendId(42L).build();
-    assertThat(cache.getClientTransport(cachedPool, differentAfePeer, readRowMethod))
-        .isSameInstanceAs(cache.getClientTransport(cachedPool, peerInfo, readRowMethod));
-
-    SessionPoolInfo overflowPool =
-        SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, "table-7");
-    Attributes overflowA = cache.getClientTransport(overflowPool, peerInfo, readRowMethod);
-    Attributes overflowB = cache.getClientTransport(overflowPool, peerInfo, readRowMethod);
-    assertThat(overflowB).isEqualTo(overflowA);
-    assertThat(overflowB).isNotSameInstanceAs(overflowA);
   }
 
   @Test
@@ -252,8 +328,8 @@ class MetricAttributesCacheTest {
 
       assertThat(locksHeld.await(5, TimeUnit.SECONDS)).isTrue();
 
-      // While both write monitors are held on another thread, overflow misses must complete
-      // immediately without blocking.
+      // While both write monitors are held on another thread, both cache hits and overflow misses
+      // must complete immediately without blocking.
       Attributes tableOverflow =
           cache.getTableStatusStreaming(
               clientInfo, "overflow-table", clusterInfo, readRowMethod, Status.Code.OK);
@@ -320,5 +396,19 @@ class MetricAttributesCacheTest {
     assertThat(cache.isTableCacheFull()).isTrue();
     assertThat(cache.getTransportCacheSize()).isEqualTo(cap);
     assertThat(cache.isTransportCacheFull()).isTrue();
+  }
+
+  @Test
+  void userRecorderRegistryIsNotInternal() {
+    MetricAttributesCache cache = new MetricAttributesCache();
+    InMemoryMetricReader userReader = InMemoryMetricReader.create();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(userReader).build()) {
+      MetricRegistry registry = new MetricRegistry(cache);
+      PublicRecorderRegistry userRecorder = registry.newUserRecorderRegistry(meterProvider);
+
+      assertThat(userRecorder).isNotInstanceOf(InternalRecorderRegistry.class);
+      assertThat(userRecorder.getAttributesCache()).isSameInstanceAs(cache);
+    }
   }
 }
