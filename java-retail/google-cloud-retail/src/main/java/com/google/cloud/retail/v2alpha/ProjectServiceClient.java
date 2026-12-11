@@ -44,7 +44,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
  *   RetailProjectName name = RetailProjectName.of("[PROJECT]");
  *   Project response = projectServiceClient.getProject(name);
@@ -214,8 +214,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProjectServiceSettings to
  * create(). For example:
@@ -227,12 +228,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProjectServiceSettings projectServiceSettings =
  *     ProjectServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProjectServiceClient projectServiceClient = ProjectServiceClient.create(projectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,10 +246,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProjectServiceSettings projectServiceSettings =
  *     ProjectServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProjectServiceClient projectServiceClient = ProjectServiceClient.create(projectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -256,10 +263,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProjectServiceSettings projectServiceSettings =
  *     ProjectServiceSettings.newHttpJsonBuilder().build();
  * ProjectServiceClient projectServiceClient = ProjectServiceClient.create(projectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -354,7 +363,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   RetailProjectName name = RetailProjectName.of("[PROJECT]");
    *   Project response = projectServiceClient.getProject(name);
@@ -384,7 +393,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String name = RetailProjectName.of("[PROJECT]").toString();
    *   Project response = projectServiceClient.getProject(name);
@@ -413,7 +422,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder()
@@ -443,7 +452,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder()
@@ -471,7 +480,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   RetailProjectName project = RetailProjectName.of("[PROJECT]");
    *   Project response = projectServiceClient.acceptTerms(project);
@@ -502,7 +511,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String project = RetailProjectName.of("[PROJECT]").toString();
    *   Project response = projectServiceClient.acceptTerms(project);
@@ -530,7 +539,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   AcceptTermsRequest request =
    *       AcceptTermsRequest.newBuilder()
@@ -559,7 +568,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   AcceptTermsRequest request =
    *       AcceptTermsRequest.newBuilder()
@@ -592,7 +601,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   EnrollSolutionRequest request =
    *       EnrollSolutionRequest.newBuilder()
@@ -628,7 +637,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   EnrollSolutionRequest request =
    *       EnrollSolutionRequest.newBuilder()
@@ -665,7 +674,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   EnrollSolutionRequest request =
    *       EnrollSolutionRequest.newBuilder()
@@ -694,7 +703,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   ListEnrolledSolutionsResponse response = projectServiceClient.listEnrolledSolutions(parent);
@@ -723,7 +732,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   ListEnrolledSolutionsResponse response = projectServiceClient.listEnrolledSolutions(parent);
@@ -750,7 +759,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ListEnrolledSolutionsRequest request =
    *       ListEnrolledSolutionsRequest.newBuilder()
@@ -779,7 +788,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ListEnrolledSolutionsRequest request =
    *       ListEnrolledSolutionsRequest.newBuilder()
@@ -808,7 +817,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   LoggingConfigName name = LoggingConfigName.of("[PROJECT]");
    *   LoggingConfig response = projectServiceClient.getLoggingConfig(name);
@@ -836,7 +845,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String name = LoggingConfigName.of("[PROJECT]").toString();
    *   LoggingConfig response = projectServiceClient.getLoggingConfig(name);
@@ -863,7 +872,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetLoggingConfigRequest request =
    *       GetLoggingConfigRequest.newBuilder()
@@ -891,7 +900,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetLoggingConfigRequest request =
    *       GetLoggingConfigRequest.newBuilder()
@@ -920,7 +929,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   LoggingConfig loggingConfig = LoggingConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -967,7 +976,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   UpdateLoggingConfigRequest request =
    *       UpdateLoggingConfigRequest.newBuilder()
@@ -997,7 +1006,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   UpdateLoggingConfigRequest request =
    *       UpdateLoggingConfigRequest.newBuilder()
@@ -1027,7 +1036,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   AlertConfigName name = AlertConfigName.of("[PROJECT]");
    *   AlertConfig response = projectServiceClient.getAlertConfig(name);
@@ -1055,7 +1064,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String name = AlertConfigName.of("[PROJECT]").toString();
    *   AlertConfig response = projectServiceClient.getAlertConfig(name);
@@ -1082,7 +1091,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetAlertConfigRequest request =
    *       GetAlertConfigRequest.newBuilder()
@@ -1110,7 +1119,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetAlertConfigRequest request =
    *       GetAlertConfigRequest.newBuilder()
@@ -1138,7 +1147,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   AlertConfig alertConfig = AlertConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1178,7 +1187,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   UpdateAlertConfigRequest request =
    *       UpdateAlertConfigRequest.newBuilder()
@@ -1207,7 +1216,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   UpdateAlertConfigRequest request =
    *       UpdateAlertConfigRequest.newBuilder()

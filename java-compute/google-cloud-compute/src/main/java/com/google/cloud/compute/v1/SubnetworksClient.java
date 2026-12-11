@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String subnetwork)
  *      </ul>
@@ -117,7 +117,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> expandIpCidrRangeAsync(ExpandIpCidrRangeSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> expandIpCidrRangeAsync(String project, String region, String subnetwork, SubnetworksExpandIpCidrRangeRequest subnetworksExpandIpCidrRangeRequestResource)
  *      </ul>
@@ -172,7 +172,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, Subnetwork subnetworkResource)
  *      </ul>
@@ -229,7 +229,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String subnetwork, Subnetwork subnetworkResource)
  *      </ul>
@@ -266,7 +266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setPrivateIpGoogleAccessAsync(SetPrivateIpGoogleAccessSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setPrivateIpGoogleAccessAsync(String project, String region, String subnetwork, SubnetworksSetPrivateIpGoogleAccessRequest subnetworksSetPrivateIpGoogleAccessRequestResource)
  *      </ul>
@@ -300,8 +300,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SubnetworksSettings to
  * create(). For example:
@@ -313,12 +314,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SubnetworksSettings subnetworksSettings =
  *     SubnetworksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SubnetworksClient subnetworksClient = SubnetworksClient.create(subnetworksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subnetworksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -328,10 +332,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SubnetworksSettings subnetworksSettings =
  *     SubnetworksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SubnetworksClient subnetworksClient = SubnetworksClient.create(subnetworksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subnetworksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -400,7 +407,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, SubnetworksScopedList> element :
@@ -433,7 +440,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   AggregatedListSubnetworksRequest request =
    *       AggregatedListSubnetworksRequest.newBuilder()
@@ -475,7 +482,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   AggregatedListSubnetworksRequest request =
    *       AggregatedListSubnetworksRequest.newBuilder()
@@ -516,7 +523,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   AggregatedListSubnetworksRequest request =
    *       AggregatedListSubnetworksRequest.newBuilder()
@@ -561,7 +568,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -597,7 +604,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   DeleteSubnetworkRequest request =
    *       DeleteSubnetworkRequest.newBuilder()
@@ -628,7 +635,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   DeleteSubnetworkRequest request =
    *       DeleteSubnetworkRequest.newBuilder()
@@ -660,7 +667,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   DeleteSubnetworkRequest request =
    *       DeleteSubnetworkRequest.newBuilder()
@@ -690,7 +697,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -738,7 +745,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ExpandIpCidrRangeSubnetworkRequest request =
    *       ExpandIpCidrRangeSubnetworkRequest.newBuilder()
@@ -772,7 +779,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ExpandIpCidrRangeSubnetworkRequest request =
    *       ExpandIpCidrRangeSubnetworkRequest.newBuilder()
@@ -806,7 +813,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ExpandIpCidrRangeSubnetworkRequest request =
    *       ExpandIpCidrRangeSubnetworkRequest.newBuilder()
@@ -840,7 +847,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -875,7 +882,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetSubnetworkRequest request =
    *       GetSubnetworkRequest.newBuilder()
@@ -906,7 +913,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetSubnetworkRequest request =
    *       GetSubnetworkRequest.newBuilder()
@@ -937,7 +944,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -973,7 +980,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetIamPolicySubnetworkRequest request =
    *       GetIamPolicySubnetworkRequest.newBuilder()
@@ -1005,7 +1012,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetIamPolicySubnetworkRequest request =
    *       GetIamPolicySubnetworkRequest.newBuilder()
@@ -1035,7 +1042,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1071,7 +1078,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   InsertSubnetworkRequest request =
    *       InsertSubnetworkRequest.newBuilder()
@@ -1102,7 +1109,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   InsertSubnetworkRequest request =
    *       InsertSubnetworkRequest.newBuilder()
@@ -1134,7 +1141,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   InsertSubnetworkRequest request =
    *       InsertSubnetworkRequest.newBuilder()
@@ -1164,7 +1171,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1195,7 +1202,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListSubnetworksRequest request =
    *       ListSubnetworksRequest.newBuilder()
@@ -1231,7 +1238,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListSubnetworksRequest request =
    *       ListSubnetworksRequest.newBuilder()
@@ -1266,7 +1273,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListSubnetworksRequest request =
    *       ListSubnetworksRequest.newBuilder()
@@ -1308,7 +1315,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   for (UsableSubnetwork element : subnetworksClient.listUsable(project).iterateAll()) {
@@ -1337,7 +1344,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -1372,7 +1379,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -1408,7 +1415,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -1453,7 +1460,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1495,7 +1502,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   PatchSubnetworkRequest request =
    *       PatchSubnetworkRequest.newBuilder()
@@ -1530,7 +1537,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   PatchSubnetworkRequest request =
    *       PatchSubnetworkRequest.newBuilder()
@@ -1566,7 +1573,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   PatchSubnetworkRequest request =
    *       PatchSubnetworkRequest.newBuilder()
@@ -1598,7 +1605,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1642,7 +1649,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetIamPolicySubnetworkRequest request =
    *       SetIamPolicySubnetworkRequest.newBuilder()
@@ -1673,7 +1680,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetIamPolicySubnetworkRequest request =
    *       SetIamPolicySubnetworkRequest.newBuilder()
@@ -1704,7 +1711,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1755,7 +1762,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetPrivateIpGoogleAccessSubnetworkRequest request =
    *       SetPrivateIpGoogleAccessSubnetworkRequest.newBuilder()
@@ -1790,7 +1797,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetPrivateIpGoogleAccessSubnetworkRequest request =
    *       SetPrivateIpGoogleAccessSubnetworkRequest.newBuilder()
@@ -1825,7 +1832,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetPrivateIpGoogleAccessSubnetworkRequest request =
    *       SetPrivateIpGoogleAccessSubnetworkRequest.newBuilder()
@@ -1859,7 +1866,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1904,7 +1911,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   TestIamPermissionsSubnetworkRequest request =
    *       TestIamPermissionsSubnetworkRequest.newBuilder()
@@ -1936,7 +1943,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   TestIamPermissionsSubnetworkRequest request =
    *       TestIamPermissionsSubnetworkRequest.newBuilder()

@@ -18,9 +18,9 @@ package com.google.cloud.hypercomputecluster.v1.samples;
 
 // [START hypercomputecluster_v1_generated_HypercomputeCluster_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.hypercomputecluster.v1.HypercomputeClusterClient;
 import com.google.cloud.hypercomputecluster.v1.HypercomputeClusterSettings;
-import com.google.cloud.hypercomputecluster.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     HypercomputeClusterSettings hypercomputeClusterSettings =
         HypercomputeClusterSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     HypercomputeClusterClient hypercomputeClusterClient =
         HypercomputeClusterClient.create(hypercomputeClusterSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    hypercomputeClusterClient.close();
   }
 }
 // [END hypercomputecluster_v1_generated_HypercomputeCluster_Create_SetCredentialsProvider_sync]

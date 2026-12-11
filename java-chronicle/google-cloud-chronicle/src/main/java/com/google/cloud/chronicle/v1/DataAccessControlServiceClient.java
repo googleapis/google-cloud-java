@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataAccessControlServiceClient dataAccessControlServiceClient =
  *     DataAccessControlServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -267,8 +267,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DataAccessControlServiceSettings to create(). For example:
@@ -280,13 +281,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataAccessControlServiceSettings dataAccessControlServiceSettings =
  *     DataAccessControlServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataAccessControlServiceClient dataAccessControlServiceClient =
  *     DataAccessControlServiceClient.create(dataAccessControlServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAccessControlServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -296,11 +300,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataAccessControlServiceSettings dataAccessControlServiceSettings =
  *     DataAccessControlServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataAccessControlServiceClient dataAccessControlServiceClient =
  *     DataAccessControlServiceClient.create(dataAccessControlServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAccessControlServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -311,11 +318,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataAccessControlServiceSettings dataAccessControlServiceSettings =
  *     DataAccessControlServiceSettings.newHttpJsonBuilder().build();
  * DataAccessControlServiceClient dataAccessControlServiceClient =
  *     DataAccessControlServiceClient.create(dataAccessControlServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAccessControlServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -387,7 +396,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -433,7 +442,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -479,7 +488,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   CreateDataAccessLabelRequest request =
@@ -513,7 +522,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   CreateDataAccessLabelRequest request =
@@ -545,7 +554,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DataAccessLabelName name =
@@ -577,7 +586,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String name =
@@ -608,7 +617,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   GetDataAccessLabelRequest request =
@@ -640,7 +649,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   GetDataAccessLabelRequest request =
@@ -673,7 +682,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -708,7 +717,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -740,7 +749,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   ListDataAccessLabelsRequest request =
@@ -776,7 +785,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   ListDataAccessLabelsRequest request =
@@ -811,7 +820,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   ListDataAccessLabelsRequest request =
@@ -853,7 +862,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DataAccessLabel dataAccessLabel = DataAccessLabel.newBuilder().build();
@@ -893,7 +902,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   UpdateDataAccessLabelRequest request =
@@ -923,7 +932,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   UpdateDataAccessLabelRequest request =
@@ -955,7 +964,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DataAccessLabelName name =
@@ -988,7 +997,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String name =
@@ -1020,7 +1029,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DeleteDataAccessLabelRequest request =
@@ -1053,7 +1062,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DeleteDataAccessLabelRequest request =
@@ -1088,7 +1097,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1132,7 +1141,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1176,7 +1185,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   CreateDataAccessScopeRequest request =
@@ -1210,7 +1219,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   CreateDataAccessScopeRequest request =
@@ -1242,7 +1251,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DataAccessScopeName name =
@@ -1274,7 +1283,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String name =
@@ -1305,7 +1314,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   GetDataAccessScopeRequest request =
@@ -1337,7 +1346,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   GetDataAccessScopeRequest request =
@@ -1370,7 +1379,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1405,7 +1414,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1437,7 +1446,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   ListDataAccessScopesRequest request =
@@ -1473,7 +1482,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   ListDataAccessScopesRequest request =
@@ -1508,7 +1517,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   ListDataAccessScopesRequest request =
@@ -1550,7 +1559,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DataAccessScope dataAccessScope = DataAccessScope.newBuilder().build();
@@ -1590,7 +1599,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   UpdateDataAccessScopeRequest request =
@@ -1620,7 +1629,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   UpdateDataAccessScopeRequest request =
@@ -1651,7 +1660,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DataAccessScopeName name =
@@ -1683,7 +1692,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   String name =
@@ -1714,7 +1723,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DeleteDataAccessScopeRequest request =
@@ -1746,7 +1755,7 @@ public class DataAccessControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAccessControlServiceClient dataAccessControlServiceClient =
    *     DataAccessControlServiceClient.create()) {
    *   DeleteDataAccessScopeRequest request =

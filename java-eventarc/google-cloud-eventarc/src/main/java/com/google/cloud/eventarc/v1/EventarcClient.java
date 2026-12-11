@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EventarcClient eventarcClient = EventarcClient.create()) {
  *   TriggerName name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]");
  *   Trigger response = eventarcClient.getTrigger(name);
@@ -126,7 +126,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTriggerAsync(CreateTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTriggerAsync(LocationName parent, Trigger trigger, String triggerId)
  *           <li><p> createTriggerAsync(String parent, Trigger trigger, String triggerId)
@@ -146,7 +146,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTriggerAsync(UpdateTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTriggerAsync(Trigger trigger, FieldMask updateMask, boolean allowMissing)
  *      </ul>
@@ -165,7 +165,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTriggerAsync(DeleteTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTriggerAsync(TriggerName name, boolean allowMissing)
  *           <li><p> deleteTriggerAsync(String name, boolean allowMissing)
@@ -224,7 +224,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createChannelAsync(CreateChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createChannelAsync(LocationName parent, Channel channel, String channelId)
  *           <li><p> createChannelAsync(String parent, Channel channel, String channelId)
@@ -244,7 +244,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateChannelAsync(UpdateChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateChannelAsync(Channel channel, FieldMask updateMask)
  *      </ul>
@@ -263,7 +263,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteChannelAsync(DeleteChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteChannelAsync(ChannelName name)
  *           <li><p> deleteChannelAsync(String name)
@@ -361,7 +361,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createChannelConnectionAsync(CreateChannelConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createChannelConnectionAsync(LocationName parent, ChannelConnection channelConnection, String channelConnectionId)
  *           <li><p> createChannelConnectionAsync(String parent, ChannelConnection channelConnection, String channelConnectionId)
@@ -381,7 +381,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteChannelConnectionAsync(DeleteChannelConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteChannelConnectionAsync(ChannelConnectionName name)
  *           <li><p> deleteChannelConnectionAsync(String name)
@@ -497,7 +497,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMessageBusAsync(CreateMessageBusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMessageBusAsync(LocationName parent, MessageBus messageBus, String messageBusId)
  *           <li><p> createMessageBusAsync(String parent, MessageBus messageBus, String messageBusId)
@@ -517,7 +517,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMessageBusAsync(UpdateMessageBusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMessageBusAsync(MessageBus messageBus, FieldMask updateMask)
  *      </ul>
@@ -536,7 +536,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMessageBusAsync(DeleteMessageBusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMessageBusAsync(MessageBusName name, String etag)
  *           <li><p> deleteMessageBusAsync(String name, String etag)
@@ -595,7 +595,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createEnrollmentAsync(CreateEnrollmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEnrollmentAsync(LocationName parent, Enrollment enrollment, String enrollmentId)
  *           <li><p> createEnrollmentAsync(String parent, Enrollment enrollment, String enrollmentId)
@@ -615,7 +615,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateEnrollmentAsync(UpdateEnrollmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateEnrollmentAsync(Enrollment enrollment, FieldMask updateMask)
  *      </ul>
@@ -634,7 +634,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteEnrollmentAsync(DeleteEnrollmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEnrollmentAsync(EnrollmentName name, String etag)
  *           <li><p> deleteEnrollmentAsync(String name, String etag)
@@ -693,7 +693,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPipelineAsync(CreatePipelineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPipelineAsync(LocationName parent, Pipeline pipeline, String pipelineId)
  *           <li><p> createPipelineAsync(String parent, Pipeline pipeline, String pipelineId)
@@ -713,7 +713,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePipelineAsync(UpdatePipelineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePipelineAsync(Pipeline pipeline, FieldMask updateMask)
  *      </ul>
@@ -732,7 +732,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePipelineAsync(DeletePipelineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePipelineAsync(PipelineName name, String etag)
  *           <li><p> deletePipelineAsync(String name, String etag)
@@ -791,7 +791,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoogleApiSourceAsync(CreateGoogleApiSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoogleApiSourceAsync(LocationName parent, GoogleApiSource googleApiSource, String googleApiSourceId)
  *           <li><p> createGoogleApiSourceAsync(String parent, GoogleApiSource googleApiSource, String googleApiSourceId)
@@ -811,7 +811,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoogleApiSourceAsync(UpdateGoogleApiSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoogleApiSourceAsync(GoogleApiSource googleApiSource, FieldMask updateMask)
  *      </ul>
@@ -830,7 +830,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoogleApiSourceAsync(DeleteGoogleApiSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoogleApiSourceAsync(GoogleApiSourceName name, String etag)
  *           <li><p> deleteGoogleApiSourceAsync(String name, String etag)
@@ -920,8 +920,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EventarcSettings to create().
  * For example:
@@ -933,12 +934,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EventarcSettings eventarcSettings =
  *     EventarcSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EventarcClient eventarcClient = EventarcClient.create(eventarcSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * eventarcClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -948,10 +952,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EventarcSettings eventarcSettings =
  *     EventarcSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EventarcClient eventarcClient = EventarcClient.create(eventarcSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * eventarcClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -962,9 +969,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EventarcSettings eventarcSettings = EventarcSettings.newHttpJsonBuilder().build();
  * EventarcClient eventarcClient = EventarcClient.create(eventarcSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * eventarcClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1054,7 +1063,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TriggerName name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]");
    *   Trigger response = eventarcClient.getTrigger(name);
@@ -1081,7 +1090,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]").toString();
    *   Trigger response = eventarcClient.getTrigger(name);
@@ -1107,7 +1116,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetTriggerRequest request =
    *       GetTriggerRequest.newBuilder()
@@ -1135,7 +1144,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetTriggerRequest request =
    *       GetTriggerRequest.newBuilder()
@@ -1162,7 +1171,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Trigger element : eventarcClient.listTriggers(parent).iterateAll()) {
@@ -1193,7 +1202,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Trigger element : eventarcClient.listTriggers(parent).iterateAll()) {
@@ -1221,7 +1230,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListTriggersRequest request =
    *       ListTriggersRequest.newBuilder()
@@ -1255,7 +1264,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListTriggersRequest request =
    *       ListTriggersRequest.newBuilder()
@@ -1289,7 +1298,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListTriggersRequest request =
    *       ListTriggersRequest.newBuilder()
@@ -1329,7 +1338,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Trigger trigger = Trigger.newBuilder().build();
@@ -1365,7 +1374,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Trigger trigger = Trigger.newBuilder().build();
@@ -1401,7 +1410,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateTriggerRequest request =
    *       CreateTriggerRequest.newBuilder()
@@ -1433,7 +1442,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateTriggerRequest request =
    *       CreateTriggerRequest.newBuilder()
@@ -1465,7 +1474,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateTriggerRequest request =
    *       CreateTriggerRequest.newBuilder()
@@ -1495,7 +1504,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Trigger trigger = Trigger.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1534,7 +1543,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateTriggerRequest request =
    *       UpdateTriggerRequest.newBuilder()
@@ -1566,7 +1575,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateTriggerRequest request =
    *       UpdateTriggerRequest.newBuilder()
@@ -1598,7 +1607,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateTriggerRequest request =
    *       UpdateTriggerRequest.newBuilder()
@@ -1628,7 +1637,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TriggerName name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]");
    *   boolean allowMissing = true;
@@ -1662,7 +1671,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]").toString();
    *   boolean allowMissing = true;
@@ -1693,7 +1702,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteTriggerRequest request =
    *       DeleteTriggerRequest.newBuilder()
@@ -1725,7 +1734,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteTriggerRequest request =
    *       DeleteTriggerRequest.newBuilder()
@@ -1757,7 +1766,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteTriggerRequest request =
    *       DeleteTriggerRequest.newBuilder()
@@ -1787,7 +1796,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Channel response = eventarcClient.getChannel(name);
@@ -1814,7 +1823,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Channel response = eventarcClient.getChannel(name);
@@ -1840,7 +1849,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelRequest request =
    *       GetChannelRequest.newBuilder()
@@ -1868,7 +1877,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelRequest request =
    *       GetChannelRequest.newBuilder()
@@ -1895,7 +1904,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Channel element : eventarcClient.listChannels(parent).iterateAll()) {
@@ -1926,7 +1935,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Channel element : eventarcClient.listChannels(parent).iterateAll()) {
@@ -1954,7 +1963,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -1987,7 +1996,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -2020,7 +2029,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -2059,7 +2068,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Channel channel = Channel.newBuilder().build();
@@ -2095,7 +2104,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Channel channel = Channel.newBuilder().build();
@@ -2131,7 +2140,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -2163,7 +2172,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -2195,7 +2204,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -2225,7 +2234,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Channel channel = Channel.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2257,7 +2266,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -2288,7 +2297,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -2319,7 +2328,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -2348,7 +2357,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Channel response = eventarcClient.deleteChannelAsync(name).get();
@@ -2376,7 +2385,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Channel response = eventarcClient.deleteChannelAsync(name).get();
@@ -2402,7 +2411,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -2432,7 +2441,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -2462,7 +2471,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -2490,7 +2499,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ProviderName name = ProviderName.of("[PROJECT]", "[LOCATION]", "[PROVIDER]");
    *   Provider response = eventarcClient.getProvider(name);
@@ -2517,7 +2526,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = ProviderName.of("[PROJECT]", "[LOCATION]", "[PROVIDER]").toString();
    *   Provider response = eventarcClient.getProvider(name);
@@ -2543,7 +2552,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetProviderRequest request =
    *       GetProviderRequest.newBuilder()
@@ -2571,7 +2580,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetProviderRequest request =
    *       GetProviderRequest.newBuilder()
@@ -2598,7 +2607,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Provider element : eventarcClient.listProviders(parent).iterateAll()) {
@@ -2629,7 +2638,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Provider element : eventarcClient.listProviders(parent).iterateAll()) {
@@ -2657,7 +2666,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListProvidersRequest request =
    *       ListProvidersRequest.newBuilder()
@@ -2691,7 +2700,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListProvidersRequest request =
    *       ListProvidersRequest.newBuilder()
@@ -2725,7 +2734,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListProvidersRequest request =
    *       ListProvidersRequest.newBuilder()
@@ -2765,7 +2774,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelConnectionName name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]");
@@ -2795,7 +2804,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]").toString();
@@ -2823,7 +2832,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelConnectionRequest request =
    *       GetChannelConnectionRequest.newBuilder()
@@ -2853,7 +2862,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelConnectionRequest request =
    *       GetChannelConnectionRequest.newBuilder()
@@ -2884,7 +2893,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ChannelConnection element : eventarcClient.listChannelConnections(parent).iterateAll()) {
@@ -2916,7 +2925,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ChannelConnection element : eventarcClient.listChannelConnections(parent).iterateAll()) {
@@ -2945,7 +2954,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelConnectionsRequest request =
    *       ListChannelConnectionsRequest.newBuilder()
@@ -2979,7 +2988,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelConnectionsRequest request =
    *       ListChannelConnectionsRequest.newBuilder()
@@ -3012,7 +3021,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelConnectionsRequest request =
    *       ListChannelConnectionsRequest.newBuilder()
@@ -3052,7 +3061,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ChannelConnection channelConnection = ChannelConnection.newBuilder().build();
@@ -3094,7 +3103,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ChannelConnection channelConnection = ChannelConnection.newBuilder().build();
@@ -3134,7 +3143,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelConnectionRequest request =
    *       CreateChannelConnectionRequest.newBuilder()
@@ -3165,7 +3174,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelConnectionRequest request =
    *       CreateChannelConnectionRequest.newBuilder()
@@ -3197,7 +3206,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelConnectionRequest request =
    *       CreateChannelConnectionRequest.newBuilder()
@@ -3228,7 +3237,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelConnectionName name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]");
@@ -3259,7 +3268,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]").toString();
@@ -3288,7 +3297,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelConnectionRequest request =
    *       DeleteChannelConnectionRequest.newBuilder()
@@ -3319,7 +3328,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelConnectionRequest request =
    *       DeleteChannelConnectionRequest.newBuilder()
@@ -3351,7 +3360,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelConnectionRequest request =
    *       DeleteChannelConnectionRequest.newBuilder()
@@ -3383,7 +3392,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleChannelConfigName name = GoogleChannelConfigName.of("[PROJECT]", "[LOCATION]");
    *   GoogleChannelConfig response = eventarcClient.getGoogleChannelConfig(name);
@@ -3413,7 +3422,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = GoogleChannelConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoogleChannelConfig response = eventarcClient.getGoogleChannelConfig(name);
@@ -3441,7 +3450,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleChannelConfigRequest request =
    *       GetGoogleChannelConfigRequest.newBuilder()
@@ -3470,7 +3479,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleChannelConfigRequest request =
    *       GetGoogleChannelConfigRequest.newBuilder()
@@ -3499,7 +3508,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleChannelConfig googleChannelConfig = GoogleChannelConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3535,7 +3544,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleChannelConfigRequest request =
    *       UpdateGoogleChannelConfigRequest.newBuilder()
@@ -3565,7 +3574,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleChannelConfigRequest request =
    *       UpdateGoogleChannelConfigRequest.newBuilder()
@@ -3595,7 +3604,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBusName name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]");
    *   MessageBus response = eventarcClient.getMessageBus(name);
@@ -3622,7 +3631,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]").toString();
    *   MessageBus response = eventarcClient.getMessageBus(name);
@@ -3648,7 +3657,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetMessageBusRequest request =
    *       GetMessageBusRequest.newBuilder()
@@ -3676,7 +3685,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetMessageBusRequest request =
    *       GetMessageBusRequest.newBuilder()
@@ -3703,7 +3712,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (MessageBus element : eventarcClient.listMessageBuses(parent).iterateAll()) {
@@ -3734,7 +3743,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (MessageBus element : eventarcClient.listMessageBuses(parent).iterateAll()) {
@@ -3763,7 +3772,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusesRequest request =
    *       ListMessageBusesRequest.newBuilder()
@@ -3797,7 +3806,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusesRequest request =
    *       ListMessageBusesRequest.newBuilder()
@@ -3832,7 +3841,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusesRequest request =
    *       ListMessageBusesRequest.newBuilder()
@@ -3873,7 +3882,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBusName parent = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]");
    *   for (String element : eventarcClient.listMessageBusEnrollments(parent).iterateAll()) {
@@ -3905,7 +3914,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]").toString();
    *   for (String element : eventarcClient.listMessageBusEnrollments(parent).iterateAll()) {
@@ -3934,7 +3943,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusEnrollmentsRequest request =
    *       ListMessageBusEnrollmentsRequest.newBuilder()
@@ -3967,7 +3976,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusEnrollmentsRequest request =
    *       ListMessageBusEnrollmentsRequest.newBuilder()
@@ -4001,7 +4010,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusEnrollmentsRequest request =
    *       ListMessageBusEnrollmentsRequest.newBuilder()
@@ -4041,7 +4050,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   MessageBus messageBus = MessageBus.newBuilder().build();
@@ -4079,7 +4088,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   MessageBus messageBus = MessageBus.newBuilder().build();
@@ -4117,7 +4126,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateMessageBusRequest request =
    *       CreateMessageBusRequest.newBuilder()
@@ -4149,7 +4158,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateMessageBusRequest request =
    *       CreateMessageBusRequest.newBuilder()
@@ -4181,7 +4190,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateMessageBusRequest request =
    *       CreateMessageBusRequest.newBuilder()
@@ -4211,7 +4220,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBus messageBus = MessageBus.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4246,7 +4255,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateMessageBusRequest request =
    *       UpdateMessageBusRequest.newBuilder()
@@ -4278,7 +4287,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateMessageBusRequest request =
    *       UpdateMessageBusRequest.newBuilder()
@@ -4310,7 +4319,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateMessageBusRequest request =
    *       UpdateMessageBusRequest.newBuilder()
@@ -4340,7 +4349,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBusName name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]");
    *   String etag = "etag3123477";
@@ -4374,7 +4383,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]").toString();
    *   String etag = "etag3123477";
@@ -4405,7 +4414,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteMessageBusRequest request =
    *       DeleteMessageBusRequest.newBuilder()
@@ -4437,7 +4446,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteMessageBusRequest request =
    *       DeleteMessageBusRequest.newBuilder()
@@ -4469,7 +4478,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteMessageBusRequest request =
    *       DeleteMessageBusRequest.newBuilder()
@@ -4499,7 +4508,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   EnrollmentName name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]");
    *   Enrollment response = eventarcClient.getEnrollment(name);
@@ -4526,7 +4535,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]").toString();
    *   Enrollment response = eventarcClient.getEnrollment(name);
@@ -4552,7 +4561,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetEnrollmentRequest request =
    *       GetEnrollmentRequest.newBuilder()
@@ -4580,7 +4589,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetEnrollmentRequest request =
    *       GetEnrollmentRequest.newBuilder()
@@ -4607,7 +4616,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Enrollment element : eventarcClient.listEnrollments(parent).iterateAll()) {
@@ -4638,7 +4647,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Enrollment element : eventarcClient.listEnrollments(parent).iterateAll()) {
@@ -4666,7 +4675,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListEnrollmentsRequest request =
    *       ListEnrollmentsRequest.newBuilder()
@@ -4700,7 +4709,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListEnrollmentsRequest request =
    *       ListEnrollmentsRequest.newBuilder()
@@ -4735,7 +4744,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListEnrollmentsRequest request =
    *       ListEnrollmentsRequest.newBuilder()
@@ -4776,7 +4785,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Enrollment enrollment = Enrollment.newBuilder().build();
@@ -4814,7 +4823,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Enrollment enrollment = Enrollment.newBuilder().build();
@@ -4852,7 +4861,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateEnrollmentRequest request =
    *       CreateEnrollmentRequest.newBuilder()
@@ -4884,7 +4893,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateEnrollmentRequest request =
    *       CreateEnrollmentRequest.newBuilder()
@@ -4916,7 +4925,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateEnrollmentRequest request =
    *       CreateEnrollmentRequest.newBuilder()
@@ -4946,7 +4955,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Enrollment enrollment = Enrollment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4981,7 +4990,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateEnrollmentRequest request =
    *       UpdateEnrollmentRequest.newBuilder()
@@ -5013,7 +5022,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateEnrollmentRequest request =
    *       UpdateEnrollmentRequest.newBuilder()
@@ -5045,7 +5054,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateEnrollmentRequest request =
    *       UpdateEnrollmentRequest.newBuilder()
@@ -5075,7 +5084,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   EnrollmentName name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]");
    *   String etag = "etag3123477";
@@ -5109,7 +5118,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]").toString();
    *   String etag = "etag3123477";
@@ -5140,7 +5149,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteEnrollmentRequest request =
    *       DeleteEnrollmentRequest.newBuilder()
@@ -5172,7 +5181,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteEnrollmentRequest request =
    *       DeleteEnrollmentRequest.newBuilder()
@@ -5204,7 +5213,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteEnrollmentRequest request =
    *       DeleteEnrollmentRequest.newBuilder()
@@ -5234,7 +5243,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   PipelineName name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]");
    *   Pipeline response = eventarcClient.getPipeline(name);
@@ -5261,7 +5270,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]").toString();
    *   Pipeline response = eventarcClient.getPipeline(name);
@@ -5287,7 +5296,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetPipelineRequest request =
    *       GetPipelineRequest.newBuilder()
@@ -5315,7 +5324,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetPipelineRequest request =
    *       GetPipelineRequest.newBuilder()
@@ -5342,7 +5351,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Pipeline element : eventarcClient.listPipelines(parent).iterateAll()) {
@@ -5373,7 +5382,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Pipeline element : eventarcClient.listPipelines(parent).iterateAll()) {
@@ -5401,7 +5410,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListPipelinesRequest request =
    *       ListPipelinesRequest.newBuilder()
@@ -5435,7 +5444,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListPipelinesRequest request =
    *       ListPipelinesRequest.newBuilder()
@@ -5469,7 +5478,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListPipelinesRequest request =
    *       ListPipelinesRequest.newBuilder()
@@ -5509,7 +5518,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Pipeline pipeline = Pipeline.newBuilder().build();
@@ -5546,7 +5555,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Pipeline pipeline = Pipeline.newBuilder().build();
@@ -5583,7 +5592,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreatePipelineRequest request =
    *       CreatePipelineRequest.newBuilder()
@@ -5615,7 +5624,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreatePipelineRequest request =
    *       CreatePipelineRequest.newBuilder()
@@ -5647,7 +5656,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreatePipelineRequest request =
    *       CreatePipelineRequest.newBuilder()
@@ -5677,7 +5686,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Pipeline pipeline = Pipeline.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5709,7 +5718,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdatePipelineRequest request =
    *       UpdatePipelineRequest.newBuilder()
@@ -5741,7 +5750,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdatePipelineRequest request =
    *       UpdatePipelineRequest.newBuilder()
@@ -5773,7 +5782,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdatePipelineRequest request =
    *       UpdatePipelineRequest.newBuilder()
@@ -5803,7 +5812,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   PipelineName name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]");
    *   String etag = "etag3123477";
@@ -5837,7 +5846,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]").toString();
    *   String etag = "etag3123477";
@@ -5868,7 +5877,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeletePipelineRequest request =
    *       DeletePipelineRequest.newBuilder()
@@ -5900,7 +5909,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeletePipelineRequest request =
    *       DeletePipelineRequest.newBuilder()
@@ -5932,7 +5941,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeletePipelineRequest request =
    *       DeletePipelineRequest.newBuilder()
@@ -5962,7 +5971,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleApiSourceName name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]");
@@ -5992,7 +6001,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]").toString();
@@ -6020,7 +6029,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleApiSourceRequest request =
    *       GetGoogleApiSourceRequest.newBuilder()
@@ -6050,7 +6059,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleApiSourceRequest request =
    *       GetGoogleApiSourceRequest.newBuilder()
@@ -6081,7 +6090,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoogleApiSource element : eventarcClient.listGoogleApiSources(parent).iterateAll()) {
@@ -6113,7 +6122,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoogleApiSource element : eventarcClient.listGoogleApiSources(parent).iterateAll()) {
@@ -6142,7 +6151,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListGoogleApiSourcesRequest request =
    *       ListGoogleApiSourcesRequest.newBuilder()
@@ -6177,7 +6186,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListGoogleApiSourcesRequest request =
    *       ListGoogleApiSourcesRequest.newBuilder()
@@ -6212,7 +6221,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListGoogleApiSourcesRequest request =
    *       ListGoogleApiSourcesRequest.newBuilder()
@@ -6254,7 +6263,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoogleApiSource googleApiSource = GoogleApiSource.newBuilder().build();
@@ -6294,7 +6303,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoogleApiSource googleApiSource = GoogleApiSource.newBuilder().build();
@@ -6334,7 +6343,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateGoogleApiSourceRequest request =
    *       CreateGoogleApiSourceRequest.newBuilder()
@@ -6366,7 +6375,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateGoogleApiSourceRequest request =
    *       CreateGoogleApiSourceRequest.newBuilder()
@@ -6398,7 +6407,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateGoogleApiSourceRequest request =
    *       CreateGoogleApiSourceRequest.newBuilder()
@@ -6430,7 +6439,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleApiSource googleApiSource = GoogleApiSource.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6466,7 +6475,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleApiSourceRequest request =
    *       UpdateGoogleApiSourceRequest.newBuilder()
@@ -6498,7 +6507,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleApiSourceRequest request =
    *       UpdateGoogleApiSourceRequest.newBuilder()
@@ -6530,7 +6539,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleApiSourceRequest request =
    *       UpdateGoogleApiSourceRequest.newBuilder()
@@ -6562,7 +6571,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleApiSourceName name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]");
@@ -6597,7 +6606,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]").toString();
@@ -6629,7 +6638,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteGoogleApiSourceRequest request =
    *       DeleteGoogleApiSourceRequest.newBuilder()
@@ -6663,7 +6672,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteGoogleApiSourceRequest request =
    *       DeleteGoogleApiSourceRequest.newBuilder()
@@ -6697,7 +6706,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteGoogleApiSourceRequest request =
    *       DeleteGoogleApiSourceRequest.newBuilder()
@@ -6731,7 +6740,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6764,7 +6773,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6797,7 +6806,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6836,7 +6845,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = eventarcClient.getLocation(request);
@@ -6861,7 +6870,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = eventarcClient.getLocationCallable().futureCall(request);
@@ -6887,7 +6896,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6919,7 +6928,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6949,7 +6958,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -6979,7 +6988,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7012,7 +7021,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7046,7 +7055,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

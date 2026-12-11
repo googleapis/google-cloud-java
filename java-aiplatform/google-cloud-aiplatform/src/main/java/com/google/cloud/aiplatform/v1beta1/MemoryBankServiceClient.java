@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
  *   MemoryName name =
  *       MemoryName.ofProjectLocationReasoningEngineMemoryName(
@@ -90,7 +90,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMemoryAsync(CreateMemoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMemoryAsync(ReasoningEngineName parent, Memory memory, String memoryId)
  *           <li><p> createMemoryAsync(String parent, Memory memory, String memoryId)
@@ -129,7 +129,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMemoryAsync(UpdateMemoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMemoryAsync(Memory memory, FieldMask updateMask)
  *      </ul>
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMemoryAsync(DeleteMemoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMemoryAsync(MemoryName name)
  *           <li><p> deleteMemoryAsync(String name)
@@ -188,7 +188,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateMemoriesAsync(GenerateMemoriesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateMemoriesAsync(ReasoningEngineName parent)
  *           <li><p> generateMemoriesAsync(String parent)
@@ -297,8 +297,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MemoryBankServiceSettings to
  * create(). For example:
@@ -310,13 +311,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MemoryBankServiceSettings memoryBankServiceSettings =
  *     MemoryBankServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MemoryBankServiceClient memoryBankServiceClient =
  *     MemoryBankServiceClient.create(memoryBankServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * memoryBankServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -326,11 +330,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MemoryBankServiceSettings memoryBankServiceSettings =
  *     MemoryBankServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MemoryBankServiceClient memoryBankServiceClient =
  *     MemoryBankServiceClient.create(memoryBankServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * memoryBankServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -409,7 +416,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ReasoningEngineName parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]");
@@ -451,7 +458,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   String parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]").toString();
@@ -493,7 +500,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   CreateMemoryRequest request =
    *       CreateMemoryRequest.newBuilder()
@@ -526,7 +533,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   CreateMemoryRequest request =
    *       CreateMemoryRequest.newBuilder()
@@ -559,7 +566,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   CreateMemoryRequest request =
    *       CreateMemoryRequest.newBuilder()
@@ -591,7 +598,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   MemoryName name =
    *       MemoryName.ofProjectLocationReasoningEngineMemoryName(
@@ -621,7 +628,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   String name =
    *       MemoryName.ofProjectLocationReasoningEngineMemoryName(
@@ -651,7 +658,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GetMemoryRequest request =
    *       GetMemoryRequest.newBuilder()
@@ -682,7 +689,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GetMemoryRequest request =
    *       GetMemoryRequest.newBuilder()
@@ -712,7 +719,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   Memory memory = Memory.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -743,7 +750,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   UpdateMemoryRequest request =
    *       UpdateMemoryRequest.newBuilder()
@@ -773,7 +780,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   UpdateMemoryRequest request =
    *       UpdateMemoryRequest.newBuilder()
@@ -803,7 +810,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   UpdateMemoryRequest request =
    *       UpdateMemoryRequest.newBuilder()
@@ -832,7 +839,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ReasoningEngineName parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]");
@@ -865,7 +872,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   String parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]").toString();
@@ -895,7 +902,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ListMemoriesRequest request =
    *       ListMemoriesRequest.newBuilder()
@@ -930,7 +937,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ListMemoriesRequest request =
    *       ListMemoriesRequest.newBuilder()
@@ -966,7 +973,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ListMemoriesRequest request =
    *       ListMemoriesRequest.newBuilder()
@@ -1008,7 +1015,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   MemoryName name =
    *       MemoryName.ofProjectLocationReasoningEngineMemoryName(
@@ -1039,7 +1046,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   String name =
    *       MemoryName.ofProjectLocationReasoningEngineMemoryName(
@@ -1070,7 +1077,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   DeleteMemoryRequest request =
    *       DeleteMemoryRequest.newBuilder()
@@ -1102,7 +1109,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   DeleteMemoryRequest request =
    *       DeleteMemoryRequest.newBuilder()
@@ -1134,7 +1141,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   DeleteMemoryRequest request =
    *       DeleteMemoryRequest.newBuilder()
@@ -1165,7 +1172,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ReasoningEngineName parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]");
@@ -1198,7 +1205,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   String parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]").toString();
@@ -1229,7 +1236,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GenerateMemoriesRequest request =
    *       GenerateMemoriesRequest.newBuilder()
@@ -1263,7 +1270,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GenerateMemoriesRequest request =
    *       GenerateMemoriesRequest.newBuilder()
@@ -1297,7 +1304,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GenerateMemoriesRequest request =
    *       GenerateMemoriesRequest.newBuilder()
@@ -1329,7 +1336,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ReasoningEngineName parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]");
@@ -1360,7 +1367,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   String parent =
    *       ReasoningEngineName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]").toString();
@@ -1389,7 +1396,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   RetrieveMemoriesRequest request =
    *       RetrieveMemoriesRequest.newBuilder()
@@ -1420,7 +1427,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   RetrieveMemoriesRequest request =
    *       RetrieveMemoriesRequest.newBuilder()
@@ -1452,7 +1459,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1485,7 +1492,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1519,7 +1526,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1559,7 +1566,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = memoryBankServiceClient.getLocation(request);
@@ -1584,7 +1591,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -1611,7 +1618,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1646,7 +1653,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1679,7 +1686,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1712,7 +1719,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1748,7 +1755,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1785,7 +1792,7 @@ public class MemoryBankServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

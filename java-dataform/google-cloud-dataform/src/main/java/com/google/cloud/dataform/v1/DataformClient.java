@@ -64,7 +64,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataformClient dataformClient = DataformClient.create()) {
  *   TeamFolderName name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]");
  *   TeamFolder response = dataformClient.getTeamFolder(name);
@@ -164,7 +164,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTeamFolderTreeAsync(DeleteTeamFolderTreeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTeamFolderTreeAsync(TeamFolderName name, boolean force)
  *           <li><p> deleteTeamFolderTreeAsync(String name, boolean force)
@@ -294,7 +294,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFolderTreeAsync(DeleteFolderTreeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFolderTreeAsync(FolderName name, boolean force)
  *           <li><p> deleteFolderTreeAsync(String name, boolean force)
@@ -354,7 +354,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> moveFolderAsync(MoveFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveFolderAsync(FolderName name, String destinationContainingFolder)
  *           <li><p> moveFolderAsync(String name, String destinationContainingFolder)
@@ -471,7 +471,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> moveRepositoryAsync(MoveRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveRepositoryAsync(RepositoryName name, String destinationContainingFolder)
  *           <li><p> moveRepositoryAsync(String name, String destinationContainingFolder)
@@ -635,7 +635,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkspaceLongRunningAsync(CreateWorkspaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkspaceLongRunningAsync(RepositoryName parent, Workspace workspace, String workspaceId)
  *           <li><p> createWorkspaceLongRunningAsync(String parent, Workspace workspace, String workspaceId)
@@ -1068,7 +1068,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCompilationResultLongRunningAsync(CreateCompilationResultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCompilationResultLongRunningAsync(RepositoryName parent, CompilationResult compilationResult)
  *           <li><p> createCompilationResultLongRunningAsync(String parent, CompilationResult compilationResult)
@@ -1420,8 +1420,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataformSettings to create().
  * For example:
@@ -1433,12 +1434,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataformSettings dataformSettings =
  *     DataformSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataformClient dataformClient = DataformClient.create(dataformSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataformClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1448,10 +1452,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataformSettings dataformSettings =
  *     DataformSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataformClient dataformClient = DataformClient.create(dataformSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataformClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1462,9 +1469,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataformSettings dataformSettings = DataformSettings.newHttpJsonBuilder().build();
  * DataformClient dataformClient = DataformClient.create(dataformSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataformClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1554,7 +1563,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TeamFolderName name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]");
    *   TeamFolder response = dataformClient.getTeamFolder(name);
@@ -1581,7 +1590,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]").toString();
    *   TeamFolder response = dataformClient.getTeamFolder(name);
@@ -1607,7 +1616,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetTeamFolderRequest request =
    *       GetTeamFolderRequest.newBuilder()
@@ -1635,7 +1644,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetTeamFolderRequest request =
    *       GetTeamFolderRequest.newBuilder()
@@ -1662,7 +1671,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   TeamFolder teamFolder = TeamFolder.newBuilder().build();
@@ -1695,7 +1704,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TeamFolder teamFolder = TeamFolder.newBuilder().build();
@@ -1725,7 +1734,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateTeamFolderRequest request =
    *       CreateTeamFolderRequest.newBuilder()
@@ -1754,7 +1763,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateTeamFolderRequest request =
    *       CreateTeamFolderRequest.newBuilder()
@@ -1782,7 +1791,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TeamFolder teamFolder = TeamFolder.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1815,7 +1824,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateTeamFolderRequest request =
    *       UpdateTeamFolderRequest.newBuilder()
@@ -1844,7 +1853,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateTeamFolderRequest request =
    *       UpdateTeamFolderRequest.newBuilder()
@@ -1872,7 +1881,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TeamFolderName name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]");
    *   dataformClient.deleteTeamFolder(name);
@@ -1899,7 +1908,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]").toString();
    *   dataformClient.deleteTeamFolder(name);
@@ -1925,7 +1934,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteTeamFolderRequest request =
    *       DeleteTeamFolderRequest.newBuilder()
@@ -1953,7 +1962,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteTeamFolderRequest request =
    *       DeleteTeamFolderRequest.newBuilder()
@@ -1981,7 +1990,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TeamFolderName name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]");
    *   boolean force = true;
@@ -2020,7 +2029,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]").toString();
    *   boolean force = true;
@@ -2056,7 +2065,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteTeamFolderTreeRequest request =
    *       DeleteTeamFolderTreeRequest.newBuilder()
@@ -2087,7 +2096,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteTeamFolderTreeRequest request =
    *       DeleteTeamFolderTreeRequest.newBuilder()
@@ -2118,7 +2127,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteTeamFolderTreeRequest request =
    *       DeleteTeamFolderTreeRequest.newBuilder()
@@ -2148,7 +2157,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TeamFolderName teamFolder = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]");
    *   for (QueryTeamFolderContentsResponse.TeamFolderContentsEntry element :
@@ -2182,7 +2191,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String teamFolder = TeamFolderName.of("[PROJECT]", "[LOCATION]", "[TEAM_FOLDER]").toString();
    *   for (QueryTeamFolderContentsResponse.TeamFolderContentsEntry element :
@@ -2213,7 +2222,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryTeamFolderContentsRequest request =
    *       QueryTeamFolderContentsRequest.newBuilder()
@@ -2250,7 +2259,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryTeamFolderContentsRequest request =
    *       QueryTeamFolderContentsRequest.newBuilder()
@@ -2287,7 +2296,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryTeamFolderContentsRequest request =
    *       QueryTeamFolderContentsRequest.newBuilder()
@@ -2332,7 +2341,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SearchTeamFoldersRequest request =
    *       SearchTeamFoldersRequest.newBuilder()
@@ -2368,7 +2377,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SearchTeamFoldersRequest request =
    *       SearchTeamFoldersRequest.newBuilder()
@@ -2404,7 +2413,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SearchTeamFoldersRequest request =
    *       SearchTeamFoldersRequest.newBuilder()
@@ -2446,7 +2455,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]");
    *   Folder response = dataformClient.getFolder(name);
@@ -2473,7 +2482,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]").toString();
    *   Folder response = dataformClient.getFolder(name);
@@ -2499,7 +2508,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetFolderRequest request =
    *       GetFolderRequest.newBuilder()
@@ -2527,7 +2536,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetFolderRequest request =
    *       GetFolderRequest.newBuilder()
@@ -2554,7 +2563,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Folder folder = Folder.newBuilder().build();
@@ -2587,7 +2596,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Folder folder = Folder.newBuilder().build();
@@ -2617,7 +2626,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder()
@@ -2646,7 +2655,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder()
@@ -2674,7 +2683,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   Folder folder = Folder.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2705,7 +2714,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateFolderRequest request =
    *       UpdateFolderRequest.newBuilder()
@@ -2734,7 +2743,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateFolderRequest request =
    *       UpdateFolderRequest.newBuilder()
@@ -2762,7 +2771,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]");
    *   dataformClient.deleteFolder(name);
@@ -2789,7 +2798,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]").toString();
    *   dataformClient.deleteFolder(name);
@@ -2815,7 +2824,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder()
@@ -2843,7 +2852,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder()
@@ -2871,7 +2880,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]");
    *   boolean force = true;
@@ -2910,7 +2919,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]").toString();
    *   boolean force = true;
@@ -2946,7 +2955,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteFolderTreeRequest request =
    *       DeleteFolderTreeRequest.newBuilder()
@@ -2977,7 +2986,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteFolderTreeRequest request =
    *       DeleteFolderTreeRequest.newBuilder()
@@ -3008,7 +3017,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteFolderTreeRequest request =
    *       DeleteFolderTreeRequest.newBuilder()
@@ -3036,7 +3045,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FolderName folder = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]");
    *   for (QueryFolderContentsResponse.FolderContentsEntry element :
@@ -3069,7 +3078,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String folder = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]").toString();
    *   for (QueryFolderContentsResponse.FolderContentsEntry element :
@@ -3100,7 +3109,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryFolderContentsRequest request =
    *       QueryFolderContentsRequest.newBuilder()
@@ -3136,7 +3145,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryFolderContentsRequest request =
    *       QueryFolderContentsRequest.newBuilder()
@@ -3171,7 +3180,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryFolderContentsRequest request =
    *       QueryFolderContentsRequest.newBuilder()
@@ -3214,7 +3223,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (QueryUserRootContentsResponse.RootContentsEntry element :
@@ -3249,7 +3258,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (QueryUserRootContentsResponse.RootContentsEntry element :
@@ -3281,7 +3290,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryUserRootContentsRequest request =
    *       QueryUserRootContentsRequest.newBuilder()
@@ -3318,7 +3327,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryUserRootContentsRequest request =
    *       QueryUserRootContentsRequest.newBuilder()
@@ -3354,7 +3363,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryUserRootContentsRequest request =
    *       QueryUserRootContentsRequest.newBuilder()
@@ -3396,7 +3405,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]");
    *   String destinationContainingFolder = "destinationContainingFolder870737098";
@@ -3432,7 +3441,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]").toString();
    *   String destinationContainingFolder = "destinationContainingFolder870737098";
@@ -3468,7 +3477,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveFolderRequest request =
    *       MoveFolderRequest.newBuilder()
@@ -3498,7 +3507,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveFolderRequest request =
    *       MoveFolderRequest.newBuilder()
@@ -3528,7 +3537,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveFolderRequest request =
    *       MoveFolderRequest.newBuilder()
@@ -3559,7 +3568,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Repository element : dataformClient.listRepositories(parent).iterateAll()) {
@@ -3594,7 +3603,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Repository element : dataformClient.listRepositories(parent).iterateAll()) {
@@ -3627,7 +3636,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -3664,7 +3673,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -3702,7 +3711,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -3743,7 +3752,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Repository response = dataformClient.getRepository(name);
@@ -3770,7 +3779,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Repository response = dataformClient.getRepository(name);
@@ -3796,7 +3805,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -3824,7 +3833,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -3851,7 +3860,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Repository repository = Repository.newBuilder().build();
@@ -3889,7 +3898,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Repository repository = Repository.newBuilder().build();
@@ -3927,7 +3936,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -3957,7 +3966,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -3991,7 +4000,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   Repository repository = Repository.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4029,7 +4038,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -4063,7 +4072,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -4091,7 +4100,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   dataformClient.deleteRepository(name);
@@ -4118,7 +4127,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   dataformClient.deleteRepository(name);
@@ -4144,7 +4153,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -4173,7 +4182,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -4201,7 +4210,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   String destinationContainingFolder = "destinationContainingFolder870737098";
@@ -4237,7 +4246,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   String destinationContainingFolder = "destinationContainingFolder870737098";
@@ -4273,7 +4282,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveRepositoryRequest request =
    *       MoveRepositoryRequest.newBuilder()
@@ -4303,7 +4312,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveRepositoryRequest request =
    *       MoveRepositoryRequest.newBuilder()
@@ -4333,7 +4342,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveRepositoryRequest request =
    *       MoveRepositoryRequest.newBuilder()
@@ -4362,7 +4371,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CommitRepositoryChangesRequest request =
    *       CommitRepositoryChangesRequest.newBuilder()
@@ -4396,7 +4405,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CommitRepositoryChangesRequest request =
    *       CommitRepositoryChangesRequest.newBuilder()
@@ -4430,7 +4439,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReadRepositoryFileRequest request =
    *       ReadRepositoryFileRequest.newBuilder()
@@ -4461,7 +4470,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReadRepositoryFileRequest request =
    *       ReadRepositoryFileRequest.newBuilder()
@@ -4493,7 +4502,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryRepositoryDirectoryContentsRequest request =
    *       QueryRepositoryDirectoryContentsRequest.newBuilder()
@@ -4530,7 +4539,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryRepositoryDirectoryContentsRequest request =
    *       QueryRepositoryDirectoryContentsRequest.newBuilder()
@@ -4567,7 +4576,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryRepositoryDirectoryContentsRequest request =
    *       QueryRepositoryDirectoryContentsRequest.newBuilder()
@@ -4611,7 +4620,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchRepositoryHistoryRequest request =
    *       FetchRepositoryHistoryRequest.newBuilder()
@@ -4645,7 +4654,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchRepositoryHistoryRequest request =
    *       FetchRepositoryHistoryRequest.newBuilder()
@@ -4679,7 +4688,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchRepositoryHistoryRequest request =
    *       FetchRepositoryHistoryRequest.newBuilder()
@@ -4719,7 +4728,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ComputeRepositoryAccessTokenStatusRequest request =
    *       ComputeRepositoryAccessTokenStatusRequest.newBuilder()
@@ -4749,7 +4758,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ComputeRepositoryAccessTokenStatusRequest request =
    *       ComputeRepositoryAccessTokenStatusRequest.newBuilder()
@@ -4779,7 +4788,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchRemoteBranchesRequest request =
    *       FetchRemoteBranchesRequest.newBuilder()
@@ -4807,7 +4816,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchRemoteBranchesRequest request =
    *       FetchRemoteBranchesRequest.newBuilder()
@@ -4836,7 +4845,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Workspace element : dataformClient.listWorkspaces(parent).iterateAll()) {
@@ -4868,7 +4877,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Workspace element : dataformClient.listWorkspaces(parent).iterateAll()) {
@@ -4897,7 +4906,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkspacesRequest request =
    *       ListWorkspacesRequest.newBuilder()
@@ -4931,7 +4940,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkspacesRequest request =
    *       ListWorkspacesRequest.newBuilder()
@@ -4966,7 +4975,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkspacesRequest request =
    *       ListWorkspacesRequest.newBuilder()
@@ -5007,7 +5016,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkspaceName name =
    *       WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]");
@@ -5035,7 +5044,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]").toString();
@@ -5062,7 +5071,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetWorkspaceRequest request =
    *       GetWorkspaceRequest.newBuilder()
@@ -5092,7 +5101,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetWorkspaceRequest request =
    *       GetWorkspaceRequest.newBuilder()
@@ -5121,7 +5130,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Workspace workspace = Workspace.newBuilder().build();
@@ -5159,7 +5168,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Workspace workspace = Workspace.newBuilder().build();
@@ -5196,7 +5205,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkspaceRequest request =
    *       CreateWorkspaceRequest.newBuilder()
@@ -5226,7 +5235,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkspaceRequest request =
    *       CreateWorkspaceRequest.newBuilder()
@@ -5255,7 +5264,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Workspace workspace = Workspace.newBuilder().build();
@@ -5294,7 +5303,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Workspace workspace = Workspace.newBuilder().build();
@@ -5333,7 +5342,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkspaceRequest request =
    *       CreateWorkspaceRequest.newBuilder()
@@ -5364,7 +5373,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkspaceRequest request =
    *       CreateWorkspaceRequest.newBuilder()
@@ -5395,7 +5404,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkspaceRequest request =
    *       CreateWorkspaceRequest.newBuilder()
@@ -5426,7 +5435,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkspaceName name =
    *       WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]");
@@ -5454,7 +5463,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]").toString();
@@ -5481,7 +5490,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteWorkspaceRequest request =
    *       DeleteWorkspaceRequest.newBuilder()
@@ -5511,7 +5520,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteWorkspaceRequest request =
    *       DeleteWorkspaceRequest.newBuilder()
@@ -5540,7 +5549,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   InstallNpmPackagesRequest request =
    *       InstallNpmPackagesRequest.newBuilder()
@@ -5571,7 +5580,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   InstallNpmPackagesRequest request =
    *       InstallNpmPackagesRequest.newBuilder()
@@ -5603,7 +5612,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   PullGitCommitsRequest request =
    *       PullGitCommitsRequest.newBuilder()
@@ -5635,7 +5644,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   PullGitCommitsRequest request =
    *       PullGitCommitsRequest.newBuilder()
@@ -5668,7 +5677,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   PushGitCommitsRequest request =
    *       PushGitCommitsRequest.newBuilder()
@@ -5699,7 +5708,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   PushGitCommitsRequest request =
    *       PushGitCommitsRequest.newBuilder()
@@ -5731,7 +5740,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchFileGitStatusesRequest request =
    *       FetchFileGitStatusesRequest.newBuilder()
@@ -5762,7 +5771,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchFileGitStatusesRequest request =
    *       FetchFileGitStatusesRequest.newBuilder()
@@ -5793,7 +5802,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchGitAheadBehindRequest request =
    *       FetchGitAheadBehindRequest.newBuilder()
@@ -5824,7 +5833,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchGitAheadBehindRequest request =
    *       FetchGitAheadBehindRequest.newBuilder()
@@ -5856,7 +5865,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CommitWorkspaceChangesRequest request =
    *       CommitWorkspaceChangesRequest.newBuilder()
@@ -5890,7 +5899,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CommitWorkspaceChangesRequest request =
    *       CommitWorkspaceChangesRequest.newBuilder()
@@ -5924,7 +5933,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ResetWorkspaceChangesRequest request =
    *       ResetWorkspaceChangesRequest.newBuilder()
@@ -5957,7 +5966,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ResetWorkspaceChangesRequest request =
    *       ResetWorkspaceChangesRequest.newBuilder()
@@ -5990,7 +5999,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchFileDiffRequest request =
    *       FetchFileDiffRequest.newBuilder()
@@ -6021,7 +6030,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   FetchFileDiffRequest request =
    *       FetchFileDiffRequest.newBuilder()
@@ -6052,7 +6061,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryDirectoryContentsRequest request =
    *       QueryDirectoryContentsRequest.newBuilder()
@@ -6089,7 +6098,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryDirectoryContentsRequest request =
    *       QueryDirectoryContentsRequest.newBuilder()
@@ -6126,7 +6135,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryDirectoryContentsRequest request =
    *       QueryDirectoryContentsRequest.newBuilder()
@@ -6170,7 +6179,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SearchFilesRequest request =
    *       SearchFilesRequest.newBuilder()
@@ -6205,7 +6214,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SearchFilesRequest request =
    *       SearchFilesRequest.newBuilder()
@@ -6241,7 +6250,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SearchFilesRequest request =
    *       SearchFilesRequest.newBuilder()
@@ -6282,7 +6291,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MakeDirectoryRequest request =
    *       MakeDirectoryRequest.newBuilder()
@@ -6313,7 +6322,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MakeDirectoryRequest request =
    *       MakeDirectoryRequest.newBuilder()
@@ -6344,7 +6353,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RemoveDirectoryRequest request =
    *       RemoveDirectoryRequest.newBuilder()
@@ -6375,7 +6384,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RemoveDirectoryRequest request =
    *       RemoveDirectoryRequest.newBuilder()
@@ -6407,7 +6416,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveDirectoryRequest request =
    *       MoveDirectoryRequest.newBuilder()
@@ -6439,7 +6448,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveDirectoryRequest request =
    *       MoveDirectoryRequest.newBuilder()
@@ -6471,7 +6480,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReadFileRequest request =
    *       ReadFileRequest.newBuilder()
@@ -6503,7 +6512,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReadFileRequest request =
    *       ReadFileRequest.newBuilder()
@@ -6534,7 +6543,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RemoveFileRequest request =
    *       RemoveFileRequest.newBuilder()
@@ -6565,7 +6574,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RemoveFileRequest request =
    *       RemoveFileRequest.newBuilder()
@@ -6596,7 +6605,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveFileRequest request =
    *       MoveFileRequest.newBuilder()
@@ -6628,7 +6637,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   MoveFileRequest request =
    *       MoveFileRequest.newBuilder()
@@ -6659,7 +6668,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WriteFileRequest request =
    *       WriteFileRequest.newBuilder()
@@ -6691,7 +6700,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WriteFileRequest request =
    *       WriteFileRequest.newBuilder()
@@ -6722,7 +6731,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (ReleaseConfig element : dataformClient.listReleaseConfigs(parent).iterateAll()) {
@@ -6754,7 +6763,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (ReleaseConfig element : dataformClient.listReleaseConfigs(parent).iterateAll()) {
@@ -6784,7 +6793,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListReleaseConfigsRequest request =
    *       ListReleaseConfigsRequest.newBuilder()
@@ -6817,7 +6826,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListReleaseConfigsRequest request =
    *       ListReleaseConfigsRequest.newBuilder()
@@ -6850,7 +6859,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListReleaseConfigsRequest request =
    *       ListReleaseConfigsRequest.newBuilder()
@@ -6890,7 +6899,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReleaseConfigName name =
    *       ReleaseConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RELEASE_CONFIG]");
@@ -6918,7 +6927,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       ReleaseConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RELEASE_CONFIG]")
@@ -6946,7 +6955,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetReleaseConfigRequest request =
    *       GetReleaseConfigRequest.newBuilder()
@@ -6977,7 +6986,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetReleaseConfigRequest request =
    *       GetReleaseConfigRequest.newBuilder()
@@ -7008,7 +7017,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   ReleaseConfig releaseConfig = ReleaseConfig.newBuilder().build();
@@ -7047,7 +7056,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   ReleaseConfig releaseConfig = ReleaseConfig.newBuilder().build();
@@ -7086,7 +7095,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateReleaseConfigRequest request =
    *       CreateReleaseConfigRequest.newBuilder()
@@ -7116,7 +7125,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateReleaseConfigRequest request =
    *       CreateReleaseConfigRequest.newBuilder()
@@ -7152,7 +7161,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReleaseConfig releaseConfig = ReleaseConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7191,7 +7200,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateReleaseConfigRequest request =
    *       UpdateReleaseConfigRequest.newBuilder()
@@ -7225,7 +7234,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateReleaseConfigRequest request =
    *       UpdateReleaseConfigRequest.newBuilder()
@@ -7255,7 +7264,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ReleaseConfigName name =
    *       ReleaseConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RELEASE_CONFIG]");
@@ -7285,7 +7294,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       ReleaseConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RELEASE_CONFIG]")
@@ -7314,7 +7323,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteReleaseConfigRequest request =
    *       DeleteReleaseConfigRequest.newBuilder()
@@ -7345,7 +7354,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteReleaseConfigRequest request =
    *       DeleteReleaseConfigRequest.newBuilder()
@@ -7375,7 +7384,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (CompilationResult element : dataformClient.listCompilationResults(parent).iterateAll()) {
@@ -7408,7 +7417,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (CompilationResult element : dataformClient.listCompilationResults(parent).iterateAll()) {
@@ -7438,7 +7447,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListCompilationResultsRequest request =
    *       ListCompilationResultsRequest.newBuilder()
@@ -7474,7 +7483,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListCompilationResultsRequest request =
    *       ListCompilationResultsRequest.newBuilder()
@@ -7509,7 +7518,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListCompilationResultsRequest request =
    *       ListCompilationResultsRequest.newBuilder()
@@ -7551,7 +7560,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CompilationResultName name =
    *       CompilationResultName.of(
@@ -7582,7 +7591,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       CompilationResultName.of(
@@ -7612,7 +7621,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetCompilationResultRequest request =
    *       GetCompilationResultRequest.newBuilder()
@@ -7643,7 +7652,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetCompilationResultRequest request =
    *       GetCompilationResultRequest.newBuilder()
@@ -7675,7 +7684,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   CompilationResult compilationResult = CompilationResult.newBuilder().build();
@@ -7710,7 +7719,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   CompilationResult compilationResult = CompilationResult.newBuilder().build();
@@ -7745,7 +7754,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateCompilationResultRequest request =
    *       CreateCompilationResultRequest.newBuilder()
@@ -7774,7 +7783,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateCompilationResultRequest request =
    *       CreateCompilationResultRequest.newBuilder()
@@ -7804,7 +7813,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   CompilationResult compilationResult = CompilationResult.newBuilder().build();
@@ -7840,7 +7849,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   CompilationResult compilationResult = CompilationResult.newBuilder().build();
@@ -7875,7 +7884,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateCompilationResultRequest request =
    *       CreateCompilationResultRequest.newBuilder()
@@ -7906,7 +7915,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateCompilationResultRequest request =
    *       CreateCompilationResultRequest.newBuilder()
@@ -7937,7 +7946,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateCompilationResultRequest request =
    *       CreateCompilationResultRequest.newBuilder()
@@ -7967,7 +7976,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryCompilationResultActionsRequest request =
    *       QueryCompilationResultActionsRequest.newBuilder()
@@ -8005,7 +8014,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryCompilationResultActionsRequest request =
    *       QueryCompilationResultActionsRequest.newBuilder()
@@ -8043,7 +8052,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryCompilationResultActionsRequest request =
    *       QueryCompilationResultActionsRequest.newBuilder()
@@ -8088,7 +8097,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (WorkflowConfig element : dataformClient.listWorkflowConfigs(parent).iterateAll()) {
@@ -8121,7 +8130,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (WorkflowConfig element : dataformClient.listWorkflowConfigs(parent).iterateAll()) {
@@ -8151,7 +8160,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkflowConfigsRequest request =
    *       ListWorkflowConfigsRequest.newBuilder()
@@ -8184,7 +8193,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkflowConfigsRequest request =
    *       ListWorkflowConfigsRequest.newBuilder()
@@ -8217,7 +8226,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkflowConfigsRequest request =
    *       ListWorkflowConfigsRequest.newBuilder()
@@ -8257,7 +8266,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkflowConfigName name =
    *       WorkflowConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKFLOW_CONFIG]");
@@ -8287,7 +8296,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       WorkflowConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKFLOW_CONFIG]")
@@ -8315,7 +8324,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetWorkflowConfigRequest request =
    *       GetWorkflowConfigRequest.newBuilder()
@@ -8346,7 +8355,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetWorkflowConfigRequest request =
    *       GetWorkflowConfigRequest.newBuilder()
@@ -8377,7 +8386,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   WorkflowConfig workflowConfig = WorkflowConfig.newBuilder().build();
@@ -8416,7 +8425,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   WorkflowConfig workflowConfig = WorkflowConfig.newBuilder().build();
@@ -8455,7 +8464,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkflowConfigRequest request =
    *       CreateWorkflowConfigRequest.newBuilder()
@@ -8485,7 +8494,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkflowConfigRequest request =
    *       CreateWorkflowConfigRequest.newBuilder()
@@ -8521,7 +8530,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkflowConfig workflowConfig = WorkflowConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8560,7 +8569,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateWorkflowConfigRequest request =
    *       UpdateWorkflowConfigRequest.newBuilder()
@@ -8594,7 +8603,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateWorkflowConfigRequest request =
    *       UpdateWorkflowConfigRequest.newBuilder()
@@ -8624,7 +8633,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkflowConfigName name =
    *       WorkflowConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKFLOW_CONFIG]");
@@ -8654,7 +8663,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       WorkflowConfigName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKFLOW_CONFIG]")
@@ -8683,7 +8692,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteWorkflowConfigRequest request =
    *       DeleteWorkflowConfigRequest.newBuilder()
@@ -8714,7 +8723,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteWorkflowConfigRequest request =
    *       DeleteWorkflowConfigRequest.newBuilder()
@@ -8744,7 +8753,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (WorkflowInvocation element :
@@ -8778,7 +8787,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (WorkflowInvocation element :
@@ -8809,7 +8818,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkflowInvocationsRequest request =
    *       ListWorkflowInvocationsRequest.newBuilder()
@@ -8845,7 +8854,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkflowInvocationsRequest request =
    *       ListWorkflowInvocationsRequest.newBuilder()
@@ -8880,7 +8889,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListWorkflowInvocationsRequest request =
    *       ListWorkflowInvocationsRequest.newBuilder()
@@ -8922,7 +8931,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkflowInvocationName name =
    *       WorkflowInvocationName.of(
@@ -8953,7 +8962,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       WorkflowInvocationName.of(
@@ -8983,7 +8992,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetWorkflowInvocationRequest request =
    *       GetWorkflowInvocationRequest.newBuilder()
@@ -9014,7 +9023,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetWorkflowInvocationRequest request =
    *       GetWorkflowInvocationRequest.newBuilder()
@@ -9046,7 +9055,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   WorkflowInvocation workflowInvocation = WorkflowInvocation.newBuilder().build();
@@ -9081,7 +9090,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   WorkflowInvocation workflowInvocation = WorkflowInvocation.newBuilder().build();
@@ -9116,7 +9125,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkflowInvocationRequest request =
    *       CreateWorkflowInvocationRequest.newBuilder()
@@ -9146,7 +9155,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CreateWorkflowInvocationRequest request =
    *       CreateWorkflowInvocationRequest.newBuilder()
@@ -9176,7 +9185,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   WorkflowInvocationName name =
    *       WorkflowInvocationName.of(
@@ -9207,7 +9216,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name =
    *       WorkflowInvocationName.of(
@@ -9237,7 +9246,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteWorkflowInvocationRequest request =
    *       DeleteWorkflowInvocationRequest.newBuilder()
@@ -9268,7 +9277,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   DeleteWorkflowInvocationRequest request =
    *       DeleteWorkflowInvocationRequest.newBuilder()
@@ -9300,7 +9309,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CancelWorkflowInvocationRequest request =
    *       CancelWorkflowInvocationRequest.newBuilder()
@@ -9332,7 +9341,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   CancelWorkflowInvocationRequest request =
    *       CancelWorkflowInvocationRequest.newBuilder()
@@ -9364,7 +9373,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryWorkflowInvocationActionsRequest request =
    *       QueryWorkflowInvocationActionsRequest.newBuilder()
@@ -9401,7 +9410,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryWorkflowInvocationActionsRequest request =
    *       QueryWorkflowInvocationActionsRequest.newBuilder()
@@ -9438,7 +9447,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   QueryWorkflowInvocationActionsRequest request =
    *       QueryWorkflowInvocationActionsRequest.newBuilder()
@@ -9482,7 +9491,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ConfigName name = ConfigName.of("[PROJECT]", "[LOCATION]");
    *   Config response = dataformClient.getConfig(name);
@@ -9509,7 +9518,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String name = ConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   Config response = dataformClient.getConfig(name);
@@ -9535,7 +9544,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetConfigRequest request =
    *       GetConfigRequest.newBuilder()
@@ -9563,7 +9572,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetConfigRequest request =
    *       GetConfigRequest.newBuilder()
@@ -9595,7 +9604,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   Config config = Config.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9629,7 +9638,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateConfigRequest request =
    *       UpdateConfigRequest.newBuilder()
@@ -9663,7 +9672,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   UpdateConfigRequest request =
    *       UpdateConfigRequest.newBuilder()
@@ -9692,7 +9701,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ResourceName resource = FolderName.of("[PROJECT]", "[LOCATION]", "[FOLDER]");
    *   Policy response = dataformClient.getIamPolicy(resource);
@@ -9723,7 +9732,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   String resource =
    *       CompilationResultName.of(
@@ -9754,7 +9763,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -9784,7 +9793,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -9814,7 +9823,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -9846,7 +9855,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -9880,7 +9889,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -9914,7 +9923,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -9956,7 +9965,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10001,7 +10010,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10046,7 +10055,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10085,7 +10094,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataformClient.getLocation(request);
@@ -10110,7 +10119,7 @@ public class DataformClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataformClient dataformClient = DataformClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = dataformClient.getLocationCallable().futureCall(request);

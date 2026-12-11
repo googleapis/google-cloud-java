@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
  *   TagKeyName name = TagKeyName.of("[TAG_KEY]");
  *   TagKey response = tagKeysClient.getTagKey(name);
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTagKeyAsync(CreateTagKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTagKeyAsync(TagKey tagKey)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTagKeyAsync(UpdateTagKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTagKeyAsync(TagKey tagKey, FieldMask updateMask)
  *      </ul>
@@ -179,7 +179,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTagKeyAsync(DeleteTagKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTagKeyAsync(TagKeyName name)
  *           <li><p> deleteTagKeyAsync(String name)
@@ -254,8 +254,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TagKeysSettings to create().
  * For example:
@@ -267,12 +268,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TagKeysSettings tagKeysSettings =
  *     TagKeysSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TagKeysClient tagKeysClient = TagKeysClient.create(tagKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagKeysClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -282,9 +286,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TagKeysSettings tagKeysSettings = TagKeysSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TagKeysClient tagKeysClient = TagKeysClient.create(tagKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagKeysClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -295,9 +302,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TagKeysSettings tagKeysSettings = TagKeysSettings.newHttpJsonBuilder().build();
  * TagKeysClient tagKeysClient = TagKeysClient.create(tagKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagKeysClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -387,7 +396,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ResourceName parent = FolderName.of("[FOLDER]");
    *   for (TagKey element : tagKeysClient.listTagKeys(parent).iterateAll()) {
@@ -419,7 +428,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String parent = FolderName.of("[FOLDER]").toString();
    *   for (TagKey element : tagKeysClient.listTagKeys(parent).iterateAll()) {
@@ -448,7 +457,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ListTagKeysRequest request =
    *       ListTagKeysRequest.newBuilder()
@@ -480,7 +489,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ListTagKeysRequest request =
    *       ListTagKeysRequest.newBuilder()
@@ -512,7 +521,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ListTagKeysRequest request =
    *       ListTagKeysRequest.newBuilder()
@@ -551,7 +560,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TagKeyName name = TagKeyName.of("[TAG_KEY]");
    *   TagKey response = tagKeysClient.getTagKey(name);
@@ -579,7 +588,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String name = TagKeyName.of("[TAG_KEY]").toString();
    *   TagKey response = tagKeysClient.getTagKey(name);
@@ -606,7 +615,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   GetTagKeyRequest request =
    *       GetTagKeyRequest.newBuilder().setName(TagKeyName.of("[TAG_KEY]").toString()).build();
@@ -633,7 +642,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   GetTagKeyRequest request =
    *       GetTagKeyRequest.newBuilder().setName(TagKeyName.of("[TAG_KEY]").toString()).build();
@@ -659,7 +668,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TagKeyName name = TagKeyName.of("[TAG_KEY]");
    *   TagKey response = tagKeysClient.getNamespacedTagKey(name);
@@ -691,7 +700,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String name = TagKeyName.of("[TAG_KEY]").toString();
    *   TagKey response = tagKeysClient.getNamespacedTagKey(name);
@@ -721,7 +730,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   GetNamespacedTagKeyRequest request =
    *       GetNamespacedTagKeyRequest.newBuilder()
@@ -750,7 +759,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   GetNamespacedTagKeyRequest request =
    *       GetNamespacedTagKeyRequest.newBuilder()
@@ -779,7 +788,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TagKey tagKey = TagKey.newBuilder().build();
    *   TagKey response = tagKeysClient.createTagKeyAsync(tagKey).get();
@@ -808,7 +817,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   CreateTagKeyRequest request =
    *       CreateTagKeyRequest.newBuilder()
@@ -840,7 +849,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   CreateTagKeyRequest request =
    *       CreateTagKeyRequest.newBuilder()
@@ -872,7 +881,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   CreateTagKeyRequest request =
    *       CreateTagKeyRequest.newBuilder()
@@ -900,7 +909,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TagKey tagKey = TagKey.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -933,7 +942,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   UpdateTagKeyRequest request =
    *       UpdateTagKeyRequest.newBuilder()
@@ -964,7 +973,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   UpdateTagKeyRequest request =
    *       UpdateTagKeyRequest.newBuilder()
@@ -995,7 +1004,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   UpdateTagKeyRequest request =
    *       UpdateTagKeyRequest.newBuilder()
@@ -1024,7 +1033,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TagKeyName name = TagKeyName.of("[TAG_KEY]");
    *   TagKey response = tagKeysClient.deleteTagKeyAsync(name).get();
@@ -1054,7 +1063,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String name = TagKeyName.of("[TAG_KEY]").toString();
    *   TagKey response = tagKeysClient.deleteTagKeyAsync(name).get();
@@ -1082,7 +1091,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   DeleteTagKeyRequest request =
    *       DeleteTagKeyRequest.newBuilder()
@@ -1113,7 +1122,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   DeleteTagKeyRequest request =
    *       DeleteTagKeyRequest.newBuilder()
@@ -1144,7 +1153,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   DeleteTagKeyRequest request =
    *       DeleteTagKeyRequest.newBuilder()
@@ -1176,7 +1185,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ResourceName resource = TagKeyName.of("[TAG_KEY]");
    *   Policy response = tagKeysClient.getIamPolicy(resource);
@@ -1209,7 +1218,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy response = tagKeysClient.getIamPolicy(resource);
@@ -1239,7 +1248,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1271,7 +1280,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1301,7 +1310,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ResourceName resource = TagKeyName.of("[TAG_KEY]");
    *   Policy policy = Policy.newBuilder().build();
@@ -1338,7 +1347,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -1372,7 +1381,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1404,7 +1413,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1436,7 +1445,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   ResourceName resource = TagKeyName.of("[TAG_KEY]");
    *   List<String> permissions = new ArrayList<>();
@@ -1475,7 +1484,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -1514,7 +1523,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1546,7 +1555,7 @@ public class TagKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagKeysClient tagKeysClient = TagKeysClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

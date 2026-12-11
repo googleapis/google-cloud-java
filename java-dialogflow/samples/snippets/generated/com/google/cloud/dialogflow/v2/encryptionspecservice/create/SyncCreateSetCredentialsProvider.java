@@ -18,9 +18,9 @@ package com.google.cloud.dialogflow.v2.samples;
 
 // [START dialogflow_v2_generated_EncryptionSpecService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.dialogflow.v2.EncryptionSpecServiceClient;
 import com.google.cloud.dialogflow.v2.EncryptionSpecServiceSettings;
-import com.google.cloud.dialogflow.v2.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     EncryptionSpecServiceSettings encryptionSpecServiceSettings =
         EncryptionSpecServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     EncryptionSpecServiceClient encryptionSpecServiceClient =
         EncryptionSpecServiceClient.create(encryptionSpecServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    encryptionSpecServiceClient.close();
   }
 }
 // [END dialogflow_v2_generated_EncryptionSpecService_Create_SetCredentialsProvider_sync]

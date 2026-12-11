@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
  *     CrossNetworkAutomationServiceClient.create()) {
  *   ServiceConnectionMapName name =
@@ -129,7 +129,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceConnectionMapAsync(CreateServiceConnectionMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceConnectionMapAsync(LocationName parent, ServiceConnectionMap serviceConnectionMap, String serviceConnectionMapId)
  *           <li><p> createServiceConnectionMapAsync(String parent, ServiceConnectionMap serviceConnectionMap, String serviceConnectionMapId)
@@ -149,7 +149,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateServiceConnectionMapAsync(UpdateServiceConnectionMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceConnectionMapAsync(ServiceConnectionMap serviceConnectionMap, FieldMask updateMask)
  *      </ul>
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceConnectionMapAsync(DeleteServiceConnectionMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceConnectionMapAsync(ServiceConnectionMapName name)
  *           <li><p> deleteServiceConnectionMapAsync(String name)
@@ -227,7 +227,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceConnectionPolicyAsync(CreateServiceConnectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceConnectionPolicyAsync(LocationName parent, ServiceConnectionPolicy serviceConnectionPolicy, String serviceConnectionPolicyId)
  *           <li><p> createServiceConnectionPolicyAsync(String parent, ServiceConnectionPolicy serviceConnectionPolicy, String serviceConnectionPolicyId)
@@ -247,7 +247,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateServiceConnectionPolicyAsync(UpdateServiceConnectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceConnectionPolicyAsync(ServiceConnectionPolicy serviceConnectionPolicy, FieldMask updateMask)
  *      </ul>
@@ -266,7 +266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceConnectionPolicyAsync(DeleteServiceConnectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceConnectionPolicyAsync(ServiceConnectionPolicyName name)
  *           <li><p> deleteServiceConnectionPolicyAsync(String name)
@@ -325,7 +325,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateServiceClassAsync(UpdateServiceClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceClassAsync(ServiceClass serviceClass, FieldMask updateMask)
  *      </ul>
@@ -344,7 +344,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceClassAsync(DeleteServiceClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceClassAsync(ServiceClassName name)
  *           <li><p> deleteServiceClassAsync(String name)
@@ -403,7 +403,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceConnectionTokenAsync(CreateServiceConnectionTokenRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceConnectionTokenAsync(LocationName parent, ServiceConnectionToken serviceConnectionToken, String serviceConnectionTokenId)
  *           <li><p> createServiceConnectionTokenAsync(String parent, ServiceConnectionToken serviceConnectionToken, String serviceConnectionTokenId)
@@ -423,7 +423,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceConnectionTokenAsync(DeleteServiceConnectionTokenRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceConnectionTokenAsync(ServiceConnectionTokenName name)
  *           <li><p> deleteServiceConnectionTokenAsync(String name)
@@ -513,8 +513,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CrossNetworkAutomationServiceSettings to create(). For example:
@@ -526,13 +527,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CrossNetworkAutomationServiceSettings crossNetworkAutomationServiceSettings =
  *     CrossNetworkAutomationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
  *     CrossNetworkAutomationServiceClient.create(crossNetworkAutomationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * crossNetworkAutomationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -542,11 +546,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CrossNetworkAutomationServiceSettings crossNetworkAutomationServiceSettings =
  *     CrossNetworkAutomationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
  *     CrossNetworkAutomationServiceClient.create(crossNetworkAutomationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * crossNetworkAutomationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -628,7 +635,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -662,7 +669,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -693,7 +700,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionMapsRequest request =
@@ -730,7 +737,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionMapsRequest request =
@@ -769,7 +776,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionMapsRequest request =
@@ -812,7 +819,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionMapName name =
@@ -845,7 +852,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -876,7 +883,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionMapRequest request =
@@ -909,7 +916,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionMapRequest request =
@@ -941,7 +948,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -988,7 +995,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1033,7 +1040,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionMapRequest request =
@@ -1067,7 +1074,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionMapRequest request =
@@ -1103,7 +1110,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionMapRequest request =
@@ -1138,7 +1145,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionMap serviceConnectionMap = ServiceConnectionMap.newBuilder().build();
@@ -1179,7 +1186,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionMapRequest request =
@@ -1212,7 +1219,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionMapRequest request =
@@ -1247,7 +1254,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionMapRequest request =
@@ -1281,7 +1288,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionMapName name =
@@ -1313,7 +1320,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -1344,7 +1351,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionMapRequest request =
@@ -1378,7 +1385,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionMapRequest request =
@@ -1414,7 +1421,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionMapRequest request =
@@ -1450,7 +1457,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1484,7 +1491,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1516,7 +1523,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionPoliciesRequest request =
@@ -1553,7 +1560,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionPoliciesRequest request =
@@ -1592,7 +1599,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionPoliciesRequest request =
@@ -1638,7 +1645,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionPolicyName name =
@@ -1671,7 +1678,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -1702,7 +1709,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionPolicyRequest request =
@@ -1736,7 +1743,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionPolicyRequest request =
@@ -1771,7 +1778,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1819,7 +1826,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1867,7 +1874,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionPolicyRequest request =
@@ -1901,7 +1908,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionPolicyRequest request =
@@ -1937,7 +1944,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionPolicyRequest request =
@@ -1972,7 +1979,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionPolicy serviceConnectionPolicy =
@@ -2014,7 +2021,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionPolicyRequest request =
@@ -2047,7 +2054,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionPolicyRequest request =
@@ -2082,7 +2089,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionPolicyRequest request =
@@ -2116,7 +2123,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionPolicyName name =
@@ -2148,7 +2155,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -2179,7 +2186,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionPolicyRequest request =
@@ -2214,7 +2221,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionPolicyRequest request =
@@ -2251,7 +2258,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionPolicyRequest request =
@@ -2288,7 +2295,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2321,7 +2328,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2352,7 +2359,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceClassesRequest request =
@@ -2389,7 +2396,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceClassesRequest request =
@@ -2425,7 +2432,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceClassesRequest request =
@@ -2468,7 +2475,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceClassName name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]");
@@ -2496,7 +2503,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]").toString();
@@ -2523,7 +2530,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceClassRequest request =
@@ -2552,7 +2559,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceClassRequest request =
@@ -2581,7 +2588,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceClass serviceClass = ServiceClass.newBuilder().build();
@@ -2621,7 +2628,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceClassRequest request =
@@ -2654,7 +2661,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceClassRequest request =
@@ -2688,7 +2695,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceClassRequest request =
@@ -2719,7 +2726,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceClassName name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]");
@@ -2750,7 +2757,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]").toString();
@@ -2778,7 +2785,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceClassRequest request =
@@ -2810,7 +2817,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceClassRequest request =
@@ -2844,7 +2851,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceClassRequest request =
@@ -2875,7 +2882,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionTokenName name =
@@ -2908,7 +2915,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -2939,7 +2946,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionTokenRequest request =
@@ -2973,7 +2980,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionTokenRequest request =
@@ -3008,7 +3015,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3042,7 +3049,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3073,7 +3080,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionTokensRequest request =
@@ -3110,7 +3117,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionTokensRequest request =
@@ -3149,7 +3156,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionTokensRequest request =
@@ -3193,7 +3200,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3241,7 +3248,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3289,7 +3296,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionTokenRequest request =
@@ -3323,7 +3330,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionTokenRequest request =
@@ -3359,7 +3366,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionTokenRequest request =
@@ -3394,7 +3401,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionTokenName name =
@@ -3426,7 +3433,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -3457,7 +3464,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionTokenRequest request =
@@ -3492,7 +3499,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionTokenRequest request =
@@ -3529,7 +3536,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionTokenRequest request =
@@ -3566,7 +3573,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3601,7 +3608,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3636,7 +3643,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3677,7 +3684,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3703,7 +3710,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3731,7 +3738,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3764,7 +3771,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3796,7 +3803,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3827,7 +3834,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3862,7 +3869,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -3898,7 +3905,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   TestIamPermissionsRequest request =

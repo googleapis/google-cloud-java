@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
  *   CaseName name = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
  *   Case response = caseServiceClient.getCase(name);
@@ -211,8 +211,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CaseServiceSettings to
  * create(). For example:
@@ -224,12 +225,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CaseServiceSettings caseServiceSettings =
  *     CaseServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CaseServiceClient caseServiceClient = CaseServiceClient.create(caseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * caseServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -239,10 +243,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CaseServiceSettings caseServiceSettings =
  *     CaseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CaseServiceClient caseServiceClient = CaseServiceClient.create(caseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * caseServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -253,9 +260,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CaseServiceSettings caseServiceSettings = CaseServiceSettings.newHttpJsonBuilder().build();
  * CaseServiceClient caseServiceClient = CaseServiceClient.create(caseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * caseServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -322,7 +331,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CaseName name = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
    *   Case response = caseServiceClient.getCase(name);
@@ -349,7 +358,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   String name = CaseName.ofOrganizationCaseName("[ORGANIZATION]", "[CASE]").toString();
    *   Case response = caseServiceClient.getCase(name);
@@ -375,7 +384,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   GetCaseRequest request =
    *       GetCaseRequest.newBuilder()
@@ -403,7 +412,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   GetCaseRequest request =
    *       GetCaseRequest.newBuilder()
@@ -434,7 +443,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (Case element : caseServiceClient.listCases(parent).iterateAll()) {
@@ -467,7 +476,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Case element : caseServiceClient.listCases(parent).iterateAll()) {
@@ -500,7 +509,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   for (Case element : caseServiceClient.listCases(parent).iterateAll()) {
@@ -532,7 +541,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ListCasesRequest request =
    *       ListCasesRequest.newBuilder()
@@ -570,7 +579,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ListCasesRequest request =
    *       ListCasesRequest.newBuilder()
@@ -607,7 +616,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ListCasesRequest request =
    *       ListCasesRequest.newBuilder()
@@ -647,7 +656,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCasesRequest request =
    *       SearchCasesRequest.newBuilder()
@@ -680,7 +689,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCasesRequest request =
    *       SearchCasesRequest.newBuilder()
@@ -713,7 +722,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCasesRequest request =
    *       SearchCasesRequest.newBuilder()
@@ -756,7 +765,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   Case case_ = Case.newBuilder().build();
@@ -792,7 +801,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Case case_ = Case.newBuilder().build();
@@ -828,7 +837,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   Case case_ = Case.newBuilder().build();
@@ -861,7 +870,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CreateCaseRequest request =
    *       CreateCaseRequest.newBuilder()
@@ -894,7 +903,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CreateCaseRequest request =
    *       CreateCaseRequest.newBuilder()
@@ -922,7 +931,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   Case case_ = Case.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -956,7 +965,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   UpdateCaseRequest request =
    *       UpdateCaseRequest.newBuilder()
@@ -985,7 +994,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   UpdateCaseRequest request =
    *       UpdateCaseRequest.newBuilder()
@@ -1017,7 +1026,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   EscalateCaseRequest request =
    *       EscalateCaseRequest.newBuilder()
@@ -1050,7 +1059,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   EscalateCaseRequest request =
    *       EscalateCaseRequest.newBuilder()
@@ -1078,7 +1087,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CloseCaseRequest request =
    *       CloseCaseRequest.newBuilder()
@@ -1106,7 +1115,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CloseCaseRequest request =
    *       CloseCaseRequest.newBuilder()
@@ -1141,7 +1150,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCaseClassificationsRequest request =
    *       SearchCaseClassificationsRequest.newBuilder()
@@ -1184,7 +1193,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCaseClassificationsRequest request =
    *       SearchCaseClassificationsRequest.newBuilder()
@@ -1227,7 +1236,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCaseClassificationsRequest request =
    *       SearchCaseClassificationsRequest.newBuilder()

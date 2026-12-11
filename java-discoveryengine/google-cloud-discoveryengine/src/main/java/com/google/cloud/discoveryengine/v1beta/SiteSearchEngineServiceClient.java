@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create()) {
  *   SiteSearchEngineName name =
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTargetSiteAsync(CreateTargetSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTargetSiteAsync(SiteSearchEngineName parent, TargetSite targetSite)
  *           <li><p> createTargetSiteAsync(String parent, TargetSite targetSite)
@@ -154,7 +154,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTargetSiteAsync(UpdateTargetSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTargetSiteAsync(TargetSite targetSite)
  *      </ul>
@@ -173,7 +173,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTargetSiteAsync(DeleteTargetSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTargetSiteAsync(TargetSiteName name)
  *           <li><p> deleteTargetSiteAsync(String name)
@@ -213,7 +213,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSitemapAsync(CreateSitemapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSitemapAsync(SiteSearchEngineName parent, Sitemap sitemap)
  *           <li><p> createSitemapAsync(String parent, Sitemap sitemap)
@@ -233,7 +233,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSitemapAsync(DeleteSitemapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSitemapAsync(SitemapName name)
  *           <li><p> deleteSitemapAsync(String name)
@@ -344,8 +344,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SiteSearchEngineServiceSettings to create(). For example:
@@ -357,13 +358,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SiteSearchEngineServiceSettings siteSearchEngineServiceSettings =
  *     SiteSearchEngineServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create(siteSearchEngineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteSearchEngineServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -373,11 +377,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SiteSearchEngineServiceSettings siteSearchEngineServiceSettings =
  *     SiteSearchEngineServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create(siteSearchEngineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteSearchEngineServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -388,11 +395,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SiteSearchEngineServiceSettings siteSearchEngineServiceSettings =
  *     SiteSearchEngineServiceSettings.newHttpJsonBuilder().build();
  * SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create(siteSearchEngineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteSearchEngineServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -486,7 +495,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName name =
@@ -522,7 +531,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -557,7 +566,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetSiteSearchEngineRequest request =
@@ -589,7 +598,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetSiteSearchEngineRequest request =
@@ -622,7 +631,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -662,7 +671,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -700,7 +709,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateTargetSiteRequest request =
@@ -734,7 +743,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateTargetSiteRequest request =
@@ -768,7 +777,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateTargetSiteRequest request =
@@ -801,7 +810,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchCreateTargetSitesRequest request =
@@ -836,7 +845,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchCreateTargetSitesRequest request =
@@ -875,7 +884,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchCreateTargetSitesRequest request =
@@ -909,7 +918,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   TargetSiteName name =
@@ -946,7 +955,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -983,7 +992,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetTargetSiteRequest request =
@@ -1015,7 +1024,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetTargetSiteRequest request =
@@ -1047,7 +1056,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   TargetSite targetSite = TargetSite.newBuilder().build();
@@ -1080,7 +1089,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   UpdateTargetSiteRequest request =
@@ -1110,7 +1119,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   UpdateTargetSiteRequest request =
@@ -1140,7 +1149,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   UpdateTargetSiteRequest request =
@@ -1169,7 +1178,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   TargetSiteName name =
@@ -1207,7 +1216,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -1244,7 +1253,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteTargetSiteRequest request =
@@ -1277,7 +1286,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteTargetSiteRequest request =
@@ -1310,7 +1319,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteTargetSiteRequest request =
@@ -1342,7 +1351,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -1382,7 +1391,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -1420,7 +1429,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   ListTargetSitesRequest request =
@@ -1457,7 +1466,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   ListTargetSitesRequest request =
@@ -1494,7 +1503,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   ListTargetSitesRequest request =
@@ -1538,7 +1547,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -1576,7 +1585,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -1612,7 +1621,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateSitemapRequest request =
@@ -1646,7 +1655,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateSitemapRequest request =
@@ -1680,7 +1689,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateSitemapRequest request =
@@ -1713,7 +1722,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SitemapName name =
@@ -1751,7 +1760,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -1788,7 +1797,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteSitemapRequest request =
@@ -1821,7 +1830,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteSitemapRequest request =
@@ -1854,7 +1863,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteSitemapRequest request =
@@ -1887,7 +1896,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -1922,7 +1931,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -1955,7 +1964,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchSitemapsRequest request =
@@ -1989,7 +1998,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchSitemapsRequest request =
@@ -2022,7 +2031,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   EnableAdvancedSiteSearchRequest request =
@@ -2056,7 +2065,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   EnableAdvancedSiteSearchRequest request =
@@ -2094,7 +2103,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   EnableAdvancedSiteSearchRequest request =
@@ -2127,7 +2136,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DisableAdvancedSiteSearchRequest request =
@@ -2161,7 +2170,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DisableAdvancedSiteSearchRequest request =
@@ -2199,7 +2208,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DisableAdvancedSiteSearchRequest request =
@@ -2232,7 +2241,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   RecrawlUrisRequest request =
@@ -2267,7 +2276,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   RecrawlUrisRequest request =
@@ -2302,7 +2311,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   RecrawlUrisRequest request =
@@ -2337,7 +2346,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchVerifyTargetSitesRequest request =
@@ -2372,7 +2381,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchVerifyTargetSitesRequest request =
@@ -2411,7 +2420,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchVerifyTargetSitesRequest request =
@@ -2445,7 +2454,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchDomainVerificationStatusRequest request =
@@ -2484,7 +2493,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchDomainVerificationStatusRequest request =
@@ -2525,7 +2534,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchDomainVerificationStatusRequest request =

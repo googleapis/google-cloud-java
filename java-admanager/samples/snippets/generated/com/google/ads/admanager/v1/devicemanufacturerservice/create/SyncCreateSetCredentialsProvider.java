@@ -19,8 +19,8 @@ package com.google.ads.admanager.v1.samples;
 // [START admanager_v1_generated_DeviceManufacturerService_Create_SetCredentialsProvider_sync]
 import com.google.ads.admanager.v1.DeviceManufacturerServiceClient;
 import com.google.ads.admanager.v1.DeviceManufacturerServiceSettings;
-import com.google.ads.admanager.v1.myCredentials;
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DeviceManufacturerServiceSettings deviceManufacturerServiceSettings =
         DeviceManufacturerServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DeviceManufacturerServiceClient deviceManufacturerServiceClient =
         DeviceManufacturerServiceClient.create(deviceManufacturerServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    deviceManufacturerServiceClient.close();
   }
 }
 // [END admanager_v1_generated_DeviceManufacturerService_Create_SetCredentialsProvider_sync]

@@ -69,7 +69,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
  *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
  *   Membership response = gkeHubClient.getMembership(name);
@@ -193,7 +193,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMembershipAsync(CreateMembershipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembershipAsync(LocationName parent, Membership resource, String membershipId)
  *           <li><p> createMembershipAsync(String parent, Membership resource, String membershipId)
@@ -213,7 +213,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFeatureAsync(CreateFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFeatureAsync(LocationName parent, Feature resource, String featureId)
  *           <li><p> createFeatureAsync(String parent, Feature resource, String featureId)
@@ -234,7 +234,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMembershipAsync(DeleteMembershipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMembershipAsync(MembershipName name)
  *           <li><p> deleteMembershipAsync(String name)
@@ -254,7 +254,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFeatureAsync(DeleteFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFeatureAsync(FeatureName name)
  *           <li><p> deleteFeatureAsync(String name)
@@ -274,7 +274,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMembershipAsync(UpdateMembershipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMembershipAsync(MembershipName name, Membership resource, FieldMask updateMask)
  *           <li><p> updateMembershipAsync(String name, Membership resource, FieldMask updateMask)
@@ -294,7 +294,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFeatureAsync(UpdateFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFeatureAsync(FeatureName name, Feature resource, FieldMask updateMask)
  *           <li><p> updateFeatureAsync(String name, Feature resource, FieldMask updateMask)
@@ -329,7 +329,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFleetAsync(CreateFleetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFleetAsync(LocationName parent, Fleet fleet)
  *           <li><p> createFleetAsync(String parent, Fleet fleet)
@@ -368,7 +368,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFleetAsync(UpdateFleetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFleetAsync(Fleet fleet, FieldMask updateMask)
  *      </ul>
@@ -387,7 +387,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFleetAsync(DeleteFleetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFleetAsync(FleetName name)
  *           <li><p> deleteFleetAsync(String name)
@@ -446,7 +446,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createScopeNamespaceAsync(CreateScopeNamespaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createScopeNamespaceAsync(ScopeName parent, Namespace scopeNamespace, String scopeNamespaceId)
  *           <li><p> createScopeNamespaceAsync(String parent, Namespace scopeNamespace, String scopeNamespaceId)
@@ -466,7 +466,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateScopeNamespaceAsync(UpdateScopeNamespaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateScopeNamespaceAsync(Namespace scopeNamespace, FieldMask updateMask)
  *      </ul>
@@ -485,7 +485,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteScopeNamespaceAsync(DeleteScopeNamespaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteScopeNamespaceAsync(NamespaceName name)
  *           <li><p> deleteScopeNamespaceAsync(String name)
@@ -544,7 +544,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createScopeRBACRoleBindingAsync(CreateScopeRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createScopeRBACRoleBindingAsync(MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
  *           <li><p> createScopeRBACRoleBindingAsync(ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
@@ -565,7 +565,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateScopeRBACRoleBindingAsync(UpdateScopeRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateScopeRBACRoleBindingAsync(RBACRoleBinding rbacrolebinding, FieldMask updateMask)
  *      </ul>
@@ -584,7 +584,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteScopeRBACRoleBindingAsync(DeleteScopeRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteScopeRBACRoleBindingAsync(RBACRoleBindingName name)
  *           <li><p> deleteScopeRBACRoleBindingAsync(String name)
@@ -644,7 +644,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createScopeAsync(CreateScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createScopeAsync(LocationName parent, Scope scope, String scopeId)
  *           <li><p> createScopeAsync(String parent, Scope scope, String scopeId)
@@ -664,7 +664,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateScopeAsync(UpdateScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateScopeAsync(Scope scope, FieldMask updateMask)
  *      </ul>
@@ -683,7 +683,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteScopeAsync(DeleteScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteScopeAsync(ScopeName name)
  *           <li><p> deleteScopeAsync(String name)
@@ -762,7 +762,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMembershipBindingAsync(CreateMembershipBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembershipBindingAsync(MembershipName parent, MembershipBinding membershipBinding, String membershipBindingId)
  *           <li><p> createMembershipBindingAsync(String parent, MembershipBinding membershipBinding, String membershipBindingId)
@@ -782,7 +782,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMembershipBindingAsync(UpdateMembershipBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMembershipBindingAsync(MembershipBinding membershipBinding, FieldMask updateMask)
  *      </ul>
@@ -801,7 +801,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMembershipBindingAsync(DeleteMembershipBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMembershipBindingAsync(MembershipBindingName name)
  *           <li><p> deleteMembershipBindingAsync(String name)
@@ -860,7 +860,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createMembershipRBACRoleBindingAsync(CreateMembershipRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembershipRBACRoleBindingAsync(MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
  *           <li><p> createMembershipRBACRoleBindingAsync(ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
@@ -881,7 +881,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateMembershipRBACRoleBindingAsync(UpdateMembershipRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMembershipRBACRoleBindingAsync(RBACRoleBinding rbacrolebinding, FieldMask updateMask)
  *      </ul>
@@ -900,7 +900,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteMembershipRBACRoleBindingAsync(DeleteMembershipRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMembershipRBACRoleBindingAsync(RBACRoleBindingName name)
  *           <li><p> deleteMembershipRBACRoleBindingAsync(String name)
@@ -952,8 +952,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GkeHubSettings to create().
  * For example:
@@ -965,12 +966,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GkeHubSettings gkeHubSettings =
  *     GkeHubSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeHubClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -980,9 +984,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GkeHubSettings gkeHubSettings = GkeHubSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeHubClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -993,9 +1000,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GkeHubSettings gkeHubSettings = GkeHubSettings.newHttpJsonBuilder().build();
  * GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeHubClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1085,7 +1094,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Membership element : gkeHubClient.listMemberships(parent).iterateAll()) {
@@ -1118,7 +1127,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Membership element : gkeHubClient.listMemberships(parent).iterateAll()) {
@@ -1148,7 +1157,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1182,7 +1191,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1217,7 +1226,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1259,7 +1268,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName scopeName = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (Membership element : gkeHubClient.listBoundMemberships(scopeName).iterateAll()) {
@@ -1293,7 +1302,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String scopeName = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (Membership element : gkeHubClient.listBoundMemberships(scopeName).iterateAll()) {
@@ -1324,7 +1333,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListBoundMembershipsRequest request =
    *       ListBoundMembershipsRequest.newBuilder()
@@ -1359,7 +1368,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListBoundMembershipsRequest request =
    *       ListBoundMembershipsRequest.newBuilder()
@@ -1394,7 +1403,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListBoundMembershipsRequest request =
    *       ListBoundMembershipsRequest.newBuilder()
@@ -1435,7 +1444,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Feature element : gkeHubClient.listFeatures(parent).iterateAll()) {
@@ -1467,7 +1476,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Feature element : gkeHubClient.listFeatures(parent).iterateAll()) {
@@ -1496,7 +1505,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFeaturesRequest request =
    *       ListFeaturesRequest.newBuilder()
@@ -1531,7 +1540,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFeaturesRequest request =
    *       ListFeaturesRequest.newBuilder()
@@ -1566,7 +1575,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFeaturesRequest request =
    *       ListFeaturesRequest.newBuilder()
@@ -1607,7 +1616,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   Membership response = gkeHubClient.getMembership(name);
@@ -1635,7 +1644,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   Membership response = gkeHubClient.getMembership(name);
@@ -1662,7 +1671,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -1690,7 +1699,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -1717,7 +1726,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FeatureName name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]");
    *   Feature response = gkeHubClient.getFeature(name);
@@ -1745,7 +1754,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]").toString();
    *   Feature response = gkeHubClient.getFeature(name);
@@ -1772,7 +1781,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFeatureRequest request =
    *       GetFeatureRequest.newBuilder()
@@ -1801,7 +1810,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFeatureRequest request =
    *       GetFeatureRequest.newBuilder()
@@ -1833,7 +1842,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Membership resource = Membership.newBuilder().build();
@@ -1880,7 +1889,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Membership resource = Membership.newBuilder().build();
@@ -1927,7 +1936,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -1963,7 +1972,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -1999,7 +2008,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -2029,7 +2038,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Feature resource = Feature.newBuilder().build();
@@ -2066,7 +2075,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Feature resource = Feature.newBuilder().build();
@@ -2103,7 +2112,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFeatureRequest request =
    *       CreateFeatureRequest.newBuilder()
@@ -2135,7 +2144,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFeatureRequest request =
    *       CreateFeatureRequest.newBuilder()
@@ -2167,7 +2176,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFeatureRequest request =
    *       CreateFeatureRequest.newBuilder()
@@ -2201,7 +2210,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   gkeHubClient.deleteMembershipAsync(name).get();
@@ -2234,7 +2243,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   gkeHubClient.deleteMembershipAsync(name).get();
@@ -2265,7 +2274,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -2300,7 +2309,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -2335,7 +2344,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -2364,7 +2373,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FeatureName name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]");
    *   gkeHubClient.deleteFeatureAsync(name).get();
@@ -2393,7 +2402,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]").toString();
    *   gkeHubClient.deleteFeatureAsync(name).get();
@@ -2420,7 +2429,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFeatureRequest request =
    *       DeleteFeatureRequest.newBuilder()
@@ -2451,7 +2460,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFeatureRequest request =
    *       DeleteFeatureRequest.newBuilder()
@@ -2482,7 +2491,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFeatureRequest request =
    *       DeleteFeatureRequest.newBuilder()
@@ -2511,7 +2520,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   Membership resource = Membership.newBuilder().build();
@@ -2553,7 +2562,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   Membership resource = Membership.newBuilder().build();
@@ -2595,7 +2604,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -2627,7 +2636,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -2659,7 +2668,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -2689,7 +2698,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FeatureName name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]");
    *   Feature resource = Feature.newBuilder().build();
@@ -2731,7 +2740,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]").toString();
    *   Feature resource = Feature.newBuilder().build();
@@ -2773,7 +2782,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFeatureRequest request =
    *       UpdateFeatureRequest.newBuilder()
@@ -2805,7 +2814,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFeatureRequest request =
    *       UpdateFeatureRequest.newBuilder()
@@ -2837,7 +2846,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFeatureRequest request =
    *       UpdateFeatureRequest.newBuilder()
@@ -2870,7 +2879,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateConnectManifestRequest request =
    *       GenerateConnectManifestRequest.newBuilder()
@@ -2908,7 +2917,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateConnectManifestRequest request =
    *       GenerateConnectManifestRequest.newBuilder()
@@ -2943,7 +2952,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Fleet fleet = Fleet.newBuilder().build();
@@ -2977,7 +2986,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Fleet fleet = Fleet.newBuilder().build();
@@ -3008,7 +3017,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFleetRequest request =
    *       CreateFleetRequest.newBuilder()
@@ -3038,7 +3047,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFleetRequest request =
    *       CreateFleetRequest.newBuilder()
@@ -3068,7 +3077,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFleetRequest request =
    *       CreateFleetRequest.newBuilder()
@@ -3096,7 +3105,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FleetName name = FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]");
    *   Fleet response = gkeHubClient.getFleet(name);
@@ -3124,7 +3133,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]").toString();
@@ -3152,7 +3161,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFleetRequest request =
    *       GetFleetRequest.newBuilder()
@@ -3182,7 +3191,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFleetRequest request =
    *       GetFleetRequest.newBuilder()
@@ -3211,7 +3220,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   Fleet fleet = Fleet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3242,7 +3251,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFleetRequest request =
    *       UpdateFleetRequest.newBuilder()
@@ -3272,7 +3281,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFleetRequest request =
    *       UpdateFleetRequest.newBuilder()
@@ -3302,7 +3311,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFleetRequest request =
    *       UpdateFleetRequest.newBuilder()
@@ -3330,7 +3339,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FleetName name = FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]");
    *   gkeHubClient.deleteFleetAsync(name).get();
@@ -3359,7 +3368,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]").toString();
@@ -3387,7 +3396,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFleetRequest request =
    *       DeleteFleetRequest.newBuilder()
@@ -3418,7 +3427,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFleetRequest request =
    *       DeleteFleetRequest.newBuilder()
@@ -3449,7 +3458,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFleetRequest request =
    *       DeleteFleetRequest.newBuilder()
@@ -3478,7 +3487,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Fleet element : gkeHubClient.listFleets(parent).iterateAll()) {
@@ -3508,7 +3517,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Fleet element : gkeHubClient.listFleets(parent).iterateAll()) {
@@ -3537,7 +3546,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFleetsRequest request =
    *       ListFleetsRequest.newBuilder()
@@ -3569,7 +3578,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFleetsRequest request =
    *       ListFleetsRequest.newBuilder()
@@ -3600,7 +3609,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFleetsRequest request =
    *       ListFleetsRequest.newBuilder()
@@ -3638,7 +3647,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   NamespaceName name = NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]");
    *   Namespace response = gkeHubClient.getScopeNamespace(name);
@@ -3668,7 +3677,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]").toString();
@@ -3696,7 +3705,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeNamespaceRequest request =
    *       GetScopeNamespaceRequest.newBuilder()
@@ -3725,7 +3734,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeNamespaceRequest request =
    *       GetScopeNamespaceRequest.newBuilder()
@@ -3753,7 +3762,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   Namespace scopeNamespace = Namespace.newBuilder().build();
@@ -3796,7 +3805,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   Namespace scopeNamespace = Namespace.newBuilder().build();
@@ -3839,7 +3848,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeNamespaceRequest request =
    *       CreateScopeNamespaceRequest.newBuilder()
@@ -3870,7 +3879,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeNamespaceRequest request =
    *       CreateScopeNamespaceRequest.newBuilder()
@@ -3901,7 +3910,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeNamespaceRequest request =
    *       CreateScopeNamespaceRequest.newBuilder()
@@ -3931,7 +3940,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   Namespace scopeNamespace = Namespace.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3966,7 +3975,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeNamespaceRequest request =
    *       UpdateScopeNamespaceRequest.newBuilder()
@@ -3996,7 +4005,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeNamespaceRequest request =
    *       UpdateScopeNamespaceRequest.newBuilder()
@@ -4026,7 +4035,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeNamespaceRequest request =
    *       UpdateScopeNamespaceRequest.newBuilder()
@@ -4055,7 +4064,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   NamespaceName name = NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]");
    *   gkeHubClient.deleteScopeNamespaceAsync(name).get();
@@ -4086,7 +4095,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]").toString();
@@ -4115,7 +4124,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeNamespaceRequest request =
    *       DeleteScopeNamespaceRequest.newBuilder()
@@ -4145,7 +4154,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeNamespaceRequest request =
    *       DeleteScopeNamespaceRequest.newBuilder()
@@ -4175,7 +4184,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeNamespaceRequest request =
    *       DeleteScopeNamespaceRequest.newBuilder()
@@ -4204,7 +4213,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (Namespace element : gkeHubClient.listScopeNamespaces(parent).iterateAll()) {
@@ -4236,7 +4245,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (Namespace element : gkeHubClient.listScopeNamespaces(parent).iterateAll()) {
@@ -4266,7 +4275,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeNamespacesRequest request =
    *       ListScopeNamespacesRequest.newBuilder()
@@ -4299,7 +4308,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeNamespacesRequest request =
    *       ListScopeNamespacesRequest.newBuilder()
@@ -4332,7 +4341,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeNamespacesRequest request =
    *       ListScopeNamespacesRequest.newBuilder()
@@ -4372,7 +4381,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4404,7 +4413,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4435,7 +4444,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRBACRoleBindingRequest request =
    *       GetScopeRBACRoleBindingRequest.newBuilder()
@@ -4466,7 +4475,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRBACRoleBindingRequest request =
    *       GetScopeRBACRoleBindingRequest.newBuilder()
@@ -4498,7 +4507,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -4543,7 +4552,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -4588,7 +4597,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -4633,7 +4642,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRBACRoleBindingRequest request =
    *       CreateScopeRBACRoleBindingRequest.newBuilder()
@@ -4664,7 +4673,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRBACRoleBindingRequest request =
    *       CreateScopeRBACRoleBindingRequest.newBuilder()
@@ -4696,7 +4705,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRBACRoleBindingRequest request =
    *       CreateScopeRBACRoleBindingRequest.newBuilder()
@@ -4727,7 +4736,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4762,7 +4771,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRBACRoleBindingRequest request =
    *       UpdateScopeRBACRoleBindingRequest.newBuilder()
@@ -4792,7 +4801,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRBACRoleBindingRequest request =
    *       UpdateScopeRBACRoleBindingRequest.newBuilder()
@@ -4823,7 +4832,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRBACRoleBindingRequest request =
    *       UpdateScopeRBACRoleBindingRequest.newBuilder()
@@ -4853,7 +4862,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4886,7 +4895,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4918,7 +4927,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRBACRoleBindingRequest request =
    *       DeleteScopeRBACRoleBindingRequest.newBuilder()
@@ -4950,7 +4959,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRBACRoleBindingRequest request =
    *       DeleteScopeRBACRoleBindingRequest.newBuilder()
@@ -4982,7 +4991,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRBACRoleBindingRequest request =
    *       DeleteScopeRBACRoleBindingRequest.newBuilder()
@@ -5014,7 +5023,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   for (RBACRoleBinding element : gkeHubClient.listScopeRBACRoleBindings(parent).iterateAll()) {
@@ -5047,7 +5056,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (RBACRoleBinding element : gkeHubClient.listScopeRBACRoleBindings(parent).iterateAll()) {
@@ -5080,7 +5089,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (RBACRoleBinding element : gkeHubClient.listScopeRBACRoleBindings(parent).iterateAll()) {
@@ -5110,7 +5119,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeRBACRoleBindingsRequest request =
    *       ListScopeRBACRoleBindingsRequest.newBuilder()
@@ -5143,7 +5152,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeRBACRoleBindingsRequest request =
    *       ListScopeRBACRoleBindingsRequest.newBuilder()
@@ -5177,7 +5186,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeRBACRoleBindingsRequest request =
    *       ListScopeRBACRoleBindingsRequest.newBuilder()
@@ -5217,7 +5226,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   Scope response = gkeHubClient.getScope(name);
@@ -5245,7 +5254,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   Scope response = gkeHubClient.getScope(name);
@@ -5272,7 +5281,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRequest request =
    *       GetScopeRequest.newBuilder()
@@ -5300,7 +5309,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRequest request =
    *       GetScopeRequest.newBuilder()
@@ -5327,7 +5336,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Scope scope = Scope.newBuilder().build();
@@ -5364,7 +5373,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Scope scope = Scope.newBuilder().build();
@@ -5401,7 +5410,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRequest request =
    *       CreateScopeRequest.newBuilder()
@@ -5432,7 +5441,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRequest request =
    *       CreateScopeRequest.newBuilder()
@@ -5463,7 +5472,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRequest request =
    *       CreateScopeRequest.newBuilder()
@@ -5492,7 +5501,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   Scope scope = Scope.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5523,7 +5532,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRequest request =
    *       UpdateScopeRequest.newBuilder()
@@ -5553,7 +5562,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRequest request =
    *       UpdateScopeRequest.newBuilder()
@@ -5583,7 +5592,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRequest request =
    *       UpdateScopeRequest.newBuilder()
@@ -5611,7 +5620,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   gkeHubClient.deleteScopeAsync(name).get();
@@ -5640,7 +5649,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   gkeHubClient.deleteScopeAsync(name).get();
@@ -5667,7 +5676,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRequest request =
    *       DeleteScopeRequest.newBuilder()
@@ -5696,7 +5705,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRequest request =
    *       DeleteScopeRequest.newBuilder()
@@ -5725,7 +5734,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRequest request =
    *       DeleteScopeRequest.newBuilder()
@@ -5752,7 +5761,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Scope element : gkeHubClient.listScopes(parent).iterateAll()) {
@@ -5782,7 +5791,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Scope element : gkeHubClient.listScopes(parent).iterateAll()) {
@@ -5811,7 +5820,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopesRequest request =
    *       ListScopesRequest.newBuilder()
@@ -5843,7 +5852,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopesRequest request =
    *       ListScopesRequest.newBuilder()
@@ -5874,7 +5883,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopesRequest request =
    *       ListScopesRequest.newBuilder()
@@ -5912,7 +5921,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Scope element : gkeHubClient.listPermittedScopes(parent).iterateAll()) {
@@ -5944,7 +5953,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Scope element : gkeHubClient.listPermittedScopes(parent).iterateAll()) {
@@ -5974,7 +5983,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListPermittedScopesRequest request =
    *       ListPermittedScopesRequest.newBuilder()
@@ -6007,7 +6016,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListPermittedScopesRequest request =
    *       ListPermittedScopesRequest.newBuilder()
@@ -6039,7 +6048,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListPermittedScopesRequest request =
    *       ListPermittedScopesRequest.newBuilder()
@@ -6079,7 +6088,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipBindingName name =
    *       MembershipBindingName.of(
@@ -6111,7 +6120,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       MembershipBindingName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]", "[MEMBERSHIPBINDING]")
@@ -6141,7 +6150,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipBindingRequest request =
    *       GetMembershipBindingRequest.newBuilder()
@@ -6172,7 +6181,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipBindingRequest request =
    *       GetMembershipBindingRequest.newBuilder()
@@ -6204,7 +6213,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   MembershipBinding membershipBinding = MembershipBinding.newBuilder().build();
@@ -6246,7 +6255,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   MembershipBinding membershipBinding = MembershipBinding.newBuilder().build();
@@ -6286,7 +6295,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipBindingRequest request =
    *       CreateMembershipBindingRequest.newBuilder()
@@ -6317,7 +6326,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipBindingRequest request =
    *       CreateMembershipBindingRequest.newBuilder()
@@ -6349,7 +6358,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipBindingRequest request =
    *       CreateMembershipBindingRequest.newBuilder()
@@ -6380,7 +6389,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipBinding membershipBinding = MembershipBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6414,7 +6423,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipBindingRequest request =
    *       UpdateMembershipBindingRequest.newBuilder()
@@ -6444,7 +6453,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipBindingRequest request =
    *       UpdateMembershipBindingRequest.newBuilder()
@@ -6475,7 +6484,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipBindingRequest request =
    *       UpdateMembershipBindingRequest.newBuilder()
@@ -6505,7 +6514,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipBindingName name =
    *       MembershipBindingName.of(
@@ -6538,7 +6547,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       MembershipBindingName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]", "[MEMBERSHIPBINDING]")
@@ -6568,7 +6577,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipBindingRequest request =
    *       DeleteMembershipBindingRequest.newBuilder()
@@ -6600,7 +6609,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipBindingRequest request =
    *       DeleteMembershipBindingRequest.newBuilder()
@@ -6632,7 +6641,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipBindingRequest request =
    *       DeleteMembershipBindingRequest.newBuilder()
@@ -6664,7 +6673,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   for (MembershipBinding element : gkeHubClient.listMembershipBindings(parent).iterateAll()) {
@@ -6697,7 +6706,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   for (MembershipBinding element : gkeHubClient.listMembershipBindings(parent).iterateAll()) {
@@ -6727,7 +6736,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipBindingsRequest request =
    *       ListMembershipBindingsRequest.newBuilder()
@@ -6761,7 +6770,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipBindingsRequest request =
    *       ListMembershipBindingsRequest.newBuilder()
@@ -6795,7 +6804,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipBindingsRequest request =
    *       ListMembershipBindingsRequest.newBuilder()
@@ -6836,7 +6845,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationMembershipRbacrolebindingName(
@@ -6868,7 +6877,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -6899,7 +6908,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRBACRoleBindingRequest request =
    *       GetMembershipRBACRoleBindingRequest.newBuilder()
@@ -6931,7 +6940,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRBACRoleBindingRequest request =
    *       GetMembershipRBACRoleBindingRequest.newBuilder()
@@ -6963,7 +6972,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -7011,7 +7020,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -7057,7 +7066,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -7103,7 +7112,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRBACRoleBindingRequest request =
    *       CreateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7134,7 +7143,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRBACRoleBindingRequest request =
    *       CreateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7166,7 +7175,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRBACRoleBindingRequest request =
    *       CreateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7197,7 +7206,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7232,7 +7241,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRBACRoleBindingRequest request =
    *       UpdateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7262,7 +7271,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRBACRoleBindingRequest request =
    *       UpdateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7293,7 +7302,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRBACRoleBindingRequest request =
    *       UpdateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7323,7 +7332,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationMembershipRbacrolebindingName(
@@ -7356,7 +7365,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -7388,7 +7397,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRBACRoleBindingRequest request =
    *       DeleteMembershipRBACRoleBindingRequest.newBuilder()
@@ -7420,7 +7429,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRBACRoleBindingRequest request =
    *       DeleteMembershipRBACRoleBindingRequest.newBuilder()
@@ -7452,7 +7461,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRBACRoleBindingRequest request =
    *       DeleteMembershipRBACRoleBindingRequest.newBuilder()
@@ -7484,7 +7493,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   for (RBACRoleBinding element :
@@ -7518,7 +7527,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (RBACRoleBinding element :
@@ -7552,7 +7561,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (RBACRoleBinding element :
@@ -7584,7 +7593,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipRBACRoleBindingsRequest request =
    *       ListMembershipRBACRoleBindingsRequest.newBuilder()
@@ -7618,7 +7627,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipRBACRoleBindingsRequest request =
    *       ListMembershipRBACRoleBindingsRequest.newBuilder()
@@ -7652,7 +7661,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipRBACRoleBindingsRequest request =
    *       ListMembershipRBACRoleBindingsRequest.newBuilder()
@@ -7694,7 +7703,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateMembershipRBACRoleBindingYAMLRequest request =
    *       GenerateMembershipRBACRoleBindingYAMLRequest.newBuilder()
@@ -7727,7 +7736,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateMembershipRBACRoleBindingYAMLRequest request =
    *       GenerateMembershipRBACRoleBindingYAMLRequest.newBuilder()

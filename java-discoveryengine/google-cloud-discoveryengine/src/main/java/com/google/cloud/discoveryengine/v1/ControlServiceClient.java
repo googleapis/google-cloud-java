@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
  *   DataStoreName parent =
  *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
@@ -175,8 +175,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ControlServiceSettings to
  * create(). For example:
@@ -188,12 +189,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ControlServiceSettings controlServiceSettings =
  *     ControlServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ControlServiceClient controlServiceClient = ControlServiceClient.create(controlServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * controlServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -203,10 +207,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ControlServiceSettings controlServiceSettings =
  *     ControlServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ControlServiceClient controlServiceClient = ControlServiceClient.create(controlServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * controlServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -217,10 +224,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ControlServiceSettings controlServiceSettings =
  *     ControlServiceSettings.newHttpJsonBuilder().build();
  * ControlServiceClient controlServiceClient = ControlServiceClient.create(controlServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * controlServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -291,7 +300,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   DataStoreName parent =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
@@ -337,7 +346,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   EngineName parent = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Control control = Control.newBuilder().build();
@@ -382,7 +391,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   String parent =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]")
@@ -428,7 +437,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   CreateControlRequest request =
    *       CreateControlRequest.newBuilder()
@@ -465,7 +474,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   CreateControlRequest request =
    *       CreateControlRequest.newBuilder()
@@ -500,7 +509,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   ControlName name =
    *       ControlName.ofProjectLocationDataStoreControlName(
@@ -533,7 +542,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   String name =
    *       ControlName.ofProjectLocationDataStoreControlName(
@@ -566,7 +575,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   DeleteControlRequest request =
    *       DeleteControlRequest.newBuilder()
@@ -600,7 +609,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   DeleteControlRequest request =
    *       DeleteControlRequest.newBuilder()
@@ -634,7 +643,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   Control control = Control.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -674,7 +683,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   UpdateControlRequest request =
    *       UpdateControlRequest.newBuilder()
@@ -707,7 +716,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   UpdateControlRequest request =
    *       UpdateControlRequest.newBuilder()
@@ -735,7 +744,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   ControlName name =
    *       ControlName.ofProjectLocationDataStoreControlName(
@@ -765,7 +774,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   String name =
    *       ControlName.ofProjectLocationDataStoreControlName(
@@ -795,7 +804,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   GetControlRequest request =
    *       GetControlRequest.newBuilder()
@@ -826,7 +835,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   GetControlRequest request =
    *       GetControlRequest.newBuilder()
@@ -856,7 +865,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   DataStoreName parent =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
@@ -891,7 +900,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   EngineName parent = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   for (Control element : controlServiceClient.listControls(parent).iterateAll()) {
@@ -925,7 +934,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   String parent =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]")
@@ -958,7 +967,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -994,7 +1003,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -1031,7 +1040,7 @@ public class ControlServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ControlServiceClient controlServiceClient = ControlServiceClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()

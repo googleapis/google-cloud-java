@@ -80,7 +80,6 @@ public class RoleServiceClientTest {
     Role expectedResponse =
         Role.newBuilder()
             .setName(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
-            .setRoleId(1376884100)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setBuiltIn(true)
@@ -128,7 +127,6 @@ public class RoleServiceClientTest {
     Role expectedResponse =
         Role.newBuilder()
             .setName(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
-            .setRoleId(1376884100)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setBuiltIn(true)

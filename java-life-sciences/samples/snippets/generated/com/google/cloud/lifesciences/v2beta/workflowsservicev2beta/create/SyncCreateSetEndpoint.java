@@ -19,7 +19,6 @@ package com.google.cloud.lifesciences.v2beta.samples;
 // [START lifesciences_v2beta_generated_WorkflowsServiceV2Beta_Create_SetEndpoint_sync]
 import com.google.cloud.lifesciences.v2beta.WorkflowsServiceV2BetaClient;
 import com.google.cloud.lifesciences.v2beta.WorkflowsServiceV2BetaSettings;
-import com.google.cloud.lifesciences.v2beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     WorkflowsServiceV2BetaSettings workflowsServiceV2BetaSettings =
         WorkflowsServiceV2BetaSettings.newBuilder().setEndpoint(myEndpoint).build();
     WorkflowsServiceV2BetaClient workflowsServiceV2BetaClient =
         WorkflowsServiceV2BetaClient.create(workflowsServiceV2BetaSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    workflowsServiceV2BetaClient.close();
   }
 }
 // [END lifesciences_v2beta_generated_WorkflowsServiceV2Beta_Create_SetEndpoint_sync]

@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
  *   PolicyBindingName name =
  *       PolicyBindingName.ofProjectLocationPolicyBindingName(
@@ -81,7 +81,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPolicyBindingAsync(CreatePolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPolicyBindingAsync(FolderLocationName parent, PolicyBinding policyBinding, String policyBindingId)
  *           <li><p> createPolicyBindingAsync(LocationName parent, PolicyBinding policyBinding, String policyBindingId)
@@ -122,7 +122,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePolicyBindingAsync(UpdatePolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePolicyBindingAsync(PolicyBinding policyBinding, FieldMask updateMask)
  *      </ul>
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePolicyBindingAsync(DeletePolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePolicyBindingAsync(PolicyBindingName name)
  *           <li><p> deletePolicyBindingAsync(String name)
@@ -202,8 +202,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PolicyBindingsSettings to
  * create(). For example:
@@ -215,12 +216,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PolicyBindingsSettings policyBindingsSettings =
  *     PolicyBindingsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create(policyBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBindingsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -230,10 +234,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PolicyBindingsSettings policyBindingsSettings =
  *     PolicyBindingsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create(policyBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBindingsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -244,10 +251,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PolicyBindingsSettings policyBindingsSettings =
  *     PolicyBindingsSettings.newHttpJsonBuilder().build();
  * PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create(policyBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBindingsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -341,7 +350,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -395,7 +404,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -449,7 +458,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -505,7 +514,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -559,7 +568,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   CreatePolicyBindingRequest request =
    *       CreatePolicyBindingRequest.newBuilder()
@@ -593,7 +602,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   CreatePolicyBindingRequest request =
    *       CreatePolicyBindingRequest.newBuilder()
@@ -627,7 +636,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   CreatePolicyBindingRequest request =
    *       CreatePolicyBindingRequest.newBuilder()
@@ -658,7 +667,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   PolicyBindingName name =
    *       PolicyBindingName.ofProjectLocationPolicyBindingName(
@@ -695,7 +704,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String name =
    *       PolicyBindingName.ofOrganizationLocationPolicyBindingName(
@@ -732,7 +741,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   GetPolicyBindingRequest request =
    *       GetPolicyBindingRequest.newBuilder()
@@ -763,7 +772,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   GetPolicyBindingRequest request =
    *       GetPolicyBindingRequest.newBuilder()
@@ -796,7 +805,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -833,7 +842,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   UpdatePolicyBindingRequest request =
    *       UpdatePolicyBindingRequest.newBuilder()
@@ -866,7 +875,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   UpdatePolicyBindingRequest request =
    *       UpdatePolicyBindingRequest.newBuilder()
@@ -899,7 +908,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   UpdatePolicyBindingRequest request =
    *       UpdatePolicyBindingRequest.newBuilder()
@@ -931,7 +940,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   PolicyBindingName name =
    *       PolicyBindingName.ofProjectLocationPolicyBindingName(
@@ -973,7 +982,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String name =
    *       PolicyBindingName.ofOrganizationLocationPolicyBindingName(
@@ -1013,7 +1022,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   DeletePolicyBindingRequest request =
    *       DeletePolicyBindingRequest.newBuilder()
@@ -1049,7 +1058,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   DeletePolicyBindingRequest request =
    *       DeletePolicyBindingRequest.newBuilder()
@@ -1085,7 +1094,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   DeletePolicyBindingRequest request =
    *       DeletePolicyBindingRequest.newBuilder()
@@ -1118,7 +1127,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1158,7 +1167,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1197,7 +1206,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1237,7 +1246,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1274,7 +1283,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   ListPolicyBindingsRequest request =
    *       ListPolicyBindingsRequest.newBuilder()
@@ -1308,7 +1317,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   ListPolicyBindingsRequest request =
    *       ListPolicyBindingsRequest.newBuilder()
@@ -1342,7 +1351,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   ListPolicyBindingsRequest request =
    *       ListPolicyBindingsRequest.newBuilder()
@@ -1383,7 +1392,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   String target = "target-880905839";
@@ -1438,7 +1447,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String target = "target-880905839";
@@ -1493,7 +1502,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   String target = "target-880905839";
@@ -1548,7 +1557,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   String target = "target-880905839";
@@ -1600,7 +1609,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   SearchTargetPolicyBindingsRequest request =
    *       SearchTargetPolicyBindingsRequest.newBuilder()
@@ -1636,7 +1645,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   SearchTargetPolicyBindingsRequest request =
    *       SearchTargetPolicyBindingsRequest.newBuilder()
@@ -1672,7 +1681,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   SearchTargetPolicyBindingsRequest request =
    *       SearchTargetPolicyBindingsRequest.newBuilder()

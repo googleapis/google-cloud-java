@@ -24,7 +24,8 @@ package com.google.ads.admanager.v1;
  *
  *
  * <pre>
- * The forecasted delivery of a [ProposalLineItem][] or
+ * The forecasted delivery of a
+ * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
  * [LineItem][google.ads.admanager.v1.LineItem].
  * </pre>
  *
@@ -653,7 +654,8 @@ public final class LineItemDeliveryForecast extends com.google.protobuf.Generate
    *
    *
    * <pre>
-   * The forecasted delivery of a [ProposalLineItem][] or
+   * The forecasted delivery of a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem].
    * </pre>
    *

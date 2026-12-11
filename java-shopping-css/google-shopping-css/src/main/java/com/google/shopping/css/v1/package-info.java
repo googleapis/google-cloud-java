@@ -30,7 +30,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
  *   AccountName name = AccountName.of("[ACCOUNT]");
  *   Account response = accountsServiceClient.getAccount(name);
@@ -48,7 +48,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountLabelsServiceClient accountLabelsServiceClient =
  *     AccountLabelsServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -69,7 +69,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create()) {
  *   InsertCssProductInputRequest request =
@@ -94,7 +94,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CssProductsServiceClient cssProductsServiceClient = CssProductsServiceClient.create()) {
  *   CssProductName name = CssProductName.of("[ACCOUNT]", "[CSS_PRODUCT]");
  *   CssProduct response = cssProductsServiceClient.getCssProduct(name);
@@ -112,7 +112,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
  *   for (QuotaGroup element : quotaServiceClient.listQuotaGroups(parent).iterateAll()) {

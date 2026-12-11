@@ -30,10 +30,12 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * Frequency of report generation.
+   * Optional. Frequency of inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The enum numeric value on the wire for frequency.
    */
@@ -43,10 +45,12 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * Frequency of report generation.
+   * Optional. Frequency of inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The frequency.
    */
@@ -56,11 +60,11 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * The date from which report generation should start.
-   * UTC time zone.
+   * Optional. The UTC date to start generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date start_date = 2;</code>
+   * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return Whether the startDate field is set.
    */
@@ -70,11 +74,11 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * The date from which report generation should start.
-   * UTC time zone.
+   * Optional. The UTC date to start generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date start_date = 2;</code>
+   * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The startDate.
    */
@@ -84,11 +88,11 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * The date from which report generation should start.
-   * UTC time zone.
+   * Optional. The UTC date to start generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date start_date = 2;</code>
+   * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   com.google.type.DateOrBuilder getStartDateOrBuilder();
 
@@ -96,11 +100,11 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * The date on which report generation should stop (Inclusive).
-   * UTC time zone.
+   * Optional. The UTC date to stop generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date end_date = 3;</code>
+   * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return Whether the endDate field is set.
    */
@@ -110,11 +114,11 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * The date on which report generation should stop (Inclusive).
-   * UTC time zone.
+   * Optional. The UTC date to stop generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date end_date = 3;</code>
+   * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The endDate.
    */
@@ -124,11 +128,11 @@ public interface FrequencyOptionsOrBuilder
    *
    *
    * <pre>
-   * The date on which report generation should stop (Inclusive).
-   * UTC time zone.
+   * Optional. The UTC date to stop generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date end_date = 3;</code>
+   * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   com.google.type.DateOrBuilder getEndDateOrBuilder();
 }

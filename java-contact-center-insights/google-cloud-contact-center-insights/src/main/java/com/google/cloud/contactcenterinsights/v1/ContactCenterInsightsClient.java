@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -193,7 +193,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAnalysisAsync(CreateAnalysisRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAnalysisAsync(ConversationName parent, Analysis analysis)
  *           <li><p> createAnalysisAsync(String parent, Analysis analysis)
@@ -271,7 +271,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkAnalyzeConversationsAsync(BulkAnalyzeConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkAnalyzeConversationsAsync(LocationName parent, String filter, float analysisPercentage)
  *           <li><p> bulkAnalyzeConversationsAsync(String parent, String filter, float analysisPercentage)
@@ -291,7 +291,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkDeleteConversationsAsync(BulkDeleteConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkDeleteConversationsAsync(LocationName parent, String filter)
  *           <li><p> bulkDeleteConversationsAsync(String parent, String filter)
@@ -311,7 +311,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> ingestConversationsAsync(IngestConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> ingestConversationsAsync(LocationName parent)
  *           <li><p> ingestConversationsAsync(String parent)
@@ -331,7 +331,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportInsightsDataAsync(ExportInsightsDataRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportInsightsDataAsync(LocationName parent)
  *           <li><p> exportInsightsDataAsync(String parent)
@@ -351,7 +351,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIssueModelAsync(CreateIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIssueModelAsync(LocationName parent, IssueModel issueModel)
  *           <li><p> createIssueModelAsync(String parent, IssueModel issueModel)
@@ -427,7 +427,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIssueModelAsync(DeleteIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIssueModelAsync(IssueModelName name)
  *           <li><p> deleteIssueModelAsync(String name)
@@ -447,7 +447,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deployIssueModelAsync(DeployIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deployIssueModelAsync(IssueModelName name)
  *           <li><p> deployIssueModelAsync(String name)
@@ -467,7 +467,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeployIssueModelAsync(UndeployIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeployIssueModelAsync(IssueModelName name)
  *           <li><p> undeployIssueModelAsync(String name)
@@ -487,7 +487,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportIssueModelAsync(ExportIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportIssueModelAsync(IssueModelName name)
  *           <li><p> exportIssueModelAsync(String name)
@@ -507,7 +507,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importIssueModelAsync(ImportIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importIssueModelAsync(LocationName parent)
  *           <li><p> importIssueModelAsync(String parent)
@@ -886,7 +886,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> initializeEncryptionSpecAsync(InitializeEncryptionSpecRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> initializeEncryptionSpecAsync(EncryptionSpec encryptionSpec)
  *      </ul>
@@ -1243,7 +1243,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> tuneQaScorecardRevisionAsync(TuneQaScorecardRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> tuneQaScorecardRevisionAsync(QaScorecardRevisionName parent, String filter, boolean validateOnly)
  *           <li><p> tuneQaScorecardRevisionAsync(String parent, String filter, boolean validateOnly)
@@ -1445,7 +1445,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkUploadFeedbackLabelsAsync(BulkUploadFeedbackLabelsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkUploadFeedbackLabelsAsync(LocationName parent)
  *           <li><p> bulkUploadFeedbackLabelsAsync(String parent)
@@ -1465,7 +1465,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkDownloadFeedbackLabelsAsync(BulkDownloadFeedbackLabelsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkDownloadFeedbackLabelsAsync(LocationName parent)
  *           <li><p> bulkDownloadFeedbackLabelsAsync(String parent)
@@ -1482,8 +1482,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContactCenterInsightsSettings
  * to create(). For example:
@@ -1495,13 +1496,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContactCenterInsightsSettings contactCenterInsightsSettings =
  *     ContactCenterInsightsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create(contactCenterInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactCenterInsightsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1511,11 +1515,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContactCenterInsightsSettings contactCenterInsightsSettings =
  *     ContactCenterInsightsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create(contactCenterInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactCenterInsightsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1526,11 +1533,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ContactCenterInsightsSettings contactCenterInsightsSettings =
  *     ContactCenterInsightsSettings.newHttpJsonBuilder().build();
  * ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create(contactCenterInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactCenterInsightsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1623,7 +1632,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1666,7 +1675,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1709,7 +1718,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateConversationRequest request =
@@ -1741,7 +1750,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateConversationRequest request =
@@ -1773,7 +1782,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UploadConversationRequest request =
@@ -1808,7 +1817,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UploadConversationRequest request =
@@ -1844,7 +1853,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UploadConversationRequest request =
@@ -1877,7 +1886,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   Conversation conversation = Conversation.newBuilder().build();
@@ -1924,7 +1933,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateConversationRequest request =
@@ -1954,7 +1963,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateConversationRequest request =
@@ -1984,7 +1993,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName name =
@@ -2014,7 +2023,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2044,7 +2053,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetConversationRequest request =
@@ -2077,7 +2086,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetConversationRequest request =
@@ -2110,7 +2119,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2143,7 +2152,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2174,7 +2183,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListConversationsRequest request =
@@ -2211,7 +2220,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListConversationsRequest request =
@@ -2248,7 +2257,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListConversationsRequest request =
@@ -2292,7 +2301,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName name =
@@ -2324,7 +2333,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2355,7 +2364,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteConversationRequest request =
@@ -2388,7 +2397,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteConversationRequest request =
@@ -2421,7 +2430,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -2457,7 +2466,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -2491,7 +2500,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRequest request =
@@ -2525,7 +2534,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRequest request =
@@ -2559,7 +2568,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRequest request =
@@ -2592,7 +2601,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisName name =
@@ -2622,7 +2631,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2652,7 +2661,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRequest request =
@@ -2684,7 +2693,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRequest request =
@@ -2716,7 +2725,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -2750,7 +2759,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -2782,7 +2791,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysesRequest request =
@@ -2819,7 +2828,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysesRequest request =
@@ -2857,7 +2866,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysesRequest request =
@@ -2901,7 +2910,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisName name =
@@ -2931,7 +2940,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2961,7 +2970,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRequest request =
@@ -2993,7 +3002,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRequest request =
@@ -3025,7 +3034,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3067,7 +3076,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3108,7 +3117,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkAnalyzeConversationsRequest request =
@@ -3142,7 +3151,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkAnalyzeConversationsRequest request =
@@ -3180,7 +3189,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkAnalyzeConversationsRequest request =
@@ -3213,7 +3222,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3249,7 +3258,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3282,7 +3291,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDeleteConversationsRequest request =
@@ -3316,7 +3325,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDeleteConversationsRequest request =
@@ -3354,7 +3363,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDeleteConversationsRequest request =
@@ -3387,7 +3396,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3419,7 +3428,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3449,7 +3458,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IngestConversationsRequest request =
@@ -3485,7 +3494,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IngestConversationsRequest request =
@@ -3521,7 +3530,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IngestConversationsRequest request =
@@ -3555,7 +3564,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3587,7 +3596,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3617,7 +3626,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportInsightsDataRequest request =
@@ -3650,7 +3659,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportInsightsDataRequest request =
@@ -3683,7 +3692,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportInsightsDataRequest request =
@@ -3714,7 +3723,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3749,7 +3758,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3781,7 +3790,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateIssueModelRequest request =
@@ -3812,7 +3821,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateIssueModelRequest request =
@@ -3843,7 +3852,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateIssueModelRequest request =
@@ -3873,7 +3882,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModel issueModel = IssueModel.newBuilder().build();
@@ -3906,7 +3915,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueModelRequest request =
@@ -3936,7 +3945,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueModelRequest request =
@@ -3966,7 +3975,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -3994,7 +4003,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4021,7 +4030,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueModelRequest request =
@@ -4050,7 +4059,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueModelRequest request =
@@ -4079,7 +4088,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4109,7 +4118,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4136,7 +4145,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssueModelsRequest request =
@@ -4165,7 +4174,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssueModelsRequest request =
@@ -4195,7 +4204,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4224,7 +4233,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4251,7 +4260,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueModelRequest request =
@@ -4281,7 +4290,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueModelRequest request =
@@ -4311,7 +4320,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueModelRequest request =
@@ -4341,7 +4350,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4372,7 +4381,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4402,7 +4411,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployIssueModelRequest request =
@@ -4434,7 +4443,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployIssueModelRequest request =
@@ -4466,7 +4475,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployIssueModelRequest request =
@@ -4496,7 +4505,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4529,7 +4538,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4560,7 +4569,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployIssueModelRequest request =
@@ -4592,7 +4601,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployIssueModelRequest request =
@@ -4624,7 +4633,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployIssueModelRequest request =
@@ -4653,7 +4662,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4683,7 +4692,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4712,7 +4721,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportIssueModelRequest request =
@@ -4743,7 +4752,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportIssueModelRequest request =
@@ -4774,7 +4783,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportIssueModelRequest request =
@@ -4803,7 +4812,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4835,7 +4844,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4865,7 +4874,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ImportIssueModelRequest request =
@@ -4897,7 +4906,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ImportIssueModelRequest request =
@@ -4929,7 +4938,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ImportIssueModelRequest request =
@@ -4959,7 +4968,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]");
@@ -4987,7 +4996,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]").toString();
@@ -5014,7 +5023,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueRequest request =
@@ -5044,7 +5053,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueRequest request =
@@ -5073,7 +5082,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName parent = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -5101,7 +5110,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -5128,7 +5137,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssuesRequest request =
@@ -5157,7 +5166,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssuesRequest request =
@@ -5186,7 +5195,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   Issue issue = Issue.newBuilder().build();
@@ -5216,7 +5225,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueRequest request =
@@ -5246,7 +5255,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueRequest request =
@@ -5276,7 +5285,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]");
@@ -5304,7 +5313,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]").toString();
@@ -5331,7 +5340,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueRequest request =
@@ -5361,7 +5370,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueRequest request =
@@ -5391,7 +5400,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName issueModel = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -5423,7 +5432,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String issueModel = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -5452,7 +5461,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateIssueModelStatsRequest request =
@@ -5484,7 +5493,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateIssueModelStatsRequest request =
@@ -5515,7 +5524,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5552,7 +5561,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5588,7 +5597,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreatePhraseMatcherRequest request =
@@ -5618,7 +5627,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreatePhraseMatcherRequest request =
@@ -5649,7 +5658,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   PhraseMatcherName name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]");
@@ -5677,7 +5686,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]").toString();
@@ -5704,7 +5713,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetPhraseMatcherRequest request =
@@ -5734,7 +5743,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetPhraseMatcherRequest request =
@@ -5764,7 +5773,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5797,7 +5806,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5828,7 +5837,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListPhraseMatchersRequest request =
@@ -5864,7 +5873,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListPhraseMatchersRequest request =
@@ -5899,7 +5908,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListPhraseMatchersRequest request =
@@ -5941,7 +5950,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   PhraseMatcherName name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]");
@@ -5971,7 +5980,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]").toString();
@@ -5999,7 +6008,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeletePhraseMatcherRequest request =
@@ -6029,7 +6038,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeletePhraseMatcherRequest request =
@@ -6059,7 +6068,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   PhraseMatcher phraseMatcher = PhraseMatcher.newBuilder().build();
@@ -6094,7 +6103,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdatePhraseMatcherRequest request =
@@ -6124,7 +6133,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdatePhraseMatcherRequest request =
@@ -6155,7 +6164,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -6185,7 +6194,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6213,7 +6222,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateStatsRequest request =
@@ -6243,7 +6252,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateStatsRequest request =
@@ -6274,7 +6283,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   SettingsName name = SettingsName.of("[PROJECT]", "[LOCATION]");
@@ -6302,7 +6311,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = SettingsName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6329,7 +6338,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetSettingsRequest request =
@@ -6358,7 +6367,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetSettingsRequest request =
@@ -6387,7 +6396,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   Settings settings = Settings.newBuilder().build();
@@ -6417,7 +6426,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateSettingsRequest request =
@@ -6447,7 +6456,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateSettingsRequest request =
@@ -6477,7 +6486,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -6513,7 +6522,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6548,7 +6557,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRuleRequest request =
@@ -6578,7 +6587,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRuleRequest request =
@@ -6608,7 +6617,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisRuleName name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]");
@@ -6636,7 +6645,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]").toString();
@@ -6663,7 +6672,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRuleRequest request =
@@ -6692,7 +6701,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRuleRequest request =
@@ -6721,7 +6730,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -6754,7 +6763,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6785,7 +6794,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysisRulesRequest request =
@@ -6819,7 +6828,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysisRulesRequest request =
@@ -6853,7 +6862,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysisRulesRequest request =
@@ -6894,7 +6903,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisRule analysisRule = AnalysisRule.newBuilder().build();
@@ -6929,7 +6938,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateAnalysisRuleRequest request =
@@ -6959,7 +6968,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateAnalysisRuleRequest request =
@@ -6989,7 +6998,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisRuleName name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]");
@@ -7019,7 +7028,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]").toString();
@@ -7047,7 +7056,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRuleRequest request =
@@ -7076,7 +7085,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRuleRequest request =
@@ -7105,7 +7114,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   EncryptionSpecName name = EncryptionSpecName.of("[PROJECT]", "[LOCATION]");
@@ -7135,7 +7144,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = EncryptionSpecName.of("[PROJECT]", "[LOCATION]").toString();
@@ -7162,7 +7171,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetEncryptionSpecRequest request =
@@ -7191,7 +7200,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetEncryptionSpecRequest request =
@@ -7223,7 +7232,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   EncryptionSpec encryptionSpec = EncryptionSpec.newBuilder().build();
@@ -7259,7 +7268,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   InitializeEncryptionSpecRequest request =
@@ -7293,7 +7302,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   InitializeEncryptionSpecRequest request =
@@ -7331,7 +7340,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   InitializeEncryptionSpecRequest request =
@@ -7361,7 +7370,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -7396,7 +7405,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -7428,7 +7437,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateViewRequest request =
@@ -7458,7 +7467,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateViewRequest request =
@@ -7487,7 +7496,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ViewName name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]");
@@ -7515,7 +7524,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]").toString();
@@ -7542,7 +7551,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetViewRequest request =
@@ -7571,7 +7580,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetViewRequest request =
@@ -7599,7 +7608,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -7629,7 +7638,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -7658,7 +7667,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListViewsRequest request =
@@ -7691,7 +7700,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListViewsRequest request =
@@ -7724,7 +7733,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListViewsRequest request =
@@ -7763,7 +7772,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   View view = View.newBuilder().build();
@@ -7793,7 +7802,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateViewRequest request =
@@ -7823,7 +7832,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateViewRequest request =
@@ -7852,7 +7861,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ViewName name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]");
@@ -7880,7 +7889,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]").toString();
@@ -7907,7 +7916,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteViewRequest request =
@@ -7936,7 +7945,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteViewRequest request =
@@ -7965,7 +7974,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QueryMetricsRequest request =
@@ -7998,7 +8007,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QueryMetricsRequest request =
@@ -8031,7 +8040,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QueryMetricsRequest request =
@@ -8063,7 +8072,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName parent =
@@ -8106,7 +8115,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -8150,7 +8159,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaQuestionRequest request =
@@ -8184,7 +8193,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaQuestionRequest request =
@@ -8218,7 +8227,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaQuestionName name =
@@ -8248,7 +8257,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -8278,7 +8287,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaQuestionRequest request =
@@ -8314,7 +8323,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaQuestionRequest request =
@@ -8350,7 +8359,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaQuestion qaQuestion = QaQuestion.newBuilder().build();
@@ -8393,7 +8402,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaQuestionRequest request =
@@ -8423,7 +8432,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaQuestionRequest request =
@@ -8453,7 +8462,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaQuestionName name =
@@ -8483,7 +8492,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -8513,7 +8522,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaQuestionRequest request =
@@ -8549,7 +8558,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaQuestionRequest request =
@@ -8585,7 +8594,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName parent =
@@ -8619,7 +8628,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -8650,7 +8659,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaQuestionsRequest request =
@@ -8686,7 +8695,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaQuestionsRequest request =
@@ -8723,7 +8732,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaQuestionsRequest request =
@@ -8767,7 +8776,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -8809,7 +8818,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -8851,7 +8860,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRequest request =
@@ -8882,7 +8891,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRequest request =
@@ -8913,7 +8922,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -8941,7 +8950,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -8968,7 +8977,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRequest request =
@@ -8997,7 +9006,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRequest request =
@@ -9026,7 +9035,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecard qaScorecard = QaScorecard.newBuilder().build();
@@ -9065,7 +9074,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaScorecardRequest request =
@@ -9095,7 +9104,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaScorecardRequest request =
@@ -9125,7 +9134,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -9155,7 +9164,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -9182,7 +9191,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRequest request =
@@ -9212,7 +9221,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRequest request =
@@ -9242,7 +9251,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -9275,7 +9284,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -9306,7 +9315,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardsRequest request =
@@ -9340,7 +9349,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardsRequest request =
@@ -9374,7 +9383,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardsRequest request =
@@ -9415,7 +9424,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -9460,7 +9469,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -9503,7 +9512,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRevisionRequest request =
@@ -9535,7 +9544,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRevisionRequest request =
@@ -9567,7 +9576,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName name =
@@ -9598,7 +9607,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -9628,7 +9637,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRevisionRequest request =
@@ -9660,7 +9669,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRevisionRequest request =
@@ -9693,7 +9702,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName parent =
@@ -9740,7 +9749,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -9787,7 +9796,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   TuneQaScorecardRevisionRequest request =
@@ -9823,7 +9832,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   TuneQaScorecardRevisionRequest request =
@@ -9863,7 +9872,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   TuneQaScorecardRevisionRequest request =
@@ -9898,7 +9907,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployQaScorecardRevisionRequest request =
@@ -9931,7 +9940,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployQaScorecardRevisionRequest request =
@@ -9964,7 +9973,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployQaScorecardRevisionRequest request =
@@ -9998,7 +10007,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployQaScorecardRevisionRequest request =
@@ -10031,7 +10040,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName name =
@@ -10062,7 +10071,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -10092,7 +10101,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRevisionRequest request =
@@ -10125,7 +10134,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRevisionRequest request =
@@ -10159,7 +10168,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -10194,7 +10203,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -10226,7 +10235,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardRevisionsRequest request =
@@ -10262,7 +10271,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardRevisionsRequest request =
@@ -10297,7 +10306,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardRevisionsRequest request =
@@ -10339,7 +10348,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -10380,7 +10389,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -10422,7 +10431,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateFeedbackLabelRequest request =
@@ -10456,7 +10465,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateFeedbackLabelRequest request =
@@ -10491,7 +10500,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -10527,7 +10536,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -10561,7 +10570,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListFeedbackLabelsRequest request =
@@ -10600,7 +10609,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListFeedbackLabelsRequest request =
@@ -10638,7 +10647,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListFeedbackLabelsRequest request =
@@ -10683,7 +10692,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   FeedbackLabelName name =
@@ -10713,7 +10722,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -10743,7 +10752,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetFeedbackLabelRequest request =
@@ -10775,7 +10784,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetFeedbackLabelRequest request =
@@ -10807,7 +10816,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   FeedbackLabel feedbackLabel = FeedbackLabel.newBuilder().build();
@@ -10842,7 +10851,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateFeedbackLabelRequest request =
@@ -10872,7 +10881,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateFeedbackLabelRequest request =
@@ -10903,7 +10912,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   FeedbackLabelName name =
@@ -10935,7 +10944,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -10966,7 +10975,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteFeedbackLabelRequest request =
@@ -10998,7 +11007,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteFeedbackLabelRequest request =
@@ -11030,7 +11039,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -11064,7 +11073,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -11095,7 +11104,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAllFeedbackLabelsRequest request =
@@ -11131,7 +11140,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAllFeedbackLabelsRequest request =
@@ -11166,7 +11175,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAllFeedbackLabelsRequest request =
@@ -11208,7 +11217,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -11240,7 +11249,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -11270,7 +11279,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkUploadFeedbackLabelsRequest request =
@@ -11302,7 +11311,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkUploadFeedbackLabelsRequest request =
@@ -11338,7 +11347,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkUploadFeedbackLabelsRequest request =
@@ -11369,7 +11378,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -11402,7 +11411,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -11433,7 +11442,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDownloadFeedbackLabelsRequest request =
@@ -11469,7 +11478,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDownloadFeedbackLabelsRequest request =
@@ -11509,7 +11518,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDownloadFeedbackLabelsRequest request =

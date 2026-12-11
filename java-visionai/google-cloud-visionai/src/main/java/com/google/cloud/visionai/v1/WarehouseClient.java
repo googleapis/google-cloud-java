@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
  *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
  *   Asset asset = Asset.newBuilder().build();
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAssetAsync(DeleteAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAssetAsync(AssetName name)
  *           <li><p> deleteAssetAsync(String name)
@@ -275,7 +275,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIndexAsync(CreateIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIndexAsync(CorpusName parent, Index index, String indexId)
  *           <li><p> createIndexAsync(String parent, Index index, String indexId)
@@ -295,7 +295,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateIndexAsync(UpdateIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIndexAsync(Index index, FieldMask updateMask)
  *      </ul>
@@ -353,7 +353,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIndexAsync(DeleteIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIndexAsync(IndexName name)
  *           <li><p> deleteIndexAsync(String name)
@@ -373,7 +373,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCorpusAsync(CreateCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCorpusAsync(String parent, Corpus corpus)
  *      </ul>
@@ -948,7 +948,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIndexEndpointAsync(CreateIndexEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIndexEndpointAsync(LocationName parent, IndexEndpoint indexEndpoint, String indexEndpointId)
  *           <li><p> createIndexEndpointAsync(String parent, IndexEndpoint indexEndpoint, String indexEndpointId)
@@ -1007,7 +1007,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateIndexEndpointAsync(UpdateIndexEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIndexEndpointAsync(IndexEndpoint indexEndpoint, FieldMask updateMask)
  *      </ul>
@@ -1026,7 +1026,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIndexEndpointAsync(DeleteIndexEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIndexEndpointAsync(IndexEndpointName name)
  *           <li><p> deleteIndexEndpointAsync(String name)
@@ -1076,7 +1076,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCollectionAsync(CreateCollectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCollectionAsync(CorpusName parent, Collection collection, String collectionId)
  *           <li><p> createCollectionAsync(String parent, Collection collection, String collectionId)
@@ -1096,7 +1096,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCollectionAsync(DeleteCollectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCollectionAsync(CollectionName name)
  *           <li><p> deleteCollectionAsync(String name)
@@ -1255,8 +1255,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WarehouseSettings to create().
  * For example:
@@ -1268,12 +1269,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WarehouseSettings warehouseSettings =
  *     WarehouseSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WarehouseClient warehouseClient = WarehouseClient.create(warehouseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * warehouseClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1283,10 +1287,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WarehouseSettings warehouseSettings =
  *     WarehouseSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WarehouseClient warehouseClient = WarehouseClient.create(warehouseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * warehouseClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1297,9 +1304,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WarehouseSettings warehouseSettings = WarehouseSettings.newHttpJsonBuilder().build();
  * WarehouseClient warehouseClient = WarehouseClient.create(warehouseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * warehouseClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1389,7 +1398,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Asset asset = Asset.newBuilder().build();
@@ -1429,7 +1438,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Asset asset = Asset.newBuilder().build();
@@ -1469,7 +1478,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -1499,7 +1508,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -1528,7 +1537,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Asset asset = Asset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1559,7 +1568,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1588,7 +1597,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1616,7 +1625,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   Asset response = warehouseClient.getAsset(name);
@@ -1644,7 +1653,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -1672,7 +1681,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1701,7 +1710,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1729,7 +1738,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (Asset element : warehouseClient.listAssets(parent).iterateAll()) {
@@ -1759,7 +1768,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (Asset element : warehouseClient.listAssets(parent).iterateAll()) {
@@ -1788,7 +1797,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1821,7 +1830,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1853,7 +1862,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1892,7 +1901,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   warehouseClient.deleteAssetAsync(name).get();
@@ -1921,7 +1930,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -1949,7 +1958,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -1979,7 +1988,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -2009,7 +2018,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -2043,7 +2052,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UploadAssetRequest request =
    *       UploadAssetRequest.newBuilder()
@@ -2080,7 +2089,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UploadAssetRequest request =
    *       UploadAssetRequest.newBuilder()
@@ -2117,7 +2126,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UploadAssetRequest request =
    *       UploadAssetRequest.newBuilder()
@@ -2147,7 +2156,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateRetrievalUrlRequest request =
    *       GenerateRetrievalUrlRequest.newBuilder()
@@ -2178,7 +2187,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateRetrievalUrlRequest request =
    *       GenerateRetrievalUrlRequest.newBuilder()
@@ -2208,7 +2217,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeAssetRequest request =
    *       AnalyzeAssetRequest.newBuilder()
@@ -2238,7 +2247,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeAssetRequest request =
    *       AnalyzeAssetRequest.newBuilder()
@@ -2268,7 +2277,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeAssetRequest request =
    *       AnalyzeAssetRequest.newBuilder()
@@ -2296,7 +2305,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexAssetRequest request =
    *       IndexAssetRequest.newBuilder()
@@ -2328,7 +2337,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexAssetRequest request =
    *       IndexAssetRequest.newBuilder()
@@ -2360,7 +2369,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexAssetRequest request =
    *       IndexAssetRequest.newBuilder()
@@ -2390,7 +2399,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveIndexAssetRequest request =
    *       RemoveIndexAssetRequest.newBuilder()
@@ -2422,7 +2431,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveIndexAssetRequest request =
    *       RemoveIndexAssetRequest.newBuilder()
@@ -2455,7 +2464,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveIndexAssetRequest request =
    *       RemoveIndexAssetRequest.newBuilder()
@@ -2485,7 +2494,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexName index = IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]");
    *   for (IndexedAsset element : warehouseClient.viewIndexedAssets(index).iterateAll()) {
@@ -2517,7 +2526,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String index =
    *       IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]").toString();
@@ -2548,7 +2557,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewIndexedAssetsRequest request =
    *       ViewIndexedAssetsRequest.newBuilder()
@@ -2582,7 +2591,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewIndexedAssetsRequest request =
    *       ViewIndexedAssetsRequest.newBuilder()
@@ -2617,7 +2626,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewIndexedAssetsRequest request =
    *       ViewIndexedAssetsRequest.newBuilder()
@@ -2659,7 +2668,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Index index = Index.newBuilder().build();
@@ -2700,7 +2709,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Index index = Index.newBuilder().build();
@@ -2741,7 +2750,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -2772,7 +2781,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -2803,7 +2812,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -2833,7 +2842,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Index index = Index.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2868,7 +2877,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexRequest request =
    *       UpdateIndexRequest.newBuilder()
@@ -2899,7 +2908,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexRequest request =
    *       UpdateIndexRequest.newBuilder()
@@ -2930,7 +2939,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexRequest request =
    *       UpdateIndexRequest.newBuilder()
@@ -2958,7 +2967,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]");
    *   Index response = warehouseClient.getIndex(name);
@@ -2986,7 +2995,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]").toString();
@@ -3014,7 +3023,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -3043,7 +3052,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -3071,7 +3080,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (Index element : warehouseClient.listIndexes(parent).iterateAll()) {
@@ -3103,7 +3112,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (Index element : warehouseClient.listIndexes(parent).iterateAll()) {
@@ -3132,7 +3141,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -3164,7 +3173,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -3196,7 +3205,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -3235,7 +3244,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]");
    *   warehouseClient.deleteIndexAsync(name).get();
@@ -3265,7 +3274,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]").toString();
@@ -3294,7 +3303,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -3325,7 +3334,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -3356,7 +3365,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -3384,7 +3393,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = "parent-995424086";
    *   Corpus corpus = Corpus.newBuilder().build();
@@ -3414,7 +3423,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCorpusRequest request =
    *       CreateCorpusRequest.newBuilder()
@@ -3444,7 +3453,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCorpusRequest request =
    *       CreateCorpusRequest.newBuilder()
@@ -3474,7 +3483,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCorpusRequest request =
    *       CreateCorpusRequest.newBuilder()
@@ -3502,7 +3511,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Corpus response = warehouseClient.getCorpus(name);
@@ -3529,7 +3538,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Corpus response = warehouseClient.getCorpus(name);
@@ -3555,7 +3564,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCorpusRequest request =
    *       GetCorpusRequest.newBuilder()
@@ -3583,7 +3592,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCorpusRequest request =
    *       GetCorpusRequest.newBuilder()
@@ -3610,7 +3619,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Corpus corpus = Corpus.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3639,7 +3648,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCorpusRequest request =
    *       UpdateCorpusRequest.newBuilder()
@@ -3668,7 +3677,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCorpusRequest request =
    *       UpdateCorpusRequest.newBuilder()
@@ -3696,7 +3705,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Corpus element : warehouseClient.listCorpora(parent).iterateAll()) {
@@ -3724,7 +3733,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCorporaRequest request =
    *       ListCorporaRequest.newBuilder()
@@ -3757,7 +3766,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCorporaRequest request =
    *       ListCorporaRequest.newBuilder()
@@ -3790,7 +3799,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCorporaRequest request =
    *       ListCorporaRequest.newBuilder()
@@ -3829,7 +3838,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   warehouseClient.deleteCorpus(name);
@@ -3856,7 +3865,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   warehouseClient.deleteCorpus(name);
@@ -3882,7 +3891,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCorpusRequest request =
    *       DeleteCorpusRequest.newBuilder()
@@ -3910,7 +3919,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCorpusRequest request =
    *       DeleteCorpusRequest.newBuilder()
@@ -3937,7 +3946,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeCorpusRequest request =
    *       AnalyzeCorpusRequest.newBuilder()
@@ -3966,7 +3975,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeCorpusRequest request =
    *       AnalyzeCorpusRequest.newBuilder()
@@ -3995,7 +4004,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeCorpusRequest request =
    *       AnalyzeCorpusRequest.newBuilder()
@@ -4022,7 +4031,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   DataSchema dataSchema = DataSchema.newBuilder().build();
@@ -4055,7 +4064,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   DataSchema dataSchema = DataSchema.newBuilder().build();
@@ -4085,7 +4094,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateDataSchemaRequest request =
    *       CreateDataSchemaRequest.newBuilder()
@@ -4114,7 +4123,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateDataSchemaRequest request =
    *       CreateDataSchemaRequest.newBuilder()
@@ -4142,7 +4151,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DataSchema dataSchema = DataSchema.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4176,7 +4185,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateDataSchemaRequest request =
    *       UpdateDataSchemaRequest.newBuilder()
@@ -4205,7 +4214,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateDataSchemaRequest request =
    *       UpdateDataSchemaRequest.newBuilder()
@@ -4233,7 +4242,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DataSchemaName name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]");
@@ -4262,7 +4271,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]")
@@ -4291,7 +4300,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetDataSchemaRequest request =
    *       GetDataSchemaRequest.newBuilder()
@@ -4321,7 +4330,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetDataSchemaRequest request =
    *       GetDataSchemaRequest.newBuilder()
@@ -4350,7 +4359,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DataSchemaName name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]");
@@ -4379,7 +4388,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]")
@@ -4408,7 +4417,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteDataSchemaRequest request =
    *       DeleteDataSchemaRequest.newBuilder()
@@ -4438,7 +4447,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteDataSchemaRequest request =
    *       DeleteDataSchemaRequest.newBuilder()
@@ -4467,7 +4476,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (DataSchema element : warehouseClient.listDataSchemas(parent).iterateAll()) {
@@ -4499,7 +4508,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (DataSchema element : warehouseClient.listDataSchemas(parent).iterateAll()) {
@@ -4528,7 +4537,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListDataSchemasRequest request =
    *       ListDataSchemasRequest.newBuilder()
@@ -4560,7 +4569,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListDataSchemasRequest request =
    *       ListDataSchemasRequest.newBuilder()
@@ -4593,7 +4602,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListDataSchemasRequest request =
    *       ListDataSchemasRequest.newBuilder()
@@ -4632,7 +4641,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName parent = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   Annotation annotation = Annotation.newBuilder().build();
@@ -4673,7 +4682,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -4715,7 +4724,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAnnotationRequest request =
    *       CreateAnnotationRequest.newBuilder()
@@ -4746,7 +4755,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAnnotationRequest request =
    *       CreateAnnotationRequest.newBuilder()
@@ -4776,7 +4785,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnnotationName name =
    *       AnnotationName.of(
@@ -4806,7 +4815,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AnnotationName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]", "[ANNOTATION]")
@@ -4835,7 +4844,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAnnotationRequest request =
    *       GetAnnotationRequest.newBuilder()
@@ -4866,7 +4875,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAnnotationRequest request =
    *       GetAnnotationRequest.newBuilder()
@@ -4896,7 +4905,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName parent = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   for (Annotation element : warehouseClient.listAnnotations(parent).iterateAll()) {
@@ -4928,7 +4937,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -4958,7 +4967,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAnnotationsRequest request =
    *       ListAnnotationsRequest.newBuilder()
@@ -4992,7 +5001,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAnnotationsRequest request =
    *       ListAnnotationsRequest.newBuilder()
@@ -5027,7 +5036,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAnnotationsRequest request =
    *       ListAnnotationsRequest.newBuilder()
@@ -5068,7 +5077,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Annotation annotation = Annotation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5102,7 +5111,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAnnotationRequest request =
    *       UpdateAnnotationRequest.newBuilder()
@@ -5131,7 +5140,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAnnotationRequest request =
    *       UpdateAnnotationRequest.newBuilder()
@@ -5159,7 +5168,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnnotationName name =
    *       AnnotationName.of(
@@ -5189,7 +5198,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AnnotationName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]", "[ANNOTATION]")
@@ -5218,7 +5227,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAnnotationRequest request =
    *       DeleteAnnotationRequest.newBuilder()
@@ -5249,7 +5258,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAnnotationRequest request =
    *       DeleteAnnotationRequest.newBuilder()
@@ -5281,7 +5290,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   BidiStream<IngestAssetRequest, IngestAssetResponse> bidiStream =
    *       warehouseClient.ingestAssetCallable().call();
@@ -5312,7 +5321,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ClipAssetRequest request =
    *       ClipAssetRequest.newBuilder()
@@ -5345,7 +5354,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ClipAssetRequest request =
    *       ClipAssetRequest.newBuilder()
@@ -5375,7 +5384,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateHlsUriRequest request =
    *       GenerateHlsUriRequest.newBuilder()
@@ -5407,7 +5416,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateHlsUriRequest request =
    *       GenerateHlsUriRequest.newBuilder()
@@ -5440,7 +5449,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ImportAssetsRequest request =
    *       ImportAssetsRequest.newBuilder()
@@ -5470,7 +5479,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ImportAssetsRequest request =
    *       ImportAssetsRequest.newBuilder()
@@ -5500,7 +5509,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ImportAssetsRequest request =
    *       ImportAssetsRequest.newBuilder()
@@ -5535,7 +5544,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   SearchConfig searchConfig = SearchConfig.newBuilder().build();
@@ -5584,7 +5593,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   SearchConfig searchConfig = SearchConfig.newBuilder().build();
@@ -5633,7 +5642,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchConfigRequest request =
    *       CreateSearchConfigRequest.newBuilder()
@@ -5671,7 +5680,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchConfigRequest request =
    *       CreateSearchConfigRequest.newBuilder()
@@ -5709,7 +5718,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchConfig searchConfig = SearchConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5753,7 +5762,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchConfigRequest request =
    *       UpdateSearchConfigRequest.newBuilder()
@@ -5790,7 +5799,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchConfigRequest request =
    *       UpdateSearchConfigRequest.newBuilder()
@@ -5819,7 +5828,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchConfigName name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]");
@@ -5848,7 +5857,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]")
@@ -5877,7 +5886,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchConfigRequest request =
    *       GetSearchConfigRequest.newBuilder()
@@ -5908,7 +5917,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchConfigRequest request =
    *       GetSearchConfigRequest.newBuilder()
@@ -5942,7 +5951,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchConfigName name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]");
@@ -5976,7 +5985,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]")
@@ -6009,7 +6018,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchConfigRequest request =
    *       DeleteSearchConfigRequest.newBuilder()
@@ -6043,7 +6052,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchConfigRequest request =
    *       DeleteSearchConfigRequest.newBuilder()
@@ -6073,7 +6082,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (SearchConfig element : warehouseClient.listSearchConfigs(parent).iterateAll()) {
@@ -6105,7 +6114,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (SearchConfig element : warehouseClient.listSearchConfigs(parent).iterateAll()) {
@@ -6135,7 +6144,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchConfigsRequest request =
    *       ListSearchConfigsRequest.newBuilder()
@@ -6167,7 +6176,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchConfigsRequest request =
    *       ListSearchConfigsRequest.newBuilder()
@@ -6200,7 +6209,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchConfigsRequest request =
    *       ListSearchConfigsRequest.newBuilder()
@@ -6240,7 +6249,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   SearchHypernym searchHypernym = SearchHypernym.newBuilder().build();
@@ -6279,7 +6288,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   SearchHypernym searchHypernym = SearchHypernym.newBuilder().build();
@@ -6318,7 +6327,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchHypernymRequest request =
    *       CreateSearchHypernymRequest.newBuilder()
@@ -6348,7 +6357,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchHypernymRequest request =
    *       CreateSearchHypernymRequest.newBuilder()
@@ -6379,7 +6388,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchHypernym searchHypernym = SearchHypernym.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6415,7 +6424,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchHypernymRequest request =
    *       UpdateSearchHypernymRequest.newBuilder()
@@ -6444,7 +6453,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchHypernymRequest request =
    *       UpdateSearchHypernymRequest.newBuilder()
@@ -6474,7 +6483,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchHypernymName name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]");
@@ -6505,7 +6514,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]")
@@ -6534,7 +6543,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchHypernymRequest request =
    *       GetSearchHypernymRequest.newBuilder()
@@ -6565,7 +6574,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchHypernymRequest request =
    *       GetSearchHypernymRequest.newBuilder()
@@ -6596,7 +6605,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchHypernymName name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]");
@@ -6627,7 +6636,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]")
@@ -6657,7 +6666,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchHypernymRequest request =
    *       DeleteSearchHypernymRequest.newBuilder()
@@ -6688,7 +6697,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchHypernymRequest request =
    *       DeleteSearchHypernymRequest.newBuilder()
@@ -6718,7 +6727,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (SearchHypernym element : warehouseClient.listSearchHypernyms(parent).iterateAll()) {
@@ -6750,7 +6759,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (SearchHypernym element : warehouseClient.listSearchHypernyms(parent).iterateAll()) {
@@ -6780,7 +6789,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchHypernymsRequest request =
    *       ListSearchHypernymsRequest.newBuilder()
@@ -6813,7 +6822,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchHypernymsRequest request =
    *       ListSearchHypernymsRequest.newBuilder()
@@ -6846,7 +6855,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchHypernymsRequest request =
    *       ListSearchHypernymsRequest.newBuilder()
@@ -6886,7 +6895,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchAssetsRequest request =
    *       SearchAssetsRequest.newBuilder()
@@ -6923,7 +6932,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchAssetsRequest request =
    *       SearchAssetsRequest.newBuilder()
@@ -6961,7 +6970,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchAssetsRequest request =
    *       SearchAssetsRequest.newBuilder()
@@ -7004,7 +7013,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchIndexEndpointRequest request =
    *       SearchIndexEndpointRequest.newBuilder()
@@ -7040,7 +7049,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchIndexEndpointRequest request =
    *       SearchIndexEndpointRequest.newBuilder()
@@ -7076,7 +7085,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchIndexEndpointRequest request =
    *       SearchIndexEndpointRequest.newBuilder()
@@ -7119,7 +7128,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   IndexEndpoint indexEndpoint = IndexEndpoint.newBuilder().build();
@@ -7160,7 +7169,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   IndexEndpoint indexEndpoint = IndexEndpoint.newBuilder().build();
@@ -7201,7 +7210,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexEndpointRequest request =
    *       CreateIndexEndpointRequest.newBuilder()
@@ -7232,7 +7241,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexEndpointRequest request =
    *       CreateIndexEndpointRequest.newBuilder()
@@ -7264,7 +7273,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexEndpointRequest request =
    *       CreateIndexEndpointRequest.newBuilder()
@@ -7294,7 +7303,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexEndpointName name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]");
    *   IndexEndpoint response = warehouseClient.getIndexEndpoint(name);
@@ -7321,7 +7330,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]").toString();
    *   IndexEndpoint response = warehouseClient.getIndexEndpoint(name);
@@ -7347,7 +7356,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexEndpointRequest request =
    *       GetIndexEndpointRequest.newBuilder()
@@ -7376,7 +7385,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexEndpointRequest request =
    *       GetIndexEndpointRequest.newBuilder()
@@ -7405,7 +7414,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (IndexEndpoint element : warehouseClient.listIndexEndpoints(parent).iterateAll()) {
@@ -7436,7 +7445,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (IndexEndpoint element : warehouseClient.listIndexEndpoints(parent).iterateAll()) {
@@ -7465,7 +7474,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexEndpointsRequest request =
    *       ListIndexEndpointsRequest.newBuilder()
@@ -7499,7 +7508,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexEndpointsRequest request =
    *       ListIndexEndpointsRequest.newBuilder()
@@ -7533,7 +7542,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexEndpointsRequest request =
    *       ListIndexEndpointsRequest.newBuilder()
@@ -7574,7 +7583,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexEndpoint indexEndpoint = IndexEndpoint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7612,7 +7621,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexEndpointRequest request =
    *       UpdateIndexEndpointRequest.newBuilder()
@@ -7642,7 +7651,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexEndpointRequest request =
    *       UpdateIndexEndpointRequest.newBuilder()
@@ -7673,7 +7682,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexEndpointRequest request =
    *       UpdateIndexEndpointRequest.newBuilder()
@@ -7702,7 +7711,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexEndpointName name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]");
    *   warehouseClient.deleteIndexEndpointAsync(name).get();
@@ -7732,7 +7741,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]").toString();
    *   warehouseClient.deleteIndexEndpointAsync(name).get();
@@ -7760,7 +7769,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexEndpointRequest request =
    *       DeleteIndexEndpointRequest.newBuilder()
@@ -7790,7 +7799,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexEndpointRequest request =
    *       DeleteIndexEndpointRequest.newBuilder()
@@ -7820,7 +7829,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexEndpointRequest request =
    *       DeleteIndexEndpointRequest.newBuilder()
@@ -7849,7 +7858,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeployIndexRequest request =
    *       DeployIndexRequest.newBuilder()
@@ -7880,7 +7889,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeployIndexRequest request =
    *       DeployIndexRequest.newBuilder()
@@ -7911,7 +7920,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeployIndexRequest request =
    *       DeployIndexRequest.newBuilder()
@@ -7940,7 +7949,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UndeployIndexRequest request =
    *       UndeployIndexRequest.newBuilder()
@@ -7970,7 +7979,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UndeployIndexRequest request =
    *       UndeployIndexRequest.newBuilder()
@@ -8000,7 +8009,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UndeployIndexRequest request =
    *       UndeployIndexRequest.newBuilder()
@@ -8028,7 +8037,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Collection collection = Collection.newBuilder().build();
@@ -8070,7 +8079,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Collection collection = Collection.newBuilder().build();
@@ -8112,7 +8121,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCollectionRequest request =
    *       CreateCollectionRequest.newBuilder()
@@ -8143,7 +8152,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCollectionRequest request =
    *       CreateCollectionRequest.newBuilder()
@@ -8174,7 +8183,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCollectionRequest request =
    *       CreateCollectionRequest.newBuilder()
@@ -8203,7 +8212,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionName name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]");
@@ -8233,7 +8242,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]")
@@ -8262,7 +8271,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCollectionRequest request =
    *       DeleteCollectionRequest.newBuilder()
@@ -8293,7 +8302,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCollectionRequest request =
    *       DeleteCollectionRequest.newBuilder()
@@ -8324,7 +8333,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCollectionRequest request =
    *       DeleteCollectionRequest.newBuilder()
@@ -8353,7 +8362,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionName name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]");
@@ -8382,7 +8391,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]")
@@ -8411,7 +8420,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCollectionRequest request =
    *       GetCollectionRequest.newBuilder()
@@ -8441,7 +8450,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCollectionRequest request =
    *       GetCollectionRequest.newBuilder()
@@ -8470,7 +8479,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Collection collection = Collection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8508,7 +8517,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCollectionRequest request =
    *       UpdateCollectionRequest.newBuilder()
@@ -8537,7 +8546,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCollectionRequest request =
    *       UpdateCollectionRequest.newBuilder()
@@ -8565,7 +8574,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (Collection element : warehouseClient.listCollections(parent).iterateAll()) {
@@ -8597,7 +8606,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (Collection element : warehouseClient.listCollections(parent).iterateAll()) {
@@ -8626,7 +8635,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCollectionsRequest request =
    *       ListCollectionsRequest.newBuilder()
@@ -8658,7 +8667,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCollectionsRequest request =
    *       ListCollectionsRequest.newBuilder()
@@ -8691,7 +8700,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCollectionsRequest request =
    *       ListCollectionsRequest.newBuilder()
@@ -8730,7 +8739,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionItem item = CollectionItem.newBuilder().build();
    *   AddCollectionItemResponse response = warehouseClient.addCollectionItem(item);
@@ -8756,7 +8765,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AddCollectionItemRequest request =
    *       AddCollectionItemRequest.newBuilder()
@@ -8784,7 +8793,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AddCollectionItemRequest request =
    *       AddCollectionItemRequest.newBuilder()
@@ -8813,7 +8822,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionItem item = CollectionItem.newBuilder().build();
    *   RemoveCollectionItemResponse response = warehouseClient.removeCollectionItem(item);
@@ -8840,7 +8849,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveCollectionItemRequest request =
    *       RemoveCollectionItemRequest.newBuilder()
@@ -8869,7 +8878,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveCollectionItemRequest request =
    *       RemoveCollectionItemRequest.newBuilder()
@@ -8898,7 +8907,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionName collection =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]");
@@ -8932,7 +8941,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String collection =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]")
@@ -8964,7 +8973,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewCollectionItemsRequest request =
    *       ViewCollectionItemsRequest.newBuilder()
@@ -8999,7 +9008,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewCollectionItemsRequest request =
    *       ViewCollectionItemsRequest.newBuilder()
@@ -9034,7 +9043,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewCollectionItemsRequest request =
    *       ViewCollectionItemsRequest.newBuilder()
@@ -9076,7 +9085,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9109,7 +9118,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9142,7 +9151,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9181,7 +9190,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = warehouseClient.getLocation(request);
@@ -9206,7 +9215,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = warehouseClient.getLocationCallable().futureCall(request);

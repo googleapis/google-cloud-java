@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Rule rule = Rule.newBuilder().build();
@@ -213,7 +213,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRetrohuntAsync(CreateRetrohuntRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRetrohuntAsync(RuleName parent, Retrohunt retrohunt)
  *           <li><p> createRetrohuntAsync(String parent, Retrohunt retrohunt)
@@ -326,8 +326,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RuleServiceSettings to
  * create(). For example:
@@ -339,12 +340,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RuleServiceSettings ruleServiceSettings =
  *     RuleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RuleServiceClient ruleServiceClient = RuleServiceClient.create(ruleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ruleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -354,10 +358,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RuleServiceSettings ruleServiceSettings =
  *     RuleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RuleServiceClient ruleServiceClient = RuleServiceClient.create(ruleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ruleServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -368,9 +375,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RuleServiceSettings ruleServiceSettings = RuleServiceSettings.newHttpJsonBuilder().build();
  * RuleServiceClient ruleServiceClient = RuleServiceClient.create(ruleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ruleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -461,7 +470,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Rule rule = Rule.newBuilder().build();
@@ -494,7 +503,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Rule rule = Rule.newBuilder().build();
@@ -524,7 +533,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRuleRequest request =
    *       CreateRuleRequest.newBuilder()
@@ -553,7 +562,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRuleRequest request =
    *       CreateRuleRequest.newBuilder()
@@ -581,7 +590,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   Rule response = ruleServiceClient.getRule(name);
@@ -609,7 +618,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   Rule response = ruleServiceClient.getRule(name);
@@ -636,7 +645,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleRequest request =
    *       GetRuleRequest.newBuilder()
@@ -665,7 +674,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleRequest request =
    *       GetRuleRequest.newBuilder()
@@ -693,7 +702,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (Rule element : ruleServiceClient.listRules(parent).iterateAll()) {
@@ -723,7 +732,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (Rule element : ruleServiceClient.listRules(parent).iterateAll()) {
@@ -752,7 +761,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -786,7 +795,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -819,7 +828,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -859,7 +868,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   Rule rule = Rule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -891,7 +900,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleRequest request =
    *       UpdateRuleRequest.newBuilder()
@@ -920,7 +929,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleRequest request =
    *       UpdateRuleRequest.newBuilder()
@@ -948,7 +957,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   ruleServiceClient.deleteRule(name);
@@ -977,7 +986,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   ruleServiceClient.deleteRule(name);
@@ -1005,7 +1014,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   DeleteRuleRequest request =
    *       DeleteRuleRequest.newBuilder()
@@ -1034,7 +1043,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   DeleteRuleRequest request =
    *       DeleteRuleRequest.newBuilder()
@@ -1062,7 +1071,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   InstanceName instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   String ruleText = "ruleText763458121";
@@ -1097,7 +1106,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   String ruleText = "ruleText763458121";
@@ -1128,7 +1137,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   VerifyRuleTextRequest request =
    *       VerifyRuleTextRequest.newBuilder()
@@ -1157,7 +1166,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   VerifyRuleTextRequest request =
    *       VerifyRuleTextRequest.newBuilder()
@@ -1187,7 +1196,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   for (Rule element : ruleServiceClient.listRuleRevisions(name).iterateAll()) {
@@ -1219,7 +1228,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   for (Rule element : ruleServiceClient.listRuleRevisions(name).iterateAll()) {
@@ -1248,7 +1257,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleRevisionsRequest request =
    *       ListRuleRevisionsRequest.newBuilder()
@@ -1281,7 +1290,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleRevisionsRequest request =
    *       ListRuleRevisionsRequest.newBuilder()
@@ -1315,7 +1324,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleRevisionsRequest request =
    *       ListRuleRevisionsRequest.newBuilder()
@@ -1356,7 +1365,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   Retrohunt retrohunt = Retrohunt.newBuilder().build();
@@ -1390,7 +1399,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   Retrohunt retrohunt = Retrohunt.newBuilder().build();
@@ -1421,7 +1430,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRetrohuntRequest request =
    *       CreateRetrohuntRequest.newBuilder()
@@ -1451,7 +1460,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRetrohuntRequest request =
    *       CreateRetrohuntRequest.newBuilder()
@@ -1481,7 +1490,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRetrohuntRequest request =
    *       CreateRetrohuntRequest.newBuilder()
@@ -1509,7 +1518,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RetrohuntName name =
    *       RetrohuntName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]", "[RETROHUNT]");
@@ -1538,7 +1547,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name =
    *       RetrohuntName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]", "[RETROHUNT]")
@@ -1567,7 +1576,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRetrohuntRequest request =
    *       GetRetrohuntRequest.newBuilder()
@@ -1597,7 +1606,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRetrohuntRequest request =
    *       GetRetrohuntRequest.newBuilder()
@@ -1626,7 +1635,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   for (Retrohunt element : ruleServiceClient.listRetrohunts(parent).iterateAll()) {
@@ -1658,7 +1667,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   for (Retrohunt element : ruleServiceClient.listRetrohunts(parent).iterateAll()) {
@@ -1687,7 +1696,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRetrohuntsRequest request =
    *       ListRetrohuntsRequest.newBuilder()
@@ -1720,7 +1729,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRetrohuntsRequest request =
    *       ListRetrohuntsRequest.newBuilder()
@@ -1754,7 +1763,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRetrohuntsRequest request =
    *       ListRetrohuntsRequest.newBuilder()
@@ -1794,7 +1803,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleDeploymentName name =
    *       RuleDeploymentName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
@@ -1825,7 +1834,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name =
    *       RuleDeploymentName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
@@ -1853,7 +1862,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleDeploymentRequest request =
    *       GetRuleDeploymentRequest.newBuilder()
@@ -1883,7 +1892,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleDeploymentRequest request =
    *       GetRuleDeploymentRequest.newBuilder()
@@ -1913,7 +1922,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   for (RuleDeployment element : ruleServiceClient.listRuleDeployments(parent).iterateAll()) {
@@ -1946,7 +1955,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   for (RuleDeployment element : ruleServiceClient.listRuleDeployments(parent).iterateAll()) {
@@ -1977,7 +1986,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleDeploymentsRequest request =
    *       ListRuleDeploymentsRequest.newBuilder()
@@ -2011,7 +2020,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleDeploymentsRequest request =
    *       ListRuleDeploymentsRequest.newBuilder()
@@ -2045,7 +2054,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleDeploymentsRequest request =
    *       ListRuleDeploymentsRequest.newBuilder()
@@ -2088,7 +2097,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleDeployment ruleDeployment = RuleDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2126,7 +2135,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleDeploymentRequest request =
    *       UpdateRuleDeploymentRequest.newBuilder()
@@ -2157,7 +2166,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleDeploymentRequest request =
    *       UpdateRuleDeploymentRequest.newBuilder()

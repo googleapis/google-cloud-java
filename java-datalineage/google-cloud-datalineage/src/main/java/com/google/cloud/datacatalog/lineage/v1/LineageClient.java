@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LineageClient lineageClient = LineageClient.create()) {
  *   String parent = "parent-995424086";
  *   Struct openLineage = Struct.newBuilder().build();
@@ -179,7 +179,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteProcessAsync(DeleteProcessRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProcessAsync(ProcessName name)
  *           <li><p> deleteProcessAsync(String name)
@@ -275,7 +275,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRunAsync(DeleteRunRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRunAsync(RunName name)
  *           <li><p> deleteRunAsync(String name)
@@ -422,8 +422,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LineageSettings to create().
  * For example:
@@ -435,12 +436,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LineageSettings lineageSettings =
  *     LineageSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LineageClient lineageClient = LineageClient.create(lineageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineageClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -450,9 +454,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LineageSettings lineageSettings = LineageSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LineageClient lineageClient = LineageClient.create(lineageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineageClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -463,9 +470,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LineageSettings lineageSettings = LineageSettings.newHttpJsonBuilder().build();
  * LineageClient lineageClient = LineageClient.create(lineageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineageClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -557,7 +566,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = "parent-995424086";
    *   Struct openLineage = Struct.newBuilder().build();
@@ -595,7 +604,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ProcessOpenLineageRunEventRequest request =
    *       ProcessOpenLineageRunEventRequest.newBuilder()
@@ -629,7 +638,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ProcessOpenLineageRunEventRequest request =
    *       ProcessOpenLineageRunEventRequest.newBuilder()
@@ -660,7 +669,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Process process = Process.newBuilder().build();
@@ -692,7 +701,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Process process = Process.newBuilder().build();
@@ -721,7 +730,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   CreateProcessRequest request =
    *       CreateProcessRequest.newBuilder()
@@ -751,7 +760,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   CreateProcessRequest request =
    *       CreateProcessRequest.newBuilder()
@@ -780,7 +789,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   Process process = Process.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -811,7 +820,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   UpdateProcessRequest request =
    *       UpdateProcessRequest.newBuilder()
@@ -842,7 +851,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   UpdateProcessRequest request =
    *       UpdateProcessRequest.newBuilder()
@@ -872,7 +881,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ProcessName name = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]");
    *   Process response = lineageClient.getProcess(name);
@@ -899,7 +908,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String name = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]").toString();
    *   Process response = lineageClient.getProcess(name);
@@ -925,7 +934,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   GetProcessRequest request =
    *       GetProcessRequest.newBuilder()
@@ -953,7 +962,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   GetProcessRequest request =
    *       GetProcessRequest.newBuilder()
@@ -980,7 +989,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Process element : lineageClient.listProcesses(parent).iterateAll()) {
@@ -1012,7 +1021,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Process element : lineageClient.listProcesses(parent).iterateAll()) {
@@ -1041,7 +1050,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListProcessesRequest request =
    *       ListProcessesRequest.newBuilder()
@@ -1073,7 +1082,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListProcessesRequest request =
    *       ListProcessesRequest.newBuilder()
@@ -1105,7 +1114,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListProcessesRequest request =
    *       ListProcessesRequest.newBuilder()
@@ -1143,7 +1152,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ProcessName name = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]");
    *   lineageClient.deleteProcessAsync(name).get();
@@ -1171,7 +1180,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String name = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]").toString();
    *   lineageClient.deleteProcessAsync(name).get();
@@ -1197,7 +1206,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteProcessRequest request =
    *       DeleteProcessRequest.newBuilder()
@@ -1227,7 +1236,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteProcessRequest request =
    *       DeleteProcessRequest.newBuilder()
@@ -1257,7 +1266,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteProcessRequest request =
    *       DeleteProcessRequest.newBuilder()
@@ -1285,7 +1294,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ProcessName parent = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]");
    *   Run run = Run.newBuilder().build();
@@ -1317,7 +1326,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]").toString();
    *   Run run = Run.newBuilder().build();
@@ -1345,7 +1354,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   CreateRunRequest request =
    *       CreateRunRequest.newBuilder()
@@ -1375,7 +1384,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   CreateRunRequest request =
    *       CreateRunRequest.newBuilder()
@@ -1404,7 +1413,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   Run run = Run.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1436,7 +1445,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   UpdateRunRequest request =
    *       UpdateRunRequest.newBuilder()
@@ -1466,7 +1475,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   UpdateRunRequest request =
    *       UpdateRunRequest.newBuilder()
@@ -1495,7 +1504,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   RunName name = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]");
    *   Run response = lineageClient.getRun(name);
@@ -1522,7 +1531,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String name = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]").toString();
    *   Run response = lineageClient.getRun(name);
@@ -1548,7 +1557,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   GetRunRequest request =
    *       GetRunRequest.newBuilder()
@@ -1576,7 +1585,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   GetRunRequest request =
    *       GetRunRequest.newBuilder()
@@ -1603,7 +1612,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ProcessName parent = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]");
    *   for (Run element : lineageClient.listRuns(parent).iterateAll()) {
@@ -1632,7 +1641,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = ProcessName.of("[PROJECT]", "[LOCATION]", "[PROCESS]").toString();
    *   for (Run element : lineageClient.listRuns(parent).iterateAll()) {
@@ -1660,7 +1669,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListRunsRequest request =
    *       ListRunsRequest.newBuilder()
@@ -1692,7 +1701,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListRunsRequest request =
    *       ListRunsRequest.newBuilder()
@@ -1723,7 +1732,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListRunsRequest request =
    *       ListRunsRequest.newBuilder()
@@ -1761,7 +1770,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   RunName name = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]");
    *   lineageClient.deleteRunAsync(name).get();
@@ -1788,7 +1797,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String name = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]").toString();
    *   lineageClient.deleteRunAsync(name).get();
@@ -1814,7 +1823,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteRunRequest request =
    *       DeleteRunRequest.newBuilder()
@@ -1843,7 +1852,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteRunRequest request =
    *       DeleteRunRequest.newBuilder()
@@ -1873,7 +1882,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteRunRequest request =
    *       DeleteRunRequest.newBuilder()
@@ -1901,7 +1910,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   RunName parent = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]");
    *   LineageEvent lineageEvent = LineageEvent.newBuilder().build();
@@ -1934,7 +1943,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]").toString();
    *   LineageEvent lineageEvent = LineageEvent.newBuilder().build();
@@ -1966,7 +1975,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   CreateLineageEventRequest request =
    *       CreateLineageEventRequest.newBuilder()
@@ -1996,7 +2005,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   CreateLineageEventRequest request =
    *       CreateLineageEventRequest.newBuilder()
@@ -2026,7 +2035,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   LineageEventName name =
    *       LineageEventName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]", "[LINEAGE_EVENT]");
@@ -2054,7 +2063,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String name =
    *       LineageEventName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]", "[LINEAGE_EVENT]")
@@ -2082,7 +2091,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   GetLineageEventRequest request =
    *       GetLineageEventRequest.newBuilder()
@@ -2113,7 +2122,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   GetLineageEventRequest request =
    *       GetLineageEventRequest.newBuilder()
@@ -2143,7 +2152,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   RunName parent = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]");
    *   for (LineageEvent element : lineageClient.listLineageEvents(parent).iterateAll()) {
@@ -2174,7 +2183,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String parent = RunName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]").toString();
    *   for (LineageEvent element : lineageClient.listLineageEvents(parent).iterateAll()) {
@@ -2203,7 +2212,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListLineageEventsRequest request =
    *       ListLineageEventsRequest.newBuilder()
@@ -2235,7 +2244,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListLineageEventsRequest request =
    *       ListLineageEventsRequest.newBuilder()
@@ -2268,7 +2277,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   ListLineageEventsRequest request =
    *       ListLineageEventsRequest.newBuilder()
@@ -2308,7 +2317,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   LineageEventName name =
    *       LineageEventName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]", "[LINEAGE_EVENT]");
@@ -2338,7 +2347,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   String name =
    *       LineageEventName.of("[PROJECT]", "[LOCATION]", "[PROCESS]", "[RUN]", "[LINEAGE_EVENT]")
@@ -2367,7 +2376,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteLineageEventRequest request =
    *       DeleteLineageEventRequest.newBuilder()
@@ -2399,7 +2408,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   DeleteLineageEventRequest request =
    *       DeleteLineageEventRequest.newBuilder()
@@ -2436,7 +2445,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   SearchLinksRequest request =
    *       SearchLinksRequest.newBuilder()
@@ -2474,7 +2483,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   SearchLinksRequest request =
    *       SearchLinksRequest.newBuilder()
@@ -2512,7 +2521,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   SearchLinksRequest request =
    *       SearchLinksRequest.newBuilder()
@@ -2561,7 +2570,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   BatchSearchLinkProcessesRequest request =
    *       BatchSearchLinkProcessesRequest.newBuilder()
@@ -2606,7 +2615,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   BatchSearchLinkProcessesRequest request =
    *       BatchSearchLinkProcessesRequest.newBuilder()
@@ -2651,7 +2660,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   BatchSearchLinkProcessesRequest request =
    *       BatchSearchLinkProcessesRequest.newBuilder()
@@ -2718,7 +2727,7 @@ public class LineageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineageClient lineageClient = LineageClient.create()) {
    *   SearchLineageStreamingRequest request =
    *       SearchLineageStreamingRequest.newBuilder()

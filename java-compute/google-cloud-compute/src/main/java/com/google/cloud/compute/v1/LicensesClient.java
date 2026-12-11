@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LicensesClient licensesClient = LicensesClient.create()) {
  *   String project = "project-309310695";
  *   String license = "license166757441";
@@ -76,7 +76,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteLicenseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String license)
  *      </ul>
@@ -131,7 +131,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertLicenseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, License licenseResource)
  *      </ul>
@@ -205,7 +205,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAsync(UpdateLicenseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String license, License licenseResource)
  *      </ul>
@@ -221,8 +221,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LicensesSettings to create().
  * For example:
@@ -234,12 +235,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LicensesSettings licensesSettings =
  *     LicensesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LicensesClient licensesClient = LicensesClient.create(licensesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licensesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -249,10 +253,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LicensesSettings licensesSettings =
  *     LicensesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LicensesClient licensesClient = LicensesClient.create(licensesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licensesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -318,7 +325,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   String license = "license166757441";
@@ -348,7 +355,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   DeleteLicenseRequest request =
    *       DeleteLicenseRequest.newBuilder()
@@ -379,7 +386,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   DeleteLicenseRequest request =
    *       DeleteLicenseRequest.newBuilder()
@@ -411,7 +418,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   DeleteLicenseRequest request =
    *       DeleteLicenseRequest.newBuilder()
@@ -441,7 +448,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   String license = "license166757441";
@@ -471,7 +478,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   GetLicenseRequest request =
    *       GetLicenseRequest.newBuilder()
@@ -501,7 +508,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   GetLicenseRequest request =
    *       GetLicenseRequest.newBuilder()
@@ -531,7 +538,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -562,7 +569,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   GetIamPolicyLicenseRequest request =
    *       GetIamPolicyLicenseRequest.newBuilder()
@@ -594,7 +601,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   GetIamPolicyLicenseRequest request =
    *       GetIamPolicyLicenseRequest.newBuilder()
@@ -624,7 +631,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   License licenseResource = License.newBuilder().build();
@@ -658,7 +665,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   InsertLicenseRequest request =
    *       InsertLicenseRequest.newBuilder()
@@ -689,7 +696,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   InsertLicenseRequest request =
    *       InsertLicenseRequest.newBuilder()
@@ -721,7 +728,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   InsertLicenseRequest request =
    *       InsertLicenseRequest.newBuilder()
@@ -755,7 +762,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   for (License element : licensesClient.list(project).iterateAll()) {
@@ -788,7 +795,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   ListLicensesRequest request =
    *       ListLicensesRequest.newBuilder()
@@ -827,7 +834,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   ListLicensesRequest request =
    *       ListLicensesRequest.newBuilder()
@@ -865,7 +872,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   ListLicensesRequest request =
    *       ListLicensesRequest.newBuilder()
@@ -907,7 +914,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -947,7 +954,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   SetIamPolicyLicenseRequest request =
    *       SetIamPolicyLicenseRequest.newBuilder()
@@ -979,7 +986,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   SetIamPolicyLicenseRequest request =
    *       SetIamPolicyLicenseRequest.newBuilder()
@@ -1010,7 +1017,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -1050,7 +1057,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   TestIamPermissionsLicenseRequest request =
    *       TestIamPermissionsLicenseRequest.newBuilder()
@@ -1083,7 +1090,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   TestIamPermissionsLicenseRequest request =
    *       TestIamPermissionsLicenseRequest.newBuilder()
@@ -1115,7 +1122,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   String project = "project-309310695";
    *   String license = "license166757441";
@@ -1152,7 +1159,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   UpdateLicenseRequest request =
    *       UpdateLicenseRequest.newBuilder()
@@ -1185,7 +1192,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   UpdateLicenseRequest request =
    *       UpdateLicenseRequest.newBuilder()
@@ -1219,7 +1226,7 @@ public class LicensesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicensesClient licensesClient = LicensesClient.create()) {
    *   UpdateLicenseRequest request =
    *       UpdateLicenseRequest.newBuilder()

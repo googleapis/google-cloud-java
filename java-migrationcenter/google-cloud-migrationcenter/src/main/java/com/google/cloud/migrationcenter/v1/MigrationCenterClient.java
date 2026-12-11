@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
  *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
  *   Asset response = migrationCenterClient.getAsset(name);
@@ -222,7 +222,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createImportJobAsync(CreateImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createImportJobAsync(LocationName parent, ImportJob importJob, String importJobId)
  *           <li><p> createImportJobAsync(String parent, ImportJob importJob, String importJobId)
@@ -281,7 +281,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteImportJobAsync(DeleteImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteImportJobAsync(ImportJobName name)
  *           <li><p> deleteImportJobAsync(String name)
@@ -301,7 +301,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateImportJobAsync(UpdateImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateImportJobAsync(ImportJob importJob, FieldMask updateMask)
  *      </ul>
@@ -320,7 +320,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> validateImportJobAsync(ValidateImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> validateImportJobAsync(ImportJobName name)
  *           <li><p> validateImportJobAsync(String name)
@@ -340,7 +340,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runImportJobAsync(RunImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runImportJobAsync(ImportJobName name)
  *           <li><p> runImportJobAsync(String name)
@@ -399,7 +399,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createImportDataFileAsync(CreateImportDataFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createImportDataFileAsync(ImportJobName parent, ImportDataFile importDataFile, String importDataFileId)
  *           <li><p> createImportDataFileAsync(String parent, ImportDataFile importDataFile, String importDataFileId)
@@ -419,7 +419,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteImportDataFileAsync(DeleteImportDataFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteImportDataFileAsync(ImportDataFileName name)
  *           <li><p> deleteImportDataFileAsync(String name)
@@ -478,7 +478,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGroupAsync(CreateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGroupAsync(LocationName parent, Group group, String groupId)
  *           <li><p> createGroupAsync(String parent, Group group, String groupId)
@@ -498,7 +498,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGroupAsync(UpdateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGroupAsync(Group group, FieldMask updateMask)
  *      </ul>
@@ -517,7 +517,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGroupAsync(DeleteGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGroupAsync(GroupName name)
  *           <li><p> deleteGroupAsync(String name)
@@ -537,7 +537,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAssetsToGroupAsync(AddAssetsToGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAssetsToGroupAsync(GroupName group)
  *           <li><p> addAssetsToGroupAsync(String group)
@@ -557,7 +557,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeAssetsFromGroupAsync(RemoveAssetsFromGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAssetsFromGroupAsync(GroupName group)
  *           <li><p> removeAssetsFromGroupAsync(String group)
@@ -655,7 +655,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSourceAsync(CreateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSourceAsync(LocationName parent, Source source, String sourceId)
  *           <li><p> createSourceAsync(String parent, Source source, String sourceId)
@@ -675,7 +675,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSourceAsync(UpdateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSourceAsync(Source source, FieldMask updateMask)
  *      </ul>
@@ -694,7 +694,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSourceAsync(DeleteSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSourceAsync(SourceName name)
  *           <li><p> deleteSourceAsync(String name)
@@ -753,7 +753,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPreferenceSetAsync(CreatePreferenceSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPreferenceSetAsync(LocationName parent, PreferenceSet preferenceSet, String preferenceSetId)
  *           <li><p> createPreferenceSetAsync(String parent, PreferenceSet preferenceSet, String preferenceSetId)
@@ -773,7 +773,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePreferenceSetAsync(UpdatePreferenceSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePreferenceSetAsync(PreferenceSet preferenceSet, FieldMask updateMask)
  *      </ul>
@@ -792,7 +792,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePreferenceSetAsync(DeletePreferenceSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePreferenceSetAsync(PreferenceSetName name)
  *           <li><p> deletePreferenceSetAsync(String name)
@@ -831,7 +831,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSettingsAsync(UpdateSettingsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSettingsAsync(Settings settings, FieldMask updateMask)
  *      </ul>
@@ -850,7 +850,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReportConfigAsync(CreateReportConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReportConfigAsync(LocationName parent, ReportConfig reportConfig, String reportConfigId)
  *           <li><p> createReportConfigAsync(String parent, ReportConfig reportConfig, String reportConfigId)
@@ -909,7 +909,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteReportConfigAsync(DeleteReportConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReportConfigAsync(ReportConfigName name)
  *           <li><p> deleteReportConfigAsync(String name)
@@ -929,7 +929,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReportAsync(CreateReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReportAsync(ReportConfigName parent, Report report, String reportId)
  *           <li><p> createReportAsync(String parent, Report report, String reportId)
@@ -988,7 +988,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteReportAsync(DeleteReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReportAsync(ReportName name)
  *           <li><p> deleteReportAsync(String name)
@@ -1034,8 +1034,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MigrationCenterSettings to
  * create(). For example:
@@ -1047,13 +1048,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MigrationCenterSettings migrationCenterSettings =
  *     MigrationCenterSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MigrationCenterClient migrationCenterClient =
  *     MigrationCenterClient.create(migrationCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationCenterClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1063,11 +1067,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MigrationCenterSettings migrationCenterSettings =
  *     MigrationCenterSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MigrationCenterClient migrationCenterClient =
  *     MigrationCenterClient.create(migrationCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationCenterClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1078,11 +1085,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MigrationCenterSettings migrationCenterSettings =
  *     MigrationCenterSettings.newHttpJsonBuilder().build();
  * MigrationCenterClient migrationCenterClient =
  *     MigrationCenterClient.create(migrationCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationCenterClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1174,7 +1183,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Asset element : migrationCenterClient.listAssets(parent).iterateAll()) {
@@ -1203,7 +1212,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Asset element : migrationCenterClient.listAssets(parent).iterateAll()) {
@@ -1231,7 +1240,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1266,7 +1275,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1300,7 +1309,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1341,7 +1350,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
    *   Asset response = migrationCenterClient.getAsset(name);
@@ -1368,7 +1377,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]").toString();
    *   Asset response = migrationCenterClient.getAsset(name);
@@ -1394,7 +1403,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1423,7 +1432,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1451,7 +1460,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Asset asset = Asset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1483,7 +1492,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1513,7 +1522,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1542,7 +1551,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<UpdateAssetRequest> requests = new ArrayList<>();
@@ -1577,7 +1586,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<UpdateAssetRequest> requests = new ArrayList<>();
@@ -1609,7 +1618,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchUpdateAssetsRequest request =
    *       BatchUpdateAssetsRequest.newBuilder()
@@ -1638,7 +1647,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchUpdateAssetsRequest request =
    *       BatchUpdateAssetsRequest.newBuilder()
@@ -1668,7 +1677,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
    *   migrationCenterClient.deleteAsset(name);
@@ -1695,7 +1704,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]").toString();
    *   migrationCenterClient.deleteAsset(name);
@@ -1721,7 +1730,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -1750,7 +1759,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -1778,7 +1787,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<String> names = new ArrayList<>();
@@ -1811,7 +1820,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1841,7 +1850,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchDeleteAssetsRequest request =
    *       BatchDeleteAssetsRequest.newBuilder()
@@ -1871,7 +1880,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchDeleteAssetsRequest request =
    *       BatchDeleteAssetsRequest.newBuilder()
@@ -1901,7 +1910,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportAssetFramesRequest request =
    *       ReportAssetFramesRequest.newBuilder()
@@ -1931,7 +1940,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportAssetFramesRequest request =
    *       ReportAssetFramesRequest.newBuilder()
@@ -1962,7 +1971,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AggregateAssetsValuesRequest request =
    *       AggregateAssetsValuesRequest.newBuilder()
@@ -1993,7 +2002,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AggregateAssetsValuesRequest request =
    *       AggregateAssetsValuesRequest.newBuilder()
@@ -2024,7 +2033,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ImportJob importJob = ImportJob.newBuilder().build();
@@ -2061,7 +2070,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ImportJob importJob = ImportJob.newBuilder().build();
@@ -2098,7 +2107,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportJobRequest request =
    *       CreateImportJobRequest.newBuilder()
@@ -2130,7 +2139,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportJobRequest request =
    *       CreateImportJobRequest.newBuilder()
@@ -2162,7 +2171,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportJobRequest request =
    *       CreateImportJobRequest.newBuilder()
@@ -2193,7 +2202,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ImportJob element : migrationCenterClient.listImportJobs(parent).iterateAll()) {
@@ -2224,7 +2233,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ImportJob element : migrationCenterClient.listImportJobs(parent).iterateAll()) {
@@ -2252,7 +2261,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportJobsRequest request =
    *       ListImportJobsRequest.newBuilder()
@@ -2287,7 +2296,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportJobsRequest request =
    *       ListImportJobsRequest.newBuilder()
@@ -2323,7 +2332,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportJobsRequest request =
    *       ListImportJobsRequest.newBuilder()
@@ -2366,7 +2375,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   ImportJob response = migrationCenterClient.getImportJob(name);
@@ -2393,7 +2402,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   ImportJob response = migrationCenterClient.getImportJob(name);
@@ -2419,7 +2428,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportJobRequest request =
    *       GetImportJobRequest.newBuilder()
@@ -2448,7 +2457,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportJobRequest request =
    *       GetImportJobRequest.newBuilder()
@@ -2477,7 +2486,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   migrationCenterClient.deleteImportJobAsync(name).get();
@@ -2505,7 +2514,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   migrationCenterClient.deleteImportJobAsync(name).get();
@@ -2531,7 +2540,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportJobRequest request =
    *       DeleteImportJobRequest.newBuilder()
@@ -2562,7 +2571,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportJobRequest request =
    *       DeleteImportJobRequest.newBuilder()
@@ -2593,7 +2602,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportJobRequest request =
    *       DeleteImportJobRequest.newBuilder()
@@ -2623,7 +2632,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJob importJob = ImportJob.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2659,7 +2668,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateImportJobRequest request =
    *       UpdateImportJobRequest.newBuilder()
@@ -2690,7 +2699,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateImportJobRequest request =
    *       UpdateImportJobRequest.newBuilder()
@@ -2721,7 +2730,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateImportJobRequest request =
    *       UpdateImportJobRequest.newBuilder()
@@ -2751,7 +2760,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   migrationCenterClient.validateImportJobAsync(name).get();
@@ -2781,7 +2790,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   migrationCenterClient.validateImportJobAsync(name).get();
@@ -2807,7 +2816,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ValidateImportJobRequest request =
    *       ValidateImportJobRequest.newBuilder()
@@ -2837,7 +2846,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ValidateImportJobRequest request =
    *       ValidateImportJobRequest.newBuilder()
@@ -2867,7 +2876,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ValidateImportJobRequest request =
    *       ValidateImportJobRequest.newBuilder()
@@ -2896,7 +2905,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   migrationCenterClient.runImportJobAsync(name).get();
@@ -2924,7 +2933,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   migrationCenterClient.runImportJobAsync(name).get();
@@ -2950,7 +2959,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RunImportJobRequest request =
    *       RunImportJobRequest.newBuilder()
@@ -2980,7 +2989,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RunImportJobRequest request =
    *       RunImportJobRequest.newBuilder()
@@ -3010,7 +3019,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RunImportJobRequest request =
    *       RunImportJobRequest.newBuilder()
@@ -3039,7 +3048,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportDataFileName name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]");
@@ -3069,7 +3078,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]")
@@ -3097,7 +3106,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportDataFileRequest request =
    *       GetImportDataFileRequest.newBuilder()
@@ -3128,7 +3137,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportDataFileRequest request =
    *       GetImportDataFileRequest.newBuilder()
@@ -3159,7 +3168,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   for (ImportDataFile element :
@@ -3192,7 +3201,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   for (ImportDataFile element :
@@ -3222,7 +3231,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportDataFilesRequest request =
    *       ListImportDataFilesRequest.newBuilder()
@@ -3258,7 +3267,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportDataFilesRequest request =
    *       ListImportDataFilesRequest.newBuilder()
@@ -3293,7 +3302,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportDataFilesRequest request =
    *       ListImportDataFilesRequest.newBuilder()
@@ -3335,7 +3344,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   ImportDataFile importDataFile = ImportDataFile.newBuilder().build();
@@ -3374,7 +3383,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   ImportDataFile importDataFile = ImportDataFile.newBuilder().build();
@@ -3413,7 +3422,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportDataFileRequest request =
    *       CreateImportDataFileRequest.newBuilder()
@@ -3445,7 +3454,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportDataFileRequest request =
    *       CreateImportDataFileRequest.newBuilder()
@@ -3477,7 +3486,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportDataFileRequest request =
    *       CreateImportDataFileRequest.newBuilder()
@@ -3509,7 +3518,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportDataFileName name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]");
@@ -3540,7 +3549,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]")
@@ -3569,7 +3578,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportDataFileRequest request =
    *       DeleteImportDataFileRequest.newBuilder()
@@ -3602,7 +3611,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportDataFileRequest request =
    *       DeleteImportDataFileRequest.newBuilder()
@@ -3635,7 +3644,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportDataFileRequest request =
    *       DeleteImportDataFileRequest.newBuilder()
@@ -3668,7 +3677,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Group element : migrationCenterClient.listGroups(parent).iterateAll()) {
@@ -3697,7 +3706,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Group element : migrationCenterClient.listGroups(parent).iterateAll()) {
@@ -3725,7 +3734,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -3759,7 +3768,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -3792,7 +3801,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -3832,7 +3841,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = migrationCenterClient.getGroup(name);
@@ -3859,7 +3868,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = migrationCenterClient.getGroup(name);
@@ -3885,7 +3894,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -3913,7 +3922,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -3940,7 +3949,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Group group = Group.newBuilder().build();
@@ -3979,7 +3988,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Group group = Group.newBuilder().build();
@@ -4018,7 +4027,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -4050,7 +4059,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -4082,7 +4091,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -4112,7 +4121,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Group group = Group.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4145,7 +4154,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4176,7 +4185,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4207,7 +4216,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4236,7 +4245,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   migrationCenterClient.deleteGroupAsync(name).get();
@@ -4264,7 +4273,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   migrationCenterClient.deleteGroupAsync(name).get();
@@ -4290,7 +4299,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -4320,7 +4329,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -4350,7 +4359,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -4378,7 +4387,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = migrationCenterClient.addAssetsToGroupAsync(group).get();
@@ -4408,7 +4417,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = migrationCenterClient.addAssetsToGroupAsync(group).get();
@@ -4434,7 +4443,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AddAssetsToGroupRequest request =
    *       AddAssetsToGroupRequest.newBuilder()
@@ -4466,7 +4475,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AddAssetsToGroupRequest request =
    *       AddAssetsToGroupRequest.newBuilder()
@@ -4498,7 +4507,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AddAssetsToGroupRequest request =
    *       AddAssetsToGroupRequest.newBuilder()
@@ -4529,7 +4538,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = migrationCenterClient.removeAssetsFromGroupAsync(group).get();
@@ -4559,7 +4568,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = migrationCenterClient.removeAssetsFromGroupAsync(group).get();
@@ -4586,7 +4595,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RemoveAssetsFromGroupRequest request =
    *       RemoveAssetsFromGroupRequest.newBuilder()
@@ -4618,7 +4627,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RemoveAssetsFromGroupRequest request =
    *       RemoveAssetsFromGroupRequest.newBuilder()
@@ -4650,7 +4659,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RemoveAssetsFromGroupRequest request =
    *       RemoveAssetsFromGroupRequest.newBuilder()
@@ -4682,7 +4691,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (ErrorFrame element : migrationCenterClient.listErrorFrames(parent).iterateAll()) {
@@ -4713,7 +4722,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (ErrorFrame element : migrationCenterClient.listErrorFrames(parent).iterateAll()) {
@@ -4741,7 +4750,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListErrorFramesRequest request =
    *       ListErrorFramesRequest.newBuilder()
@@ -4774,7 +4783,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListErrorFramesRequest request =
    *       ListErrorFramesRequest.newBuilder()
@@ -4808,7 +4817,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListErrorFramesRequest request =
    *       ListErrorFramesRequest.newBuilder()
@@ -4849,7 +4858,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ErrorFrameName name =
    *       ErrorFrameName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[ERROR_FRAME]");
@@ -4878,7 +4887,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ErrorFrameName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[ERROR_FRAME]").toString();
@@ -4906,7 +4915,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetErrorFrameRequest request =
    *       GetErrorFrameRequest.newBuilder()
@@ -4937,7 +4946,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetErrorFrameRequest request =
    *       GetErrorFrameRequest.newBuilder()
@@ -4968,7 +4977,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Source element : migrationCenterClient.listSources(parent).iterateAll()) {
@@ -4999,7 +5008,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Source element : migrationCenterClient.listSources(parent).iterateAll()) {
@@ -5027,7 +5036,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -5061,7 +5070,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -5096,7 +5105,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -5136,7 +5145,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   Source response = migrationCenterClient.getSource(name);
@@ -5163,7 +5172,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   Source response = migrationCenterClient.getSource(name);
@@ -5189,7 +5198,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -5217,7 +5226,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -5244,7 +5253,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Source source = Source.newBuilder().build();
@@ -5283,7 +5292,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Source source = Source.newBuilder().build();
@@ -5322,7 +5331,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -5354,7 +5363,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -5386,7 +5395,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -5417,7 +5426,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Source source = Source.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5450,7 +5459,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -5481,7 +5490,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -5512,7 +5521,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -5542,7 +5551,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   migrationCenterClient.deleteSourceAsync(name).get();
@@ -5570,7 +5579,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   migrationCenterClient.deleteSourceAsync(name).get();
@@ -5596,7 +5605,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -5626,7 +5635,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -5656,7 +5665,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -5685,7 +5694,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PreferenceSet element : migrationCenterClient.listPreferenceSets(parent).iterateAll()) {
@@ -5716,7 +5725,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PreferenceSet element : migrationCenterClient.listPreferenceSets(parent).iterateAll()) {
@@ -5745,7 +5754,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListPreferenceSetsRequest request =
    *       ListPreferenceSetsRequest.newBuilder()
@@ -5779,7 +5788,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListPreferenceSetsRequest request =
    *       ListPreferenceSetsRequest.newBuilder()
@@ -5813,7 +5822,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListPreferenceSetsRequest request =
    *       ListPreferenceSetsRequest.newBuilder()
@@ -5854,7 +5863,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   PreferenceSetName name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]");
    *   PreferenceSet response = migrationCenterClient.getPreferenceSet(name);
@@ -5881,7 +5890,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]").toString();
    *   PreferenceSet response = migrationCenterClient.getPreferenceSet(name);
@@ -5907,7 +5916,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetPreferenceSetRequest request =
    *       GetPreferenceSetRequest.newBuilder()
@@ -5936,7 +5945,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetPreferenceSetRequest request =
    *       GetPreferenceSetRequest.newBuilder()
@@ -5965,7 +5974,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PreferenceSet preferenceSet = PreferenceSet.newBuilder().build();
@@ -6007,7 +6016,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PreferenceSet preferenceSet = PreferenceSet.newBuilder().build();
@@ -6049,7 +6058,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreatePreferenceSetRequest request =
    *       CreatePreferenceSetRequest.newBuilder()
@@ -6081,7 +6090,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreatePreferenceSetRequest request =
    *       CreatePreferenceSetRequest.newBuilder()
@@ -6113,7 +6122,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreatePreferenceSetRequest request =
    *       CreatePreferenceSetRequest.newBuilder()
@@ -6144,7 +6153,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   PreferenceSet preferenceSet = PreferenceSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6181,7 +6190,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdatePreferenceSetRequest request =
    *       UpdatePreferenceSetRequest.newBuilder()
@@ -6212,7 +6221,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdatePreferenceSetRequest request =
    *       UpdatePreferenceSetRequest.newBuilder()
@@ -6243,7 +6252,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdatePreferenceSetRequest request =
    *       UpdatePreferenceSetRequest.newBuilder()
@@ -6273,7 +6282,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   PreferenceSetName name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]");
    *   migrationCenterClient.deletePreferenceSetAsync(name).get();
@@ -6303,7 +6312,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]").toString();
    *   migrationCenterClient.deletePreferenceSetAsync(name).get();
@@ -6330,7 +6339,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeletePreferenceSetRequest request =
    *       DeletePreferenceSetRequest.newBuilder()
@@ -6361,7 +6370,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeletePreferenceSetRequest request =
    *       DeletePreferenceSetRequest.newBuilder()
@@ -6392,7 +6401,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeletePreferenceSetRequest request =
    *       DeletePreferenceSetRequest.newBuilder()
@@ -6422,7 +6431,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SettingsName name = SettingsName.of("[PROJECT]", "[LOCATION]");
    *   Settings response = migrationCenterClient.getSettings(name);
@@ -6449,7 +6458,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = SettingsName.of("[PROJECT]", "[LOCATION]").toString();
    *   Settings response = migrationCenterClient.getSettings(name);
@@ -6475,7 +6484,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSettingsRequest request =
    *       GetSettingsRequest.newBuilder()
@@ -6503,7 +6512,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSettingsRequest request =
    *       GetSettingsRequest.newBuilder()
@@ -6530,7 +6539,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Settings settings = Settings.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6563,7 +6572,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSettingsRequest request =
    *       UpdateSettingsRequest.newBuilder()
@@ -6594,7 +6603,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSettingsRequest request =
    *       UpdateSettingsRequest.newBuilder()
@@ -6625,7 +6634,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSettingsRequest request =
    *       UpdateSettingsRequest.newBuilder()
@@ -6655,7 +6664,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
@@ -6695,7 +6704,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
@@ -6735,7 +6744,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -6767,7 +6776,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -6799,7 +6808,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -6830,7 +6839,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   ReportConfig response = migrationCenterClient.getReportConfig(name);
@@ -6857,7 +6866,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   ReportConfig response = migrationCenterClient.getReportConfig(name);
@@ -6883,7 +6892,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportConfigRequest request =
    *       GetReportConfigRequest.newBuilder()
@@ -6911,7 +6920,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportConfigRequest request =
    *       GetReportConfigRequest.newBuilder()
@@ -6939,7 +6948,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ReportConfig element : migrationCenterClient.listReportConfigs(parent).iterateAll()) {
@@ -6970,7 +6979,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ReportConfig element : migrationCenterClient.listReportConfigs(parent).iterateAll()) {
@@ -6999,7 +7008,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -7033,7 +7042,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -7068,7 +7077,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -7110,7 +7119,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   migrationCenterClient.deleteReportConfigAsync(name).get();
@@ -7140,7 +7149,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   migrationCenterClient.deleteReportConfigAsync(name).get();
@@ -7167,7 +7176,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -7198,7 +7207,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -7229,7 +7238,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -7259,7 +7268,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   Report report = Report.newBuilder().build();
@@ -7298,7 +7307,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   Report report = Report.newBuilder().build();
@@ -7337,7 +7346,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -7370,7 +7379,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -7403,7 +7412,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -7435,7 +7444,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]");
    *   Report response = migrationCenterClient.getReport(name);
@@ -7462,7 +7471,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]").toString();
@@ -7489,7 +7498,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -7520,7 +7529,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -7550,7 +7559,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   for (Report element : migrationCenterClient.listReports(parent).iterateAll()) {
@@ -7581,7 +7590,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   for (Report element : migrationCenterClient.listReports(parent).iterateAll()) {
@@ -7609,7 +7618,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -7645,7 +7654,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -7682,7 +7691,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -7724,7 +7733,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]");
    *   migrationCenterClient.deleteReportAsync(name).get();
@@ -7752,7 +7761,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]").toString();
@@ -7779,7 +7788,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -7811,7 +7820,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -7843,7 +7852,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -7874,7 +7883,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7907,7 +7916,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7941,7 +7950,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7981,7 +7990,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = migrationCenterClient.getLocation(request);
@@ -8006,7 +8015,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = migrationCenterClient.getLocationCallable().futureCall(request);

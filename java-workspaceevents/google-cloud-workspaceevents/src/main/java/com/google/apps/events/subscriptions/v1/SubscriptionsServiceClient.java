@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create()) {
  *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -80,7 +80,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSubscriptionAsync(CreateSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSubscriptionAsync(Subscription subscription)
  *      </ul>
@@ -99,7 +99,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSubscriptionAsync(DeleteSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSubscriptionAsync(SubscriptionName name)
  *           <li><p> deleteSubscriptionAsync(String name)
@@ -157,7 +157,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSubscriptionAsync(UpdateSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSubscriptionAsync(Subscription subscription, FieldMask updateMask)
  *      </ul>
@@ -177,7 +177,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> reactivateSubscriptionAsync(ReactivateSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> reactivateSubscriptionAsync(SubscriptionName name)
  *           <li><p> reactivateSubscriptionAsync(String name)
@@ -194,8 +194,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SubscriptionsServiceSettings
  * to create(). For example:
@@ -207,13 +208,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SubscriptionsServiceSettings subscriptionsServiceSettings =
  *     SubscriptionsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create(subscriptionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subscriptionsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -223,11 +227,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SubscriptionsServiceSettings subscriptionsServiceSettings =
  *     SubscriptionsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create(subscriptionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subscriptionsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -238,11 +245,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SubscriptionsServiceSettings subscriptionsServiceSettings =
  *     SubscriptionsServiceSettings.newHttpJsonBuilder().build();
  * SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create(subscriptionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subscriptionsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -336,7 +345,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   Subscription subscription = Subscription.newBuilder().build();
@@ -368,7 +377,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -401,7 +410,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -435,7 +444,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -467,7 +476,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -501,7 +510,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String name = SubscriptionName.of("[SUBSCRIPTION]").toString();
@@ -533,7 +542,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -568,7 +577,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -603,7 +612,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -637,7 +646,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -668,7 +677,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String name = SubscriptionName.of("[SUBSCRIPTION]").toString();
@@ -698,7 +707,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   GetSubscriptionRequest request =
@@ -729,7 +738,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   GetSubscriptionRequest request =
@@ -760,7 +769,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String filter = "filter-1274492040";
@@ -808,7 +817,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -844,7 +853,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -880,7 +889,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -923,7 +932,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   Subscription subscription = Subscription.newBuilder().build();
@@ -969,7 +978,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1003,7 +1012,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1038,7 +1047,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1074,7 +1083,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -1111,7 +1120,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String name = SubscriptionName.of("[SUBSCRIPTION]").toString();
@@ -1146,7 +1155,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ReactivateSubscriptionRequest request =
@@ -1181,7 +1190,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ReactivateSubscriptionRequest request =
@@ -1217,7 +1226,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ReactivateSubscriptionRequest request =

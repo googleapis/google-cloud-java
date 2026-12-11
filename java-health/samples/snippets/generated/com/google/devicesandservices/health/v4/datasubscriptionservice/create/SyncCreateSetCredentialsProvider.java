@@ -18,9 +18,9 @@ package com.google.devicesandservices.health.v4.samples;
 
 // [START health_v4_generated_DataSubscriptionService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.devicesandservices.health.v4.DataSubscriptionServiceClient;
 import com.google.devicesandservices.health.v4.DataSubscriptionServiceSettings;
-import com.google.devicesandservices.health.v4.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DataSubscriptionServiceSettings dataSubscriptionServiceSettings =
         DataSubscriptionServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DataSubscriptionServiceClient dataSubscriptionServiceClient =
         DataSubscriptionServiceClient.create(dataSubscriptionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataSubscriptionServiceClient.close();
   }
 }
 // [END health_v4_generated_DataSubscriptionService_Create_SetCredentialsProvider_sync]

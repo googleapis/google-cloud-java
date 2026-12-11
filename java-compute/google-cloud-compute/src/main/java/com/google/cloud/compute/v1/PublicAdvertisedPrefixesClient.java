@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
  *     PublicAdvertisedPrefixesClient.create()) {
  *   String project = "project-309310695";
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> announceAsync(AnnouncePublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> announceAsync(String project, String publicAdvertisedPrefix)
  *      </ul>
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeletePublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String publicAdvertisedPrefix)
  *      </ul>
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertPublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, PublicAdvertisedPrefix publicAdvertisedPrefixResource)
  *      </ul>
@@ -173,7 +173,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchPublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String publicAdvertisedPrefix, PublicAdvertisedPrefix publicAdvertisedPrefixResource)
  *      </ul>
@@ -192,7 +192,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> withdrawAsync(WithdrawPublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> withdrawAsync(String project, String publicAdvertisedPrefix)
  *      </ul>
@@ -208,8 +208,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PublicAdvertisedPrefixesSettings to create(). For example:
@@ -221,13 +222,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PublicAdvertisedPrefixesSettings publicAdvertisedPrefixesSettings =
  *     PublicAdvertisedPrefixesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
  *     PublicAdvertisedPrefixesClient.create(publicAdvertisedPrefixesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicAdvertisedPrefixesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -237,11 +241,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PublicAdvertisedPrefixesSettings publicAdvertisedPrefixesSettings =
  *     PublicAdvertisedPrefixesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
  *     PublicAdvertisedPrefixesClient.create(publicAdvertisedPrefixesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicAdvertisedPrefixesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -310,7 +317,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -346,7 +353,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   AnnouncePublicAdvertisedPrefixeRequest request =
@@ -378,7 +385,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   AnnouncePublicAdvertisedPrefixeRequest request =
@@ -410,7 +417,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   AnnouncePublicAdvertisedPrefixeRequest request =
@@ -441,7 +448,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -476,7 +483,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   DeletePublicAdvertisedPrefixeRequest request =
@@ -508,7 +515,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   DeletePublicAdvertisedPrefixeRequest request =
@@ -540,7 +547,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   DeletePublicAdvertisedPrefixeRequest request =
@@ -571,7 +578,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -605,7 +612,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   GetPublicAdvertisedPrefixeRequest request =
@@ -635,7 +642,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   GetPublicAdvertisedPrefixeRequest request =
@@ -667,7 +674,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -704,7 +711,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   InsertPublicAdvertisedPrefixeRequest request =
@@ -737,7 +744,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   InsertPublicAdvertisedPrefixeRequest request =
@@ -770,7 +777,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   InsertPublicAdvertisedPrefixeRequest request =
@@ -801,7 +808,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -832,7 +839,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   ListPublicAdvertisedPrefixesRequest request =
@@ -868,7 +875,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   ListPublicAdvertisedPrefixesRequest request =
@@ -904,7 +911,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   ListPublicAdvertisedPrefixesRequest request =
@@ -948,7 +955,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -992,7 +999,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   PatchPublicAdvertisedPrefixeRequest request =
@@ -1026,7 +1033,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   PatchPublicAdvertisedPrefixeRequest request =
@@ -1060,7 +1067,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   PatchPublicAdvertisedPrefixeRequest request =
@@ -1092,7 +1099,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -1128,7 +1135,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   WithdrawPublicAdvertisedPrefixeRequest request =
@@ -1160,7 +1167,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   WithdrawPublicAdvertisedPrefixeRequest request =
@@ -1192,7 +1199,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   WithdrawPublicAdvertisedPrefixeRequest request =

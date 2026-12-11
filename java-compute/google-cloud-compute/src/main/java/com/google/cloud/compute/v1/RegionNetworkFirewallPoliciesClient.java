@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
  *     RegionNetworkFirewallPoliciesClient.create()) {
  *   String project = "project-309310695";
@@ -80,7 +80,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAssociationAsync(AddAssociationRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAssociationAsync(String project, String region, String firewallPolicy, FirewallPolicyAssociation firewallPolicyAssociationResource)
  *      </ul>
@@ -99,7 +99,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addRuleAsync(AddRuleRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addRuleAsync(String project, String region, String firewallPolicy, FirewallPolicyRule firewallPolicyRuleResource)
  *      </ul>
@@ -118,7 +118,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cloneRulesAsync(CloneRulesRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cloneRulesAsync(String project, String region, String firewallPolicy)
  *      </ul>
@@ -137,7 +137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String firewallPolicy)
  *      </ul>
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, FirewallPolicy firewallPolicyResource)
  *      </ul>
@@ -284,7 +284,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String firewallPolicy, FirewallPolicy firewallPolicyResource)
  *      </ul>
@@ -303,7 +303,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAssociationAsync(PatchAssociationRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAssociationAsync(String project, String region, String firewallPolicy, FirewallPolicyAssociation firewallPolicyAssociationResource)
  *      </ul>
@@ -322,7 +322,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchRuleAsync(PatchRuleRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchRuleAsync(String project, String region, String firewallPolicy, FirewallPolicyRule firewallPolicyRuleResource)
  *      </ul>
@@ -341,7 +341,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeAssociationAsync(RemoveAssociationRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAssociationAsync(String project, String region, String firewallPolicy)
  *      </ul>
@@ -360,7 +360,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeRuleAsync(RemoveRuleRegionNetworkFirewallPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeRuleAsync(String project, String region, String firewallPolicy)
  *      </ul>
@@ -412,8 +412,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionNetworkFirewallPoliciesSettings to create(). For example:
@@ -425,13 +426,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionNetworkFirewallPoliciesSettings regionNetworkFirewallPoliciesSettings =
  *     RegionNetworkFirewallPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
  *     RegionNetworkFirewallPoliciesClient.create(regionNetworkFirewallPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionNetworkFirewallPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -441,11 +445,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionNetworkFirewallPoliciesSettings regionNetworkFirewallPoliciesSettings =
  *     RegionNetworkFirewallPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
  *     RegionNetworkFirewallPoliciesClient.create(regionNetworkFirewallPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionNetworkFirewallPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -516,7 +523,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -564,7 +571,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   AddAssociationRegionNetworkFirewallPolicyRequest request =
@@ -600,7 +607,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   AddAssociationRegionNetworkFirewallPolicyRequest request =
@@ -637,7 +644,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   AddAssociationRegionNetworkFirewallPolicyRequest request =
@@ -673,7 +680,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -719,7 +726,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   AddRuleRegionNetworkFirewallPolicyRequest request =
@@ -755,7 +762,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   AddRuleRegionNetworkFirewallPolicyRequest request =
@@ -791,7 +798,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   AddRuleRegionNetworkFirewallPolicyRequest request =
@@ -827,7 +834,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -867,7 +874,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   CloneRulesRegionNetworkFirewallPolicyRequest request =
@@ -901,7 +908,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   CloneRulesRegionNetworkFirewallPolicyRequest request =
@@ -935,7 +942,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   CloneRulesRegionNetworkFirewallPolicyRequest request =
@@ -969,7 +976,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1007,7 +1014,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   DeleteRegionNetworkFirewallPolicyRequest request =
@@ -1040,7 +1047,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   DeleteRegionNetworkFirewallPolicyRequest request =
@@ -1073,7 +1080,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   DeleteRegionNetworkFirewallPolicyRequest request =
@@ -1105,7 +1112,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1142,7 +1149,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetRegionNetworkFirewallPolicyRequest request =
@@ -1173,7 +1180,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetRegionNetworkFirewallPolicyRequest request =
@@ -1204,7 +1211,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1242,7 +1249,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetAssociationRegionNetworkFirewallPolicyRequest request =
@@ -1276,7 +1283,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetAssociationRegionNetworkFirewallPolicyRequest request =
@@ -1310,7 +1317,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1348,7 +1355,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetEffectiveFirewallsRegionNetworkFirewallPolicyRequest request =
@@ -1381,7 +1388,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetEffectiveFirewallsRegionNetworkFirewallPolicyRequest request =
@@ -1416,7 +1423,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1453,7 +1460,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetIamPolicyRegionNetworkFirewallPolicyRequest request =
@@ -1486,7 +1493,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetIamPolicyRegionNetworkFirewallPolicyRequest request =
@@ -1519,7 +1526,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1556,7 +1563,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetRuleRegionNetworkFirewallPolicyRequest request =
@@ -1588,7 +1595,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   GetRuleRegionNetworkFirewallPolicyRequest request =
@@ -1621,7 +1628,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1661,7 +1668,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   InsertRegionNetworkFirewallPolicyRequest request =
@@ -1694,7 +1701,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   InsertRegionNetworkFirewallPolicyRequest request =
@@ -1727,7 +1734,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   InsertRegionNetworkFirewallPolicyRequest request =
@@ -1760,7 +1767,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1797,7 +1804,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   ListRegionNetworkFirewallPoliciesRequest request =
@@ -1835,7 +1842,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   ListRegionNetworkFirewallPoliciesRequest request =
@@ -1873,7 +1880,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   ListRegionNetworkFirewallPoliciesRequest request =
@@ -1917,7 +1924,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1960,7 +1967,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchRegionNetworkFirewallPolicyRequest request =
@@ -1994,7 +2001,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchRegionNetworkFirewallPolicyRequest request =
@@ -2028,7 +2035,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchRegionNetworkFirewallPolicyRequest request =
@@ -2061,7 +2068,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -2109,7 +2116,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchAssociationRegionNetworkFirewallPolicyRequest request =
@@ -2143,7 +2150,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchAssociationRegionNetworkFirewallPolicyRequest request =
@@ -2180,7 +2187,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchAssociationRegionNetworkFirewallPolicyRequest request =
@@ -2214,7 +2221,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -2260,7 +2267,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchRuleRegionNetworkFirewallPolicyRequest request =
@@ -2295,7 +2302,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchRuleRegionNetworkFirewallPolicyRequest request =
@@ -2330,7 +2337,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   PatchRuleRegionNetworkFirewallPolicyRequest request =
@@ -2365,7 +2372,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -2405,7 +2412,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   RemoveAssociationRegionNetworkFirewallPolicyRequest request =
@@ -2440,7 +2447,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   RemoveAssociationRegionNetworkFirewallPolicyRequest request =
@@ -2477,7 +2484,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   RemoveAssociationRegionNetworkFirewallPolicyRequest request =
@@ -2511,7 +2518,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -2551,7 +2558,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   RemoveRuleRegionNetworkFirewallPolicyRequest request =
@@ -2585,7 +2592,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   RemoveRuleRegionNetworkFirewallPolicyRequest request =
@@ -2619,7 +2626,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   RemoveRuleRegionNetworkFirewallPolicyRequest request =
@@ -2653,7 +2660,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -2699,7 +2706,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   SetIamPolicyRegionNetworkFirewallPolicyRequest request =
@@ -2731,7 +2738,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   SetIamPolicyRegionNetworkFirewallPolicyRequest request =
@@ -2764,7 +2771,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -2810,7 +2817,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   TestIamPermissionsRegionNetworkFirewallPolicyRequest request =
@@ -2844,7 +2851,7 @@ public class RegionNetworkFirewallPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkFirewallPoliciesClient regionNetworkFirewallPoliciesClient =
    *     RegionNetworkFirewallPoliciesClient.create()) {
    *   TestIamPermissionsRegionNetworkFirewallPolicyRequest request =

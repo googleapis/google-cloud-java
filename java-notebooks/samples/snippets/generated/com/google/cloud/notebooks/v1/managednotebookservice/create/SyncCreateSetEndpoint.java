@@ -19,7 +19,6 @@ package com.google.cloud.notebooks.v1.samples;
 // [START notebooks_v1_generated_ManagedNotebookService_Create_SetEndpoint_sync]
 import com.google.cloud.notebooks.v1.ManagedNotebookServiceClient;
 import com.google.cloud.notebooks.v1.ManagedNotebookServiceSettings;
-import com.google.cloud.notebooks.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ManagedNotebookServiceSettings managedNotebookServiceSettings =
         ManagedNotebookServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ManagedNotebookServiceClient managedNotebookServiceClient =
         ManagedNotebookServiceClient.create(managedNotebookServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    managedNotebookServiceClient.close();
   }
 }
 // [END notebooks_v1_generated_ManagedNotebookService_Create_SetEndpoint_sync]

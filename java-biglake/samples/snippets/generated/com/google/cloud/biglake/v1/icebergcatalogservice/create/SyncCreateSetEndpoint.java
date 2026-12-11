@@ -19,7 +19,6 @@ package com.google.cloud.biglake.v1.samples;
 // [START biglake_v1_generated_IcebergCatalogService_Create_SetEndpoint_sync]
 import com.google.cloud.biglake.v1.IcebergCatalogServiceClient;
 import com.google.cloud.biglake.v1.IcebergCatalogServiceSettings;
-import com.google.cloud.biglake.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     IcebergCatalogServiceSettings icebergCatalogServiceSettings =
         IcebergCatalogServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     IcebergCatalogServiceClient icebergCatalogServiceClient =
         IcebergCatalogServiceClient.create(icebergCatalogServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    icebergCatalogServiceClient.close();
   }
 }
 // [END biglake_v1_generated_IcebergCatalogService_Create_SetEndpoint_sync]

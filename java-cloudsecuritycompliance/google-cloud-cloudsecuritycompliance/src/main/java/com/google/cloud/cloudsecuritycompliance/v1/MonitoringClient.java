@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
  *   FrameworkComplianceReportName name =
  *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -207,8 +207,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MonitoringSettings to
  * create(). For example:
@@ -220,12 +221,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MonitoringSettings monitoringSettings =
  *     MonitoringSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * monitoringClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -235,10 +239,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MonitoringSettings monitoringSettings =
  *     MonitoringSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * monitoringClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -249,9 +256,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MonitoringSettings monitoringSettings = MonitoringSettings.newHttpJsonBuilder().build();
  * MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * monitoringClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -316,7 +325,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (FrameworkComplianceSummary element :
@@ -349,7 +358,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FrameworkComplianceSummary element :
@@ -382,7 +391,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FrameworkComplianceSummary element :
@@ -415,7 +424,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FrameworkComplianceSummary element :
@@ -446,7 +455,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFrameworkComplianceSummariesRequest request =
    *       ListFrameworkComplianceSummariesRequest.newBuilder()
@@ -482,7 +491,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFrameworkComplianceSummariesRequest request =
    *       ListFrameworkComplianceSummariesRequest.newBuilder()
@@ -518,7 +527,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFrameworkComplianceSummariesRequest request =
    *       ListFrameworkComplianceSummariesRequest.newBuilder()
@@ -561,7 +570,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -593,7 +602,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -625,7 +634,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -657,7 +666,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -686,7 +695,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFindingSummariesRequest request =
    *       ListFindingSummariesRequest.newBuilder()
@@ -721,7 +730,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFindingSummariesRequest request =
    *       ListFindingSummariesRequest.newBuilder()
@@ -756,7 +765,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFindingSummariesRequest request =
    *       ListFindingSummariesRequest.newBuilder()
@@ -798,7 +807,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FrameworkComplianceReportName name =
    *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -830,7 +839,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String name =
    *       FrameworkComplianceReportName.ofProjectLocationFrameworkComplianceReportName(
@@ -860,7 +869,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FetchFrameworkComplianceReportRequest request =
    *       FetchFrameworkComplianceReportRequest.newBuilder()
@@ -894,7 +903,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FetchFrameworkComplianceReportRequest request =
    *       FetchFrameworkComplianceReportRequest.newBuilder()
@@ -928,7 +937,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FrameworkComplianceReportName parent =
    *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -963,7 +972,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String parent =
    *       FrameworkComplianceReportName.ofProjectLocationFrameworkComplianceReportName(
@@ -997,7 +1006,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListControlComplianceSummariesRequest request =
    *       ListControlComplianceSummariesRequest.newBuilder()
@@ -1036,7 +1045,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListControlComplianceSummariesRequest request =
    *       ListControlComplianceSummariesRequest.newBuilder()
@@ -1075,7 +1084,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListControlComplianceSummariesRequest request =
    *       ListControlComplianceSummariesRequest.newBuilder()
@@ -1121,7 +1130,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FrameworkComplianceReportName name =
    *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -1156,7 +1165,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String name =
    *       FrameworkComplianceReportName.ofProjectLocationFrameworkComplianceReportName(
@@ -1190,7 +1199,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   AggregateFrameworkComplianceReportRequest request =
    *       AggregateFrameworkComplianceReportRequest.newBuilder()
@@ -1225,7 +1234,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   AggregateFrameworkComplianceReportRequest request =
    *       AggregateFrameworkComplianceReportRequest.newBuilder()
@@ -1272,7 +1281,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1317,7 +1326,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1363,7 +1372,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1402,7 +1411,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = monitoringClient.getLocation(request);
@@ -1427,7 +1436,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = monitoringClient.getLocationCallable().futureCall(request);

@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteInstantSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String zone, String instantSnapshot)
  *      </ul>
@@ -155,7 +155,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertInstantSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String zone, InstantSnapshot instantSnapshotResource)
  *      </ul>
@@ -211,7 +211,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsInstantSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String zone, String resource, ZoneSetLabelsRequest zoneSetLabelsRequestResource)
  *      </ul>
@@ -245,8 +245,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InstantSnapshotsSettings to
  * create(). For example:
@@ -258,13 +259,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InstantSnapshotsSettings instantSnapshotsSettings =
  *     InstantSnapshotsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InstantSnapshotsClient instantSnapshotsClient =
  *     InstantSnapshotsClient.create(instantSnapshotsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * instantSnapshotsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -274,11 +278,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InstantSnapshotsSettings instantSnapshotsSettings =
  *     InstantSnapshotsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InstantSnapshotsClient instantSnapshotsClient =
  *     InstantSnapshotsClient.create(instantSnapshotsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * instantSnapshotsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -348,7 +355,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, InstantSnapshotsScopedList> element :
@@ -381,7 +388,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   AggregatedListInstantSnapshotsRequest request =
    *       AggregatedListInstantSnapshotsRequest.newBuilder()
@@ -422,7 +429,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   AggregatedListInstantSnapshotsRequest request =
    *       AggregatedListInstantSnapshotsRequest.newBuilder()
@@ -462,7 +469,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   AggregatedListInstantSnapshotsRequest request =
    *       AggregatedListInstantSnapshotsRequest.newBuilder()
@@ -511,7 +518,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -552,7 +559,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   DeleteInstantSnapshotRequest request =
    *       DeleteInstantSnapshotRequest.newBuilder()
@@ -589,7 +596,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   DeleteInstantSnapshotRequest request =
    *       DeleteInstantSnapshotRequest.newBuilder()
@@ -626,7 +633,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   DeleteInstantSnapshotRequest request =
    *       DeleteInstantSnapshotRequest.newBuilder()
@@ -656,7 +663,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -691,7 +698,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   GetInstantSnapshotRequest request =
    *       GetInstantSnapshotRequest.newBuilder()
@@ -721,7 +728,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   GetInstantSnapshotRequest request =
    *       GetInstantSnapshotRequest.newBuilder()
@@ -751,7 +758,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -787,7 +794,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   GetIamPolicyInstantSnapshotRequest request =
    *       GetIamPolicyInstantSnapshotRequest.newBuilder()
@@ -819,7 +826,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   GetIamPolicyInstantSnapshotRequest request =
    *       GetIamPolicyInstantSnapshotRequest.newBuilder()
@@ -849,7 +856,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -886,7 +893,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   InsertInstantSnapshotRequest request =
    *       InsertInstantSnapshotRequest.newBuilder()
@@ -918,7 +925,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   InsertInstantSnapshotRequest request =
    *       InsertInstantSnapshotRequest.newBuilder()
@@ -950,7 +957,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   InsertInstantSnapshotRequest request =
    *       InsertInstantSnapshotRequest.newBuilder()
@@ -980,7 +987,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1011,7 +1018,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   ListInstantSnapshotsRequest request =
    *       ListInstantSnapshotsRequest.newBuilder()
@@ -1046,7 +1053,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   ListInstantSnapshotsRequest request =
    *       ListInstantSnapshotsRequest.newBuilder()
@@ -1081,7 +1088,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   ListInstantSnapshotsRequest request =
    *       ListInstantSnapshotsRequest.newBuilder()
@@ -1122,7 +1129,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1166,7 +1173,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   SetIamPolicyInstantSnapshotRequest request =
    *       SetIamPolicyInstantSnapshotRequest.newBuilder()
@@ -1197,7 +1204,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   SetIamPolicyInstantSnapshotRequest request =
    *       SetIamPolicyInstantSnapshotRequest.newBuilder()
@@ -1228,7 +1235,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1274,7 +1281,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   SetLabelsInstantSnapshotRequest request =
    *       SetLabelsInstantSnapshotRequest.newBuilder()
@@ -1308,7 +1315,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   SetLabelsInstantSnapshotRequest request =
    *       SetLabelsInstantSnapshotRequest.newBuilder()
@@ -1342,7 +1349,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   SetLabelsInstantSnapshotRequest request =
    *       SetLabelsInstantSnapshotRequest.newBuilder()
@@ -1373,7 +1380,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1418,7 +1425,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   TestIamPermissionsInstantSnapshotRequest request =
    *       TestIamPermissionsInstantSnapshotRequest.newBuilder()
@@ -1450,7 +1457,7 @@ public class InstantSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InstantSnapshotsClient instantSnapshotsClient = InstantSnapshotsClient.create()) {
    *   TestIamPermissionsInstantSnapshotRequest request =
    *       TestIamPermissionsInstantSnapshotRequest.newBuilder()

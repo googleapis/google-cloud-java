@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create()) {
  *   EffectiveSecurityHealthAnalyticsCustomModuleName name =
@@ -525,8 +525,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SecurityCenterManagementSettings to create(). For example:
@@ -538,13 +539,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecurityCenterManagementSettings securityCenterManagementSettings =
  *     SecurityCenterManagementSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create(securityCenterManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterManagementClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -554,11 +558,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecurityCenterManagementSettings securityCenterManagementSettings =
  *     SecurityCenterManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create(securityCenterManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterManagementClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -569,11 +576,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecurityCenterManagementSettings securityCenterManagementSettings =
  *     SecurityCenterManagementSettings.newHttpJsonBuilder().build();
  * SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create(securityCenterManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterManagementClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -646,7 +655,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -693,7 +702,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -740,7 +749,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -787,7 +796,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -834,7 +843,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
@@ -876,7 +885,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
@@ -918,7 +927,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
@@ -965,7 +974,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EffectiveSecurityHealthAnalyticsCustomModuleName name =
@@ -1009,7 +1018,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -1053,7 +1062,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1092,7 +1101,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1136,7 +1145,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1183,7 +1192,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1230,7 +1239,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1277,7 +1286,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1322,7 +1331,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1364,7 +1373,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1406,7 +1415,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1454,7 +1463,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1499,7 +1508,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1544,7 +1553,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1590,7 +1599,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1635,7 +1644,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1675,7 +1684,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1715,7 +1724,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1762,7 +1771,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityHealthAnalyticsCustomModuleName name =
@@ -1799,7 +1808,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -1835,7 +1844,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1871,7 +1880,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1912,7 +1921,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1961,7 +1970,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2010,7 +2019,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -2059,7 +2068,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -2107,7 +2116,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2145,7 +2154,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2186,7 +2195,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityHealthAnalyticsCustomModule securityHealthAnalyticsCustomModule =
@@ -2235,7 +2244,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2274,7 +2283,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2313,7 +2322,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityHealthAnalyticsCustomModuleName name =
@@ -2357,7 +2366,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -2399,7 +2408,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2437,7 +2446,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2476,7 +2485,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = "parent-995424086";
@@ -2523,7 +2532,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SimulateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2561,7 +2570,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SimulateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2601,7 +2610,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -2646,7 +2655,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2691,7 +2700,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -2736,7 +2745,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -2781,7 +2790,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveEventThreatDetectionCustomModulesRequest request =
@@ -2821,7 +2830,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveEventThreatDetectionCustomModulesRequest request =
@@ -2861,7 +2870,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveEventThreatDetectionCustomModulesRequest request =
@@ -2917,7 +2926,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EffectiveEventThreatDetectionCustomModuleName name =
@@ -2970,7 +2979,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -3023,7 +3032,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveEventThreatDetectionCustomModuleRequest request =
@@ -3071,7 +3080,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveEventThreatDetectionCustomModuleRequest request =
@@ -3113,7 +3122,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -3157,7 +3166,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3201,7 +3210,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -3245,7 +3254,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -3287,7 +3296,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEventThreatDetectionCustomModulesRequest request =
@@ -3326,7 +3335,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEventThreatDetectionCustomModulesRequest request =
@@ -3366,7 +3375,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEventThreatDetectionCustomModulesRequest request =
@@ -3413,7 +3422,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -3456,7 +3465,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3499,7 +3508,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -3542,7 +3551,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -3585,7 +3594,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantEventThreatDetectionCustomModulesRequest request =
@@ -3624,7 +3633,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantEventThreatDetectionCustomModulesRequest request =
@@ -3663,7 +3672,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantEventThreatDetectionCustomModulesRequest request =
@@ -3709,7 +3718,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EventThreatDetectionCustomModuleName name =
@@ -3751,7 +3760,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -3791,7 +3800,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEventThreatDetectionCustomModuleRequest request =
@@ -3826,7 +3835,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEventThreatDetectionCustomModuleRequest request =
@@ -3865,7 +3874,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -3913,7 +3922,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3961,7 +3970,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -4009,7 +4018,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -4056,7 +4065,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateEventThreatDetectionCustomModuleRequest request =
@@ -4092,7 +4101,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateEventThreatDetectionCustomModuleRequest request =
@@ -4132,7 +4141,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EventThreatDetectionCustomModule eventThreatDetectionCustomModule =
@@ -4173,7 +4182,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateEventThreatDetectionCustomModuleRequest request =
@@ -4211,7 +4220,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateEventThreatDetectionCustomModuleRequest request =
@@ -4248,7 +4257,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EventThreatDetectionCustomModuleName name =
@@ -4290,7 +4299,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -4330,7 +4339,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteEventThreatDetectionCustomModuleRequest request =
@@ -4366,7 +4375,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteEventThreatDetectionCustomModuleRequest request =
@@ -4403,7 +4412,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ValidateEventThreatDetectionCustomModuleRequest request =
@@ -4437,7 +4446,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ValidateEventThreatDetectionCustomModuleRequest request =
@@ -4473,7 +4482,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityCenterServiceName name =
@@ -4522,7 +4531,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -4569,7 +4578,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityCenterServiceRequest request =
@@ -4604,7 +4613,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityCenterServiceRequest request =
@@ -4638,7 +4647,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -4679,7 +4688,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4720,7 +4729,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -4761,7 +4770,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4799,7 +4808,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityCenterServicesRequest request =
@@ -4835,7 +4844,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityCenterServicesRequest request =
@@ -4873,7 +4882,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityCenterServicesRequest request =
@@ -4915,7 +4924,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityCenterService securityCenterService = SecurityCenterService.newBuilder().build();
@@ -4956,7 +4965,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityCenterServiceRequest request =
@@ -4989,7 +4998,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityCenterServiceRequest request =
@@ -5021,7 +5030,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -5055,7 +5064,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -5090,7 +5099,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -5131,7 +5140,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -5157,7 +5166,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

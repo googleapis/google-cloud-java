@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -99,7 +99,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String forwardingRule)
  *      </ul>
@@ -136,7 +136,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, ForwardingRule forwardingRuleResource)
  *      </ul>
@@ -174,7 +174,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String forwardingRule, ForwardingRule forwardingRuleResource)
  *      </ul>
@@ -193,7 +193,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String region, String resource, RegionSetLabelsRequest regionSetLabelsRequestResource)
  *      </ul>
@@ -212,7 +212,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setTargetAsync(SetTargetForwardingRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setTargetAsync(String project, String region, String forwardingRule, TargetReference targetReferenceResource)
  *      </ul>
@@ -228,8 +228,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ForwardingRulesSettings to
  * create(). For example:
@@ -241,13 +242,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ForwardingRulesSettings forwardingRulesSettings =
  *     ForwardingRulesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ForwardingRulesClient forwardingRulesClient =
  *     ForwardingRulesClient.create(forwardingRulesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forwardingRulesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -257,11 +261,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ForwardingRulesSettings forwardingRulesSettings =
  *     ForwardingRulesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ForwardingRulesClient forwardingRulesClient =
  *     ForwardingRulesClient.create(forwardingRulesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forwardingRulesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -331,7 +338,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, ForwardingRulesScopedList> element :
@@ -364,7 +371,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   AggregatedListForwardingRulesRequest request =
    *       AggregatedListForwardingRulesRequest.newBuilder()
@@ -405,7 +412,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   AggregatedListForwardingRulesRequest request =
    *       AggregatedListForwardingRulesRequest.newBuilder()
@@ -445,7 +452,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   AggregatedListForwardingRulesRequest request =
    *       AggregatedListForwardingRulesRequest.newBuilder()
@@ -489,7 +496,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -525,7 +532,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   DeleteForwardingRuleRequest request =
    *       DeleteForwardingRuleRequest.newBuilder()
@@ -557,7 +564,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   DeleteForwardingRuleRequest request =
    *       DeleteForwardingRuleRequest.newBuilder()
@@ -589,7 +596,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   DeleteForwardingRuleRequest request =
    *       DeleteForwardingRuleRequest.newBuilder()
@@ -619,7 +626,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -654,7 +661,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   GetForwardingRuleRequest request =
    *       GetForwardingRuleRequest.newBuilder()
@@ -685,7 +692,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   GetForwardingRuleRequest request =
    *       GetForwardingRuleRequest.newBuilder()
@@ -716,7 +723,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -754,7 +761,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   InsertForwardingRuleRequest request =
    *       InsertForwardingRuleRequest.newBuilder()
@@ -787,7 +794,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   InsertForwardingRuleRequest request =
    *       InsertForwardingRuleRequest.newBuilder()
@@ -820,7 +827,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   InsertForwardingRuleRequest request =
    *       InsertForwardingRuleRequest.newBuilder()
@@ -850,7 +857,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -881,7 +888,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   ListForwardingRulesRequest request =
    *       ListForwardingRulesRequest.newBuilder()
@@ -916,7 +923,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   ListForwardingRulesRequest request =
    *       ListForwardingRulesRequest.newBuilder()
@@ -951,7 +958,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   ListForwardingRulesRequest request =
    *       ListForwardingRulesRequest.newBuilder()
@@ -994,7 +1001,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1038,7 +1045,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   PatchForwardingRuleRequest request =
    *       PatchForwardingRuleRequest.newBuilder()
@@ -1073,7 +1080,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   PatchForwardingRuleRequest request =
    *       PatchForwardingRuleRequest.newBuilder()
@@ -1108,7 +1115,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   PatchForwardingRuleRequest request =
    *       PatchForwardingRuleRequest.newBuilder()
@@ -1140,7 +1147,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1187,7 +1194,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   SetLabelsForwardingRuleRequest request =
    *       SetLabelsForwardingRuleRequest.newBuilder()
@@ -1221,7 +1228,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   SetLabelsForwardingRuleRequest request =
    *       SetLabelsForwardingRuleRequest.newBuilder()
@@ -1255,7 +1262,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   SetLabelsForwardingRuleRequest request =
    *       SetLabelsForwardingRuleRequest.newBuilder()
@@ -1287,7 +1294,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1333,7 +1340,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   SetTargetForwardingRuleRequest request =
    *       SetTargetForwardingRuleRequest.newBuilder()
@@ -1367,7 +1374,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   SetTargetForwardingRuleRequest request =
    *       SetTargetForwardingRuleRequest.newBuilder()
@@ -1401,7 +1408,7 @@ public class ForwardingRulesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
    *   SetTargetForwardingRuleRequest request =
    *       SetTargetForwardingRuleRequest.newBuilder()

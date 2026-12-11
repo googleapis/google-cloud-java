@@ -18,9 +18,9 @@ package com.google.devtools.artifactregistry.v1.samples;
 
 // [START artifactregistry_v1_generated_ArtifactRegistry_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.devtools.artifactregistry.v1.ArtifactRegistryClient;
 import com.google.devtools.artifactregistry.v1.ArtifactRegistrySettings;
-import com.google.devtools.artifactregistry.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ArtifactRegistrySettings artifactRegistrySettings =
         ArtifactRegistrySettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ArtifactRegistryClient artifactRegistryClient =
         ArtifactRegistryClient.create(artifactRegistrySettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    artifactRegistryClient.close();
   }
 }
 // [END artifactregistry_v1_generated_ArtifactRegistry_Create_SetCredentialsProvider_sync]

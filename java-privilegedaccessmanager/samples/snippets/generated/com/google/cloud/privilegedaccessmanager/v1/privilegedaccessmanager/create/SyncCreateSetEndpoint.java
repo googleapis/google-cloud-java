@@ -19,7 +19,6 @@ package com.google.cloud.privilegedaccessmanager.v1.samples;
 // [START privilegedaccessmanager_v1_generated_PrivilegedAccessManager_Create_SetEndpoint_sync]
 import com.google.cloud.privilegedaccessmanager.v1.PrivilegedAccessManagerClient;
 import com.google.cloud.privilegedaccessmanager.v1.PrivilegedAccessManagerSettings;
-import com.google.cloud.privilegedaccessmanager.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
         PrivilegedAccessManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
     PrivilegedAccessManagerClient privilegedAccessManagerClient =
         PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    privilegedAccessManagerClient.close();
   }
 }
 // [END privilegedaccessmanager_v1_generated_PrivilegedAccessManager_Create_SetEndpoint_sync]

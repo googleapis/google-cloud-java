@@ -19,7 +19,6 @@ package com.google.cloud.language.v1.samples;
 // [START language_v1_generated_LanguageService_Create_SetEndpoint_sync]
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.LanguageServiceSettings;
-import com.google.cloud.language.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     LanguageServiceSettings languageServiceSettings =
         LanguageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     LanguageServiceClient languageServiceClient =
         LanguageServiceClient.create(languageServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    languageServiceClient.close();
   }
 }
 // [END language_v1_generated_LanguageService_Create_SetEndpoint_sync]

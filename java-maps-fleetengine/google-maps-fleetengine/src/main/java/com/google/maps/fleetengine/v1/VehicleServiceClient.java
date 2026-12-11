@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
  *   CreateVehicleRequest request =
  *       CreateVehicleRequest.newBuilder()
@@ -214,8 +214,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VehicleServiceSettings to
  * create(). For example:
@@ -227,12 +228,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VehicleServiceSettings vehicleServiceSettings =
  *     VehicleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create(vehicleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vehicleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,10 +246,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VehicleServiceSettings vehicleServiceSettings =
  *     VehicleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create(vehicleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vehicleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -343,7 +350,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   CreateVehicleRequest request =
    *       CreateVehicleRequest.newBuilder()
@@ -405,7 +412,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   CreateVehicleRequest request =
    *       CreateVehicleRequest.newBuilder()
@@ -435,7 +442,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   GetVehicleRequest request =
    *       GetVehicleRequest.newBuilder()
@@ -466,7 +473,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   GetVehicleRequest request =
    *       GetVehicleRequest.newBuilder()
@@ -498,7 +505,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   VehicleName name = VehicleName.of("[PROVIDER]", "[VEHICLE]");
    *   vehicleServiceClient.deleteVehicle(name);
@@ -529,7 +536,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   String name = VehicleName.of("[PROVIDER]", "[VEHICLE]").toString();
    *   vehicleServiceClient.deleteVehicle(name);
@@ -559,7 +566,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   DeleteVehicleRequest request =
    *       DeleteVehicleRequest.newBuilder()
@@ -590,7 +597,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   DeleteVehicleRequest request =
    *       DeleteVehicleRequest.newBuilder()
@@ -635,7 +642,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleRequest request =
    *       UpdateVehicleRequest.newBuilder()
@@ -683,7 +690,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleRequest request =
    *       UpdateVehicleRequest.newBuilder()
@@ -716,7 +723,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleAttributesRequest request =
    *       UpdateVehicleAttributesRequest.newBuilder()
@@ -751,7 +758,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleAttributesRequest request =
    *       UpdateVehicleAttributesRequest.newBuilder()
@@ -782,7 +789,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   ListVehiclesRequest request =
    *       ListVehiclesRequest.newBuilder()
@@ -826,7 +833,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   ListVehiclesRequest request =
    *       ListVehiclesRequest.newBuilder()
@@ -871,7 +878,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   ListVehiclesRequest request =
    *       ListVehiclesRequest.newBuilder()
@@ -921,7 +928,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   SearchVehiclesRequest request =
    *       SearchVehiclesRequest.newBuilder()
@@ -964,7 +971,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   SearchVehiclesRequest request =
    *       SearchVehiclesRequest.newBuilder()

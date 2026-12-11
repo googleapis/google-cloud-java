@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   SipTrunk sipTrunk = SipTrunk.newBuilder().build();
@@ -202,8 +202,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SipTrunksSettings to create().
  * For example:
@@ -215,12 +216,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SipTrunksSettings sipTrunksSettings =
  *     SipTrunksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SipTrunksClient sipTrunksClient = SipTrunksClient.create(sipTrunksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sipTrunksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -230,10 +234,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SipTrunksSettings sipTrunksSettings =
  *     SipTrunksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SipTrunksClient sipTrunksClient = SipTrunksClient.create(sipTrunksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sipTrunksClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -244,9 +251,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SipTrunksSettings sipTrunksSettings = SipTrunksSettings.newHttpJsonBuilder().build();
  * SipTrunksClient sipTrunksClient = SipTrunksClient.create(sipTrunksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sipTrunksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -312,7 +321,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   SipTrunk sipTrunk = SipTrunk.newBuilder().build();
@@ -345,7 +354,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   SipTrunk sipTrunk = SipTrunk.newBuilder().build();
@@ -375,7 +384,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   CreateSipTrunkRequest request =
    *       CreateSipTrunkRequest.newBuilder()
@@ -404,7 +413,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   CreateSipTrunkRequest request =
    *       CreateSipTrunkRequest.newBuilder()
@@ -432,7 +441,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   SipTrunkName name = SipTrunkName.of("[PROJECT]", "[LOCATION]", "[SIPTRUNK]");
    *   sipTrunksClient.deleteSipTrunk(name);
@@ -460,7 +469,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   String name = SipTrunkName.of("[PROJECT]", "[LOCATION]", "[SIPTRUNK]").toString();
    *   sipTrunksClient.deleteSipTrunk(name);
@@ -487,7 +496,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   DeleteSipTrunkRequest request =
    *       DeleteSipTrunkRequest.newBuilder()
@@ -515,7 +524,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   DeleteSipTrunkRequest request =
    *       DeleteSipTrunkRequest.newBuilder()
@@ -542,7 +551,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SipTrunk element : sipTrunksClient.listSipTrunks(parent).iterateAll()) {
@@ -574,7 +583,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SipTrunk element : sipTrunksClient.listSipTrunks(parent).iterateAll()) {
@@ -603,7 +612,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   ListSipTrunksRequest request =
    *       ListSipTrunksRequest.newBuilder()
@@ -635,7 +644,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   ListSipTrunksRequest request =
    *       ListSipTrunksRequest.newBuilder()
@@ -667,7 +676,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   ListSipTrunksRequest request =
    *       ListSipTrunksRequest.newBuilder()
@@ -705,7 +714,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   SipTrunkName name = SipTrunkName.of("[PROJECT]", "[LOCATION]", "[SIPTRUNK]");
    *   SipTrunk response = sipTrunksClient.getSipTrunk(name);
@@ -733,7 +742,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   String name = SipTrunkName.of("[PROJECT]", "[LOCATION]", "[SIPTRUNK]").toString();
    *   SipTrunk response = sipTrunksClient.getSipTrunk(name);
@@ -760,7 +769,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   GetSipTrunkRequest request =
    *       GetSipTrunkRequest.newBuilder()
@@ -788,7 +797,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   GetSipTrunkRequest request =
    *       GetSipTrunkRequest.newBuilder()
@@ -815,7 +824,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   SipTrunk sipTrunk = SipTrunk.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -845,7 +854,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   UpdateSipTrunkRequest request =
    *       UpdateSipTrunkRequest.newBuilder()
@@ -874,7 +883,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   UpdateSipTrunkRequest request =
    *       UpdateSipTrunkRequest.newBuilder()
@@ -914,7 +923,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -959,7 +968,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1004,7 +1013,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1043,7 +1052,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = sipTrunksClient.getLocation(request);
@@ -1068,7 +1077,7 @@ public class SipTrunksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SipTrunksClient sipTrunksClient = SipTrunksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = sipTrunksClient.getLocationCallable().futureCall(request);

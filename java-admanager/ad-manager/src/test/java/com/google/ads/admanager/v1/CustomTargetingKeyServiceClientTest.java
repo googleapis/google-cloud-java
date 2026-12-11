@@ -83,7 +83,6 @@ public class CustomTargetingKeyServiceClientTest {
         CustomTargetingKey.newBuilder()
             .setName(
                 CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-            .setCustomTargetingKeyId(-138683049)
             .setAdTagName("adTagName-926580830")
             .setDisplayName("displayName1714148973")
             .build();
@@ -133,7 +132,6 @@ public class CustomTargetingKeyServiceClientTest {
         CustomTargetingKey.newBuilder()
             .setName(
                 CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-            .setCustomTargetingKeyId(-138683049)
             .setAdTagName("adTagName-926580830")
             .setDisplayName("displayName1714148973")
             .build();
@@ -281,7 +279,6 @@ public class CustomTargetingKeyServiceClientTest {
         CustomTargetingKey.newBuilder()
             .setName(
                 CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-            .setCustomTargetingKeyId(-138683049)
             .setAdTagName("adTagName-926580830")
             .setDisplayName("displayName1714148973")
             .build();
@@ -331,7 +328,6 @@ public class CustomTargetingKeyServiceClientTest {
         CustomTargetingKey.newBuilder()
             .setName(
                 CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-            .setCustomTargetingKeyId(-138683049)
             .setAdTagName("adTagName-926580830")
             .setDisplayName("displayName1714148973")
             .build();
@@ -475,7 +471,6 @@ public class CustomTargetingKeyServiceClientTest {
         CustomTargetingKey.newBuilder()
             .setName(
                 CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-            .setCustomTargetingKeyId(-138683049)
             .setAdTagName("adTagName-926580830")
             .setDisplayName("displayName1714148973")
             .build();
@@ -485,7 +480,6 @@ public class CustomTargetingKeyServiceClientTest {
         CustomTargetingKey.newBuilder()
             .setName(
                 CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-            .setCustomTargetingKeyId(-138683049)
             .setAdTagName("adTagName-926580830")
             .setDisplayName("displayName1714148973")
             .build();
@@ -522,7 +516,6 @@ public class CustomTargetingKeyServiceClientTest {
           CustomTargetingKey.newBuilder()
               .setName(
                   CustomTargetingKeyName.of("[NETWORK_CODE]", "[CUSTOM_TARGETING_KEY]").toString())
-              .setCustomTargetingKeyId(-138683049)
               .setAdTagName("adTagName-926580830")
               .setDisplayName("displayName1714148973")
               .build();

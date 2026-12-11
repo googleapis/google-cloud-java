@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
  *   LiveStreamName name = LiveStreamName.of("[NETWORK_CODE]", "[LIVE_STREAM]");
  *   LiveStream response = liveStreamServiceClient.getLiveStream(name);
@@ -273,8 +273,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LiveStreamServiceSettings to
  * create(). For example:
@@ -286,13 +287,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LiveStreamServiceSettings liveStreamServiceSettings =
  *     LiveStreamServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LiveStreamServiceClient liveStreamServiceClient =
  *     LiveStreamServiceClient.create(liveStreamServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * liveStreamServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -302,11 +306,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LiveStreamServiceSettings liveStreamServiceSettings =
  *     LiveStreamServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LiveStreamServiceClient liveStreamServiceClient =
  *     LiveStreamServiceClient.create(liveStreamServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * liveStreamServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -373,7 +380,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   LiveStreamName name = LiveStreamName.of("[NETWORK_CODE]", "[LIVE_STREAM]");
    *   LiveStream response = liveStreamServiceClient.getLiveStream(name);
@@ -401,7 +408,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String name = LiveStreamName.of("[NETWORK_CODE]", "[LIVE_STREAM]").toString();
    *   LiveStream response = liveStreamServiceClient.getLiveStream(name);
@@ -428,7 +435,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   GetLiveStreamRequest request =
    *       GetLiveStreamRequest.newBuilder()
@@ -456,7 +463,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   GetLiveStreamRequest request =
    *       GetLiveStreamRequest.newBuilder()
@@ -484,7 +491,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (LiveStream element : liveStreamServiceClient.listLiveStreams(parent).iterateAll()) {
@@ -516,7 +523,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (LiveStream element : liveStreamServiceClient.listLiveStreams(parent).iterateAll()) {
@@ -545,7 +552,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   ListLiveStreamsRequest request =
    *       ListLiveStreamsRequest.newBuilder()
@@ -580,7 +587,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   ListLiveStreamsRequest request =
    *       ListLiveStreamsRequest.newBuilder()
@@ -616,7 +623,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   ListLiveStreamsRequest request =
    *       ListLiveStreamsRequest.newBuilder()
@@ -659,7 +666,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   LiveStream liveStream = LiveStream.newBuilder().build();
@@ -692,7 +699,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   LiveStream liveStream = LiveStream.newBuilder().build();
@@ -722,7 +729,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   CreateLiveStreamRequest request =
    *       CreateLiveStreamRequest.newBuilder()
@@ -751,7 +758,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   CreateLiveStreamRequest request =
    *       CreateLiveStreamRequest.newBuilder()
@@ -780,7 +787,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateLiveStreamRequest> requests = new ArrayList<>();
@@ -817,7 +824,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateLiveStreamRequest> requests = new ArrayList<>();
@@ -854,7 +861,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchCreateLiveStreamsRequest request =
    *       BatchCreateLiveStreamsRequest.newBuilder()
@@ -885,7 +892,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchCreateLiveStreamsRequest request =
    *       BatchCreateLiveStreamsRequest.newBuilder()
@@ -915,7 +922,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   LiveStream liveStream = LiveStream.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -948,7 +955,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   UpdateLiveStreamRequest request =
    *       UpdateLiveStreamRequest.newBuilder()
@@ -977,7 +984,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   UpdateLiveStreamRequest request =
    *       UpdateLiveStreamRequest.newBuilder()
@@ -1006,7 +1013,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateLiveStreamRequest> requests = new ArrayList<>();
@@ -1043,7 +1050,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateLiveStreamRequest> requests = new ArrayList<>();
@@ -1080,7 +1087,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchUpdateLiveStreamsRequest request =
    *       BatchUpdateLiveStreamsRequest.newBuilder()
@@ -1111,7 +1118,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchUpdateLiveStreamsRequest request =
    *       BatchUpdateLiveStreamsRequest.newBuilder()
@@ -1141,7 +1148,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1176,7 +1183,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1208,7 +1215,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchActivateLiveStreamsRequest request =
    *       BatchActivateLiveStreamsRequest.newBuilder()
@@ -1239,7 +1246,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchActivateLiveStreamsRequest request =
    *       BatchActivateLiveStreamsRequest.newBuilder()
@@ -1269,7 +1276,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1304,7 +1311,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1336,7 +1343,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchPauseLiveStreamsRequest request =
    *       BatchPauseLiveStreamsRequest.newBuilder()
@@ -1367,7 +1374,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchPauseLiveStreamsRequest request =
    *       BatchPauseLiveStreamsRequest.newBuilder()
@@ -1397,7 +1404,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1432,7 +1439,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1464,7 +1471,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchArchiveLiveStreamsRequest request =
    *       BatchArchiveLiveStreamsRequest.newBuilder()
@@ -1495,7 +1502,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchArchiveLiveStreamsRequest request =
    *       BatchArchiveLiveStreamsRequest.newBuilder()
@@ -1525,7 +1532,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1560,7 +1567,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1592,7 +1599,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchPauseAdsLiveStreamsRequest request =
    *       BatchPauseAdsLiveStreamsRequest.newBuilder()
@@ -1623,7 +1630,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchPauseAdsLiveStreamsRequest request =
    *       BatchPauseAdsLiveStreamsRequest.newBuilder()
@@ -1653,7 +1660,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1688,7 +1695,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1723,7 +1730,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchRefreshMasterPlaylistsRequest request =
    *       BatchRefreshMasterPlaylistsRequest.newBuilder()
@@ -1754,7 +1761,7 @@ public class LiveStreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
    *   BatchRefreshMasterPlaylistsRequest request =
    *       BatchRefreshMasterPlaylistsRequest.newBuilder()

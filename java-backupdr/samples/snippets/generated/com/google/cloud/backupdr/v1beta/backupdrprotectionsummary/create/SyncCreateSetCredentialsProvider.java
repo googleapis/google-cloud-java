@@ -18,9 +18,9 @@ package com.google.cloud.backupdr.v1beta.samples;
 
 // [START backupdr_v1beta_generated_BackupDrProtectionSummary_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.backupdr.v1beta.BackupDrProtectionSummaryClient;
 import com.google.cloud.backupdr.v1beta.BackupDrProtectionSummarySettings;
-import com.google.cloud.backupdr.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     BackupDrProtectionSummarySettings backupDrProtectionSummarySettings =
         BackupDrProtectionSummarySettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     BackupDrProtectionSummaryClient backupDrProtectionSummaryClient =
         BackupDrProtectionSummaryClient.create(backupDrProtectionSummarySettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    backupDrProtectionSummaryClient.close();
   }
 }
 // [END backupdr_v1beta_generated_BackupDrProtectionSummary_Create_SetCredentialsProvider_sync]

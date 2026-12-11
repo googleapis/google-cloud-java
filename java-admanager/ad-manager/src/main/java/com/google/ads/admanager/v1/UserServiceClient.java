@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
  *   UserName name = UserName.of("[NETWORK_CODE]", "[USER]");
  *   User response = userServiceClient.getUser(name);
@@ -216,8 +216,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of UserServiceSettings to
  * create(). For example:
@@ -229,12 +230,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UserServiceSettings userServiceSettings =
  *     UserServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UserServiceClient userServiceClient = UserServiceClient.create(userServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -244,10 +248,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UserServiceSettings userServiceSettings =
  *     UserServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UserServiceClient userServiceClient = UserServiceClient.create(userServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -315,7 +322,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   UserName name = UserName.of("[NETWORK_CODE]", "[USER]");
    *   User response = userServiceClient.getUser(name);
@@ -345,7 +352,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String name = UserName.of("[NETWORK_CODE]", "[USER]").toString();
    *   User response = userServiceClient.getUser(name);
@@ -374,7 +381,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   GetUserRequest request =
    *       GetUserRequest.newBuilder()
@@ -404,7 +411,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   GetUserRequest request =
    *       GetUserRequest.newBuilder()
@@ -431,7 +438,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (User element : userServiceClient.listUsers(parent).iterateAll()) {
@@ -461,7 +468,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (User element : userServiceClient.listUsers(parent).iterateAll()) {
@@ -490,7 +497,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -525,7 +532,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -559,7 +566,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -600,7 +607,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   User user = User.newBuilder().build();
@@ -633,7 +640,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   User user = User.newBuilder().build();
@@ -663,7 +670,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   CreateUserRequest request =
    *       CreateUserRequest.newBuilder()
@@ -692,7 +699,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   CreateUserRequest request =
    *       CreateUserRequest.newBuilder()
@@ -720,7 +727,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateUserRequest> requests = new ArrayList<>();
@@ -755,7 +762,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateUserRequest> requests = new ArrayList<>();
@@ -787,7 +794,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchCreateUsersRequest request =
    *       BatchCreateUsersRequest.newBuilder()
@@ -816,7 +823,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchCreateUsersRequest request =
    *       BatchCreateUsersRequest.newBuilder()
@@ -846,7 +853,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -855,7 +862,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to activate.
+   * @param names Required. The resource names of the `User` objects to activate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateUsersResponse batchActivateUsers(
@@ -879,7 +887,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -888,7 +896,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to activate.
+   * @param names Required. The resource names of the `User` objects to activate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateUsersResponse batchActivateUsers(String parent, List<String> names) {
@@ -908,7 +917,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchActivateUsersRequest request =
    *       BatchActivateUsersRequest.newBuilder()
@@ -937,7 +946,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchActivateUsersRequest request =
    *       BatchActivateUsersRequest.newBuilder()
@@ -967,7 +976,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -976,7 +985,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to deactivate.
+   * @param names Required. The resource names of the `User` objects to deactivate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateUsersResponse batchDeactivateUsers(
@@ -1000,7 +1010,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1009,7 +1019,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to deactivate.
+   * @param names Required. The resource names of the `User` objects to deactivate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateUsersResponse batchDeactivateUsers(
@@ -1030,7 +1041,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchDeactivateUsersRequest request =
    *       BatchDeactivateUsersRequest.newBuilder()
@@ -1060,7 +1071,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchDeactivateUsersRequest request =
    *       BatchDeactivateUsersRequest.newBuilder()
@@ -1090,7 +1101,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   User user = User.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1119,7 +1130,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   UpdateUserRequest request =
    *       UpdateUserRequest.newBuilder()
@@ -1148,7 +1159,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   UpdateUserRequest request =
    *       UpdateUserRequest.newBuilder()
@@ -1176,7 +1187,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateUserRequest> requests = new ArrayList<>();
@@ -1211,7 +1222,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateUserRequest> requests = new ArrayList<>();
@@ -1243,7 +1254,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchUpdateUsersRequest request =
    *       BatchUpdateUsersRequest.newBuilder()
@@ -1272,7 +1283,7 @@ public class UserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
    *   BatchUpdateUsersRequest request =
    *       BatchUpdateUsersRequest.newBuilder()

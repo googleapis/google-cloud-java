@@ -24,9 +24,9 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * ReportConfig Resource:
+ * `FrequencyOptions` resource
  *
- * Options to setup frequency of report generation.
+ * Frequency configuration for inventory report generation.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.FrequencyOptions}
@@ -76,7 +76,8 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * This ENUM specifies possible frequencies of report generation.
+   * The frequency at which the inventory reports are generated. Values are
+   * `FREQUENCY_UNSPECIFIED`, `DAILY` or `WEEKLY`.
    * </pre>
    *
    * Protobuf enum {@code google.cloud.storageinsights.v1.FrequencyOptions.Frequency}
@@ -96,7 +97,7 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report will be generated daily.
+     * Inventory report is generated daily.
      * </pre>
      *
      * <code>DAILY = 1;</code>
@@ -106,7 +107,7 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report will be generated weekly.
+     * Inventory report is generated weekly.
      * </pre>
      *
      * <code>WEEKLY = 2;</code>
@@ -140,7 +141,7 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report will be generated daily.
+     * Inventory report is generated daily.
      * </pre>
      *
      * <code>DAILY = 1;</code>
@@ -151,7 +152,7 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report will be generated weekly.
+     * Inventory report is generated weekly.
      * </pre>
      *
      * <code>WEEKLY = 2;</code>
@@ -251,10 +252,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Frequency of report generation.
+   * Optional. Frequency of inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The enum numeric value on the wire for frequency.
    */
@@ -267,10 +270,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Frequency of report generation.
+   * Optional. Frequency of inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The frequency.
    */
@@ -290,11 +295,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date from which report generation should start.
-   * UTC time zone.
+   * Optional. The UTC date to start generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date start_date = 2;</code>
+   * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return Whether the startDate field is set.
    */
@@ -307,11 +312,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date from which report generation should start.
-   * UTC time zone.
+   * Optional. The UTC date to start generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date start_date = 2;</code>
+   * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The startDate.
    */
@@ -324,11 +329,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date from which report generation should start.
-   * UTC time zone.
+   * Optional. The UTC date to start generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date start_date = 2;</code>
+   * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public com.google.type.DateOrBuilder getStartDateOrBuilder() {
@@ -342,11 +347,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date on which report generation should stop (Inclusive).
-   * UTC time zone.
+   * Optional. The UTC date to stop generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date end_date = 3;</code>
+   * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return Whether the endDate field is set.
    */
@@ -359,11 +364,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date on which report generation should stop (Inclusive).
-   * UTC time zone.
+   * Optional. The UTC date to stop generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date end_date = 3;</code>
+   * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The endDate.
    */
@@ -376,11 +381,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The date on which report generation should stop (Inclusive).
-   * UTC time zone.
+   * Optional. The UTC date to stop generating inventory reports. For
+   * example,`{"day": 15, "month": 8, "year": 2022}`.
    * </pre>
    *
-   * <code>.google.type.Date end_date = 3;</code>
+   * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public com.google.type.DateOrBuilder getEndDateOrBuilder() {
@@ -583,9 +588,9 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * ReportConfig Resource:
+   * `FrequencyOptions` resource
    *
-   * Options to setup frequency of report generation.
+   * Frequency configuration for inventory report generation.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.FrequencyOptions}
@@ -784,10 +789,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Frequency of report generation.
+     * Optional. Frequency of inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return The enum numeric value on the wire for frequency.
      */
@@ -800,10 +807,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Frequency of report generation.
+     * Optional. Frequency of inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @param value The enum numeric value on the wire for frequency to set.
      * @return This builder for chaining.
@@ -819,10 +828,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Frequency of report generation.
+     * Optional. Frequency of inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return The frequency.
      */
@@ -839,10 +850,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Frequency of report generation.
+     * Optional. Frequency of inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @param value The frequency to set.
      * @return This builder for chaining.
@@ -862,10 +875,12 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Frequency of report generation.
+     * Optional. Frequency of inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions.Frequency frequency = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return This builder for chaining.
      */
@@ -885,11 +900,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return Whether the startDate field is set.
      */
@@ -901,11 +916,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The startDate.
      */
@@ -921,11 +936,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder setStartDate(com.google.type.Date value) {
       if (startDateBuilder_ == null) {
@@ -945,11 +960,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder setStartDate(com.google.type.Date.Builder builderForValue) {
       if (startDateBuilder_ == null) {
@@ -966,11 +981,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder mergeStartDate(com.google.type.Date value) {
       if (startDateBuilder_ == null) {
@@ -995,11 +1010,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder clearStartDate() {
       bitField0_ = (bitField0_ & ~0x00000002);
@@ -1016,11 +1031,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public com.google.type.Date.Builder getStartDateBuilder() {
       bitField0_ |= 0x00000002;
@@ -1032,11 +1047,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public com.google.type.DateOrBuilder getStartDateOrBuilder() {
       if (startDateBuilder_ != null) {
@@ -1050,11 +1065,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date from which report generation should start.
-     * UTC time zone.
+     * Optional. The UTC date to start generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date start_date = 2;</code>
+     * <code>.google.type.Date start_date = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.type.Date, com.google.type.Date.Builder, com.google.type.DateOrBuilder>
@@ -1078,11 +1093,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return Whether the endDate field is set.
      */
@@ -1094,11 +1109,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The endDate.
      */
@@ -1114,11 +1129,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder setEndDate(com.google.type.Date value) {
       if (endDateBuilder_ == null) {
@@ -1138,11 +1153,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder setEndDate(com.google.type.Date.Builder builderForValue) {
       if (endDateBuilder_ == null) {
@@ -1159,11 +1174,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder mergeEndDate(com.google.type.Date value) {
       if (endDateBuilder_ == null) {
@@ -1188,11 +1203,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder clearEndDate() {
       bitField0_ = (bitField0_ & ~0x00000004);
@@ -1209,11 +1224,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public com.google.type.Date.Builder getEndDateBuilder() {
       bitField0_ |= 0x00000004;
@@ -1225,11 +1240,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public com.google.type.DateOrBuilder getEndDateOrBuilder() {
       if (endDateBuilder_ != null) {
@@ -1243,11 +1258,11 @@ public final class FrequencyOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The date on which report generation should stop (Inclusive).
-     * UTC time zone.
+     * Optional. The UTC date to stop generating inventory reports. For
+     * example,`{"day": 15, "month": 8, "year": 2022}`.
      * </pre>
      *
-     * <code>.google.type.Date end_date = 3;</code>
+     * <code>.google.type.Date end_date = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.type.Date, com.google.type.Date.Builder, com.google.type.DateOrBuilder>

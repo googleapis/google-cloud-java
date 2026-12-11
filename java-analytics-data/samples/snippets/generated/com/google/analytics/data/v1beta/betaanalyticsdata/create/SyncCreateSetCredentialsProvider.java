@@ -19,8 +19,8 @@ package com.google.analytics.data.v1beta.samples;
 // [START analyticsdata_v1beta_generated_BetaAnalyticsData_Create_SetCredentialsProvider_sync]
 import com.google.analytics.data.v1beta.BetaAnalyticsDataClient;
 import com.google.analytics.data.v1beta.BetaAnalyticsDataSettings;
-import com.google.analytics.data.v1beta.myCredentials;
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     BetaAnalyticsDataSettings betaAnalyticsDataSettings =
         BetaAnalyticsDataSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     BetaAnalyticsDataClient betaAnalyticsDataClient =
         BetaAnalyticsDataClient.create(betaAnalyticsDataSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    betaAnalyticsDataClient.close();
   }
 }
 // [END analyticsdata_v1beta_generated_BetaAnalyticsData_Create_SetCredentialsProvider_sync]

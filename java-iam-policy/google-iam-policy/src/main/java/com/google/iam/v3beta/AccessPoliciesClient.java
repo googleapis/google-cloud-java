@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
  *   AccessPolicyName name =
  *       AccessPolicyName.ofProjectLocationAccessPolicyName(
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAccessPolicyAsync(CreateAccessPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAccessPolicyAsync(FolderLocationName parent, AccessPolicy accessPolicy, String accessPolicyId)
  *           <li><p> createAccessPolicyAsync(LocationName parent, AccessPolicy accessPolicy, String accessPolicyId)
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAccessPolicyAsync(DeleteAccessPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccessPolicyAsync(AccessPolicyName name)
  *           <li><p> deleteAccessPolicyAsync(String name)
@@ -194,8 +194,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccessPoliciesSettings to
  * create(). For example:
@@ -207,12 +208,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccessPoliciesSettings accessPoliciesSettings =
  *     AccessPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create(accessPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -222,10 +226,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccessPoliciesSettings accessPoliciesSettings =
  *     AccessPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create(accessPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessPoliciesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -236,10 +243,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccessPoliciesSettings accessPoliciesSettings =
  *     AccessPoliciesSettings.newHttpJsonBuilder().build();
  * AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create(accessPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -332,7 +341,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -376,7 +385,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -420,7 +429,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -464,7 +473,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -508,7 +517,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   CreateAccessPolicyRequest request =
    *       CreateAccessPolicyRequest.newBuilder()
@@ -540,7 +549,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   CreateAccessPolicyRequest request =
    *       CreateAccessPolicyRequest.newBuilder()
@@ -572,7 +581,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   CreateAccessPolicyRequest request =
    *       CreateAccessPolicyRequest.newBuilder()
@@ -603,7 +612,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   AccessPolicyName name =
    *       AccessPolicyName.ofProjectLocationAccessPolicyName(
@@ -636,7 +645,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -669,7 +678,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   GetAccessPolicyRequest request =
    *       GetAccessPolicyRequest.newBuilder()
@@ -700,7 +709,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   GetAccessPolicyRequest request =
    *       GetAccessPolicyRequest.newBuilder()
@@ -731,7 +740,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   UpdateAccessPolicyRequest request =
    *       UpdateAccessPolicyRequest.newBuilder()
@@ -761,7 +770,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   UpdateAccessPolicyRequest request =
    *       UpdateAccessPolicyRequest.newBuilder()
@@ -791,7 +800,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   UpdateAccessPolicyRequest request =
    *       UpdateAccessPolicyRequest.newBuilder()
@@ -820,7 +829,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   AccessPolicyName name =
    *       AccessPolicyName.ofProjectLocationAccessPolicyName(
@@ -856,7 +865,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -890,7 +899,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   DeleteAccessPolicyRequest request =
    *       DeleteAccessPolicyRequest.newBuilder()
@@ -925,7 +934,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   DeleteAccessPolicyRequest request =
    *       DeleteAccessPolicyRequest.newBuilder()
@@ -960,7 +969,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   DeleteAccessPolicyRequest request =
    *       DeleteAccessPolicyRequest.newBuilder()
@@ -994,7 +1003,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1030,7 +1039,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1065,7 +1074,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1101,7 +1110,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1134,7 +1143,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   ListAccessPoliciesRequest request =
    *       ListAccessPoliciesRequest.newBuilder()
@@ -1167,7 +1176,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   ListAccessPoliciesRequest request =
    *       ListAccessPoliciesRequest.newBuilder()
@@ -1200,7 +1209,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   ListAccessPoliciesRequest request =
    *       ListAccessPoliciesRequest.newBuilder()
@@ -1241,7 +1250,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   AccessPolicyName name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -1281,7 +1290,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -1319,7 +1328,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   SearchAccessPolicyBindingsRequest request =
    *       SearchAccessPolicyBindingsRequest.newBuilder()
@@ -1357,7 +1366,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   SearchAccessPolicyBindingsRequest request =
    *       SearchAccessPolicyBindingsRequest.newBuilder()
@@ -1395,7 +1404,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   SearchAccessPolicyBindingsRequest request =
    *       SearchAccessPolicyBindingsRequest.newBuilder()

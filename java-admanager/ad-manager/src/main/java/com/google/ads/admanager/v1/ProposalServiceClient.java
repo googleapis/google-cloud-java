@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
  *   ProposalName name = ProposalName.of("[NETWORK_CODE]", "[PROPOSAL]");
  *   Proposal response = proposalServiceClient.getProposal(name);
@@ -407,8 +407,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProposalServiceSettings to
  * create(). For example:
@@ -420,13 +421,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProposalServiceSettings proposalServiceSettings =
  *     ProposalServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProposalServiceClient proposalServiceClient =
  *     ProposalServiceClient.create(proposalServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * proposalServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -436,11 +440,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProposalServiceSettings proposalServiceSettings =
  *     ProposalServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProposalServiceClient proposalServiceClient =
  *     ProposalServiceClient.create(proposalServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * proposalServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -507,7 +514,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   ProposalName name = ProposalName.of("[NETWORK_CODE]", "[PROPOSAL]");
    *   Proposal response = proposalServiceClient.getProposal(name);
@@ -535,7 +542,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String name = ProposalName.of("[NETWORK_CODE]", "[PROPOSAL]").toString();
    *   Proposal response = proposalServiceClient.getProposal(name);
@@ -562,7 +569,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   GetProposalRequest request =
    *       GetProposalRequest.newBuilder()
@@ -590,7 +597,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   GetProposalRequest request =
    *       GetProposalRequest.newBuilder()
@@ -617,7 +624,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Proposal element : proposalServiceClient.listProposals(parent).iterateAll()) {
@@ -649,7 +656,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Proposal element : proposalServiceClient.listProposals(parent).iterateAll()) {
@@ -678,7 +685,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   ListProposalsRequest request =
    *       ListProposalsRequest.newBuilder()
@@ -713,7 +720,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   ListProposalsRequest request =
    *       ListProposalsRequest.newBuilder()
@@ -749,7 +756,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   ListProposalsRequest request =
    *       ListProposalsRequest.newBuilder()
@@ -791,7 +798,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Proposal proposal = Proposal.newBuilder().build();
@@ -824,7 +831,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Proposal proposal = Proposal.newBuilder().build();
@@ -854,7 +861,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   CreateProposalRequest request =
    *       CreateProposalRequest.newBuilder()
@@ -883,7 +890,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   CreateProposalRequest request =
    *       CreateProposalRequest.newBuilder()
@@ -912,7 +919,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateProposalRequest> requests = new ArrayList<>();
@@ -949,7 +956,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateProposalRequest> requests = new ArrayList<>();
@@ -983,7 +990,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchCreateProposalsRequest request =
    *       BatchCreateProposalsRequest.newBuilder()
@@ -1013,7 +1020,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchCreateProposalsRequest request =
    *       BatchCreateProposalsRequest.newBuilder()
@@ -1043,7 +1050,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   Proposal proposal = Proposal.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1073,7 +1080,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   UpdateProposalRequest request =
    *       UpdateProposalRequest.newBuilder()
@@ -1102,7 +1109,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   UpdateProposalRequest request =
    *       UpdateProposalRequest.newBuilder()
@@ -1131,7 +1138,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateProposalRequest> requests = new ArrayList<>();
@@ -1168,7 +1175,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateProposalRequest> requests = new ArrayList<>();
@@ -1202,7 +1209,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchUpdateProposalsRequest request =
    *       BatchUpdateProposalsRequest.newBuilder()
@@ -1232,7 +1239,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchUpdateProposalsRequest request =
    *       BatchUpdateProposalsRequest.newBuilder()
@@ -1262,7 +1269,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1298,7 +1305,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1331,7 +1338,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchArchiveProposalsRequest request =
    *       BatchArchiveProposalsRequest.newBuilder()
@@ -1361,7 +1368,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchArchiveProposalsRequest request =
    *       BatchArchiveProposalsRequest.newBuilder()
@@ -1391,7 +1398,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1427,7 +1434,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1460,7 +1467,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchUnarchiveProposalsRequest request =
    *       BatchUnarchiveProposalsRequest.newBuilder()
@@ -1491,7 +1498,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchUnarchiveProposalsRequest request =
    *       BatchUnarchiveProposalsRequest.newBuilder()
@@ -1521,7 +1528,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1560,7 +1567,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1599,7 +1606,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchPauseProposalsRequest request =
    *       BatchPauseProposalsRequest.newBuilder()
@@ -1629,7 +1636,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchPauseProposalsRequest request =
    *       BatchPauseProposalsRequest.newBuilder()
@@ -1660,7 +1667,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1696,7 +1703,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1729,7 +1736,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchResumeProposalsRequest request =
    *       BatchResumeProposalsRequest.newBuilder()
@@ -1759,7 +1766,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchResumeProposalsRequest request =
    *       BatchResumeProposalsRequest.newBuilder()
@@ -1789,7 +1796,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1825,7 +1832,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1861,7 +1868,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchRequestBuyerReviewProposalsRequest request =
    *       BatchRequestBuyerReviewProposalsRequest.newBuilder()
@@ -1892,7 +1899,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchRequestBuyerReviewProposalsRequest request =
    *       BatchRequestBuyerReviewProposalsRequest.newBuilder()
@@ -1923,7 +1930,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1959,7 +1966,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1995,13 +2002,13 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchRequestBuyerAcceptProposalsRequest request =
    *       BatchRequestBuyerAcceptProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchRequestBuyerAcceptProposalsResponse response =
    *       proposalServiceClient.batchRequestBuyerAcceptProposals(request);
@@ -2027,13 +2034,13 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchRequestBuyerAcceptProposalsRequest request =
    *       BatchRequestBuyerAcceptProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchRequestBuyerAcceptProposalsResponse> future =
    *       proposalServiceClient.batchRequestBuyerAcceptProposalsCallable().futureCall(request);
@@ -2059,7 +2066,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2095,7 +2102,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2128,13 +2135,13 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchReserveProposalsRequest request =
    *       BatchReserveProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchReserveProposalsResponse response = proposalServiceClient.batchReserveProposals(request);
    * }
@@ -2159,13 +2166,13 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchReserveProposalsRequest request =
    *       BatchReserveProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchReserveProposalsResponse> future =
    *       proposalServiceClient.batchReserveProposalsCallable().futureCall(request);
@@ -2190,7 +2197,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2226,7 +2233,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2259,7 +2266,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchRedraftProposalsRequest request =
    *       BatchRedraftProposalsRequest.newBuilder()
@@ -2289,7 +2296,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchRedraftProposalsRequest request =
    *       BatchRedraftProposalsRequest.newBuilder()
@@ -2319,7 +2326,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2355,7 +2362,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2388,7 +2395,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchDiscardDraftProposalsRequest request =
    *       BatchDiscardDraftProposalsRequest.newBuilder()
@@ -2419,7 +2426,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchDiscardDraftProposalsRequest request =
    *       BatchDiscardDraftProposalsRequest.newBuilder()
@@ -2449,7 +2456,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2485,7 +2492,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2518,7 +2525,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchTerminateProposalsRequest request =
    *       BatchTerminateProposalsRequest.newBuilder()
@@ -2549,7 +2556,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchTerminateProposalsRequest request =
    *       BatchTerminateProposalsRequest.newBuilder()
@@ -2579,7 +2586,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2615,7 +2622,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2648,7 +2655,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchPushToOrderProposalsRequest request =
    *       BatchPushToOrderProposalsRequest.newBuilder()
@@ -2679,7 +2686,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   BatchPushToOrderProposalsRequest request =
    *       BatchPushToOrderProposalsRequest.newBuilder()
@@ -2709,7 +2716,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2748,7 +2755,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2784,7 +2791,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   FetchMarketplaceCommentsRequest request =
    *       FetchMarketplaceCommentsRequest.newBuilder()
@@ -2820,7 +2827,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   FetchMarketplaceCommentsRequest request =
    *       FetchMarketplaceCommentsRequest.newBuilder()
@@ -2855,7 +2862,7 @@ public class ProposalServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
    *   FetchMarketplaceCommentsRequest request =
    *       FetchMarketplaceCommentsRequest.newBuilder()

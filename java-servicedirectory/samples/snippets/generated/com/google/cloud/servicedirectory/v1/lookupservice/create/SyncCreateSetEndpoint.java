@@ -19,7 +19,6 @@ package com.google.cloud.servicedirectory.v1.samples;
 // [START servicedirectory_v1_generated_LookupService_Create_SetEndpoint_sync]
 import com.google.cloud.servicedirectory.v1.LookupServiceClient;
 import com.google.cloud.servicedirectory.v1.LookupServiceSettings;
-import com.google.cloud.servicedirectory.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     LookupServiceSettings lookupServiceSettings =
         LookupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     LookupServiceClient lookupServiceClient = LookupServiceClient.create(lookupServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    lookupServiceClient.close();
   }
 }
 // [END servicedirectory_v1_generated_LookupService_Create_SetEndpoint_sync]

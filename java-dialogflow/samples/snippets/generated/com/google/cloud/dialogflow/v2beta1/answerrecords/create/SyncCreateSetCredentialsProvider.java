@@ -18,9 +18,9 @@ package com.google.cloud.dialogflow.v2beta1.samples;
 
 // [START dialogflow_v2beta1_generated_AnswerRecords_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.dialogflow.v2beta1.AnswerRecordsClient;
 import com.google.cloud.dialogflow.v2beta1.AnswerRecordsSettings;
-import com.google.cloud.dialogflow.v2beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AnswerRecordsSettings answerRecordsSettings =
         AnswerRecordsSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AnswerRecordsClient answerRecordsClient = AnswerRecordsClient.create(answerRecordsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    answerRecordsClient.close();
   }
 }
 // [END dialogflow_v2beta1_generated_AnswerRecords_Create_SetCredentialsProvider_sync]

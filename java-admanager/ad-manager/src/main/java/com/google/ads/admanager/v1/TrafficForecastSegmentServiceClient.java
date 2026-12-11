@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
  *     TrafficForecastSegmentServiceClient.create()) {
  *   TrafficForecastSegmentName name =
@@ -181,8 +181,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * TrafficForecastSegmentServiceSettings to create(). For example:
@@ -194,13 +195,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TrafficForecastSegmentServiceSettings trafficForecastSegmentServiceSettings =
  *     TrafficForecastSegmentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
  *     TrafficForecastSegmentServiceClient.create(trafficForecastSegmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * trafficForecastSegmentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -210,11 +214,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TrafficForecastSegmentServiceSettings trafficForecastSegmentServiceSettings =
  *     TrafficForecastSegmentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
  *     TrafficForecastSegmentServiceClient.create(trafficForecastSegmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * trafficForecastSegmentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -285,7 +292,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   TrafficForecastSegmentName name =
@@ -319,7 +326,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   String name =
@@ -350,7 +357,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   GetTrafficForecastSegmentRequest request =
@@ -383,7 +390,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   GetTrafficForecastSegmentRequest request =
@@ -417,7 +424,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -452,7 +459,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -484,7 +491,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   ListTrafficForecastSegmentsRequest request =
@@ -522,7 +529,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   ListTrafficForecastSegmentsRequest request =
@@ -562,7 +569,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   ListTrafficForecastSegmentsRequest request =
@@ -607,7 +614,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -644,7 +651,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -681,7 +688,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   CreateTrafficForecastSegmentRequest request =
@@ -713,7 +720,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   CreateTrafficForecastSegmentRequest request =
@@ -746,7 +753,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -784,7 +791,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -822,7 +829,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   BatchCreateTrafficForecastSegmentsRequest request =
@@ -854,7 +861,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   BatchCreateTrafficForecastSegmentsRequest request =
@@ -888,7 +895,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   TrafficForecastSegment trafficForecastSegment = TrafficForecastSegment.newBuilder().build();
@@ -926,7 +933,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   UpdateTrafficForecastSegmentRequest request =
@@ -958,7 +965,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   UpdateTrafficForecastSegmentRequest request =
@@ -991,7 +998,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1029,7 +1036,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1067,7 +1074,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   BatchUpdateTrafficForecastSegmentsRequest request =
@@ -1099,7 +1106,7 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
    *     TrafficForecastSegmentServiceClient.create()) {
    *   BatchUpdateTrafficForecastSegmentsRequest request =

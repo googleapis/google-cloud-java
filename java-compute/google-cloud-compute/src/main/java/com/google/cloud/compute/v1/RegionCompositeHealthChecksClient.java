@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
  *     RegionCompositeHealthChecksClient.create()) {
  *   String project = "project-309310695";
@@ -101,7 +101,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionCompositeHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String compositeHealthCheck)
  *      </ul>
@@ -156,7 +156,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionCompositeHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, CompositeHealthCheck compositeHealthCheckResource)
  *      </ul>
@@ -194,7 +194,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionCompositeHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String compositeHealthCheck, CompositeHealthCheck compositeHealthCheckResource)
  *      </ul>
@@ -228,8 +228,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionCompositeHealthChecksSettings to create(). For example:
@@ -241,13 +242,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionCompositeHealthChecksSettings regionCompositeHealthChecksSettings =
  *     RegionCompositeHealthChecksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
  *     RegionCompositeHealthChecksClient.create(regionCompositeHealthChecksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionCompositeHealthChecksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -257,11 +261,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionCompositeHealthChecksSettings regionCompositeHealthChecksSettings =
  *     RegionCompositeHealthChecksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
  *     RegionCompositeHealthChecksClient.create(regionCompositeHealthChecksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionCompositeHealthChecksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -335,7 +342,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -370,7 +377,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   AggregatedListRegionCompositeHealthChecksRequest request =
@@ -413,7 +420,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   AggregatedListRegionCompositeHealthChecksRequest request =
@@ -456,7 +463,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   AggregatedListRegionCompositeHealthChecksRequest request =
@@ -502,7 +509,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -542,7 +549,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   DeleteRegionCompositeHealthCheckRequest request =
@@ -575,7 +582,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   DeleteRegionCompositeHealthCheckRequest request =
@@ -608,7 +615,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   DeleteRegionCompositeHealthCheckRequest request =
@@ -640,7 +647,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -678,7 +685,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetRegionCompositeHealthCheckRequest request =
@@ -709,7 +716,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetRegionCompositeHealthCheckRequest request =
@@ -741,7 +748,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -779,7 +786,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetHealthRegionCompositeHealthCheckRequest request =
@@ -811,7 +818,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetHealthRegionCompositeHealthCheckRequest request =
@@ -844,7 +851,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -885,7 +892,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   InsertRegionCompositeHealthCheckRequest request =
@@ -919,7 +926,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   InsertRegionCompositeHealthCheckRequest request =
@@ -953,7 +960,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   InsertRegionCompositeHealthCheckRequest request =
@@ -985,7 +992,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -1021,7 +1028,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   ListRegionCompositeHealthChecksRequest request =
@@ -1058,7 +1065,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   ListRegionCompositeHealthChecksRequest request =
@@ -1095,7 +1102,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   ListRegionCompositeHealthChecksRequest request =
@@ -1141,7 +1148,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -1190,7 +1197,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   PatchRegionCompositeHealthCheckRequest request =
@@ -1226,7 +1233,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   PatchRegionCompositeHealthCheckRequest request =
@@ -1262,7 +1269,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   PatchRegionCompositeHealthCheckRequest request =
@@ -1295,7 +1302,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -1341,7 +1348,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   TestIamPermissionsRegionCompositeHealthCheckRequest request =
@@ -1375,7 +1382,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   TestIamPermissionsRegionCompositeHealthCheckRequest request =

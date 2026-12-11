@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create()) {
  *   ForecastAdjustmentName name =
@@ -237,8 +237,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ForecastAdjustmentServiceSettings to create(). For example:
@@ -250,13 +251,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ForecastAdjustmentServiceSettings forecastAdjustmentServiceSettings =
  *     ForecastAdjustmentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create(forecastAdjustmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forecastAdjustmentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -266,11 +270,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ForecastAdjustmentServiceSettings forecastAdjustmentServiceSettings =
  *     ForecastAdjustmentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create(forecastAdjustmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forecastAdjustmentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -339,7 +346,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ForecastAdjustmentName name =
@@ -371,7 +378,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String name = ForecastAdjustmentName.of("[NETWORK_CODE]", "[FORECAST_ADJUSTMENT]").toString();
@@ -400,7 +407,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   GetForecastAdjustmentRequest request =
@@ -430,7 +437,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   GetForecastAdjustmentRequest request =
@@ -461,7 +468,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -496,7 +503,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -528,7 +535,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ListForecastAdjustmentsRequest request =
@@ -566,7 +573,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ListForecastAdjustmentsRequest request =
@@ -605,7 +612,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ListForecastAdjustmentsRequest request =
@@ -649,7 +656,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -685,7 +692,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -721,7 +728,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CreateForecastAdjustmentRequest request =
@@ -753,7 +760,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CreateForecastAdjustmentRequest request =
@@ -784,7 +791,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -822,7 +829,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -860,7 +867,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchCreateForecastAdjustmentsRequest request =
@@ -892,7 +899,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchCreateForecastAdjustmentsRequest request =
@@ -926,7 +933,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -938,6 +945,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to activate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateForecastAdjustmentsResponse batchActivateForecastAdjustments(
@@ -961,7 +969,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -973,6 +981,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to activate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateForecastAdjustmentsResponse batchActivateForecastAdjustments(
@@ -996,7 +1005,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchActivateForecastAdjustmentsRequest request =
@@ -1028,7 +1037,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchActivateForecastAdjustmentsRequest request =
@@ -1062,7 +1071,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1074,6 +1083,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to deactivate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateForecastAdjustmentsResponse batchDeactivateForecastAdjustments(
@@ -1097,7 +1107,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1109,6 +1119,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to deactivate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateForecastAdjustmentsResponse batchDeactivateForecastAdjustments(
@@ -1132,7 +1143,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchDeactivateForecastAdjustmentsRequest request =
@@ -1164,7 +1175,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchDeactivateForecastAdjustmentsRequest request =
@@ -1198,7 +1209,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ForecastAdjustment forecastAdjustment = ForecastAdjustment.newBuilder().build();
@@ -1235,7 +1246,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   UpdateForecastAdjustmentRequest request =
@@ -1267,7 +1278,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   UpdateForecastAdjustmentRequest request =
@@ -1298,7 +1309,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1336,7 +1347,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1374,7 +1385,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchUpdateForecastAdjustmentsRequest request =
@@ -1406,7 +1417,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchUpdateForecastAdjustmentsRequest request =
@@ -1440,7 +1451,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1478,7 +1489,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1516,7 +1527,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CalculateDailyAdOpportunityCountsRequest request =
@@ -1548,7 +1559,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CalculateDailyAdOpportunityCountsRequest request =

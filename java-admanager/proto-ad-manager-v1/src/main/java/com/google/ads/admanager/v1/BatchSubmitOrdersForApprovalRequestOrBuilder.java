@@ -137,4 +137,20 @@ public interface BatchSubmitOrdersForApprovalRequestOrBuilder
    * @return The skipInventoryCheck.
    */
   boolean getSkipInventoryCheck();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Indicates whether to allow overbooking when performing this
+   * action. Cannot be set to true if
+   * [skipInventoryCheck][google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest.skip_inventory_check]
+   * is also true.
+   * </pre>
+   *
+   * <code>bool allow_overbook = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The allowOverbook.
+   */
+  boolean getAllowOverbook();
 }

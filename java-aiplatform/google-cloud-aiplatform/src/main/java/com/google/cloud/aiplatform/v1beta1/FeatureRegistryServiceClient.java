@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeatureRegistryServiceClient featureRegistryServiceClient =
  *     FeatureRegistryServiceClient.create()) {
  *   FeatureGroupName name = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -89,7 +89,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFeatureGroupAsync(CreateFeatureGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFeatureGroupAsync(LocationName parent, FeatureGroup featureGroup, String featureGroupId)
  *           <li><p> createFeatureGroupAsync(String parent, FeatureGroup featureGroup, String featureGroupId)
@@ -148,7 +148,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFeatureGroupAsync(UpdateFeatureGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFeatureGroupAsync(FeatureGroup featureGroup, FieldMask updateMask)
  *      </ul>
@@ -167,7 +167,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFeatureGroupAsync(DeleteFeatureGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFeatureGroupAsync(FeatureGroupName name, boolean force)
  *           <li><p> deleteFeatureGroupAsync(String name, boolean force)
@@ -187,7 +187,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFeatureAsync(CreateFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFeatureAsync(EntityTypeName parent, Feature feature, String featureId)
  *           <li><p> createFeatureAsync(FeatureGroupName parent, Feature feature, String featureId)
@@ -266,7 +266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFeatureAsync(UpdateFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFeatureAsync(Feature feature, FieldMask updateMask)
  *      </ul>
@@ -285,7 +285,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFeatureAsync(DeleteFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFeatureAsync(FeatureName name)
  *           <li><p> deleteFeatureAsync(String name)
@@ -305,7 +305,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFeatureMonitorAsync(CreateFeatureMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFeatureMonitorAsync(FeatureGroupName parent, FeatureMonitor featureMonitor, String featureMonitorId)
  *           <li><p> createFeatureMonitorAsync(String parent, FeatureMonitor featureMonitor, String featureMonitorId)
@@ -364,7 +364,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFeatureMonitorAsync(UpdateFeatureMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFeatureMonitorAsync(FeatureMonitor featureMonitor, FieldMask updateMask)
  *      </ul>
@@ -383,7 +383,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFeatureMonitorAsync(DeleteFeatureMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFeatureMonitorAsync(FeatureMonitorName name)
  *           <li><p> deleteFeatureMonitorAsync(String name)
@@ -531,8 +531,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FeatureRegistryServiceSettings
  * to create(). For example:
@@ -544,13 +545,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FeatureRegistryServiceSettings featureRegistryServiceSettings =
  *     FeatureRegistryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FeatureRegistryServiceClient featureRegistryServiceClient =
  *     FeatureRegistryServiceClient.create(featureRegistryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featureRegistryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -560,11 +564,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FeatureRegistryServiceSettings featureRegistryServiceSettings =
  *     FeatureRegistryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FeatureRegistryServiceClient featureRegistryServiceClient =
  *     FeatureRegistryServiceClient.create(featureRegistryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featureRegistryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -644,7 +651,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -690,7 +697,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -735,7 +742,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureGroupRequest request =
@@ -767,7 +774,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureGroupRequest request =
@@ -800,7 +807,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureGroupRequest request =
@@ -831,7 +838,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName name = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -859,7 +866,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]").toString();
@@ -886,7 +893,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureGroupRequest request =
@@ -915,7 +922,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureGroupRequest request =
@@ -944,7 +951,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -978,7 +985,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1010,7 +1017,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureGroupsRequest request =
@@ -1046,7 +1053,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureGroupsRequest request =
@@ -1082,7 +1089,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureGroupsRequest request =
@@ -1125,7 +1132,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroup featureGroup = FeatureGroup.newBuilder().build();
@@ -1168,7 +1175,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureGroupRequest request =
@@ -1199,7 +1206,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureGroupRequest request =
@@ -1231,7 +1238,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureGroupRequest request =
@@ -1261,7 +1268,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName name = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -1297,7 +1304,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]").toString();
@@ -1330,7 +1337,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureGroupRequest request =
@@ -1361,7 +1368,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureGroupRequest request =
@@ -1392,7 +1399,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureGroupRequest request =
@@ -1422,7 +1429,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   EntityTypeName parent =
@@ -1469,7 +1476,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -1515,7 +1522,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent =
@@ -1563,7 +1570,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureRequest request =
@@ -1597,7 +1604,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureRequest request =
@@ -1631,7 +1638,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureRequest request =
@@ -1664,7 +1671,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   EntityTypeName parent =
@@ -1707,7 +1714,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -1749,7 +1756,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent =
@@ -1789,7 +1796,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   BatchCreateFeaturesRequest request =
@@ -1823,7 +1830,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   BatchCreateFeaturesRequest request =
@@ -1859,7 +1866,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   BatchCreateFeaturesRequest request =
@@ -1891,7 +1898,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureName name =
@@ -1924,7 +1931,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name =
@@ -1957,7 +1964,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureRequest request =
@@ -1990,7 +1997,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureRequest request =
@@ -2023,7 +2030,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   EntityTypeName parent =
@@ -2060,7 +2067,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -2096,7 +2103,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent =
@@ -2131,7 +2138,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeaturesRequest request =
@@ -2170,7 +2177,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeaturesRequest request =
@@ -2210,7 +2217,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeaturesRequest request =
@@ -2256,7 +2263,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   Feature feature = Feature.newBuilder().build();
@@ -2298,7 +2305,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureRequest request =
@@ -2329,7 +2336,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureRequest request =
@@ -2360,7 +2367,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureRequest request =
@@ -2390,7 +2397,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureName name =
@@ -2423,7 +2430,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name =
@@ -2455,7 +2462,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureRequest request =
@@ -2488,7 +2495,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureRequest request =
@@ -2521,7 +2528,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureRequest request =
@@ -2553,7 +2560,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -2601,7 +2608,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]").toString();
@@ -2647,7 +2654,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureMonitorRequest request =
@@ -2681,7 +2688,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureMonitorRequest request =
@@ -2715,7 +2722,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureMonitorRequest request =
@@ -2748,7 +2755,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureMonitorName name =
@@ -2779,7 +2786,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name =
@@ -2808,7 +2815,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureMonitorRequest request =
@@ -2840,7 +2847,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureMonitorRequest request =
@@ -2872,7 +2879,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureGroupName parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]");
@@ -2907,7 +2914,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent = FeatureGroupName.of("[PROJECT]", "[LOCATION]", "[FEATURE_GROUP]").toString();
@@ -2939,7 +2946,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureMonitorsRequest request =
@@ -2977,7 +2984,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureMonitorsRequest request =
@@ -3014,7 +3021,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureMonitorsRequest request =
@@ -3058,7 +3065,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureMonitor featureMonitor = FeatureMonitor.newBuilder().build();
@@ -3101,7 +3108,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureMonitorRequest request =
@@ -3133,7 +3140,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureMonitorRequest request =
@@ -3165,7 +3172,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   UpdateFeatureMonitorRequest request =
@@ -3196,7 +3203,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureMonitorName name =
@@ -3229,7 +3236,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name =
@@ -3261,7 +3268,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureMonitorRequest request =
@@ -3294,7 +3301,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureMonitorRequest request =
@@ -3327,7 +3334,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   DeleteFeatureMonitorRequest request =
@@ -3360,7 +3367,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureMonitorName parent =
@@ -3404,7 +3411,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent =
@@ -3447,7 +3454,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureMonitorJobRequest request =
@@ -3481,7 +3488,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   CreateFeatureMonitorJobRequest request =
@@ -3516,7 +3523,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureMonitorJobName name =
@@ -3553,7 +3560,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String name =
@@ -3589,7 +3596,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureMonitorJobRequest request =
@@ -3625,7 +3632,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetFeatureMonitorJobRequest request =
@@ -3662,7 +3669,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   FeatureMonitorName parent =
@@ -3699,7 +3706,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   String parent =
@@ -3734,7 +3741,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureMonitorJobsRequest request =
@@ -3774,7 +3781,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureMonitorJobsRequest request =
@@ -3813,7 +3820,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListFeatureMonitorJobsRequest request =
@@ -3859,7 +3866,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3893,7 +3900,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3928,7 +3935,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3969,7 +3976,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3995,7 +4002,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4023,7 +4030,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4059,7 +4066,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4094,7 +4101,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4128,7 +4135,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4166,7 +4173,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -4205,7 +4212,7 @@ public class FeatureRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureRegistryServiceClient featureRegistryServiceClient =
    *     FeatureRegistryServiceClient.create()) {
    *   TestIamPermissionsRequest request =

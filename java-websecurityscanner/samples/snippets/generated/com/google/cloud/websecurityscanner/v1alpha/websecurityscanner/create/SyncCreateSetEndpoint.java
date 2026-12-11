@@ -19,7 +19,6 @@ package com.google.cloud.websecurityscanner.v1alpha.samples;
 // [START websecurityscanner_v1alpha_generated_WebSecurityScanner_Create_SetEndpoint_sync]
 import com.google.cloud.websecurityscanner.v1alpha.WebSecurityScannerClient;
 import com.google.cloud.websecurityscanner.v1alpha.WebSecurityScannerSettings;
-import com.google.cloud.websecurityscanner.v1alpha.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     WebSecurityScannerSettings webSecurityScannerSettings =
         WebSecurityScannerSettings.newBuilder().setEndpoint(myEndpoint).build();
     WebSecurityScannerClient webSecurityScannerClient =
         WebSecurityScannerClient.create(webSecurityScannerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    webSecurityScannerClient.close();
   }
 }
 // [END websecurityscanner_v1alpha_generated_WebSecurityScanner_Create_SetEndpoint_sync]

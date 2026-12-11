@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
  *   ResourceBundleName name =
  *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]");
@@ -123,7 +123,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createResourceBundleAsync(CreateResourceBundleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createResourceBundleAsync(LocationName parent, ResourceBundle resourceBundle, String resourceBundleId)
  *           <li><p> createResourceBundleAsync(String parent, ResourceBundle resourceBundle, String resourceBundleId)
@@ -143,7 +143,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateResourceBundleAsync(UpdateResourceBundleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateResourceBundleAsync(ResourceBundle resourceBundle, FieldMask updateMask)
  *      </ul>
@@ -162,7 +162,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteResourceBundleAsync(DeleteResourceBundleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteResourceBundleAsync(ResourceBundleName name)
  *           <li><p> deleteResourceBundleAsync(String name)
@@ -221,7 +221,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFleetPackageAsync(CreateFleetPackageRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFleetPackageAsync(LocationName parent, FleetPackage fleetPackage, String fleetPackageId)
  *           <li><p> createFleetPackageAsync(String parent, FleetPackage fleetPackage, String fleetPackageId)
@@ -241,7 +241,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFleetPackageAsync(UpdateFleetPackageRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFleetPackageAsync(FleetPackage fleetPackage, FieldMask updateMask)
  *      </ul>
@@ -260,7 +260,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFleetPackageAsync(DeleteFleetPackageRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFleetPackageAsync(FleetPackageName name)
  *           <li><p> deleteFleetPackageAsync(String name)
@@ -319,7 +319,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReleaseAsync(CreateReleaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReleaseAsync(ResourceBundleName parent, Release release, String releaseId)
  *           <li><p> createReleaseAsync(String parent, Release release, String releaseId)
@@ -339,7 +339,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateReleaseAsync(UpdateReleaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateReleaseAsync(Release release, FieldMask updateMask)
  *      </ul>
@@ -358,7 +358,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteReleaseAsync(DeleteReleaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReleaseAsync(ReleaseName name)
  *           <li><p> deleteReleaseAsync(String name)
@@ -417,7 +417,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createVariantAsync(CreateVariantRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createVariantAsync(ReleaseName parent, Variant variant, String variantId)
  *           <li><p> createVariantAsync(String parent, Variant variant, String variantId)
@@ -437,7 +437,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateVariantAsync(UpdateVariantRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVariantAsync(Variant variant, FieldMask updateMask)
  *      </ul>
@@ -456,7 +456,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteVariantAsync(DeleteVariantRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVariantAsync(VariantName name)
  *           <li><p> deleteVariantAsync(String name)
@@ -515,7 +515,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> suspendRolloutAsync(SuspendRolloutRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> suspendRolloutAsync(RolloutName name)
  *           <li><p> suspendRolloutAsync(String name)
@@ -535,7 +535,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resumeRolloutAsync(ResumeRolloutRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resumeRolloutAsync(RolloutName name)
  *           <li><p> resumeRolloutAsync(String name)
@@ -555,7 +555,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> abortRolloutAsync(AbortRolloutRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> abortRolloutAsync(RolloutName name)
  *           <li><p> abortRolloutAsync(String name)
@@ -601,8 +601,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ConfigDeliverySettings to
  * create(). For example:
@@ -614,12 +615,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConfigDeliverySettings configDeliverySettings =
  *     ConfigDeliverySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create(configDeliverySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configDeliveryClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -629,10 +633,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConfigDeliverySettings configDeliverySettings =
  *     ConfigDeliverySettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create(configDeliverySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configDeliveryClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -643,10 +650,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConfigDeliverySettings configDeliverySettings =
  *     ConfigDeliverySettings.newHttpJsonBuilder().build();
  * ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create(configDeliverySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configDeliveryClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -738,7 +747,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ResourceBundle element : configDeliveryClient.listResourceBundles(parent).iterateAll()) {
@@ -769,7 +778,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ResourceBundle element : configDeliveryClient.listResourceBundles(parent).iterateAll()) {
@@ -798,7 +807,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListResourceBundlesRequest request =
    *       ListResourceBundlesRequest.newBuilder()
@@ -834,7 +843,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListResourceBundlesRequest request =
    *       ListResourceBundlesRequest.newBuilder()
@@ -869,7 +878,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListResourceBundlesRequest request =
    *       ListResourceBundlesRequest.newBuilder()
@@ -911,7 +920,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResourceBundleName name =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]");
@@ -941,7 +950,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]").toString();
@@ -968,7 +977,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetResourceBundleRequest request =
    *       GetResourceBundleRequest.newBuilder()
@@ -997,7 +1006,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetResourceBundleRequest request =
    *       GetResourceBundleRequest.newBuilder()
@@ -1026,7 +1035,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ResourceBundle resourceBundle = ResourceBundle.newBuilder().build();
@@ -1067,7 +1076,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ResourceBundle resourceBundle = ResourceBundle.newBuilder().build();
@@ -1108,7 +1117,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateResourceBundleRequest request =
    *       CreateResourceBundleRequest.newBuilder()
@@ -1140,7 +1149,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateResourceBundleRequest request =
    *       CreateResourceBundleRequest.newBuilder()
@@ -1172,7 +1181,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateResourceBundleRequest request =
    *       CreateResourceBundleRequest.newBuilder()
@@ -1204,7 +1213,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResourceBundle resourceBundle = ResourceBundle.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1241,7 +1250,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateResourceBundleRequest request =
    *       UpdateResourceBundleRequest.newBuilder()
@@ -1272,7 +1281,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateResourceBundleRequest request =
    *       UpdateResourceBundleRequest.newBuilder()
@@ -1303,7 +1312,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateResourceBundleRequest request =
    *       UpdateResourceBundleRequest.newBuilder()
@@ -1334,7 +1343,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResourceBundleName name =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]");
@@ -1365,7 +1374,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]").toString();
@@ -1393,7 +1402,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteResourceBundleRequest request =
    *       DeleteResourceBundleRequest.newBuilder()
@@ -1425,7 +1434,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteResourceBundleRequest request =
    *       DeleteResourceBundleRequest.newBuilder()
@@ -1457,7 +1466,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteResourceBundleRequest request =
    *       DeleteResourceBundleRequest.newBuilder()
@@ -1489,7 +1498,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FleetPackage element : configDeliveryClient.listFleetPackages(parent).iterateAll()) {
@@ -1520,7 +1529,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FleetPackage element : configDeliveryClient.listFleetPackages(parent).iterateAll()) {
@@ -1549,7 +1558,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListFleetPackagesRequest request =
    *       ListFleetPackagesRequest.newBuilder()
@@ -1583,7 +1592,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListFleetPackagesRequest request =
    *       ListFleetPackagesRequest.newBuilder()
@@ -1618,7 +1627,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListFleetPackagesRequest request =
    *       ListFleetPackagesRequest.newBuilder()
@@ -1660,7 +1669,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   FleetPackageName name = FleetPackageName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]");
    *   FleetPackage response = configDeliveryClient.getFleetPackage(name);
@@ -1687,7 +1696,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name = FleetPackageName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]").toString();
    *   FleetPackage response = configDeliveryClient.getFleetPackage(name);
@@ -1713,7 +1722,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetFleetPackageRequest request =
    *       GetFleetPackageRequest.newBuilder()
@@ -1741,7 +1750,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetFleetPackageRequest request =
    *       GetFleetPackageRequest.newBuilder()
@@ -1769,7 +1778,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FleetPackage fleetPackage = FleetPackage.newBuilder().build();
@@ -1807,7 +1816,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   FleetPackage fleetPackage = FleetPackage.newBuilder().build();
@@ -1845,7 +1854,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateFleetPackageRequest request =
    *       CreateFleetPackageRequest.newBuilder()
@@ -1877,7 +1886,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateFleetPackageRequest request =
    *       CreateFleetPackageRequest.newBuilder()
@@ -1909,7 +1918,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateFleetPackageRequest request =
    *       CreateFleetPackageRequest.newBuilder()
@@ -1940,7 +1949,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   FleetPackage fleetPackage = FleetPackage.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1977,7 +1986,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateFleetPackageRequest request =
    *       UpdateFleetPackageRequest.newBuilder()
@@ -2008,7 +2017,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateFleetPackageRequest request =
    *       UpdateFleetPackageRequest.newBuilder()
@@ -2039,7 +2048,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateFleetPackageRequest request =
    *       UpdateFleetPackageRequest.newBuilder()
@@ -2069,7 +2078,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   FleetPackageName name = FleetPackageName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]");
    *   configDeliveryClient.deleteFleetPackageAsync(name).get();
@@ -2099,7 +2108,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name = FleetPackageName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]").toString();
    *   configDeliveryClient.deleteFleetPackageAsync(name).get();
@@ -2126,7 +2135,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteFleetPackageRequest request =
    *       DeleteFleetPackageRequest.newBuilder()
@@ -2158,7 +2167,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteFleetPackageRequest request =
    *       DeleteFleetPackageRequest.newBuilder()
@@ -2190,7 +2199,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteFleetPackageRequest request =
    *       DeleteFleetPackageRequest.newBuilder()
@@ -2221,7 +2230,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResourceBundleName parent =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]");
@@ -2253,7 +2262,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]").toString();
@@ -2282,7 +2291,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListReleasesRequest request =
    *       ListReleasesRequest.newBuilder()
@@ -2317,7 +2326,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListReleasesRequest request =
    *       ListReleasesRequest.newBuilder()
@@ -2353,7 +2362,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListReleasesRequest request =
    *       ListReleasesRequest.newBuilder()
@@ -2394,7 +2403,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ReleaseName name =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]");
@@ -2422,7 +2431,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]").toString();
@@ -2449,7 +2458,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetReleaseRequest request =
    *       GetReleaseRequest.newBuilder()
@@ -2479,7 +2488,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetReleaseRequest request =
    *       GetReleaseRequest.newBuilder()
@@ -2508,7 +2517,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResourceBundleName parent =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]");
@@ -2546,7 +2555,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent =
    *       ResourceBundleName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]").toString();
@@ -2584,7 +2593,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateReleaseRequest request =
    *       CreateReleaseRequest.newBuilder()
@@ -2617,7 +2626,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateReleaseRequest request =
    *       CreateReleaseRequest.newBuilder()
@@ -2650,7 +2659,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateReleaseRequest request =
    *       CreateReleaseRequest.newBuilder()
@@ -2682,7 +2691,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   Release release = Release.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2715,7 +2724,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateReleaseRequest request =
    *       UpdateReleaseRequest.newBuilder()
@@ -2746,7 +2755,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateReleaseRequest request =
    *       UpdateReleaseRequest.newBuilder()
@@ -2777,7 +2786,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateReleaseRequest request =
    *       UpdateReleaseRequest.newBuilder()
@@ -2807,7 +2816,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ReleaseName name =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]");
@@ -2836,7 +2845,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]").toString();
@@ -2863,7 +2872,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteReleaseRequest request =
    *       DeleteReleaseRequest.newBuilder()
@@ -2896,7 +2905,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteReleaseRequest request =
    *       DeleteReleaseRequest.newBuilder()
@@ -2929,7 +2938,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteReleaseRequest request =
    *       DeleteReleaseRequest.newBuilder()
@@ -2961,7 +2970,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ReleaseName parent =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]");
@@ -2993,7 +3002,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]").toString();
@@ -3022,7 +3031,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListVariantsRequest request =
    *       ListVariantsRequest.newBuilder()
@@ -3058,7 +3067,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListVariantsRequest request =
    *       ListVariantsRequest.newBuilder()
@@ -3095,7 +3104,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListVariantsRequest request =
    *       ListVariantsRequest.newBuilder()
@@ -3137,7 +3146,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   VariantName name =
    *       VariantName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]", "[VARIANT]");
@@ -3165,7 +3174,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       VariantName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]", "[VARIANT]")
@@ -3193,7 +3202,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetVariantRequest request =
    *       GetVariantRequest.newBuilder()
@@ -3224,7 +3233,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetVariantRequest request =
    *       GetVariantRequest.newBuilder()
@@ -3254,7 +3263,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ReleaseName parent =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]");
@@ -3291,7 +3300,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent =
    *       ReleaseName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]").toString();
@@ -3328,7 +3337,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateVariantRequest request =
    *       CreateVariantRequest.newBuilder()
@@ -3362,7 +3371,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateVariantRequest request =
    *       CreateVariantRequest.newBuilder()
@@ -3396,7 +3405,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   CreateVariantRequest request =
    *       CreateVariantRequest.newBuilder()
@@ -3429,7 +3438,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   Variant variant = Variant.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3462,7 +3471,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateVariantRequest request =
    *       UpdateVariantRequest.newBuilder()
@@ -3493,7 +3502,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateVariantRequest request =
    *       UpdateVariantRequest.newBuilder()
@@ -3524,7 +3533,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   UpdateVariantRequest request =
    *       UpdateVariantRequest.newBuilder()
@@ -3554,7 +3563,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   VariantName name =
    *       VariantName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]", "[VARIANT]");
@@ -3583,7 +3592,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       VariantName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_BUNDLE]", "[RELEASE]", "[VARIANT]")
@@ -3611,7 +3620,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteVariantRequest request =
    *       DeleteVariantRequest.newBuilder()
@@ -3644,7 +3653,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteVariantRequest request =
    *       DeleteVariantRequest.newBuilder()
@@ -3677,7 +3686,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   DeleteVariantRequest request =
    *       DeleteVariantRequest.newBuilder()
@@ -3709,7 +3718,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   FleetPackageName parent = FleetPackageName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]");
    *   for (Rollout element : configDeliveryClient.listRollouts(parent).iterateAll()) {
@@ -3740,7 +3749,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String parent = FleetPackageName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]").toString();
    *   for (Rollout element : configDeliveryClient.listRollouts(parent).iterateAll()) {
@@ -3768,7 +3777,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListRolloutsRequest request =
    *       ListRolloutsRequest.newBuilder()
@@ -3803,7 +3812,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListRolloutsRequest request =
    *       ListRolloutsRequest.newBuilder()
@@ -3839,7 +3848,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListRolloutsRequest request =
    *       ListRolloutsRequest.newBuilder()
@@ -3880,7 +3889,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]");
    *   Rollout response = configDeliveryClient.getRollout(name);
@@ -3907,7 +3916,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]").toString();
@@ -3934,7 +3943,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetRolloutRequest request =
    *       GetRolloutRequest.newBuilder()
@@ -3964,7 +3973,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetRolloutRequest request =
    *       GetRolloutRequest.newBuilder()
@@ -3993,7 +4002,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]");
    *   Rollout response = configDeliveryClient.suspendRolloutAsync(name).get();
@@ -4021,7 +4030,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]").toString();
@@ -4048,7 +4057,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   SuspendRolloutRequest request =
    *       SuspendRolloutRequest.newBuilder()
@@ -4080,7 +4089,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   SuspendRolloutRequest request =
    *       SuspendRolloutRequest.newBuilder()
@@ -4112,7 +4121,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   SuspendRolloutRequest request =
    *       SuspendRolloutRequest.newBuilder()
@@ -4143,7 +4152,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]");
    *   Rollout response = configDeliveryClient.resumeRolloutAsync(name).get();
@@ -4171,7 +4180,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]").toString();
@@ -4198,7 +4207,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResumeRolloutRequest request =
    *       ResumeRolloutRequest.newBuilder()
@@ -4230,7 +4239,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResumeRolloutRequest request =
    *       ResumeRolloutRequest.newBuilder()
@@ -4262,7 +4271,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ResumeRolloutRequest request =
    *       ResumeRolloutRequest.newBuilder()
@@ -4293,7 +4302,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]");
    *   Rollout response = configDeliveryClient.abortRolloutAsync(name).get();
@@ -4321,7 +4330,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   String name =
    *       RolloutName.of("[PROJECT]", "[LOCATION]", "[FLEET_PACKAGE]", "[ROLLOUT]").toString();
@@ -4348,7 +4357,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   AbortRolloutRequest request =
    *       AbortRolloutRequest.newBuilder()
@@ -4380,7 +4389,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   AbortRolloutRequest request =
    *       AbortRolloutRequest.newBuilder()
@@ -4412,7 +4421,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   AbortRolloutRequest request =
    *       AbortRolloutRequest.newBuilder()
@@ -4442,7 +4451,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4475,7 +4484,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4509,7 +4518,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4548,7 +4557,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = configDeliveryClient.getLocation(request);
@@ -4573,7 +4582,7 @@ public class ConfigDeliveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = configDeliveryClient.getLocationCallable().futureCall(request);

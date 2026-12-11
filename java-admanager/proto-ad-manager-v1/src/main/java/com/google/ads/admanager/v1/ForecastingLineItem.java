@@ -24,8 +24,9 @@ package com.google.ads.admanager.v1;
  *
  *
  * <pre>
- * A [LineItem][google.ads.admanager.v1.LineItem] or [ProposalLineItem][] to be
- * forecasted along with an optional override advertiser.
+ * A [LineItem][google.ads.admanager.v1.LineItem] or
+ * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be forecasted
+ * along with an optional override advertiser.
  * </pre>
  *
  * Protobuf type {@code google.ads.admanager.v1.ForecastingLineItem}
@@ -81,6 +82,7 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
           com.google.protobuf.Internal.EnumLite,
           com.google.protobuf.AbstractMessage.InternalOneOfEnum {
     LINE_ITEM(1),
+    PROPOSAL_LINE_ITEM(2),
     LINEITEMENTRY_NOT_SET(0);
     private final int value;
 
@@ -102,6 +104,8 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       switch (value) {
         case 1:
           return LINE_ITEM;
+        case 2:
+          return PROPOSAL_LINE_ITEM;
         case 0:
           return LINEITEMENTRY_NOT_SET;
         default:
@@ -179,6 +183,72 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       return (com.google.ads.admanager.v1.LineItem) lineItemEntry_;
     }
     return com.google.ads.admanager.v1.LineItem.getDefaultInstance();
+  }
+
+  public static final int PROPOSAL_LINE_ITEM_FIELD_NUMBER = 2;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+   * forecasted.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the proposalLineItem field is set.
+   */
+  @java.lang.Override
+  public boolean hasProposalLineItem() {
+    return lineItemEntryCase_ == 2;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+   * forecasted.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The proposalLineItem.
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.ProposalLineItem getProposalLineItem() {
+    if (lineItemEntryCase_ == 2) {
+      return (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_;
+    }
+    return com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+   * forecasted.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.ProposalLineItemOrBuilder getProposalLineItemOrBuilder() {
+    if (lineItemEntryCase_ == 2) {
+      return (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_;
+    }
+    return com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance();
   }
 
   public static final int ADVERTISER_FIELD_NUMBER = 3;
@@ -259,6 +329,9 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
     if (lineItemEntryCase_ == 1) {
       output.writeMessage(1, (com.google.ads.admanager.v1.LineItem) lineItemEntry_);
     }
+    if (lineItemEntryCase_ == 2) {
+      output.writeMessage(2, (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(advertiser_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, advertiser_);
     }
@@ -275,6 +348,11 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               1, (com.google.ads.admanager.v1.LineItem) lineItemEntry_);
+    }
+    if (lineItemEntryCase_ == 2) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              2, (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(advertiser_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, advertiser_);
@@ -301,6 +379,9 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       case 1:
         if (!getLineItem().equals(other.getLineItem())) return false;
         break;
+      case 2:
+        if (!getProposalLineItem().equals(other.getProposalLineItem())) return false;
+        break;
       case 0:
       default:
     }
@@ -321,6 +402,10 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       case 1:
         hash = (37 * hash) + LINE_ITEM_FIELD_NUMBER;
         hash = (53 * hash) + getLineItem().hashCode();
+        break;
+      case 2:
+        hash = (37 * hash) + PROPOSAL_LINE_ITEM_FIELD_NUMBER;
+        hash = (53 * hash) + getProposalLineItem().hashCode();
         break;
       case 0:
       default:
@@ -430,8 +515,9 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
    *
    *
    * <pre>
-   * A [LineItem][google.ads.admanager.v1.LineItem] or [ProposalLineItem][] to be
-   * forecasted along with an optional override advertiser.
+   * A [LineItem][google.ads.admanager.v1.LineItem] or
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be forecasted
+   * along with an optional override advertiser.
    * </pre>
    *
    * Protobuf type {@code google.ads.admanager.v1.ForecastingLineItem}
@@ -468,6 +554,9 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       bitField0_ = 0;
       if (lineItemBuilder_ != null) {
         lineItemBuilder_.clear();
+      }
+      if (proposalLineItemBuilder_ != null) {
+        proposalLineItemBuilder_.clear();
       }
       advertiser_ = "";
       lineItemEntryCase_ = 0;
@@ -509,7 +598,7 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
 
     private void buildPartial0(com.google.ads.admanager.v1.ForecastingLineItem result) {
       int from_bitField0_ = bitField0_;
-      if (((from_bitField0_ & 0x00000002) != 0)) {
+      if (((from_bitField0_ & 0x00000004) != 0)) {
         result.advertiser_ = advertiser_;
       }
     }
@@ -519,6 +608,9 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       result.lineItemEntry_ = this.lineItemEntry_;
       if (lineItemEntryCase_ == 1 && lineItemBuilder_ != null) {
         result.lineItemEntry_ = lineItemBuilder_.build();
+      }
+      if (lineItemEntryCase_ == 2 && proposalLineItemBuilder_ != null) {
+        result.lineItemEntry_ = proposalLineItemBuilder_.build();
       }
     }
 
@@ -537,13 +629,18 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
         return this;
       if (!other.getAdvertiser().isEmpty()) {
         advertiser_ = other.advertiser_;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       switch (other.getLineItemEntryCase()) {
         case LINE_ITEM:
           {
             mergeLineItem(other.getLineItem());
+            break;
+          }
+        case PROPOSAL_LINE_ITEM:
+          {
+            mergeProposalLineItem(other.getProposalLineItem());
             break;
           }
         case LINEITEMENTRY_NOT_SET:
@@ -584,10 +681,17 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
                 lineItemEntryCase_ = 1;
                 break;
               } // case 10
+            case 18:
+              {
+                input.readMessage(
+                    internalGetProposalLineItemFieldBuilder().getBuilder(), extensionRegistry);
+                lineItemEntryCase_ = 2;
+                break;
+              } // case 18
             case 26:
               {
                 advertiser_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 26
             default:
@@ -867,6 +971,261 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       return lineItemBuilder_;
     }
 
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.ads.admanager.v1.ProposalLineItem,
+            com.google.ads.admanager.v1.ProposalLineItem.Builder,
+            com.google.ads.admanager.v1.ProposalLineItemOrBuilder>
+        proposalLineItemBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the proposalLineItem field is set.
+     */
+    @java.lang.Override
+    public boolean hasProposalLineItem() {
+      return lineItemEntryCase_ == 2;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The proposalLineItem.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.ProposalLineItem getProposalLineItem() {
+      if (proposalLineItemBuilder_ == null) {
+        if (lineItemEntryCase_ == 2) {
+          return (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_;
+        }
+        return com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance();
+      } else {
+        if (lineItemEntryCase_ == 2) {
+          return proposalLineItemBuilder_.getMessage();
+        }
+        return com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setProposalLineItem(com.google.ads.admanager.v1.ProposalLineItem value) {
+      if (proposalLineItemBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        lineItemEntry_ = value;
+        onChanged();
+      } else {
+        proposalLineItemBuilder_.setMessage(value);
+      }
+      lineItemEntryCase_ = 2;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setProposalLineItem(
+        com.google.ads.admanager.v1.ProposalLineItem.Builder builderForValue) {
+      if (proposalLineItemBuilder_ == null) {
+        lineItemEntry_ = builderForValue.build();
+        onChanged();
+      } else {
+        proposalLineItemBuilder_.setMessage(builderForValue.build());
+      }
+      lineItemEntryCase_ = 2;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeProposalLineItem(com.google.ads.admanager.v1.ProposalLineItem value) {
+      if (proposalLineItemBuilder_ == null) {
+        if (lineItemEntryCase_ == 2
+            && lineItemEntry_
+                != com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance()) {
+          lineItemEntry_ =
+              com.google.ads.admanager.v1.ProposalLineItem.newBuilder(
+                      (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          lineItemEntry_ = value;
+        }
+        onChanged();
+      } else {
+        if (lineItemEntryCase_ == 2) {
+          proposalLineItemBuilder_.mergeFrom(value);
+        } else {
+          proposalLineItemBuilder_.setMessage(value);
+        }
+      }
+      lineItemEntryCase_ = 2;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearProposalLineItem() {
+      if (proposalLineItemBuilder_ == null) {
+        if (lineItemEntryCase_ == 2) {
+          lineItemEntryCase_ = 0;
+          lineItemEntry_ = null;
+          onChanged();
+        }
+      } else {
+        if (lineItemEntryCase_ == 2) {
+          lineItemEntryCase_ = 0;
+          lineItemEntry_ = null;
+        }
+        proposalLineItemBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.ProposalLineItem.Builder getProposalLineItemBuilder() {
+      return internalGetProposalLineItemFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.ProposalLineItemOrBuilder getProposalLineItemOrBuilder() {
+      if ((lineItemEntryCase_ == 2) && (proposalLineItemBuilder_ != null)) {
+        return proposalLineItemBuilder_.getMessageOrBuilder();
+      } else {
+        if (lineItemEntryCase_ == 2) {
+          return (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_;
+        }
+        return com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+     * forecasted.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.ads.admanager.v1.ProposalLineItem,
+            com.google.ads.admanager.v1.ProposalLineItem.Builder,
+            com.google.ads.admanager.v1.ProposalLineItemOrBuilder>
+        internalGetProposalLineItemFieldBuilder() {
+      if (proposalLineItemBuilder_ == null) {
+        if (!(lineItemEntryCase_ == 2)) {
+          lineItemEntry_ = com.google.ads.admanager.v1.ProposalLineItem.getDefaultInstance();
+        }
+        proposalLineItemBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.ads.admanager.v1.ProposalLineItem,
+                com.google.ads.admanager.v1.ProposalLineItem.Builder,
+                com.google.ads.admanager.v1.ProposalLineItemOrBuilder>(
+                (com.google.ads.admanager.v1.ProposalLineItem) lineItemEntry_,
+                getParentForChildren(),
+                isClean());
+        lineItemEntry_ = null;
+      }
+      lineItemEntryCase_ = 2;
+      onChanged();
+      return proposalLineItemBuilder_;
+    }
+
     private java.lang.Object advertiser_ = "";
 
     /**
@@ -944,7 +1303,7 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
         throw new NullPointerException();
       }
       advertiser_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -966,7 +1325,7 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
      */
     public Builder clearAdvertiser() {
       advertiser_ = getDefaultInstance().getAdvertiser();
-      bitField0_ = (bitField0_ & ~0x00000002);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
@@ -993,7 +1352,7 @@ public final class ForecastingLineItem extends com.google.protobuf.GeneratedMess
       }
       checkByteStringIsUtf8(value);
       advertiser_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }

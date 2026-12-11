@@ -146,51 +146,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     }
   }
 
-  public static final int ORDER_ID_FIELD_NUMBER = 4;
-  private long orderId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Order ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=47
-   * @return Whether the orderId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasOrderId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Order ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=47
-   * @return The orderId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getOrderId() {
-    return orderId_;
-  }
-
   public static final int DISPLAY_NAME_FIELD_NUMBER = 2;
 
   @SuppressWarnings("serial")
@@ -210,7 +165,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -279,7 +234,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasProgrammatic() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -319,7 +274,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasTrafficker() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -482,7 +437,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAdvertiser() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
@@ -643,7 +598,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAgency() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
@@ -883,7 +838,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasCreator() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000020) != 0);
   }
 
   /**
@@ -959,7 +914,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasCurrencyCode() {
-    return ((bitField0_ & 0x00000080) != 0);
+    return ((bitField0_ & 0x00000040) != 0);
   }
 
   /**
@@ -1032,7 +987,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasStartTime() {
-    return ((bitField0_ & 0x00000100) != 0);
+    return ((bitField0_ & 0x00000080) != 0);
   }
 
   /**
@@ -1093,7 +1048,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEndTime() {
-    return ((bitField0_ & 0x00000200) != 0);
+    return ((bitField0_ & 0x00000100) != 0);
   }
 
   /**
@@ -1134,53 +1089,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     return endTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : endTime_;
   }
 
-  public static final int UNLIMITED_END_TIME_FIELD_NUMBER = 45;
-  private boolean unlimitedEndTime_ = false;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Indicates whether or not this Order has an end
-   * time.
-   * </pre>
-   *
-   * <code>
-   * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=144
-   * @return Whether the unlimitedEndTime field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasUnlimitedEndTime() {
-    return ((bitField0_ & 0x00000400) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Indicates whether or not this Order has an end
-   * time.
-   * </pre>
-   *
-   * <code>
-   * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=144
-   * @return The unlimitedEndTime.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean getUnlimitedEndTime() {
-    return unlimitedEndTime_;
-  }
-
   public static final int END_TIME_UNLIMITED_FIELD_NUMBER = 82;
   private boolean endTimeUnlimited_ = false;
 
@@ -1198,7 +1106,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEndTimeUnlimited() {
-    return ((bitField0_ & 0x00000800) != 0);
+    return ((bitField0_ & 0x00000200) != 0);
   }
 
   /**
@@ -1235,7 +1143,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasExternalOrderId() {
-    return ((bitField0_ & 0x00001000) != 0);
+    return ((bitField0_ & 0x00000400) != 0);
   }
 
   /**
@@ -1271,7 +1179,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasArchived() {
-    return ((bitField0_ & 0x00002000) != 0);
+    return ((bitField0_ & 0x00000800) != 0);
   }
 
   /**
@@ -1309,7 +1217,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasLastModifiedByApp() {
-    return ((bitField0_ & 0x00004000) != 0);
+    return ((bitField0_ & 0x00001000) != 0);
   }
 
   /**
@@ -1380,7 +1288,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasUpdateTime() {
-    return ((bitField0_ & 0x00008000) != 0);
+    return ((bitField0_ & 0x00002000) != 0);
   }
 
   /**
@@ -1436,7 +1344,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasNotes() {
-    return ((bitField0_ & 0x00010000) != 0);
+    return ((bitField0_ & 0x00004000) != 0);
   }
 
   /**
@@ -1508,7 +1416,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasPoNumber() {
-    return ((bitField0_ & 0x00020000) != 0);
+    return ((bitField0_ & 0x00008000) != 0);
   }
 
   /**
@@ -1579,7 +1487,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasStatus() {
-    return ((bitField0_ & 0x00040000) != 0);
+    return ((bitField0_ & 0x00010000) != 0);
   }
 
   /**
@@ -1643,7 +1551,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasSalesperson() {
-    return ((bitField0_ & 0x00080000) != 0);
+    return ((bitField0_ & 0x00020000) != 0);
   }
 
   /**
@@ -2161,7 +2069,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasImpressionsDelivered() {
-    return ((bitField0_ & 0x00100000) != 0);
+    return ((bitField0_ & 0x00040000) != 0);
   }
 
   /**
@@ -2200,7 +2108,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasTotalClicksDelivered() {
-    return ((bitField0_ & 0x00200000) != 0);
+    return ((bitField0_ & 0x00080000) != 0);
   }
 
   /**
@@ -2241,7 +2149,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasTotalViewableImpressionsDelivered() {
-    return ((bitField0_ & 0x00400000) != 0);
+    return ((bitField0_ & 0x00100000) != 0);
   }
 
   /**
@@ -2281,70 +2189,67 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
-    if (((bitField0_ & 0x00000002) != 0)) {
+    if (((bitField0_ & 0x00000001) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 2, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       output.writeBool(3, programmatic_);
-    }
-    if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(4, orderId_);
     }
     for (int i = 0; i < advertiserContacts_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 5, advertiserContacts_.getRaw(i));
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 6, advertiser_);
     }
     for (int i = 0; i < agencyContacts_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 7, agencyContacts_.getRaw(i));
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 8, agency_);
     }
     for (int i = 0; i < appliedTeams_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 9, appliedTeams_.getRaw(i));
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 10, creator_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (((bitField0_ & 0x00000040) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 11, currencyCode_);
     }
-    if (((bitField0_ & 0x00000200) != 0)) {
+    if (((bitField0_ & 0x00000100) != 0)) {
       output.writeMessage(12, getEndTime());
     }
-    if (((bitField0_ & 0x00001000) != 0)) {
+    if (((bitField0_ & 0x00000400) != 0)) {
       output.writeInt32(13, externalOrderId_);
     }
-    if (((bitField0_ & 0x00002000) != 0)) {
+    if (((bitField0_ & 0x00000800) != 0)) {
       output.writeBool(14, archived_);
     }
-    if (((bitField0_ & 0x00004000) != 0)) {
+    if (((bitField0_ & 0x00001000) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 15, lastModifiedByApp_);
     }
-    if (((bitField0_ & 0x00008000) != 0)) {
+    if (((bitField0_ & 0x00002000) != 0)) {
       output.writeMessage(16, getUpdateTime());
     }
-    if (((bitField0_ & 0x00010000) != 0)) {
+    if (((bitField0_ & 0x00004000) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 17, notes_);
     }
-    if (((bitField0_ & 0x00020000) != 0)) {
+    if (((bitField0_ & 0x00008000) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 18, poNumber_);
     }
-    if (((bitField0_ & 0x00000100) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       output.writeMessage(19, getStartTime());
     }
-    if (((bitField0_ & 0x00040000) != 0)) {
+    if (((bitField0_ & 0x00010000) != 0)) {
       output.writeEnum(20, status_);
     }
-    if (((bitField0_ & 0x00080000) != 0)) {
+    if (((bitField0_ & 0x00020000) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 21, salesperson_);
     }
     for (int i = 0; i < secondarySalespeople_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 22, secondarySalespeople_.getRaw(i));
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 23, trafficker_);
     }
     for (int i = 0; i < secondaryTraffickers_.size(); i++) {
@@ -2362,19 +2267,16 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < customFieldValues_.size(); i++) {
       output.writeMessage(38, customFieldValues_.get(i));
     }
-    if (((bitField0_ & 0x00100000) != 0)) {
+    if (((bitField0_ & 0x00040000) != 0)) {
       output.writeInt64(41, impressionsDelivered_);
     }
-    if (((bitField0_ & 0x00000400) != 0)) {
-      output.writeBool(45, unlimitedEndTime_);
-    }
-    if (((bitField0_ & 0x00200000) != 0)) {
+    if (((bitField0_ & 0x00080000) != 0)) {
       output.writeInt64(53, totalClicksDelivered_);
     }
-    if (((bitField0_ & 0x00400000) != 0)) {
+    if (((bitField0_ & 0x00100000) != 0)) {
       output.writeInt64(54, totalViewableImpressionsDelivered_);
     }
-    if (((bitField0_ & 0x00000800) != 0)) {
+    if (((bitField0_ & 0x00000200) != 0)) {
       output.writeBool(82, endTimeUnlimited_);
     }
     getUnknownFields().writeTo(output);
@@ -2389,14 +2291,11 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
-    if (((bitField0_ & 0x00000002) != 0)) {
+    if (((bitField0_ & 0x00000001) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(2, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(3, programmatic_);
-    }
-    if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(4, orderId_);
     }
     {
       int dataSize = 0;
@@ -2406,7 +2305,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       size += dataSize;
       size += 1 * getAdvertiserContactsList().size();
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(6, advertiser_);
     }
     {
@@ -2417,7 +2316,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       size += dataSize;
       size += 1 * getAgencyContactsList().size();
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(8, agency_);
     }
     {
@@ -2428,40 +2327,40 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       size += dataSize;
       size += 1 * getAppliedTeamsList().size();
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(10, creator_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (((bitField0_ & 0x00000040) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(11, currencyCode_);
     }
-    if (((bitField0_ & 0x00000200) != 0)) {
+    if (((bitField0_ & 0x00000100) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(12, getEndTime());
     }
-    if (((bitField0_ & 0x00001000) != 0)) {
+    if (((bitField0_ & 0x00000400) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeInt32Size(13, externalOrderId_);
     }
-    if (((bitField0_ & 0x00002000) != 0)) {
+    if (((bitField0_ & 0x00000800) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(14, archived_);
     }
-    if (((bitField0_ & 0x00004000) != 0)) {
+    if (((bitField0_ & 0x00001000) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(15, lastModifiedByApp_);
     }
-    if (((bitField0_ & 0x00008000) != 0)) {
+    if (((bitField0_ & 0x00002000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(16, getUpdateTime());
     }
-    if (((bitField0_ & 0x00010000) != 0)) {
+    if (((bitField0_ & 0x00004000) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(17, notes_);
     }
-    if (((bitField0_ & 0x00020000) != 0)) {
+    if (((bitField0_ & 0x00008000) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(18, poNumber_);
     }
-    if (((bitField0_ & 0x00000100) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(19, getStartTime());
     }
-    if (((bitField0_ & 0x00040000) != 0)) {
+    if (((bitField0_ & 0x00010000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(20, status_);
     }
-    if (((bitField0_ & 0x00080000) != 0)) {
+    if (((bitField0_ & 0x00020000) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(21, salesperson_);
     }
     {
@@ -2472,7 +2371,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       size += dataSize;
       size += 2 * getSecondarySalespeopleList().size();
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(23, trafficker_);
     }
     {
@@ -2503,21 +2402,18 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(38, customFieldValues_.get(i));
     }
-    if (((bitField0_ & 0x00100000) != 0)) {
+    if (((bitField0_ & 0x00040000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeInt64Size(41, impressionsDelivered_);
     }
-    if (((bitField0_ & 0x00000400) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeBoolSize(45, unlimitedEndTime_);
-    }
-    if (((bitField0_ & 0x00200000) != 0)) {
+    if (((bitField0_ & 0x00080000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeInt64Size(53, totalClicksDelivered_);
     }
-    if (((bitField0_ & 0x00400000) != 0)) {
+    if (((bitField0_ & 0x00100000) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeInt64Size(
               54, totalViewableImpressionsDelivered_);
     }
-    if (((bitField0_ & 0x00000800) != 0)) {
+    if (((bitField0_ & 0x00000200) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(82, endTimeUnlimited_);
     }
     size += getUnknownFields().getSerializedSize();
@@ -2536,10 +2432,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     com.google.ads.admanager.v1.Order other = (com.google.ads.admanager.v1.Order) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasOrderId() != other.hasOrderId()) return false;
-    if (hasOrderId()) {
-      if (getOrderId() != other.getOrderId()) return false;
-    }
     if (hasDisplayName() != other.hasDisplayName()) return false;
     if (hasDisplayName()) {
       if (!getDisplayName().equals(other.getDisplayName())) return false;
@@ -2579,10 +2471,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     if (hasEndTime() != other.hasEndTime()) return false;
     if (hasEndTime()) {
       if (!getEndTime().equals(other.getEndTime())) return false;
-    }
-    if (hasUnlimitedEndTime() != other.hasUnlimitedEndTime()) return false;
-    if (hasUnlimitedEndTime()) {
-      if (getUnlimitedEndTime() != other.getUnlimitedEndTime()) return false;
     }
     if (hasEndTimeUnlimited() != other.hasEndTimeUnlimited()) return false;
     if (hasEndTimeUnlimited()) {
@@ -2653,10 +2541,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasOrderId()) {
-      hash = (37 * hash) + ORDER_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getOrderId());
-    }
     if (hasDisplayName()) {
       hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getDisplayName().hashCode();
@@ -2708,10 +2592,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     if (hasEndTime()) {
       hash = (37 * hash) + END_TIME_FIELD_NUMBER;
       hash = (53 * hash) + getEndTime().hashCode();
-    }
-    if (hasUnlimitedEndTime()) {
-      hash = (37 * hash) + UNLIMITED_END_TIME_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getUnlimitedEndTime());
     }
     if (hasEndTimeUnlimited()) {
       hash = (37 * hash) + END_TIME_UNLIMITED_FIELD_NUMBER;
@@ -2936,9 +2816,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
-      bitField1_ = 0;
       name_ = "";
-      orderId_ = 0L;
       displayName_ = "";
       programmatic_ = false;
       trafficker_ = "";
@@ -2960,7 +2838,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         endTimeBuilder_.dispose();
         endTimeBuilder_ = null;
       }
-      unlimitedEndTime_ = false;
       endTimeUnlimited_ = false;
       externalOrderId_ = 0;
       archived_ = false;
@@ -2982,21 +2859,21 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         appliedLabels_ = null;
         appliedLabelsBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x08000000);
+      bitField0_ = (bitField0_ & ~0x02000000);
       if (effectiveAppliedLabelsBuilder_ == null) {
         effectiveAppliedLabels_ = java.util.Collections.emptyList();
       } else {
         effectiveAppliedLabels_ = null;
         effectiveAppliedLabelsBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x10000000);
+      bitField0_ = (bitField0_ & ~0x04000000);
       if (customFieldValuesBuilder_ == null) {
         customFieldValues_ = java.util.Collections.emptyList();
       } else {
         customFieldValues_ = null;
         customFieldValuesBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x20000000);
+      bitField0_ = (bitField0_ & ~0x08000000);
       impressionsDelivered_ = 0L;
       totalClicksDelivered_ = 0L;
       totalViewableImpressionsDelivered_ = 0L;
@@ -3030,36 +2907,33 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (bitField0_ != 0) {
         buildPartial0(result);
       }
-      if (bitField1_ != 0) {
-        buildPartial1(result);
-      }
       onBuilt();
       return result;
     }
 
     private void buildPartialRepeatedFields(com.google.ads.admanager.v1.Order result) {
       if (appliedLabelsBuilder_ == null) {
-        if (((bitField0_ & 0x08000000) != 0)) {
+        if (((bitField0_ & 0x02000000) != 0)) {
           appliedLabels_ = java.util.Collections.unmodifiableList(appliedLabels_);
-          bitField0_ = (bitField0_ & ~0x08000000);
+          bitField0_ = (bitField0_ & ~0x02000000);
         }
         result.appliedLabels_ = appliedLabels_;
       } else {
         result.appliedLabels_ = appliedLabelsBuilder_.build();
       }
       if (effectiveAppliedLabelsBuilder_ == null) {
-        if (((bitField0_ & 0x10000000) != 0)) {
+        if (((bitField0_ & 0x04000000) != 0)) {
           effectiveAppliedLabels_ = java.util.Collections.unmodifiableList(effectiveAppliedLabels_);
-          bitField0_ = (bitField0_ & ~0x10000000);
+          bitField0_ = (bitField0_ & ~0x04000000);
         }
         result.effectiveAppliedLabels_ = effectiveAppliedLabels_;
       } else {
         result.effectiveAppliedLabels_ = effectiveAppliedLabelsBuilder_.build();
       }
       if (customFieldValuesBuilder_ == null) {
-        if (((bitField0_ & 0x20000000) != 0)) {
+        if (((bitField0_ & 0x08000000) != 0)) {
           customFieldValues_ = java.util.Collections.unmodifiableList(customFieldValues_);
-          bitField0_ = (bitField0_ & ~0x20000000);
+          bitField0_ = (bitField0_ & ~0x08000000);
         }
         result.customFieldValues_ = customFieldValues_;
       } else {
@@ -3074,126 +2948,112 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.orderId_ = orderId_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.displayName_ = displayName_;
+        result.programmatic_ = programmatic_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.programmatic_ = programmatic_;
+        result.trafficker_ = trafficker_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.trafficker_ = trafficker_;
-        to_bitField0_ |= 0x00000008;
-      }
-      if (((from_bitField0_ & 0x00000020) != 0)) {
         advertiserContacts_.makeImmutable();
         result.advertiserContacts_ = advertiserContacts_;
       }
-      if (((from_bitField0_ & 0x00000040) != 0)) {
+      if (((from_bitField0_ & 0x00000020) != 0)) {
         result.advertiser_ = advertiser_;
-        to_bitField0_ |= 0x00000010;
+        to_bitField0_ |= 0x00000008;
       }
-      if (((from_bitField0_ & 0x00000080) != 0)) {
+      if (((from_bitField0_ & 0x00000040) != 0)) {
         agencyContacts_.makeImmutable();
         result.agencyContacts_ = agencyContacts_;
       }
-      if (((from_bitField0_ & 0x00000100) != 0)) {
+      if (((from_bitField0_ & 0x00000080) != 0)) {
         result.agency_ = agency_;
-        to_bitField0_ |= 0x00000020;
+        to_bitField0_ |= 0x00000010;
       }
-      if (((from_bitField0_ & 0x00000200) != 0)) {
+      if (((from_bitField0_ & 0x00000100) != 0)) {
         appliedTeams_.makeImmutable();
         result.appliedTeams_ = appliedTeams_;
       }
-      if (((from_bitField0_ & 0x00000400) != 0)) {
+      if (((from_bitField0_ & 0x00000200) != 0)) {
         effectiveTeams_.makeImmutable();
         result.effectiveTeams_ = effectiveTeams_;
       }
-      if (((from_bitField0_ & 0x00000800) != 0)) {
+      if (((from_bitField0_ & 0x00000400) != 0)) {
         result.creator_ = creator_;
+        to_bitField0_ |= 0x00000020;
+      }
+      if (((from_bitField0_ & 0x00000800) != 0)) {
+        result.currencyCode_ = currencyCode_;
         to_bitField0_ |= 0x00000040;
       }
       if (((from_bitField0_ & 0x00001000) != 0)) {
-        result.currencyCode_ = currencyCode_;
+        result.startTime_ = startTimeBuilder_ == null ? startTime_ : startTimeBuilder_.build();
         to_bitField0_ |= 0x00000080;
       }
       if (((from_bitField0_ & 0x00002000) != 0)) {
-        result.startTime_ = startTimeBuilder_ == null ? startTime_ : startTimeBuilder_.build();
+        result.endTime_ = endTimeBuilder_ == null ? endTime_ : endTimeBuilder_.build();
         to_bitField0_ |= 0x00000100;
       }
       if (((from_bitField0_ & 0x00004000) != 0)) {
-        result.endTime_ = endTimeBuilder_ == null ? endTime_ : endTimeBuilder_.build();
+        result.endTimeUnlimited_ = endTimeUnlimited_;
         to_bitField0_ |= 0x00000200;
       }
       if (((from_bitField0_ & 0x00008000) != 0)) {
-        result.unlimitedEndTime_ = unlimitedEndTime_;
+        result.externalOrderId_ = externalOrderId_;
         to_bitField0_ |= 0x00000400;
       }
       if (((from_bitField0_ & 0x00010000) != 0)) {
-        result.endTimeUnlimited_ = endTimeUnlimited_;
+        result.archived_ = archived_;
         to_bitField0_ |= 0x00000800;
       }
       if (((from_bitField0_ & 0x00020000) != 0)) {
-        result.externalOrderId_ = externalOrderId_;
+        result.lastModifiedByApp_ = lastModifiedByApp_;
         to_bitField0_ |= 0x00001000;
       }
       if (((from_bitField0_ & 0x00040000) != 0)) {
-        result.archived_ = archived_;
+        result.updateTime_ = updateTimeBuilder_ == null ? updateTime_ : updateTimeBuilder_.build();
         to_bitField0_ |= 0x00002000;
       }
       if (((from_bitField0_ & 0x00080000) != 0)) {
-        result.lastModifiedByApp_ = lastModifiedByApp_;
+        result.notes_ = notes_;
         to_bitField0_ |= 0x00004000;
       }
       if (((from_bitField0_ & 0x00100000) != 0)) {
-        result.updateTime_ = updateTimeBuilder_ == null ? updateTime_ : updateTimeBuilder_.build();
+        result.poNumber_ = poNumber_;
         to_bitField0_ |= 0x00008000;
       }
       if (((from_bitField0_ & 0x00200000) != 0)) {
-        result.notes_ = notes_;
+        result.status_ = status_;
         to_bitField0_ |= 0x00010000;
       }
       if (((from_bitField0_ & 0x00400000) != 0)) {
-        result.poNumber_ = poNumber_;
+        result.salesperson_ = salesperson_;
         to_bitField0_ |= 0x00020000;
       }
       if (((from_bitField0_ & 0x00800000) != 0)) {
-        result.status_ = status_;
-        to_bitField0_ |= 0x00040000;
-      }
-      if (((from_bitField0_ & 0x01000000) != 0)) {
-        result.salesperson_ = salesperson_;
-        to_bitField0_ |= 0x00080000;
-      }
-      if (((from_bitField0_ & 0x02000000) != 0)) {
         secondarySalespeople_.makeImmutable();
         result.secondarySalespeople_ = secondarySalespeople_;
       }
-      if (((from_bitField0_ & 0x04000000) != 0)) {
+      if (((from_bitField0_ & 0x01000000) != 0)) {
         secondaryTraffickers_.makeImmutable();
         result.secondaryTraffickers_ = secondaryTraffickers_;
       }
-      if (((from_bitField0_ & 0x40000000) != 0)) {
+      if (((from_bitField0_ & 0x10000000) != 0)) {
         result.impressionsDelivered_ = impressionsDelivered_;
-        to_bitField0_ |= 0x00100000;
+        to_bitField0_ |= 0x00040000;
       }
-      if (((from_bitField0_ & 0x80000000) != 0)) {
+      if (((from_bitField0_ & 0x20000000) != 0)) {
         result.totalClicksDelivered_ = totalClicksDelivered_;
-        to_bitField0_ |= 0x00200000;
+        to_bitField0_ |= 0x00080000;
       }
-      result.bitField0_ |= to_bitField0_;
-    }
-
-    private void buildPartial1(com.google.ads.admanager.v1.Order result) {
-      int from_bitField1_ = bitField1_;
-      int to_bitField0_ = 0;
-      if (((from_bitField1_ & 0x00000001) != 0)) {
+      if (((from_bitField0_ & 0x40000000) != 0)) {
         result.totalViewableImpressionsDelivered_ = totalViewableImpressionsDelivered_;
-        to_bitField0_ |= 0x00400000;
+        to_bitField0_ |= 0x00100000;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -3215,12 +3075,9 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasOrderId()) {
-        setOrderId(other.getOrderId());
-      }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasProgrammatic()) {
@@ -3228,13 +3085,13 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasTrafficker()) {
         trafficker_ = other.trafficker_;
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000008;
         onChanged();
       }
       if (!other.advertiserContacts_.isEmpty()) {
         if (advertiserContacts_.isEmpty()) {
           advertiserContacts_ = other.advertiserContacts_;
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000010;
         } else {
           ensureAdvertiserContactsIsMutable();
           advertiserContacts_.addAll(other.advertiserContacts_);
@@ -3243,13 +3100,13 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasAdvertiser()) {
         advertiser_ = other.advertiser_;
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       if (!other.agencyContacts_.isEmpty()) {
         if (agencyContacts_.isEmpty()) {
           agencyContacts_ = other.agencyContacts_;
-          bitField0_ |= 0x00000080;
+          bitField0_ |= 0x00000040;
         } else {
           ensureAgencyContactsIsMutable();
           agencyContacts_.addAll(other.agencyContacts_);
@@ -3258,13 +3115,13 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasAgency()) {
         agency_ = other.agency_;
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000080;
         onChanged();
       }
       if (!other.appliedTeams_.isEmpty()) {
         if (appliedTeams_.isEmpty()) {
           appliedTeams_ = other.appliedTeams_;
-          bitField0_ |= 0x00000200;
+          bitField0_ |= 0x00000100;
         } else {
           ensureAppliedTeamsIsMutable();
           appliedTeams_.addAll(other.appliedTeams_);
@@ -3274,7 +3131,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!other.effectiveTeams_.isEmpty()) {
         if (effectiveTeams_.isEmpty()) {
           effectiveTeams_ = other.effectiveTeams_;
-          bitField0_ |= 0x00000400;
+          bitField0_ |= 0x00000200;
         } else {
           ensureEffectiveTeamsIsMutable();
           effectiveTeams_.addAll(other.effectiveTeams_);
@@ -3283,12 +3140,12 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasCreator()) {
         creator_ = other.creator_;
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00000400;
         onChanged();
       }
       if (other.hasCurrencyCode()) {
         currencyCode_ = other.currencyCode_;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00000800;
         onChanged();
       }
       if (other.hasStartTime()) {
@@ -3296,9 +3153,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasEndTime()) {
         mergeEndTime(other.getEndTime());
-      }
-      if (other.hasUnlimitedEndTime()) {
-        setUnlimitedEndTime(other.getUnlimitedEndTime());
       }
       if (other.hasEndTimeUnlimited()) {
         setEndTimeUnlimited(other.getEndTimeUnlimited());
@@ -3311,7 +3165,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasLastModifiedByApp()) {
         lastModifiedByApp_ = other.lastModifiedByApp_;
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00020000;
         onChanged();
       }
       if (other.hasUpdateTime()) {
@@ -3319,12 +3173,12 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasNotes()) {
         notes_ = other.notes_;
-        bitField0_ |= 0x00200000;
+        bitField0_ |= 0x00080000;
         onChanged();
       }
       if (other.hasPoNumber()) {
         poNumber_ = other.poNumber_;
-        bitField0_ |= 0x00400000;
+        bitField0_ |= 0x00100000;
         onChanged();
       }
       if (other.hasStatus()) {
@@ -3332,13 +3186,13 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasSalesperson()) {
         salesperson_ = other.salesperson_;
-        bitField0_ |= 0x01000000;
+        bitField0_ |= 0x00400000;
         onChanged();
       }
       if (!other.secondarySalespeople_.isEmpty()) {
         if (secondarySalespeople_.isEmpty()) {
           secondarySalespeople_ = other.secondarySalespeople_;
-          bitField0_ |= 0x02000000;
+          bitField0_ |= 0x00800000;
         } else {
           ensureSecondarySalespeopleIsMutable();
           secondarySalespeople_.addAll(other.secondarySalespeople_);
@@ -3348,7 +3202,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!other.secondaryTraffickers_.isEmpty()) {
         if (secondaryTraffickers_.isEmpty()) {
           secondaryTraffickers_ = other.secondaryTraffickers_;
-          bitField0_ |= 0x04000000;
+          bitField0_ |= 0x01000000;
         } else {
           ensureSecondaryTraffickersIsMutable();
           secondaryTraffickers_.addAll(other.secondaryTraffickers_);
@@ -3359,7 +3213,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         if (!other.appliedLabels_.isEmpty()) {
           if (appliedLabels_.isEmpty()) {
             appliedLabels_ = other.appliedLabels_;
-            bitField0_ = (bitField0_ & ~0x08000000);
+            bitField0_ = (bitField0_ & ~0x02000000);
           } else {
             ensureAppliedLabelsIsMutable();
             appliedLabels_.addAll(other.appliedLabels_);
@@ -3372,7 +3226,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             appliedLabelsBuilder_.dispose();
             appliedLabelsBuilder_ = null;
             appliedLabels_ = other.appliedLabels_;
-            bitField0_ = (bitField0_ & ~0x08000000);
+            bitField0_ = (bitField0_ & ~0x02000000);
             appliedLabelsBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetAppliedLabelsFieldBuilder()
@@ -3386,7 +3240,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         if (!other.effectiveAppliedLabels_.isEmpty()) {
           if (effectiveAppliedLabels_.isEmpty()) {
             effectiveAppliedLabels_ = other.effectiveAppliedLabels_;
-            bitField0_ = (bitField0_ & ~0x10000000);
+            bitField0_ = (bitField0_ & ~0x04000000);
           } else {
             ensureEffectiveAppliedLabelsIsMutable();
             effectiveAppliedLabels_.addAll(other.effectiveAppliedLabels_);
@@ -3399,7 +3253,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             effectiveAppliedLabelsBuilder_.dispose();
             effectiveAppliedLabelsBuilder_ = null;
             effectiveAppliedLabels_ = other.effectiveAppliedLabels_;
-            bitField0_ = (bitField0_ & ~0x10000000);
+            bitField0_ = (bitField0_ & ~0x04000000);
             effectiveAppliedLabelsBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetEffectiveAppliedLabelsFieldBuilder()
@@ -3413,7 +3267,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         if (!other.customFieldValues_.isEmpty()) {
           if (customFieldValues_.isEmpty()) {
             customFieldValues_ = other.customFieldValues_;
-            bitField0_ = (bitField0_ & ~0x20000000);
+            bitField0_ = (bitField0_ & ~0x08000000);
           } else {
             ensureCustomFieldValuesIsMutable();
             customFieldValues_.addAll(other.customFieldValues_);
@@ -3426,7 +3280,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             customFieldValuesBuilder_.dispose();
             customFieldValuesBuilder_ = null;
             customFieldValues_ = other.customFieldValues_;
-            bitField0_ = (bitField0_ & ~0x20000000);
+            bitField0_ = (bitField0_ & ~0x08000000);
             customFieldValuesBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetCustomFieldValuesFieldBuilder()
@@ -3480,21 +3334,15 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             case 18:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 18
             case 24:
               {
                 programmatic_ = input.readBool();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 24
-            case 32:
-              {
-                orderId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 32
             case 42:
               {
                 java.lang.String s = input.readStringRequireUtf8();
@@ -3505,7 +3353,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             case 50:
               {
                 advertiser_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 50
             case 58:
@@ -3518,7 +3366,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             case 66:
               {
                 agency_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 66
             case 74:
@@ -3531,75 +3379,75 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             case 82:
               {
                 creator_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 82
             case 90:
               {
                 currencyCode_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 90
             case 98:
               {
                 input.readMessage(internalGetEndTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00002000;
                 break;
               } // case 98
             case 104:
               {
                 externalOrderId_ = input.readInt32();
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 104
             case 112:
               {
                 archived_ = input.readBool();
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 112
             case 122:
               {
                 lastModifiedByApp_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00080000;
+                bitField0_ |= 0x00020000;
                 break;
               } // case 122
             case 130:
               {
                 input.readMessage(
                     internalGetUpdateTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00100000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 130
             case 138:
               {
                 notes_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00200000;
+                bitField0_ |= 0x00080000;
                 break;
               } // case 138
             case 146:
               {
                 poNumber_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00400000;
+                bitField0_ |= 0x00100000;
                 break;
               } // case 146
             case 154:
               {
                 input.readMessage(
                     internalGetStartTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00001000;
                 break;
               } // case 154
             case 160:
               {
                 status_ = input.readEnum();
-                bitField0_ |= 0x00800000;
+                bitField0_ |= 0x00200000;
                 break;
               } // case 160
             case 170:
               {
                 salesperson_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x01000000;
+                bitField0_ |= 0x00400000;
                 break;
               } // case 170
             case 178:
@@ -3612,7 +3460,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             case 186:
               {
                 trafficker_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 186
             case 194:
@@ -3671,31 +3519,25 @@ public final class Order extends com.google.protobuf.GeneratedMessage
             case 328:
               {
                 impressionsDelivered_ = input.readInt64();
-                bitField0_ |= 0x40000000;
+                bitField0_ |= 0x10000000;
                 break;
               } // case 328
-            case 360:
-              {
-                unlimitedEndTime_ = input.readBool();
-                bitField0_ |= 0x00008000;
-                break;
-              } // case 360
             case 424:
               {
                 totalClicksDelivered_ = input.readInt64();
-                bitField0_ |= 0x80000000;
+                bitField0_ |= 0x20000000;
                 break;
               } // case 424
             case 432:
               {
                 totalViewableImpressionsDelivered_ = input.readInt64();
-                bitField1_ |= 0x00000001;
+                bitField0_ |= 0x40000000;
                 break;
               } // case 432
             case 656:
               {
                 endTimeUnlimited_ = input.readBool();
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 656
             default:
@@ -3716,7 +3558,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     }
 
     private int bitField0_;
-    private int bitField1_;
 
     private java.lang.Object name_ = "";
 
@@ -3834,98 +3675,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
-    private long orderId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Order ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=47
-     * @return Whether the orderId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasOrderId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Order ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=47
-     * @return The orderId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getOrderId() {
-      return orderId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Order ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=47
-     * @param value The orderId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setOrderId(long value) {
-
-      orderId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Order ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=47
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearOrderId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      orderId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object displayName_ = "";
 
     /**
@@ -3941,7 +3690,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -4010,7 +3759,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -4029,7 +3778,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -4053,7 +3802,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -4073,7 +3822,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasProgrammatic() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -4107,7 +3856,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setProgrammatic(boolean value) {
 
       programmatic_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -4124,7 +3873,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearProgrammatic() {
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       programmatic_ = false;
       onChanged();
       return this;
@@ -4147,7 +3896,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the trafficker field is set.
      */
     public boolean hasTrafficker() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
@@ -4222,7 +3971,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       trafficker_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -4243,7 +3992,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearTrafficker() {
       trafficker_ = getDefaultInstance().getTrafficker();
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       onChanged();
       return this;
     }
@@ -4269,7 +4018,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       trafficker_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -4281,7 +4030,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!advertiserContacts_.isModifiable()) {
         advertiserContacts_ = new com.google.protobuf.LazyStringArrayList(advertiserContacts_);
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
     }
 
     /**
@@ -4386,7 +4135,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureAdvertiserContactsIsMutable();
       advertiserContacts_.set(index, value);
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -4413,7 +4162,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureAdvertiserContactsIsMutable();
       advertiserContacts_.add(value);
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -4437,7 +4186,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder addAllAdvertiserContacts(java.lang.Iterable<java.lang.String> values) {
       ensureAdvertiserContactsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, advertiserContacts_);
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -4459,7 +4208,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAdvertiserContacts() {
       advertiserContacts_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       ;
       onChanged();
       return this;
@@ -4488,7 +4237,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureAdvertiserContactsIsMutable();
       advertiserContacts_.add(value);
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -4511,7 +4260,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the advertiser field is set.
      */
     public boolean hasAdvertiser() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
 
     /**
@@ -4589,7 +4338,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       advertiser_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -4611,7 +4360,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAdvertiser() {
       advertiser_ = getDefaultInstance().getAdvertiser();
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000020);
       onChanged();
       return this;
     }
@@ -4638,7 +4387,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       advertiser_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -4650,7 +4399,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!agencyContacts_.isModifiable()) {
         agencyContacts_ = new com.google.protobuf.LazyStringArrayList(agencyContacts_);
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
     }
 
     /**
@@ -4750,7 +4499,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureAgencyContactsIsMutable();
       agencyContacts_.set(index, value);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -4776,7 +4525,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureAgencyContactsIsMutable();
       agencyContacts_.add(value);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -4799,7 +4548,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder addAllAgencyContacts(java.lang.Iterable<java.lang.String> values) {
       ensureAgencyContactsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, agencyContacts_);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -4820,7 +4569,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAgencyContacts() {
       agencyContacts_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000040);
       ;
       onChanged();
       return this;
@@ -4848,7 +4597,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureAgencyContactsIsMutable();
       agencyContacts_.add(value);
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -4871,7 +4620,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the agency field is set.
      */
     public boolean hasAgency() {
-      return ((bitField0_ & 0x00000100) != 0);
+      return ((bitField0_ & 0x00000080) != 0);
     }
 
     /**
@@ -4949,7 +4698,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       agency_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -4971,7 +4720,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAgency() {
       agency_ = getDefaultInstance().getAgency();
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000080);
       onChanged();
       return this;
     }
@@ -4998,7 +4747,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       agency_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -5010,7 +4759,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!appliedTeams_.isModifiable()) {
         appliedTeams_ = new com.google.protobuf.LazyStringArrayList(appliedTeams_);
       }
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000100;
     }
 
     /**
@@ -5110,7 +4859,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureAppliedTeamsIsMutable();
       appliedTeams_.set(index, value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -5136,7 +4885,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureAppliedTeamsIsMutable();
       appliedTeams_.add(value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -5159,7 +4908,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder addAllAppliedTeams(java.lang.Iterable<java.lang.String> values) {
       ensureAppliedTeamsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, appliedTeams_);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -5180,7 +4929,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAppliedTeams() {
       appliedTeams_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000100);
       ;
       onChanged();
       return this;
@@ -5208,7 +4957,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureAppliedTeamsIsMutable();
       appliedTeams_.add(value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -5220,7 +4969,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!effectiveTeams_.isModifiable()) {
         effectiveTeams_ = new com.google.protobuf.LazyStringArrayList(effectiveTeams_);
       }
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000200;
     }
 
     /**
@@ -5320,7 +5069,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureEffectiveTeamsIsMutable();
       effectiveTeams_.set(index, value);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -5346,7 +5095,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureEffectiveTeamsIsMutable();
       effectiveTeams_.add(value);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -5369,7 +5118,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder addAllEffectiveTeams(java.lang.Iterable<java.lang.String> values) {
       ensureEffectiveTeamsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, effectiveTeams_);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -5390,7 +5139,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearEffectiveTeams() {
       effectiveTeams_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000400);
+      bitField0_ = (bitField0_ & ~0x00000200);
       ;
       onChanged();
       return this;
@@ -5418,7 +5167,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureEffectiveTeamsIsMutable();
       effectiveTeams_.add(value);
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -5440,7 +5189,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the creator field is set.
      */
     public boolean hasCreator() {
-      return ((bitField0_ & 0x00000800) != 0);
+      return ((bitField0_ & 0x00000400) != 0);
     }
 
     /**
@@ -5515,7 +5264,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       creator_ = value;
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -5536,7 +5285,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearCreator() {
       creator_ = getDefaultInstance().getCreator();
-      bitField0_ = (bitField0_ & ~0x00000800);
+      bitField0_ = (bitField0_ & ~0x00000400);
       onChanged();
       return this;
     }
@@ -5562,7 +5311,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       creator_ = value;
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -5582,7 +5331,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the currencyCode field is set.
      */
     public boolean hasCurrencyCode() {
-      return ((bitField0_ & 0x00001000) != 0);
+      return ((bitField0_ & 0x00000800) != 0);
     }
 
     /**
@@ -5651,7 +5400,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       currencyCode_ = value;
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -5670,7 +5419,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearCurrencyCode() {
       currencyCode_ = getDefaultInstance().getCurrencyCode();
-      bitField0_ = (bitField0_ & ~0x00001000);
+      bitField0_ = (bitField0_ & ~0x00000800);
       onChanged();
       return this;
     }
@@ -5694,7 +5443,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       currencyCode_ = value;
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -5722,7 +5471,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the startTime field is set.
      */
     public boolean hasStartTime() {
-      return ((bitField0_ & 0x00002000) != 0);
+      return ((bitField0_ & 0x00001000) != 0);
     }
 
     /**
@@ -5770,7 +5519,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       } else {
         startTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -5794,7 +5543,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       } else {
         startTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -5814,7 +5563,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeStartTime(com.google.protobuf.Timestamp value) {
       if (startTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00002000) != 0)
+        if (((bitField0_ & 0x00001000) != 0)
             && startTime_ != null
             && startTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getStartTimeBuilder().mergeFrom(value);
@@ -5825,7 +5574,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         startTimeBuilder_.mergeFrom(value);
       }
       if (startTime_ != null) {
-        bitField0_ |= 0x00002000;
+        bitField0_ |= 0x00001000;
         onChanged();
       }
       return this;
@@ -5845,7 +5594,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearStartTime() {
-      bitField0_ = (bitField0_ & ~0x00002000);
+      bitField0_ = (bitField0_ & ~0x00001000);
       startTime_ = null;
       if (startTimeBuilder_ != null) {
         startTimeBuilder_.dispose();
@@ -5869,7 +5618,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getStartTimeBuilder() {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00001000;
       onChanged();
       return internalGetStartTimeFieldBuilder().getBuilder();
     }
@@ -5948,7 +5697,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the endTime field is set.
      */
     public boolean hasEndTime() {
-      return ((bitField0_ & 0x00004000) != 0);
+      return ((bitField0_ & 0x00002000) != 0);
     }
 
     /**
@@ -5996,7 +5745,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       } else {
         endTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -6020,7 +5769,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       } else {
         endTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -6040,7 +5789,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeEndTime(com.google.protobuf.Timestamp value) {
       if (endTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00004000) != 0)
+        if (((bitField0_ & 0x00002000) != 0)
             && endTime_ != null
             && endTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getEndTimeBuilder().mergeFrom(value);
@@ -6051,7 +5800,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         endTimeBuilder_.mergeFrom(value);
       }
       if (endTime_ != null) {
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00002000;
         onChanged();
       }
       return this;
@@ -6071,7 +5820,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearEndTime() {
-      bitField0_ = (bitField0_ & ~0x00004000);
+      bitField0_ = (bitField0_ & ~0x00002000);
       endTime_ = null;
       if (endTimeBuilder_ != null) {
         endTimeBuilder_.dispose();
@@ -6095,7 +5844,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getEndTimeBuilder() {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return internalGetEndTimeFieldBuilder().getBuilder();
     }
@@ -6151,102 +5900,6 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       return endTimeBuilder_;
     }
 
-    private boolean unlimitedEndTime_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Indicates whether or not this Order has an end
-     * time.
-     * </pre>
-     *
-     * <code>
-     * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=144
-     * @return Whether the unlimitedEndTime field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasUnlimitedEndTime() {
-      return ((bitField0_ & 0x00008000) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Indicates whether or not this Order has an end
-     * time.
-     * </pre>
-     *
-     * <code>
-     * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=144
-     * @return The unlimitedEndTime.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean getUnlimitedEndTime() {
-      return unlimitedEndTime_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Indicates whether or not this Order has an end
-     * time.
-     * </pre>
-     *
-     * <code>
-     * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=144
-     * @param value The unlimitedEndTime to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setUnlimitedEndTime(boolean value) {
-
-      unlimitedEndTime_ = value;
-      bitField0_ |= 0x00008000;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Indicates whether or not this Order has an end
-     * time.
-     * </pre>
-     *
-     * <code>
-     * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-     *     google/ads/admanager/v1/order_messages.proto;l=144
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearUnlimitedEndTime() {
-      bitField0_ = (bitField0_ & ~0x00008000);
-      unlimitedEndTime_ = false;
-      onChanged();
-      return this;
-    }
-
     private boolean endTimeUnlimited_;
 
     /**
@@ -6263,7 +5916,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasEndTimeUnlimited() {
-      return ((bitField0_ & 0x00010000) != 0);
+      return ((bitField0_ & 0x00004000) != 0);
     }
 
     /**
@@ -6299,7 +5952,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setEndTimeUnlimited(boolean value) {
 
       endTimeUnlimited_ = value;
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -6317,7 +5970,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearEndTimeUnlimited() {
-      bitField0_ = (bitField0_ & ~0x00010000);
+      bitField0_ = (bitField0_ & ~0x00004000);
       endTimeUnlimited_ = false;
       onChanged();
       return this;
@@ -6339,7 +5992,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasExternalOrderId() {
-      return ((bitField0_ & 0x00020000) != 0);
+      return ((bitField0_ & 0x00008000) != 0);
     }
 
     /**
@@ -6375,7 +6028,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setExternalOrderId(int value) {
 
       externalOrderId_ = value;
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -6393,7 +6046,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearExternalOrderId() {
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00008000);
       externalOrderId_ = 0;
       onChanged();
       return this;
@@ -6414,7 +6067,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasArchived() {
-      return ((bitField0_ & 0x00040000) != 0);
+      return ((bitField0_ & 0x00010000) != 0);
     }
 
     /**
@@ -6448,7 +6101,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setArchived(boolean value) {
 
       archived_ = value;
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -6465,7 +6118,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearArchived() {
-      bitField0_ = (bitField0_ & ~0x00040000);
+      bitField0_ = (bitField0_ & ~0x00010000);
       archived_ = false;
       onChanged();
       return this;
@@ -6486,7 +6139,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the lastModifiedByApp field is set.
      */
     public boolean hasLastModifiedByApp() {
-      return ((bitField0_ & 0x00080000) != 0);
+      return ((bitField0_ & 0x00020000) != 0);
     }
 
     /**
@@ -6555,7 +6208,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       lastModifiedByApp_ = value;
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -6574,7 +6227,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearLastModifiedByApp() {
       lastModifiedByApp_ = getDefaultInstance().getLastModifiedByApp();
-      bitField0_ = (bitField0_ & ~0x00080000);
+      bitField0_ = (bitField0_ & ~0x00020000);
       onChanged();
       return this;
     }
@@ -6598,7 +6251,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       lastModifiedByApp_ = value;
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -6624,7 +6277,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the updateTime field is set.
      */
     public boolean hasUpdateTime() {
-      return ((bitField0_ & 0x00100000) != 0);
+      return ((bitField0_ & 0x00040000) != 0);
     }
 
     /**
@@ -6670,7 +6323,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       } else {
         updateTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -6692,7 +6345,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       } else {
         updateTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -6710,7 +6363,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeUpdateTime(com.google.protobuf.Timestamp value) {
       if (updateTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00100000) != 0)
+        if (((bitField0_ & 0x00040000) != 0)
             && updateTime_ != null
             && updateTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getUpdateTimeBuilder().mergeFrom(value);
@@ -6721,7 +6374,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         updateTimeBuilder_.mergeFrom(value);
       }
       if (updateTime_ != null) {
-        bitField0_ |= 0x00100000;
+        bitField0_ |= 0x00040000;
         onChanged();
       }
       return this;
@@ -6739,7 +6392,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearUpdateTime() {
-      bitField0_ = (bitField0_ & ~0x00100000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       updateTime_ = null;
       if (updateTimeBuilder_ != null) {
         updateTimeBuilder_.dispose();
@@ -6761,7 +6414,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getUpdateTimeBuilder() {
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return internalGetUpdateTimeFieldBuilder().getBuilder();
     }
@@ -6830,7 +6483,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the notes field is set.
      */
     public boolean hasNotes() {
-      return ((bitField0_ & 0x00200000) != 0);
+      return ((bitField0_ & 0x00080000) != 0);
     }
 
     /**
@@ -6899,7 +6552,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       notes_ = value;
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -6918,7 +6571,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearNotes() {
       notes_ = getDefaultInstance().getNotes();
-      bitField0_ = (bitField0_ & ~0x00200000);
+      bitField0_ = (bitField0_ & ~0x00080000);
       onChanged();
       return this;
     }
@@ -6942,7 +6595,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       notes_ = value;
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -6962,7 +6615,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the poNumber field is set.
      */
     public boolean hasPoNumber() {
-      return ((bitField0_ & 0x00400000) != 0);
+      return ((bitField0_ & 0x00100000) != 0);
     }
 
     /**
@@ -7031,7 +6684,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       poNumber_ = value;
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -7050,7 +6703,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearPoNumber() {
       poNumber_ = getDefaultInstance().getPoNumber();
-      bitField0_ = (bitField0_ & ~0x00400000);
+      bitField0_ = (bitField0_ & ~0x00100000);
       onChanged();
       return this;
     }
@@ -7074,7 +6727,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       poNumber_ = value;
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -7096,7 +6749,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasStatus() {
-      return ((bitField0_ & 0x00800000) != 0);
+      return ((bitField0_ & 0x00200000) != 0);
     }
 
     /**
@@ -7133,7 +6786,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder setStatusValue(int value) {
       status_ = value;
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x00200000;
       onChanged();
       return this;
     }
@@ -7178,7 +6831,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x00200000;
       status_ = value.getNumber();
       onChanged();
       return this;
@@ -7198,7 +6851,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00800000);
+      bitField0_ = (bitField0_ & ~0x00200000);
       status_ = 0;
       onChanged();
       return this;
@@ -7221,7 +6874,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return Whether the salesperson field is set.
      */
     public boolean hasSalesperson() {
-      return ((bitField0_ & 0x01000000) != 0);
+      return ((bitField0_ & 0x00400000) != 0);
     }
 
     /**
@@ -7296,7 +6949,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       salesperson_ = value;
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -7317,7 +6970,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearSalesperson() {
       salesperson_ = getDefaultInstance().getSalesperson();
-      bitField0_ = (bitField0_ & ~0x01000000);
+      bitField0_ = (bitField0_ & ~0x00400000);
       onChanged();
       return this;
     }
@@ -7343,7 +6996,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       salesperson_ = value;
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -7355,7 +7008,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!secondarySalespeople_.isModifiable()) {
         secondarySalespeople_ = new com.google.protobuf.LazyStringArrayList(secondarySalespeople_);
       }
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x00800000;
     }
 
     /**
@@ -7460,7 +7113,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureSecondarySalespeopleIsMutable();
       secondarySalespeople_.set(index, value);
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -7487,7 +7140,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureSecondarySalespeopleIsMutable();
       secondarySalespeople_.add(value);
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -7511,7 +7164,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder addAllSecondarySalespeople(java.lang.Iterable<java.lang.String> values) {
       ensureSecondarySalespeopleIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, secondarySalespeople_);
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -7533,7 +7186,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearSecondarySalespeople() {
       secondarySalespeople_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x02000000);
+      bitField0_ = (bitField0_ & ~0x00800000);
       ;
       onChanged();
       return this;
@@ -7562,7 +7215,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureSecondarySalespeopleIsMutable();
       secondarySalespeople_.add(value);
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -7574,7 +7227,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       if (!secondaryTraffickers_.isModifiable()) {
         secondaryTraffickers_ = new com.google.protobuf.LazyStringArrayList(secondaryTraffickers_);
       }
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x01000000;
     }
 
     /**
@@ -7679,7 +7332,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureSecondaryTraffickersIsMutable();
       secondaryTraffickers_.set(index, value);
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -7706,7 +7359,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       }
       ensureSecondaryTraffickersIsMutable();
       secondaryTraffickers_.add(value);
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -7730,7 +7383,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder addAllSecondaryTraffickers(java.lang.Iterable<java.lang.String> values) {
       ensureSecondaryTraffickersIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, secondaryTraffickers_);
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -7752,7 +7405,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearSecondaryTraffickers() {
       secondaryTraffickers_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x04000000);
+      bitField0_ = (bitField0_ & ~0x01000000);
       ;
       onChanged();
       return this;
@@ -7781,7 +7434,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureSecondaryTraffickersIsMutable();
       secondaryTraffickers_.add(value);
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -7790,10 +7443,10 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureAppliedLabelsIsMutable() {
-      if (!((bitField0_ & 0x08000000) != 0)) {
+      if (!((bitField0_ & 0x02000000) != 0)) {
         appliedLabels_ =
             new java.util.ArrayList<com.google.ads.admanager.v1.AppliedLabel>(appliedLabels_);
-        bitField0_ |= 0x08000000;
+        bitField0_ |= 0x02000000;
       }
     }
 
@@ -8041,7 +7694,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder clearAppliedLabels() {
       if (appliedLabelsBuilder_ == null) {
         appliedLabels_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x08000000);
+        bitField0_ = (bitField0_ & ~0x02000000);
         onChanged();
       } else {
         appliedLabelsBuilder_.clear();
@@ -8185,7 +7838,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
                 com.google.ads.admanager.v1.AppliedLabel.Builder,
                 com.google.ads.admanager.v1.AppliedLabelOrBuilder>(
                 appliedLabels_,
-                ((bitField0_ & 0x08000000) != 0),
+                ((bitField0_ & 0x02000000) != 0),
                 getParentForChildren(),
                 isClean());
         appliedLabels_ = null;
@@ -8197,11 +7850,11 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureEffectiveAppliedLabelsIsMutable() {
-      if (!((bitField0_ & 0x10000000) != 0)) {
+      if (!((bitField0_ & 0x04000000) != 0)) {
         effectiveAppliedLabels_ =
             new java.util.ArrayList<com.google.ads.admanager.v1.AppliedLabel>(
                 effectiveAppliedLabels_);
-        bitField0_ |= 0x10000000;
+        bitField0_ |= 0x04000000;
       }
     }
 
@@ -8485,7 +8138,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder clearEffectiveAppliedLabels() {
       if (effectiveAppliedLabelsBuilder_ == null) {
         effectiveAppliedLabels_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x10000000);
+        bitField0_ = (bitField0_ & ~0x04000000);
         onChanged();
       } else {
         effectiveAppliedLabelsBuilder_.clear();
@@ -8653,7 +8306,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
                 com.google.ads.admanager.v1.AppliedLabel.Builder,
                 com.google.ads.admanager.v1.AppliedLabelOrBuilder>(
                 effectiveAppliedLabels_,
-                ((bitField0_ & 0x10000000) != 0),
+                ((bitField0_ & 0x04000000) != 0),
                 getParentForChildren(),
                 isClean());
         effectiveAppliedLabels_ = null;
@@ -8665,11 +8318,11 @@ public final class Order extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureCustomFieldValuesIsMutable() {
-      if (!((bitField0_ & 0x20000000) != 0)) {
+      if (!((bitField0_ & 0x08000000) != 0)) {
         customFieldValues_ =
             new java.util.ArrayList<com.google.ads.admanager.v1.CustomFieldValue>(
                 customFieldValues_);
-        bitField0_ |= 0x20000000;
+        bitField0_ |= 0x08000000;
       }
     }
 
@@ -8919,7 +8572,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder clearCustomFieldValues() {
       if (customFieldValuesBuilder_ == null) {
         customFieldValues_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x20000000);
+        bitField0_ = (bitField0_ & ~0x08000000);
         onChanged();
       } else {
         customFieldValuesBuilder_.clear();
@@ -9066,7 +8719,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
                 com.google.ads.admanager.v1.CustomFieldValue.Builder,
                 com.google.ads.admanager.v1.CustomFieldValueOrBuilder>(
                 customFieldValues_,
-                ((bitField0_ & 0x20000000) != 0),
+                ((bitField0_ & 0x08000000) != 0),
                 getParentForChildren(),
                 isClean());
         customFieldValues_ = null;
@@ -9091,7 +8744,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasImpressionsDelivered() {
-      return ((bitField0_ & 0x40000000) != 0);
+      return ((bitField0_ & 0x10000000) != 0);
     }
 
     /**
@@ -9129,7 +8782,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setImpressionsDelivered(long value) {
 
       impressionsDelivered_ = value;
-      bitField0_ |= 0x40000000;
+      bitField0_ |= 0x10000000;
       onChanged();
       return this;
     }
@@ -9148,7 +8801,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearImpressionsDelivered() {
-      bitField0_ = (bitField0_ & ~0x40000000);
+      bitField0_ = (bitField0_ & ~0x10000000);
       impressionsDelivered_ = 0L;
       onChanged();
       return this;
@@ -9172,7 +8825,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasTotalClicksDelivered() {
-      return ((bitField0_ & 0x80000000) != 0);
+      return ((bitField0_ & 0x20000000) != 0);
     }
 
     /**
@@ -9212,7 +8865,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setTotalClicksDelivered(long value) {
 
       totalClicksDelivered_ = value;
-      bitField0_ |= 0x80000000;
+      bitField0_ |= 0x20000000;
       onChanged();
       return this;
     }
@@ -9232,7 +8885,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearTotalClicksDelivered() {
-      bitField0_ = (bitField0_ & ~0x80000000);
+      bitField0_ = (bitField0_ & ~0x20000000);
       totalClicksDelivered_ = 0L;
       onChanged();
       return this;
@@ -9257,7 +8910,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasTotalViewableImpressionsDelivered() {
-      return ((bitField1_ & 0x00000001) != 0);
+      return ((bitField0_ & 0x40000000) != 0);
     }
 
     /**
@@ -9299,7 +8952,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
     public Builder setTotalViewableImpressionsDelivered(long value) {
 
       totalViewableImpressionsDelivered_ = value;
-      bitField1_ |= 0x00000001;
+      bitField0_ |= 0x40000000;
       onChanged();
       return this;
     }
@@ -9320,7 +8973,7 @@ public final class Order extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearTotalViewableImpressionsDelivered() {
-      bitField1_ = (bitField1_ & ~0x00000001);
+      bitField0_ = (bitField0_ & ~0x40000000);
       totalViewableImpressionsDelivered_ = 0L;
       onChanged();
       return this;

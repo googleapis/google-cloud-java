@@ -18,9 +18,9 @@ package com.google.cloud.ces.v1beta.samples;
 
 // [START ces_v1beta_generated_AgentService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.ces.v1beta.AgentServiceClient;
 import com.google.cloud.ces.v1beta.AgentServiceSettings;
-import com.google.cloud.ces.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AgentServiceSettings agentServiceSettings =
         AgentServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AgentServiceClient agentServiceClient = AgentServiceClient.create(agentServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    agentServiceClient.close();
   }
 }
 // [END ces_v1beta_generated_AgentService_Create_SetCredentialsProvider_sync]

@@ -19,7 +19,6 @@ package com.google.cloud.dialogflow.v2beta1.samples;
 // [START dialogflow_v2beta1_generated_Versions_Create_SetEndpoint_sync]
 import com.google.cloud.dialogflow.v2beta1.VersionsClient;
 import com.google.cloud.dialogflow.v2beta1.VersionsSettings;
-import com.google.cloud.dialogflow.v2beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     VersionsSettings versionsSettings =
         VersionsSettings.newBuilder().setEndpoint(myEndpoint).build();
     VersionsClient versionsClient = VersionsClient.create(versionsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    versionsClient.close();
   }
 }
 // [END dialogflow_v2beta1_generated_Versions_Create_SetEndpoint_sync]

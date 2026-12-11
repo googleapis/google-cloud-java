@@ -101,14 +101,6 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchResumeLineItemsResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsRequest_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsResponse_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_ads_admanager_v1_BatchDeleteLineItemsRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchDeleteLineItemsRequest_fieldAccessorTable;
@@ -120,14 +112,6 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
       internal_static_google_ads_admanager_v1_BatchReserveLineItemsResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchReserveLineItemsResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsRequest_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsResponse_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_ads_admanager_v1_BatchReleaseLineItemsRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -219,36 +203,26 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
           + " admanager.googleapis.com/Network\0229\n"
           + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
           + "!admanager.googleapis.com/LineItem\"\035\n"
-          + "\033BatchPauseLineItemsResponse\"\223\001\n"
+          + "\033BatchPauseLineItemsResponse\"\261\001\n"
           + "\033BatchResumeLineItemsRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0229\n"
           + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
-          + "!admanager.googleapis.com/LineItem\"\036\n"
-          + "\034BatchResumeLineItemsResponse\"\236\001\n"
-          + "&BatchResumeAndOverbookLineItemsRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
-          + " admanager.googleapis.com/Network\0229\n"
-          + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
-          + "!admanager.googleapis.com/LineItem\")\n"
-          + "\'BatchResumeAndOverbookLineItemsResponse\"\223\001\n"
+          + "!admanager.googleapis.com/LineItem\022\034\n"
+          + "\016allow_overbook\030\003 \001(\010B\004\342A\001\001\"\036\n"
+          + "\034BatchResumeLineItemsResponse\"\223\001\n"
           + "\033BatchDeleteLineItemsRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0229\n"
           + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
-          + "!admanager.googleapis.com/LineItem\"\224\001\n"
+          + "!admanager.googleapis.com/LineItem\"\262\001\n"
           + "\034BatchReserveLineItemsRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0229\n"
           + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
-          + "!admanager.googleapis.com/LineItem\"\037\n"
-          + "\035BatchReserveLineItemsResponse\"\237\001\n"
-          + "\'BatchReserveAndOverbookLineItemsRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
-          + " admanager.googleapis.com/Network\0229\n"
-          + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
-          + "!admanager.googleapis.com/LineItem\"*\n"
-          + "(BatchReserveAndOverbookLineItemsResponse\"\224\001\n"
+          + "!admanager.googleapis.com/LineItem\022\034\n"
+          + "\016allow_overbook\030\003 \001(\010B\004\342A\001\001\"\037\n"
+          + "\035BatchReserveLineItemsResponse\"\224\001\n"
           + "\034BatchReleaseLineItemsRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0229\n"
@@ -266,74 +240,68 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
           + " admanager.googleapis.com/Network\0229\n"
           + "\005names\030\002 \003(\tB*\342A\001\002\372A#\n"
           + "!admanager.googleapis.com/LineItem\"!\n"
-          + "\037BatchUnarchiveLineItemsResponse2\304\032\n"
+          + "\037BatchUnarchiveLineItemsResponse2\312\026\n"
           + "\017LineItemService\022\217\001\n"
-          + "\013GetLineItem\022+.google.ads.admanager.v1.GetLineItemRequest\032!.google.ads.adm"
-          + "anager.v1.LineItem\"0\332A\004name\202\323\344\223\002#\022!/v1/{name=networks/*/lineItems/*}\022\242\001\n\r"
-          + "ListLineItems\022-.google.ads.admanager.v1.ListLin"
-          + "eItemsRequest\032..google.ads.admanager.v1."
-          + "ListLineItemsResponse\"2\332A\006parent\202\323\344\223\002#\022!/v1/{parent=networks/*}/lineItems\022\254\001\n"
-          + "\016CreateLineItem\022..google.ads.admanager.v1.C"
-          + "reateLineItemRequest\032!.google.ads.admana"
-          + "ger.v1.LineItem\"G\332A\020parent,line_item\202\323\344\223\002.\"!/v1/{parent=networks/*}/lineItems:"
+          + "\013GetLineItem\022+.google.ads.admanager.v1.GetLineItemRequest\032!.goog"
+          + "le.ads.admanager.v1.LineItem\"0\332A\004name\202\323\344"
+          + "\223\002#\022!/v1/{name=networks/*/lineItems/*}\022\242\001\n\r"
+          + "ListLineItems\022-.google.ads.admanager.v1.ListLineItemsRequest\032..google.ads.adm"
+          + "anager.v1.ListLineItemsResponse\"2\332A\006pare"
+          + "nt\202\323\344\223\002#\022!/v1/{parent=networks/*}/lineItems\022\254\001\n"
+          + "\016CreateLineItem\022..google.ads.admanager.v1.CreateLineItemRequest\032!.google."
+          + "ads.admanager.v1.LineItem\"G\332A\020parent,lin"
+          + "e_item\202\323\344\223\002.\"!/v1/{parent=networks/*}/lineItems:"
           + "\tline_item\022\317\001\n"
-          + "\024BatchCreateLineItems\0224.google.ads.admanager.v1.BatchCreateLineItems"
-          + "Request\0325.google.ads.admanager.v1.BatchC"
-          + "reateLineItemsResponse\"J\332A\017parent,reques"
-          + "ts\202\323\344\223\0022\"-/v1/{parent=networks/*}/lineItems:batchCreate:\001*\022\273\001\n"
-          + "\016UpdateLineItem\022..google.ads.admanager.v1.UpdateLineItemRe"
-          + "quest\032!.google.ads.admanager.v1.LineItem"
-          + "\"V\332A\025line_item,update_mask\202\323\344\223\00282+/v1/{line_item.name=networks/*/lineItems/*}:"
-          + "\tline_item\022\317\001\n"
-          + "\024BatchUpdateLineItems\0224.google.ads.admanager.v1.BatchUpdateLineItems"
-          + "Request\0325.google.ads.admanager.v1.BatchU"
-          + "pdateLineItemsResponse\"J\332A\017parent,reques"
-          + "ts\202\323\344\223\0022\"-/v1/{parent=networks/*}/lineItems:batchUpdate:\001*\022\324\001\n"
-          + "\026BatchActivateLineItems\0226.google.ads.admanager.v1.BatchAct"
-          + "ivateLineItemsRequest\0327.google.ads.admanager.v1.BatchActivateLineItemsResponse\"I"
-          + "\332A\014parent,names\202\323\344\223\0024\"//v1/{parent=networks/*}/lineItems:batchActivate:\001*\022\310\001\n"
-          + "\023BatchPauseLineItems\0223.google.ads.admanager"
-          + ".v1.BatchPauseLineItemsRequest\0324.google.ads.admanager.v1.BatchPauseLineItemsResp"
-          + "onse\"F\332A\014parent,names\202\323\344\223\0021\",/v1/{parent=networks/*}/lineItems:batchPause:\001*\022\314\001\n"
-          + "\024BatchResumeLineItems\0224.google.ads.adman"
-          + "ager.v1.BatchResumeLineItemsRequest\0325.google.ads.admanager.v1.BatchResumeLineIte"
-          + "msResponse\"G\332A\014parent,names\202\323\344\223\0022\"-/v1/{"
-          + "parent=networks/*}/lineItems:batchResume:\001*\022\370\001\n"
-          + "\037BatchResumeAndOverbookLineItems\022?.google.ads.admanager.v1.BatchResumeAnd"
-          + "OverbookLineItemsRequest\032@.google.ads.admanager.v1.BatchResumeAndOverbookLineIte"
-          + "msResponse\"R\332A\014parent,names\202\323\344\223\002=\"8/v1/{"
-          + "parent=networks/*}/lineItems:batchResumeAndOverbook:\001*\022\255\001\n"
-          + "\024BatchDeleteLineItems\0224.google.ads.admanager.v1.BatchDeleteLin"
-          + "eItemsRequest\032\026.google.protobuf.Empty\"G\332"
-          + "A\014parent,names\202\323\344\223\0022\"-/v1/{parent=networks/*}/lineItems:batchDelete:\001*\022\320\001\n"
-          + "\025BatchReserveLineItems\0225.google.ads.admanager."
-          + "v1.BatchReserveLineItemsRequest\0326.google.ads.admanager.v1.BatchReserveLineItemsR"
-          + "esponse\"H\332A\014parent,names\202\323\344\223\0023\"./v1/{par"
-          + "ent=networks/*}/lineItems:batchReserve:\001*\022\374\001\n"
-          + " BatchReserveAndOverbookLineItems\022@.google.ads.admanager.v1.BatchReserveAnd"
-          + "OverbookLineItemsRequest\032A.google.ads.admanager.v1.BatchReserveAndOverbookLineIt"
-          + "emsResponse\"S\332A\014parent,names\202\323\344\223\002>\"9/v1/"
-          + "{parent=networks/*}/lineItems:batchReserveAndOverbook:\001*\022\320\001\n"
-          + "\025BatchReleaseLineItems\0225.google.ads.admanager.v1.BatchReleas"
-          + "eLineItemsRequest\0326.google.ads.admanager"
-          + ".v1.BatchReleaseLineItemsResponse\"H\332A\014pa"
-          + "rent,names\202\323\344\223\0023\"./v1/{parent=networks/*}/lineItems:batchRelease:\001*\022\320\001\n"
-          + "\025BatchArchiveLineItems\0225.google.ads.admanager.v1."
-          + "BatchArchiveLineItemsRequest\0326.google.ads.admanager.v1.BatchArchiveLineItemsResp"
-          + "onse\"H\332A\014parent,names\202\323\344\223\0023\"./v1/{parent"
-          + "=networks/*}/lineItems:batchArchive:\001*\022\330\001\n"
-          + "\027BatchUnarchiveLineItems\0227.google.ads.admanager.v1.BatchUnarchiveLineItemsRequ"
-          + "est\0328.google.ads.admanager.v1.BatchUnarc"
-          + "hiveLineItemsResponse\"J\332A\014parent,names\202\323"
-          + "\344\223\0025\"0/v1/{parent=networks/*}/lineItems:"
-          + "batchUnarchive:\001*\032z\312A\030admanager.googleap"
-          + "is.com\322A\\https://www.googleapis.com/auth"
-          + "/admanager,https://www.googleapis.com/auth/admanager.readonlyB\310\001\n"
-          + "\033com.google.ads.admanager.v1B\024LineItemServiceProtoP\001Z@g"
-          + "oogle.golang.org/genproto/googleapis/ads"
-          + "/admanager/v1;admanager\252\002\027Google.Ads.AdM"
-          + "anager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Go"
-          + "ogle::Ads::AdManager::V1b\006proto3"
+          + "\024BatchCreateLineItems\0224.google.ads.admanager.v1.BatchCreat"
+          + "eLineItemsRequest\0325.google.ads.admanager"
+          + ".v1.BatchCreateLineItemsResponse\"J\332A\017par"
+          + "ent,requests\202\323\344\223\0022\"-/v1/{parent=networks/*}/lineItems:batchCreate:\001*\022\273\001\n"
+          + "\016UpdateLineItem\022..google.ads.admanager.v1.Update"
+          + "LineItemRequest\032!.google.ads.admanager.v"
+          + "1.LineItem\"V\332A\025line_item,update_mask\202\323\344\223"
+          + "\00282+/v1/{line_item.name=networks/*/lineItems/*}:\tline_item\022\317\001\n"
+          + "\024BatchUpdateLineItems\0224.google.ads.admanager.v1.BatchUpdat"
+          + "eLineItemsRequest\0325.google.ads.admanager"
+          + ".v1.BatchUpdateLineItemsResponse\"J\332A\017par"
+          + "ent,requests\202\323\344\223\0022\"-/v1/{parent=networks/*}/lineItems:batchUpdate:\001*\022\324\001\n"
+          + "\026BatchActivateLineItems\0226.google.ads.admanager.v"
+          + "1.BatchActivateLineItemsRequest\0327.google.ads.admanager.v1.BatchActivateLineItems"
+          + "Response\"I\332A\014parent,names\202\323\344\223\0024\"//v1/{pa"
+          + "rent=networks/*}/lineItems:batchActivate:\001*\022\310\001\n"
+          + "\023BatchPauseLineItems\0223.google.ads.admanager.v1.BatchPauseLineItemsRequest"
+          + "\0324.google.ads.admanager.v1.BatchPauseLin"
+          + "eItemsResponse\"F\332A\014parent,names\202\323\344\223\0021\",/"
+          + "v1/{parent=networks/*}/lineItems:batchPause:\001*\022\314\001\n"
+          + "\024BatchResumeLineItems\0224.google.ads.admanager.v1.BatchResumeLineItemsRe"
+          + "quest\0325.google.ads.admanager.v1.BatchRes"
+          + "umeLineItemsResponse\"G\332A\014parent,names\202\323\344"
+          + "\223\0022\"-/v1/{parent=networks/*}/lineItems:batchResume:\001*\022\255\001\n"
+          + "\024BatchDeleteLineItems\0224.google.ads.admanager.v1.BatchDeleteLine"
+          + "ItemsRequest\032\026.google.protobuf.Empty\"G\332A"
+          + "\014parent,names\202\323\344\223\0022\"-/v1/{parent=networks/*}/lineItems:batchDelete:\001*\022\320\001\n"
+          + "\025BatchReserveLineItems\0225.google.ads.admanager.v"
+          + "1.BatchReserveLineItemsRequest\0326.google.ads.admanager.v1.BatchReserveLineItemsRe"
+          + "sponse\"H\332A\014parent,names\202\323\344\223\0023\"./v1/{pare"
+          + "nt=networks/*}/lineItems:batchReserve:\001*\022\320\001\n"
+          + "\025BatchReleaseLineItems\0225.google.ads.admanager.v1.BatchReleaseLineItemsReques"
+          + "t\0326.google.ads.admanager.v1.BatchRelease"
+          + "LineItemsResponse\"H\332A\014parent,names\202\323\344\223\0023"
+          + "\"./v1/{parent=networks/*}/lineItems:batchRelease:\001*\022\320\001\n"
+          + "\025BatchArchiveLineItems\0225.google.ads.admanager.v1.BatchArchiveLine"
+          + "ItemsRequest\0326.google.ads.admanager.v1.B"
+          + "atchArchiveLineItemsResponse\"H\332A\014parent,"
+          + "names\202\323\344\223\0023\"./v1/{parent=networks/*}/lineItems:batchArchive:\001*\022\330\001\n"
+          + "\027BatchUnarchiveLineItems\0227.google.ads.admanager.v1.Bat"
+          + "chUnarchiveLineItemsRequest\0328.google.ads.admanager.v1.BatchUnarchiveLineItemsRes"
+          + "ponse\"J\332A\014parent,names\202\323\344\223\0025\"0/v1/{paren"
+          + "t=networks/*}/lineItems:batchUnarchive:\001"
+          + "*\032z\312A\030admanager.googleapis.com\322A\\https:/"
+          + "/www.googleapis.com/auth/admanager,https"
+          + "://www.googleapis.com/auth/admanager.readonlyB\310\001\n"
+          + "\033com.google.ads.admanager.v1B\024LineItemServiceProtoP\001Z@google.golang.org"
+          + "/genproto/googleapis/ads/admanager/v1;ad"
+          + "manager\252\002\027Google.Ads.AdManager.V1\312\002\027Goog"
+          + "le\\Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -453,7 +421,7 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchResumeLineItemsRequest_descriptor,
             new java.lang.String[] {
-              "Parent", "Names",
+              "Parent", "Names", "AllowOverbook",
             });
     internal_static_google_ads_admanager_v1_BatchResumeLineItemsResponse_descriptor =
         getDescriptor().getMessageType(14);
@@ -461,22 +429,8 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchResumeLineItemsResponse_descriptor,
             new java.lang.String[] {});
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(15);
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsRequest_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsRequest_descriptor,
-            new java.lang.String[] {
-              "Parent", "Names",
-            });
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsResponse_descriptor =
-        getDescriptor().getMessageType(16);
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsResponse_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchResumeAndOverbookLineItemsResponse_descriptor,
-            new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchDeleteLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(15);
     internal_static_google_ads_admanager_v1_BatchDeleteLineItemsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDeleteLineItemsRequest_descriptor,
@@ -484,35 +438,21 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchReserveLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(16);
     internal_static_google_ads_admanager_v1_BatchReserveLineItemsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchReserveLineItemsRequest_descriptor,
             new java.lang.String[] {
-              "Parent", "Names",
+              "Parent", "Names", "AllowOverbook",
             });
     internal_static_google_ads_admanager_v1_BatchReserveLineItemsResponse_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(17);
     internal_static_google_ads_admanager_v1_BatchReserveLineItemsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchReserveLineItemsResponse_descriptor,
             new java.lang.String[] {});
-    internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(20);
-    internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsRequest_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsRequest_descriptor,
-            new java.lang.String[] {
-              "Parent", "Names",
-            });
-    internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsResponse_descriptor =
-        getDescriptor().getMessageType(21);
-    internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsResponse_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchReserveAndOverbookLineItemsResponse_descriptor,
-            new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchReleaseLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(18);
     internal_static_google_ads_admanager_v1_BatchReleaseLineItemsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchReleaseLineItemsRequest_descriptor,
@@ -520,13 +460,13 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchReleaseLineItemsResponse_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(19);
     internal_static_google_ads_admanager_v1_BatchReleaseLineItemsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchReleaseLineItemsResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchArchiveLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(20);
     internal_static_google_ads_admanager_v1_BatchArchiveLineItemsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchArchiveLineItemsRequest_descriptor,
@@ -534,13 +474,13 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchArchiveLineItemsResponse_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(21);
     internal_static_google_ads_admanager_v1_BatchArchiveLineItemsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchArchiveLineItemsResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchUnarchiveLineItemsRequest_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(22);
     internal_static_google_ads_admanager_v1_BatchUnarchiveLineItemsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchUnarchiveLineItemsRequest_descriptor,
@@ -548,7 +488,7 @@ public final class LineItemServiceProto extends com.google.protobuf.GeneratedFil
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchUnarchiveLineItemsResponse_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(23);
     internal_static_google_ads_admanager_v1_BatchUnarchiveLineItemsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchUnarchiveLineItemsResponse_descriptor,

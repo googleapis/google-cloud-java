@@ -19,7 +19,6 @@ package com.google.cloud.rapidmigrationassessment.v1.samples;
 // [START rapidmigrationassessment_v1_generated_RapidMigrationAssessment_Create_SetEndpoint_sync]
 import com.google.cloud.rapidmigrationassessment.v1.RapidMigrationAssessmentClient;
 import com.google.cloud.rapidmigrationassessment.v1.RapidMigrationAssessmentSettings;
-import com.google.cloud.rapidmigrationassessment.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
         RapidMigrationAssessmentSettings.newBuilder().setEndpoint(myEndpoint).build();
     RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
         RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    rapidMigrationAssessmentClient.close();
   }
 }
 // [END rapidmigrationassessment_v1_generated_RapidMigrationAssessment_Create_SetEndpoint_sync]
