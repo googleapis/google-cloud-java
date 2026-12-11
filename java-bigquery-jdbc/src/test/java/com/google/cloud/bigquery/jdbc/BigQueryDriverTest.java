@@ -30,16 +30,21 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.AuthenticationType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPayload;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.BigQueryJdbcVersionUtility;
 import io.opentelemetry.api.OpenTelemetry;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverPropertyInfo;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -49,6 +54,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.MockedStatic;
 
 public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
@@ -683,5 +690,216 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
       }
     }
     assertThat(telemetryPropertyReported).isTrue();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "universeDomain, " + CUSTOM_UNIVERSE_DOMAIN,
+    "EndpointOverrides, BIGQUERY=https://override.example.com",
+    "PrivateServiceConnectUris, BIGQUERY=https://psc.example.com"
+  })
+  public void testConnect_suppressesClearcutForUrlPropertyOnSuccessAndFailure(
+      String propertyName, String propertyValue) throws SQLException {
+    String successUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append(propertyName, propertyValue)
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    try (Connection conn = bigQueryDriver.connect(successUrl, new Properties())) {
+      assertThat(conn.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+
+    TelemetryTestUtils.reset();
+    String failedUrl =
+        getBaseUri()
+            .append("OAuthType", "invalid")
+            .append(propertyName, propertyValue)
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(failedUrl, new Properties()));
+    assertTelemetryDisabled();
+  }
+
+  @Test
+  public void testDataSource_suppressesClearcutForCustomUniverseSetter() throws SQLException {
+    DataSource ds = new DataSource();
+    ds.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString());
+    ds.setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN);
+
+    try (Connection conn = ds.getConnection()) {
+      assertThat(conn.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+  }
+
+  @Test
+  public void testConnect_customUniverseServiceAccountKeySuppressesOnSuccessAndPostCredentialFail(
+      @TempDir Path tempDir) throws Exception {
+    Path keyFile = writeServiceAccountJson(tempDir, CUSTOM_UNIVERSE_DOMAIN);
+    String url =
+        getBaseUri(0, "test-project")
+            .append("OAuthPvtKeyPath", keyFile.toAbsolutePath().toString())
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+
+    try (Connection conn = bigQueryDriver.connect(url, new Properties())) {
+      assertThat(conn.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+
+    // Post-credential failure still suppresses before driver catch block runs
+    TelemetryTestUtils.reset();
+    String failingPostCredUrl =
+        getBaseUri(0, "test-project")
+            .append("OAuthPvtKeyPath", keyFile.toAbsolutePath().toString())
+            .append("EnableDiagnosticTelemetry", 1)
+            .append("DefaultDataset", "invalid:")
+            .toString();
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(failingPostCredUrl, new Properties()));
+    assertTelemetryDisabled();
+
+    // Direct BigQueryConnection disables an already-active commercial manager
+    TelemetryTestUtils.reset();
+    try (Connection commercial = bigQueryDriver.connect(VALID_TOKEN_URL, new Properties())) {
+      assertThat(TelemetryManager.isInitialized()).isTrue();
+    }
+    try (BigQueryConnection direct = new BigQueryConnection(url)) {
+      assertThat(direct.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+  }
+
+  @Test
+  public void testConnect_preCredentialFailureFollowedByCustomUniverseKeyDropsQueuedBatch(
+      @TempDir Path tempDir) throws Exception {
+    List<TelemetryPayload> captured = Collections.synchronizedList(new ArrayList<>());
+    TelemetryTestUtils.initCapturingPayloads(captured);
+
+    // Pre-credential failure queues a failed connection attempt on the active batcher
+    String missingKeyUrl = getBaseUri(0, "test-project").toString();
+    try (MockedStatic<TelemetryManager> telemetry =
+        mockStatic(TelemetryManager.class, CALLS_REAL_METHODS)) {
+      Assertions.assertThrows(
+          Exception.class, () -> bigQueryDriver.connect(missingKeyUrl, new Properties()));
+      telemetry.verify(
+          () ->
+              TelemetryManager.recordConnectionAttempt(
+                  eq(Status.STATUS_ERROR),
+                  anyInt(),
+                  eq(AuthenticationType.AUTHENTICATION_TYPE_SERVICE_ACCOUNT)));
+    }
+
+    // Subsequent connect with custom-universe key disables globally and drops buffered events
+    Path keyFile = writeServiceAccountJson(tempDir, CUSTOM_UNIVERSE_DOMAIN);
+    String customSaUrl =
+        getBaseUri(0, "test-project")
+            .append("OAuthPvtKeyPath", keyFile.toAbsolutePath().toString())
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    try (Connection conn = bigQueryDriver.connect(customSaUrl, new Properties())) {
+      assertThat(conn.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+    assertThat(captured).isEmpty();
+  }
+
+  @Test
+  public void testConnect_activeCommercialTelemetryDisabledBySubsequentSuppressedConnection()
+      throws SQLException {
+    try (Connection commercial = bigQueryDriver.connect(VALID_TOKEN_URL, new Properties())) {
+      assertThat(TelemetryManager.isInitialized()).isTrue();
+    }
+
+    String suppressedUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("universeDomain", CUSTOM_UNIVERSE_DOMAIN)
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    try (Connection nonDefault = bigQueryDriver.connect(suppressedUrl, new Properties())) {
+      assertThat(nonDefault.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+
+    // Global kill switch remains latched for subsequent commercial connections
+    try (Connection commercialAgain = bigQueryDriver.connect(VALID_TOKEN_URL, new Properties())) {
+      assertThat(commercialAgain.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+  }
+
+  @Test
+  public void testConnect_nullUrlDoesNotInitializeTelemetry() {
+    Assertions.assertThrows(BigQueryJdbcException.class, () -> bigQueryDriver.connect(null, null));
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+  }
+
+  @Test
+  public void testConnect_nonStringPropertyKeyStillHonorsOptOutAndSuppressionAndFailsClosed() {
+    // Non-String key alongside EnableDiagnosticTelemetry=0 must still disable globally
+    Properties optOutWithNonStringKey = new Properties();
+    optOutWithNonStringKey.put(123, "non-string");
+    optOutWithNonStringKey.setProperty("EnableDiagnosticTelemetry", "0");
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(VALID_TOKEN_URL, optOutWithNonStringKey));
+    assertTelemetryDisabled();
+
+    // Non-String key alongside universeDomain must still suppress globally
+    TelemetryTestUtils.reset();
+    Properties universeWithNonStringKey = new Properties();
+    universeWithNonStringKey.put(123, "non-string");
+    universeWithNonStringKey.setProperty("universeDomain", CUSTOM_UNIVERSE_DOMAIN);
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(VALID_TOKEN_URL, universeWithNonStringKey));
+    assertTelemetryDisabled();
+
+    // Non-String key alongside EndpointOverrides must still suppress globally
+    TelemetryTestUtils.reset();
+    Properties overrideWithNonStringKey = new Properties();
+    overrideWithNonStringKey.put(123, "non-string");
+    overrideWithNonStringKey.setProperty(
+        "EndpointOverrides", "BIGQUERY=https://override.example.com");
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(VALID_TOKEN_URL, overrideWithNonStringKey));
+    assertTelemetryDisabled();
+
+    // Uninspectable Properties value (toString throws) fails closed without initializing telemetry
+    TelemetryTestUtils.reset();
+    Properties throwingValueProps = new Properties();
+    throwingValueProps.put(
+        "universeDomain",
+        new Object() {
+          @Override
+          public String toString() {
+            throw new IllegalStateException("uninspectable value");
+          }
+        });
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(VALID_TOKEN_URL, throwingValueProps));
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+  }
+
+  private static void assertTelemetryDisabled() {
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+    assertThat(TelemetryManager.isGloballyDisabled()).isTrue();
+  }
+
+  private static Path writeServiceAccountJson(Path dir, String universeDomain) throws IOException {
+    Path file = dir.resolve("sa-" + universeDomain + ".json");
+    Files.write(
+        file, serviceAccountJson(universeDomain).toString().getBytes(StandardCharsets.UTF_8));
+    return file;
   }
 }
