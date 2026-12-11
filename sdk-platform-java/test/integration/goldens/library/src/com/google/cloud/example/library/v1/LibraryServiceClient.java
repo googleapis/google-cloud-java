@@ -467,7 +467,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a shelf, and returns the new Shelf.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createShelf(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Creates a shelf, and returns the new Shelf.
    *
    * <p>Sample code:
    *
@@ -571,7 +577,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a shelf. Returns NOT_FOUND if the shelf does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getShelf(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Gets a shelf. Returns NOT_FOUND if the shelf does not exist.
    *
    * <p>Sample code:
    *
@@ -660,7 +672,14 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists shelves. The order is unspecified but deterministic. Newly created shelves will not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listShelves(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LibraryServiceSettings}.
+   *
+   * <p>Lists shelves. The order is unspecified but deterministic. Newly created shelves will not
    * necessarily be added to the end of this list.
    *
    * <p>Sample code:
@@ -777,7 +796,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a shelf. Returns NOT_FOUND if the shelf does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteShelf(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Deletes a shelf. Returns NOT_FOUND if the shelf does not exist.
    *
    * <p>Sample code:
    *
@@ -981,9 +1006,15 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Merges two shelves by adding all books from the shelf named `other_shelf_name` to shelf `name`,
-   * and deletes `other_shelf_name`. Returns the updated shelf. The book ids of the moved books may
-   * not be the same as the original books.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code mergeShelves(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Merges two shelves by adding all books from the shelf named `other_shelf_name` to shelf
+   * `name`, and deletes `other_shelf_name`. Returns the updated shelf. The book ids of the moved
+   * books may not be the same as the original books.
    *
    * <p>Returns NOT_FOUND if either shelf does not exist. This call is a no-op if the specified
    * shelves are the same.
@@ -1104,7 +1135,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a book, and returns the new Book.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Creates a book, and returns the new Book.
    *
    * <p>Sample code:
    *
@@ -1211,7 +1248,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a book. Returns NOT_FOUND if the book does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBook(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Gets a book. Returns NOT_FOUND if the book does not exist.
    *
    * <p>Sample code:
    *
@@ -1364,7 +1407,14 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists books in a shelf. The order is unspecified but deterministic. Newly created books will
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBooks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LibraryServiceSettings}.
+   *
+   * <p>Lists books in a shelf. The order is unspecified but deterministic. Newly created books will
    * not necessarily be added to the end of this list. Returns NOT_FOUND if the shelf does not
    * exist.
    *
@@ -1485,7 +1535,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a book. Returns NOT_FOUND if the book does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Deletes a book. Returns NOT_FOUND if the book does not exist.
    *
    * <p>Sample code:
    *
@@ -1572,7 +1628,13 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a book. Returns INVALID_ARGUMENT if the name of the book is non-empty and does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Updates a book. Returns INVALID_ARGUMENT if the name of the book is non-empty and does not
    * equal the existing name.
    *
    * <p>Sample code:
@@ -1760,8 +1822,14 @@ public class LibraryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves a book to another shelf, and returns the new book. The book id of the new book may not be
-   * the same as the original book.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code moveBook(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LibraryServiceSettings}.
+   *
+   * <p>Moves a book to another shelf, and returns the new book. The book id of the new book may not
+   * be the same as the original book.
    *
    * <p>Sample code:
    *

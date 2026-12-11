@@ -398,7 +398,13 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes all the log entries in a log for the _Default Log Bucket. The log reappears if it
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteLog(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LoggingSettings}.
+   *
+   * <p>Deletes all the log entries in a log for the _Default Log Bucket. The log reappears if it
    * receives new entries. Log entries written shortly before the delete operation might not be
    * deleted. Entries received after the delete operation with a timestamp before the operation will
    * be deleted.
@@ -632,10 +638,16 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes log entries to Logging. This API method is the only way to send log entries to Logging.
-   * This method is used, directly or indirectly, by the Logging agent (fluentd) and all logging
-   * libraries configured to use Logging. A single request may contain log entries for a maximum of
-   * 1000 different resources (projects, organizations, billing accounts or folders)
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code writeLogEntries(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LoggingSettings}.
+   *
+   * <p>Writes log entries to Logging. This API method is the only way to send log entries to
+   * Logging. This method is used, directly or indirectly, by the Logging agent (fluentd) and all
+   * logging libraries configured to use Logging. A single request may contain log entries for a
+   * maximum of 1000 different resources (projects, organizations, billing accounts or folders)
    *
    * <p>Sample code:
    *
@@ -806,7 +818,14 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists log entries. Use this method to retrieve log entries that originated from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoggingSettings}.
+   *
+   * <p>Lists log entries. Use this method to retrieve log entries that originated from a
    * project/folder/organization/billing account. For ways to export log entries, see [Exporting
    * Logs](https://cloud.google.com/logging/docs/export).
    *
@@ -915,7 +934,14 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the descriptors for monitored resource types used by Logging.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMonitoredResourceDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoggingSettings}.
+   *
+   * <p>Lists the descriptors for monitored resource types used by Logging.
    *
    * <p>Sample code:
    *
@@ -1206,7 +1232,14 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoggingSettings}.
+   *
+   * <p>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have
    * entries are listed.
    *
    * <p>Sample code:
