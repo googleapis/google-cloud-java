@@ -143,9 +143,29 @@ public class DatabaseClientImplTest {
   private static final String DATABASE_NAME =
       String.format(
           "projects/%s/instances/%s/databases/%s", TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE);
-  private static XGoogSpannerRequestIdTest.ServerHeaderEnforcer xGoogReqIdInterceptor;
-  private static MockSpannerServiceImpl mockSpanner;
-  private static Server server;
+  private static final Set<String> CHECK_METHODS =
+      Collections.unmodifiableSet(
+          new HashSet<>(
+              Arrays.asList(
+                  "google.spanner.v1.Spanner/BatchCreateSessions",
+                  "google.spanner.v1.Spanner/BatchWrite",
+                  "google.spanner.v1.Spanner/BeginTransaction",
+                  "google.spanner.v1.Spanner/Commit",
+                  "google.spanner.v1.Spanner/CreateSession",
+                  "google.spanner.v1.Spanner/DeleteSession",
+                  "google.spanner.v1.Spanner/ExecuteBatchDml",
+                  "google.spanner.v1.Spanner/ExecuteSql",
+                  "google.spanner.v1.Spanner/ExecuteStreamingSql",
+                  "google.spanner.v1.Spanner/GetSession",
+                  "google.spanner.v1.Spanner/ListSessions",
+                  "google.spanner.v1.Spanner/PartitionQuery",
+                  "google.spanner.v1.Spanner/PartitionRead",
+                  "google.spanner.v1.Spanner/Read",
+                  "google.spanner.v1.Spanner/Rollback",
+                  "google.spanner.v1.Spanner/StreamingRead")));
+  private XGoogSpannerRequestIdTest.ServerHeaderEnforcer xGoogReqIdInterceptor;
+  private MockSpannerServiceImpl mockSpanner;
+  private Server server;
   private static final Statement UPDATE_STATEMENT =
       Statement.of("UPDATE FOO SET BAR=1 WHERE BAZ=2");
   private static final Statement INVALID_UPDATE_STATEMENT =
@@ -194,7 +214,17 @@ public class DatabaseClientImplTest {
   private static ExecutorService executor;
 
   @BeforeClass
-  public static void startStaticServer() throws Exception {
+  public static void startExecutor() {
+    executor = Executors.newSingleThreadExecutor();
+  }
+
+  @AfterClass
+  public static void stopExecutor() {
+    executor.shutdown();
+  }
+
+  @Before
+  public void setUp() throws Exception {
     mockSpanner = new MockSpannerServiceImpl();
     mockSpanner.setAbortProbability(0.0D); // We don't want any unpredictable aborted transactions.
     mockSpanner.putStatementResult(StatementResult.update(UPDATE_STATEMENT, UPDATE_COUNT));
@@ -210,44 +240,14 @@ public class DatabaseClientImplTest {
         StatementResult.query(SELECT1_FROM_TABLE, MockSpannerTestUtil.SELECT1_RESULTSET));
     mockSpanner.setBatchWriteResult(BATCH_WRITE_RESPONSES);
 
-    Set<String> checkMethods =
-        new HashSet(
-            Arrays.asList(
-                "google.spanner.v1.Spanner/BatchCreateSessions",
-                "google.spanner.v1.Spanner/BatchWrite",
-                "google.spanner.v1.Spanner/BeginTransaction",
-                "google.spanner.v1.Spanner/Commit",
-                "google.spanner.v1.Spanner/CreateSession",
-                "google.spanner.v1.Spanner/DeleteSession",
-                "google.spanner.v1.Spanner/ExecuteBatchDml",
-                "google.spanner.v1.Spanner/ExecuteSql",
-                "google.spanner.v1.Spanner/ExecuteStreamingSql",
-                "google.spanner.v1.Spanner/GetSession",
-                "google.spanner.v1.Spanner/ListSessions",
-                "google.spanner.v1.Spanner/PartitionQuery",
-                "google.spanner.v1.Spanner/PartitionRead",
-                "google.spanner.v1.Spanner/Read",
-                "google.spanner.v1.Spanner/Rollback",
-                "google.spanner.v1.Spanner/StreamingRead"));
-    xGoogReqIdInterceptor = new XGoogSpannerRequestIdTest.ServerHeaderEnforcer(checkMethods);
-    executor = Executors.newSingleThreadExecutor();
+    xGoogReqIdInterceptor = new XGoogSpannerRequestIdTest.ServerHeaderEnforcer(CHECK_METHODS);
     InetSocketAddress address = new InetSocketAddress("localhost", 0);
     server =
         NettyServerBuilder.forAddress(address)
             .addService(ServerInterceptors.intercept(mockSpanner, xGoogReqIdInterceptor))
             .build()
             .start();
-  }
 
-  @AfterClass
-  public static void stopServer() throws InterruptedException {
-    server.shutdown();
-    server.awaitTermination();
-    executor.shutdown();
-  }
-
-  @Before
-  public void setUp() {
     String endpoint = "localhost:" + server.getPort();
     spanner =
         SpannerOptions.newBuilder()
@@ -262,12 +262,20 @@ public class DatabaseClientImplTest {
   }
 
   @After
-  public void tearDown() {
-    mockSpanner.unfreeze();
-    spanner.close();
-    mockSpanner.reset();
-    xGoogReqIdInterceptor.reset();
-    mockSpanner.removeAllExecutionTimes();
+  public void tearDown() throws InterruptedException {
+    try {
+      if (mockSpanner != null) {
+        mockSpanner.unfreeze();
+      }
+      if (spanner != null) {
+        spanner.close();
+      }
+    } finally {
+      if (server != null) {
+        server.shutdownNow();
+        server.awaitTermination(5, TimeUnit.SECONDS);
+      }
+    }
   }
 
   @Test
