@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.ComputeEngineCredentials;
@@ -23,6 +24,7 @@ import com.google.auth.oauth2.ExternalAccountCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.ServiceOptions;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.common.annotations.VisibleForTesting;
 import java.io.IOException;
@@ -31,6 +33,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
 /**
@@ -59,7 +62,9 @@ final class TelemetryTransportConfig {
   final String sslTrustStoreType;
   final String sslTrustStoreProvider;
   final HttpTransportFactory httpTransportFactory;
+  final TransportChannelProvider transportChannelProvider;
   final String otlpEndpointOverride;
+  private final Supplier<String> defaultProjectIdSupplier;
 
   private TelemetryTransportConfig(Builder builder) {
     this.projectId = normalizeProjectId(builder.projectId);
@@ -74,7 +79,9 @@ final class TelemetryTransportConfig {
     this.sslTrustStoreType = builder.sslTrustStoreType;
     this.sslTrustStoreProvider = builder.sslTrustStoreProvider;
     this.httpTransportFactory = builder.httpTransportFactory;
+    this.transportChannelProvider = builder.transportChannelProvider;
     this.otlpEndpointOverride = builder.otlpEndpointOverride;
+    this.defaultProjectIdSupplier = builder.defaultProjectIdSupplier;
   }
 
   private static String normalizeProjectId(String projectId) {
@@ -122,6 +129,25 @@ final class TelemetryTransportConfig {
 
     validateCredentialsUniverseDomain(credentials, targetUniverseDomain);
     return ensureTelemetryScope(credentials, requiredScope);
+  }
+
+  String resolveProjectId(Credentials credentials) {
+    return resolveProjectId(credentials, defaultProjectIdSupplier);
+  }
+
+  @VisibleForTesting
+  String resolveProjectId(Credentials credentials, Supplier<String> defaultProjectIdSupplier) {
+    if (projectId != null) {
+      return projectId;
+    }
+    if (credentials instanceof ServiceAccountCredentials) {
+      String saProjectId =
+          normalizeProjectId(((ServiceAccountCredentials) credentials).getProjectId());
+      if (saProjectId != null) {
+        return saProjectId;
+      }
+    }
+    return normalizeProjectId(defaultProjectIdSupplier.get());
   }
 
   static String validateNormalizedUniverseDomain(String universeDomain)
@@ -256,7 +282,9 @@ final class TelemetryTransportConfig {
     private String sslTrustStoreType;
     private String sslTrustStoreProvider;
     private HttpTransportFactory httpTransportFactory;
+    private TransportChannelProvider transportChannelProvider;
     private String otlpEndpointOverride;
+    private Supplier<String> defaultProjectIdSupplier = ServiceOptions::getDefaultProjectId;
 
     Builder setProjectId(String projectId) {
       this.projectId = projectId;
@@ -306,9 +334,20 @@ final class TelemetryTransportConfig {
       return this;
     }
 
+    Builder setTransportChannelProvider(TransportChannelProvider transportChannelProvider) {
+      this.transportChannelProvider = transportChannelProvider;
+      return this;
+    }
+
     @VisibleForTesting
     Builder setOtlpEndpointOverride(String otlpEndpointOverride) {
       this.otlpEndpointOverride = otlpEndpointOverride;
+      return this;
+    }
+
+    @VisibleForTesting
+    Builder setDefaultProjectIdSupplier(Supplier<String> defaultProjectIdSupplier) {
+      this.defaultProjectIdSupplier = defaultProjectIdSupplier;
       return this;
     }
 

@@ -24,8 +24,10 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -1355,5 +1357,49 @@ public class BigQueryJdbcOpenTelemetryTest {
 
     BigQueryJdbcOpenTelemetry.shutdownAllSdks();
     assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+  }
+
+  @Test
+  public void testTraceExport_resolvesProjectIdFromServiceAccountWhenOmitted() throws Exception {
+    String saJson =
+        BigQueryJdbcBaseTest.buildServiceAccountJson(
+                "sa@sa-derived-proj.iam.gserviceaccount.com", "sa-derived-proj", null)
+            .toString();
+    ServiceAccountCredentials baseSa =
+        (ServiceAccountCredentials)
+            TelemetryTransportConfig.resolveCredentialsFromString(
+                saJson, Collections.emptyMap(), null);
+    ServiceAccountCredentials scopedSa =
+        (ServiceAccountCredentials)
+            baseSa.createScoped(
+                Collections.singletonList(TelemetryTransportConfig.CLOUD_PLATFORM_SCOPE));
+    ServiceAccountCredentials spySa = spy(scopedSa);
+    doReturn(
+            Collections.singletonMap(
+                "Authorization", Collections.singletonList("Bearer sa-project-token")))
+        .when(spySa)
+        .getRequestMetadata();
+
+    System.setProperty(PROTOCOL_SYSPROP, "http/protobuf");
+    try (CapturingTraceServer traceServer = new CapturingTraceServer()) {
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+      TelemetryTransportConfig config =
+          traceConfigBuilder(null, spySa)
+              .setSslTrustStore(trustStorePath, TRUSTSTORE_PASSWORD, "JKS", null)
+              .setOtlpEndpointOverride(traceServer.endpointUrl())
+              .build();
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config);
+      try {
+        exportOneSpan(sdk, "sa-project-span");
+        CapturedTraceHeaders captured = traceServer.takeRequest();
+        assertEquals("Bearer sa-project-token", captured.authorization);
+        assertEquals("sa-derived-proj", captured.userProject);
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
+      }
+    } finally {
+      System.clearProperty(PROTOCOL_SYSPROP);
+    }
   }
 }
