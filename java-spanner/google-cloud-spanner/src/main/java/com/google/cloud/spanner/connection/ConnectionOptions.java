@@ -95,6 +95,7 @@ import com.google.cloud.spanner.connection.ConnectionUriParser.ParsedUriProperti
 import com.google.cloud.spanner.connection.StatementExecutor.StatementExecutorType;
 import com.google.cloud.spanner.omni.SpannerOmniCredentials;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -114,7 +115,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -615,6 +615,7 @@ public class ConnectionOptions {
                 + "\"");
       }
       ParsedUriProperties parsedProperties = ConnectionUriParser.parseUriProperties(uri);
+      ConnectionProperties.validateUriTokens(parsedProperties);
       checkValidProperties(
           isLenient(parsedProperties), parsedProperties, this.startupPropertyPolicy);
       ConnectionProperties.validateValues(parsedProperties);
@@ -1108,8 +1109,9 @@ public class ConnectionOptions {
         lenient, ConnectionUriParser.parseUriProperties(uri), startupPropertyPolicy);
   }
 
-  static String formatInvalidPropertyName(String propertyName) {
-    if (ConnectionUriParser.isBlank(propertyName)
+  static String formatInvalidPropertyName(@Nullable String propertyName) {
+    if (Strings.isNullOrEmpty(propertyName)
+        || ConnectionUriParser.containsWhitespaceOrControlChar(propertyName)
         || ConnectionProperty.containsPotentialQueryDelimiter(propertyName)) {
       return MALFORMED_PROPERTY_PLACEHOLDER;
     }
@@ -1127,8 +1129,7 @@ public class ConnectionOptions {
       ConnectionProperty<?> connectionProperty =
           token.getValue() == null
               ? null
-              : ConnectionProperties.CONNECTION_PROPERTIES.get(
-                  property.toLowerCase(Locale.ENGLISH));
+              : ConnectionProperties.CONNECTION_PROPERTIES.get(Ascii.toLowerCase(property));
       if (connectionProperty == null) {
         if (invalidProperties == null) {
           invalidProperties = new StringBuilder();
