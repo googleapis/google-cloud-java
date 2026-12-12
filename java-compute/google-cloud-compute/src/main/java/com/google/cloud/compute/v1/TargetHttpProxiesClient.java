@@ -423,7 +423,14 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all TargetHttpProxy resources, regional and global, available to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetHttpProxiesSettings}.
+   *
+   * <p>Retrieves the list of all TargetHttpProxy resources, regional and global, available to the
    * specified project.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
@@ -473,6 +480,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
   /**
    * Deletes the specified TargetHttpProxy resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -490,7 +507,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param targetHttpProxy Name of the TargetHttpProxy resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String targetHttpProxy) {
@@ -505,6 +521,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes the specified TargetHttpProxy resource.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -526,7 +552,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteTargetHttpProxyRequest request) {
@@ -535,7 +560,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified TargetHttpProxy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified TargetHttpProxy resource.
    *
    * <p>Sample code:
    *
@@ -566,7 +600,15 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified TargetHttpProxy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}.
+   *
+   * <p>Deletes the specified TargetHttpProxy resource.
    *
    * <p>Sample code:
    *
@@ -656,7 +698,13 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified TargetHttpProxy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link TargetHttpProxiesSettings}.
+   *
+   * <p>Returns the specified TargetHttpProxy resource.
    *
    * <p>Sample code:
    *
@@ -687,6 +735,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * Creates a TargetHttpProxy resource in the specified project using the data included in the
    * request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -705,7 +763,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param targetHttpProxyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, TargetHttpProxy targetHttpProxyResource) {
@@ -721,6 +778,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
   /**
    * Creates a TargetHttpProxy resource in the specified project using the data included in the
    * request.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -742,7 +809,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertTargetHttpProxyRequest request) {
@@ -751,7 +817,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TargetHttpProxy resource in the specified project using the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a TargetHttpProxy resource in the specified project using the data included in the
    * request.
    *
    * <p>Sample code:
@@ -783,7 +858,15 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TargetHttpProxy resource in the specified project using the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}.
+   *
+   * <p>Creates a TargetHttpProxy resource in the specified project using the data included in the
    * request.
    *
    * <p>Sample code:
@@ -910,7 +993,14 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of TargetHttpProxy resources available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetHttpProxiesSettings}.
+   *
+   * <p>Retrieves the list of TargetHttpProxy resources available to the specified project.
    *
    * <p>Sample code:
    *
@@ -953,6 +1043,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * Patches the specified TargetHttpProxy resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -975,7 +1075,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param targetHttpProxy Name of the TargetHttpProxy resource to patch.
    * @param targetHttpProxyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project, String targetHttpProxy, TargetHttpProxy targetHttpProxyResource) {
@@ -992,6 +1091,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
   /**
    * Patches the specified TargetHttpProxy resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1014,7 +1123,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchTargetHttpProxyRequest request) {
@@ -1023,7 +1131,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified TargetHttpProxy resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified TargetHttpProxy resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1056,7 +1173,15 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified TargetHttpProxy resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}.
+   *
+   * <p>Patches the specified TargetHttpProxy resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1089,6 +1214,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
   /**
    * Changes the URL map for TargetHttpProxy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1111,7 +1246,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param targetHttpProxy Name of the TargetHttpProxy to set a URL map for.
    * @param urlMapReferenceResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setUrlMapAsync(
       String project, String targetHttpProxy, UrlMapReference urlMapReferenceResource) {
@@ -1127,6 +1261,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Changes the URL map for TargetHttpProxy.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1149,7 +1293,6 @@ public class TargetHttpProxiesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setUrlMapAsync(
       SetUrlMapTargetHttpProxyRequest request) {
@@ -1158,7 +1301,16 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Changes the URL map for TargetHttpProxy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setUrlMapAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Changes the URL map for TargetHttpProxy.
    *
    * <p>Sample code:
    *
@@ -1190,7 +1342,15 @@ public class TargetHttpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Changes the URL map for TargetHttpProxy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setUrlMapAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TargetHttpProxiesSettings}.
+   *
+   * <p>Changes the URL map for TargetHttpProxy.
    *
    * <p>Sample code:
    *

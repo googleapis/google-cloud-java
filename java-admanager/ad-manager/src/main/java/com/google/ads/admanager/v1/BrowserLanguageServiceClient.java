@@ -297,7 +297,14 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `BrowserLanguage` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBrowserLanguage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BrowserLanguageServiceSettings}.
+   *
+   * <p>Retrieves a `BrowserLanguage` object.
    *
    * <p>Sample code:
    *
@@ -469,7 +476,14 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `BrowserLanguage` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBrowserLanguages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BrowserLanguageServiceSettings}.
+   *
+   * <p>Lists `BrowserLanguage` objects.
    *
    * <p>Sample code:
    *

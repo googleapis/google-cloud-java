@@ -322,7 +322,14 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the most recent threat list diffs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code computeThreatListDiff(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebRiskServiceV1Beta1Settings}.
+   *
+   * <p>Gets the most recent threat list diffs.
    *
    * <p>Sample code:
    *
@@ -414,7 +421,13 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method is used to check whether a URI is on a given threatList.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchUris(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebRiskServiceV1Beta1Settings}.
+   *
+   * <p>This method is used to check whether a URI is on a given threatList.
    *
    * <p>Sample code:
    *
@@ -516,10 +529,16 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the full hashes that match the requested hash prefix. This is used after a hash prefix is
-   * looked up in a threatList and there is a match. The client side threatList only holds partial
-   * hashes so the client must query this method to determine if there is a full hash match of a
-   * threat.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchHashes(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebRiskServiceV1Beta1Settings}.
+   *
+   * <p>Gets the full hashes that match the requested hash prefix. This is used after a hash prefix
+   * is looked up in a threatList and there is a match. The client side threatList only holds
+   * partial hashes so the client must query this method to determine if there is a full hash match
+   * of a threat.
    *
    * <p>Sample code:
    *

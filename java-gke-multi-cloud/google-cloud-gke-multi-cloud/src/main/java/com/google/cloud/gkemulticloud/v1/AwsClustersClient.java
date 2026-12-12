@@ -517,6 +517,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -547,7 +557,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -570,6 +579,16 @@ public class AwsClustersClient implements BackgroundResource {
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -601,7 +620,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -625,6 +643,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -646,7 +674,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -657,8 +684,17 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given Google
-   * Cloud Platform project and region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAwsClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given
+   * Google Cloud Platform project and region.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -697,8 +733,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given Google
-   * Cloud Platform project and region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAwsClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given
+   * Google Cloud Platform project and region.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -738,6 +782,16 @@ public class AwsClustersClient implements BackgroundResource {
   /**
    * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -774,7 +828,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `logging_config.component_config.enable_components`. &#42; `control_plane.tags`. &#42;
    *     `monitoring_config.managed_prometheus_config.enabled`. &#42;
    *     `networking.per_node_pool_sg_rules_disabled`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -791,6 +844,16 @@ public class AwsClustersClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -812,7 +875,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -823,7 +885,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAwsClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>Sample code:
    *
@@ -857,7 +928,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAwsClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>Sample code:
    *
@@ -987,7 +1066,13 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AwsClustersSettings}.
+   *
+   * <p>Describes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Sample code:
    *
@@ -1162,7 +1247,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resources on a given Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAwsClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Lists all [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resources on a given Google
    * Cloud project and region.
    *
    * <p>Sample code:
@@ -1215,6 +1307,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1235,7 +1337,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud Platform resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1257,6 +1358,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1277,7 +1388,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud Platform resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1296,6 +1406,16 @@ public class AwsClustersClient implements BackgroundResource {
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1319,7 +1439,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1330,7 +1449,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAwsClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Fails if the cluster has one or more associated
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources.
@@ -1373,7 +1501,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAwsClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Fails if the cluster has one or more associated
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources.
@@ -1457,7 +1593,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an access token for a cluster agent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateAwsClusterAgentToken(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Generates an access token for a cluster agent.
    *
    * <p>Sample code:
    *
@@ -1533,7 +1676,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a short-lived access token to authenticate to a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateAwsAccessToken(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Generates a short-lived access token to authenticate to a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Sample code:
@@ -1574,6 +1724,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1605,7 +1765,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1628,6 +1787,16 @@ public class AwsClustersClient implements BackgroundResource {
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1660,7 +1829,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1684,6 +1852,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1705,7 +1883,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1716,7 +1893,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAwsNodePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>If successful, the response contains a newly created
@@ -1756,7 +1942,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAwsNodePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>If successful, the response contains a newly created
@@ -1797,6 +1991,16 @@ public class AwsClustersClient implements BackgroundResource {
   /**
    * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1833,7 +2037,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `management.auto_repair`. &#42; `management`. &#42; `update_settings`. &#42;
    *     `update_settings.surge_settings`. &#42; `update_settings.surge_settings.max_surge`. &#42;
    *     `update_settings.surge_settings.max_unavailable`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1850,6 +2053,16 @@ public class AwsClustersClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1871,7 +2084,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1882,7 +2094,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAwsNodePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
    * <p>Sample code:
    *
@@ -1916,7 +2137,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAwsNodePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
    * <p>Sample code:
    *
@@ -1955,6 +2184,16 @@ public class AwsClustersClient implements BackgroundResource {
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
    * rollback.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1976,7 +2215,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1996,6 +2234,16 @@ public class AwsClustersClient implements BackgroundResource {
    * the last update request successfully finished. If an update request is in progress, you cannot
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
    * rollback.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2019,7 +2267,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2037,6 +2284,16 @@ public class AwsClustersClient implements BackgroundResource {
    * the last update request successfully finished. If an update request is in progress, you cannot
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
    * rollback.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2059,7 +2316,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2070,7 +2326,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a previously aborted or failed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code rollbackAwsNodePoolUpdateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Rolls back a previously aborted or failed
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] update request. Makes no changes if
    * the last update request successfully finished. If an update request is in progress, you cannot
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
@@ -2109,7 +2374,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a previously aborted or failed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code rollbackAwsNodePoolUpdateAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Rolls back a previously aborted or failed
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] update request. Makes no changes if
    * the last update request successfully finished. If an update request is in progress, you cannot
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
@@ -2250,7 +2524,13 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsNodePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AwsClustersSettings}.
+   *
+   * <p>Describes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
    *
    * <p>Sample code:
    *
@@ -2431,7 +2711,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources on a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAwsNodePools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Lists all [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources on a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>Sample code:
@@ -2481,6 +2768,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2502,7 +2799,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2522,6 +2818,16 @@ public class AwsClustersClient implements BackgroundResource {
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2545,7 +2851,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2561,6 +2866,16 @@ public class AwsClustersClient implements BackgroundResource {
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2586,7 +2901,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2597,7 +2911,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAwsNodePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -2639,7 +2962,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAwsNodePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -2712,7 +3043,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the OIDC discovery document for the cluster. See the [OpenID Connect Discovery 1.0
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsOpenIdConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Gets the OIDC discovery document for the cluster. See the [OpenID Connect Discovery 1.0
    * specification](https://openid.net/specs/openid-connect-discovery-1_0.html) for details.
    *
    * <p>Sample code:
@@ -2777,7 +3115,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the public component of the cluster signing keys in JSON Web Key format.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsJsonWebKeys(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Gets the public component of the cluster signing keys in JSON Web Key format.
    *
    * <p>Sample code:
    *
@@ -2912,8 +3257,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information, such as supported AWS regions and Kubernetes versions, on a given Google
-   * Cloud location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsServerConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Returns information, such as supported AWS regions and Kubernetes versions, on a given
+   * Google Cloud location.
    *
    * <p>Sample code:
    *

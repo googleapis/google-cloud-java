@@ -485,7 +485,14 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists workflows in a given project and location. The default order is not specified.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkflows(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowsSettings}.
+   *
+   * <p>Lists workflows in a given project and location. The default order is not specified.
    *
    * <p>Sample code:
    *
@@ -609,7 +616,13 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single workflow.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkflow(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkflowsSettings}.
+   *
+   * <p>Gets details of a single workflow.
    *
    * <p>Sample code:
    *
@@ -641,6 +654,16 @@ public class WorkflowsClient implements BackgroundResource {
    * project and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -669,8 +692,6 @@ public class WorkflowsClient implements BackgroundResource {
    *       <li>Must end with a number or a letter.
    *       <li>Must be unique within the customer project and location.
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workflow, OperationMetadata> createWorkflowAsync(
       @Nullable LocationName parent, Workflow workflow, String workflowId) {
@@ -688,6 +709,16 @@ public class WorkflowsClient implements BackgroundResource {
    * Creates a new workflow. If a workflow with the specified name already exists in the specified
    * project and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -717,8 +748,6 @@ public class WorkflowsClient implements BackgroundResource {
    *       <li>Must end with a number or a letter.
    *       <li>Must be unique within the customer project and location.
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workflow, OperationMetadata> createWorkflowAsync(
       String parent, Workflow workflow, String workflowId) {
@@ -736,6 +765,16 @@ public class WorkflowsClient implements BackgroundResource {
    * Creates a new workflow. If a workflow with the specified name already exists in the specified
    * project and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -757,7 +796,6 @@ public class WorkflowsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workflow, OperationMetadata> createWorkflowAsync(
       CreateWorkflowRequest request) {
@@ -766,8 +804,17 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workflow. If a workflow with the specified name already exists in the specified
-   * project and location, the long running operation returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkflowAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new workflow. If a workflow with the specified name already exists in the
+   * specified project and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
    * <p>Sample code:
@@ -799,8 +846,16 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workflow. If a workflow with the specified name already exists in the specified
-   * project and location, the long running operation returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkflowAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowsSettings}.
+   *
+   * <p>Creates a new workflow. If a workflow with the specified name already exists in the
+   * specified project and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
    * <p>Sample code:
@@ -833,6 +888,16 @@ public class WorkflowsClient implements BackgroundResource {
    * Deletes a workflow with the specified name. This method also cancels and deletes all running
    * executions of the workflow.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -849,7 +914,6 @@ public class WorkflowsClient implements BackgroundResource {
    *
    * @param name Required. Name of the workflow to be deleted. Format:
    *     projects/{project}/locations/{location}/workflows/{workflow}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteWorkflowAsync(
       @Nullable WorkflowName name) {
@@ -862,6 +926,16 @@ public class WorkflowsClient implements BackgroundResource {
   /**
    * Deletes a workflow with the specified name. This method also cancels and deletes all running
    * executions of the workflow.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -879,7 +953,6 @@ public class WorkflowsClient implements BackgroundResource {
    *
    * @param name Required. Name of the workflow to be deleted. Format:
    *     projects/{project}/locations/{location}/workflows/{workflow}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteWorkflowAsync(String name) {
     DeleteWorkflowRequest request = DeleteWorkflowRequest.newBuilder().setName(name).build();
@@ -890,6 +963,16 @@ public class WorkflowsClient implements BackgroundResource {
   /**
    * Deletes a workflow with the specified name. This method also cancels and deletes all running
    * executions of the workflow.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -909,7 +992,6 @@ public class WorkflowsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteWorkflowAsync(
       DeleteWorkflowRequest request) {
@@ -918,7 +1000,16 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a workflow with the specified name. This method also cancels and deletes all running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteWorkflowAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a workflow with the specified name. This method also cancels and deletes all running
    * executions of the workflow.
    *
    * <p>Sample code:
@@ -948,7 +1039,15 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a workflow with the specified name. This method also cancels and deletes all running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteWorkflowAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowsSettings}.
+   *
+   * <p>Deletes a workflow with the specified name. This method also cancels and deletes all running
    * executions of the workflow.
    *
    * <p>Sample code:
@@ -980,6 +1079,16 @@ public class WorkflowsClient implements BackgroundResource {
    * of the workflow. A new revision of the workflow might be created as a result of a successful
    * update operation. In that case, the new revision is used in new workflow executions.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -998,7 +1107,6 @@ public class WorkflowsClient implements BackgroundResource {
    * @param workflow Required. Workflow to be updated.
    * @param updateMask List of fields to be updated. If not present, the entire workflow will be
    *     updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workflow, OperationMetadata> updateWorkflowAsync(
       Workflow workflow, FieldMask updateMask) {
@@ -1012,6 +1120,16 @@ public class WorkflowsClient implements BackgroundResource {
    * Updates an existing workflow. Running this method has no impact on already running executions
    * of the workflow. A new revision of the workflow might be created as a result of a successful
    * update operation. In that case, the new revision is used in new workflow executions.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1032,7 +1150,6 @@ public class WorkflowsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workflow, OperationMetadata> updateWorkflowAsync(
       UpdateWorkflowRequest request) {
@@ -1041,9 +1158,18 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workflow. Running this method has no impact on already running executions
-   * of the workflow. A new revision of the workflow might be created as a result of a successful
-   * update operation. In that case, the new revision is used in new workflow executions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateWorkflowAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing workflow. Running this method has no impact on already running
+   * executions of the workflow. A new revision of the workflow might be created as a result of a
+   * successful update operation. In that case, the new revision is used in new workflow executions.
    *
    * <p>Sample code:
    *
@@ -1073,9 +1199,17 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workflow. Running this method has no impact on already running executions
-   * of the workflow. A new revision of the workflow might be created as a result of a successful
-   * update operation. In that case, the new revision is used in new workflow executions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateWorkflowAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowsSettings}.
+   *
+   * <p>Updates an existing workflow. Running this method has no impact on already running
+   * executions of the workflow. A new revision of the workflow might be created as a result of a
+   * successful update operation. In that case, the new revision is used in new workflow executions.
    *
    * <p>Sample code:
    *
@@ -1169,7 +1303,14 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists revisions for a given workflow.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkflowRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowsSettings}.
+   *
+   * <p>Lists revisions for a given workflow.
    *
    * <p>Sample code:
    *
@@ -1275,7 +1416,14 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1339,7 +1487,13 @@ public class WorkflowsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkflowsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

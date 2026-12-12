@@ -295,7 +295,13 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the [AlertConfig][google.cloud.retail.v2beta.AlertConfig] of the requested project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAlertConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectServiceSettings}.
+   *
+   * <p>Get the [AlertConfig][google.cloud.retail.v2beta.AlertConfig] of the requested project.
    *
    * <p>Sample code:
    *
@@ -392,7 +398,14 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the alert config of the requested project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAlertConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectServiceSettings}.
+   *
+   * <p>Update the alert config of the requested project.
    *
    * <p>Sample code:
    *

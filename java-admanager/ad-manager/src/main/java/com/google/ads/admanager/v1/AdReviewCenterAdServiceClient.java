@@ -463,7 +463,14 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for AdReviewCenterAds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAdReviewCenterAds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Searches for AdReviewCenterAds.
    *
    * <p>Sample code:
    *
@@ -523,6 +530,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -548,7 +565,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchAllowAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -565,6 +581,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -591,7 +617,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchAllowAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -606,6 +631,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -628,7 +663,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchAllowAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -638,7 +672,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchAllowAdReviewCenterAdsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -677,7 +720,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchAllowAdReviewCenterAdsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -714,6 +766,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -739,7 +801,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchBlockAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -756,6 +817,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -782,7 +853,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchBlockAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -797,6 +867,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -819,7 +899,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchBlockAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -829,7 +908,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchBlockAdReviewCenterAdsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -868,7 +956,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchBlockAdReviewCenterAdsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -1016,8 +1113,15 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all custom labels for a publisher. Custom labels can help you filter and find creatives
-   * with the associated label. For more information, see
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchAdReviewCenterCustomLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Fetches all custom labels for a publisher. Custom labels can help you filter and find
+   * creatives with the associated label. For more information, see
    * https://support.google.com/admanager/answer/13812863.
    *
    * <p>Sample code:
@@ -1170,8 +1274,15 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs batch apply on custom labels associated with Ad review center ads. Custom labels can
-   * help you filter and find creatives with the associated label. For more information, see
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchApplyAdReviewCenterCustomLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Performs batch apply on custom labels associated with Ad review center ads. Custom labels
+   * can help you filter and find creatives with the associated label. For more information, see
    * https://support.google.com/admanager/answer/13812863.
    *
    * <p>Sample code:

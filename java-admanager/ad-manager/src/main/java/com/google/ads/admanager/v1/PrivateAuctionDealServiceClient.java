@@ -340,7 +340,14 @@ public class PrivateAuctionDealServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `PrivateAuctionDeal` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPrivateAuctionDeal(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionDealServiceSettings}.
+   *
+   * <p>Retrieves a `PrivateAuctionDeal` object.
    *
    * <p>Sample code:
    *
@@ -515,7 +522,14 @@ public class PrivateAuctionDealServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `PrivateAuctionDeal` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateAuctionDeals(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionDealServiceSettings}.
+   *
+   * <p>Lists `PrivateAuctionDeal` objects.
    *
    * <p>Sample code:
    *
@@ -663,7 +677,14 @@ public class PrivateAuctionDealServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `PrivateAuctionDeal` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createPrivateAuctionDeal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionDealServiceSettings}.
+   *
+   * <p>Creates a `PrivateAuctionDeal` object.
    *
    * <p>Sample code:
    *
@@ -763,7 +784,14 @@ public class PrivateAuctionDealServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `PrivateAuctionDeal` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updatePrivateAuctionDeal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionDealServiceSettings}.
+   *
+   * <p>Updates a `PrivateAuctionDeal` object.
    *
    * <p>Sample code:
    *

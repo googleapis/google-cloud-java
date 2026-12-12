@@ -445,7 +445,14 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `RegionalInventory` resources for the given product in your merchant account. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRegionalInventories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionalInventoryServiceSettings}.
+   *
+   * <p>Lists the `RegionalInventory` resources for the given product in your merchant account. The
    * response might contain fewer items than specified by `pageSize`. If `pageToken` was returned in
    * previous request, it can be used to obtain additional results.
    *
@@ -527,7 +534,14 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a `RegionalInventory` to a given product in your merchant account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertRegionalInventory(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionalInventoryServiceSettings}.
+   *
+   * <p>Inserts a `RegionalInventory` to a given product in your merchant account.
    *
    * <p>Replaces the full `RegionalInventory` resource if an entry with the same
    * [`region`][google.shopping.merchant.inventories.v1.RegionalInventory.region] already exists for
@@ -709,7 +723,14 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified `RegionalInventory` resource from the given product in your merchant
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRegionalInventory(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionalInventoryServiceSettings}.
+   *
+   * <p>Deletes the specified `RegionalInventory` resource from the given product in your merchant
    * account. It might take up to an hour for the `RegionalInventory` to be deleted from the
    * specific product. Once you have received a successful delete response, wait for that period
    * before attempting a delete again.

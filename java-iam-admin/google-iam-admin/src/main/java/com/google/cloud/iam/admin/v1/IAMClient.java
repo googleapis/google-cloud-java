@@ -927,7 +927,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every [ServiceAccount][google.iam.admin.v1.ServiceAccount] that belongs to a specific
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServiceAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every [ServiceAccount][google.iam.admin.v1.ServiceAccount] that belongs to a specific
    * project.
    *
    * <p>Sample code:
@@ -1057,7 +1064,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Gets a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
    *
@@ -1198,7 +1212,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Creates a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
    *
@@ -1270,7 +1291,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * &#42;&#42;Note:&#42;&#42; We are in the process of deprecating this method. Use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>&#42;&#42;Note:&#42;&#42; We are in the process of deprecating this method. Use
    * [PatchServiceAccount][google.iam.admin.v1.IAM.PatchServiceAccount] instead.
    *
    * <p>Updates a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
@@ -1340,7 +1368,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code patchServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Patches a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
    *
@@ -1499,7 +1534,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Deletes a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>&#42;&#42;Warning:&#42;&#42; After you delete a service account, you might not be able to
    * undelete it. If you know that you need to re-enable the service account in the future, use
@@ -1572,7 +1614,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores a deleted [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code undeleteServiceAccount(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Restores a deleted [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>&#42;&#42;Important:&#42;&#42; It is not always possible to restore a deleted service
    * account. Use this method only as a last resort.
@@ -1638,7 +1687,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] that was disabled by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Enables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] that was disabled by
    * [DisableServiceAccount][google.iam.admin.v1.IAM.DisableServiceAccount].
    *
    * <p>If the service account is already enabled, then this method has no effect.
@@ -1710,7 +1766,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] immediately.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableServiceAccount(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Disables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] immediately.
    *
    * <p>If an application uses the service account to authenticate, that application can no longer
    * call Google APIs or access Google Cloud resources. Existing access tokens for the service
@@ -1850,7 +1913,15 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey] for a service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listServiceAccountKeys(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey] for a service
+   * account.
    *
    * <p>Sample code:
    *
@@ -1983,7 +2054,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceAccountKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Gets a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
    *
    * <p>Sample code:
    *
@@ -2131,7 +2209,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Creates a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
    *
    * <p>Sample code:
    *
@@ -2195,7 +2280,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads the public key portion of a key pair that you manage, and associates the public key
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Uploads the public key portion of a key pair that you manage, and associates the public key
    * with a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>After you upload the public key, you can use the private key from the key pair as a service
@@ -2325,7 +2417,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. Deleting a service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Deletes a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. Deleting a service
    * account key does not revoke short-lived credentials that have been issued based on the service
    * account key.
    *
@@ -2451,7 +2550,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. A disabled service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * disableServiceAccountKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Disable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. A disabled service
    * account key can be re-enabled with
    * [EnableServiceAccountKey][google.iam.admin.v1.IAM.EnableServiceAccountKey].
    *
@@ -2571,7 +2677,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Enable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
    *
    * <p>Sample code:
    *
@@ -2731,7 +2844,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * &#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signBlob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>&#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
    * [`signBlob`](https://cloud.google.com/iam/help/rest-credentials/v1/projects.serviceAccounts/signBlob)
    * method in the IAM Service Account Credentials API instead. If you currently use this method,
    * see the [migration guide](https://cloud.google.com/iam/help/credentials/migrate-api) for
@@ -2909,7 +3028,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * &#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signJwt(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>&#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
    * [`signJwt`](https://cloud.google.com/iam/help/rest-credentials/v1/projects.serviceAccounts/signJwt)
    * method in the IAM Service Account Credentials API instead. If you currently use this method,
    * see the [migration guide](https://cloud.google.com/iam/help/credentials/migrate-api) for
@@ -3057,8 +3182,15 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy that is attached to a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
-   * This IAM policy specifies which principals have access to the service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Gets the IAM policy that is attached to a
+   * [ServiceAccount][google.iam.admin.v1.ServiceAccount]. This IAM policy specifies which
+   * principals have access to the service account.
    *
    * <p>This method does not tell you whether the service account has been granted any roles on
    * other resources. To check whether a service account has role grants on a resource, use the
@@ -3235,7 +3367,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy that is attached to a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Sets the IAM policy that is attached to a
+   * [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Use this method to grant or revoke access to the service account. For example, you could
    * grant a principal the ability to impersonate the service account.
@@ -3383,7 +3522,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tests whether the caller has the specified permissions on a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Tests whether the caller has the specified permissions on a
    * [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
@@ -3517,7 +3663,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryGrantableRoles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM
    * policy for the resource can contain bindings to the role.
    *
    * <p>Sample code:
@@ -3628,8 +3781,15 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every predefined [Role][google.iam.admin.v1.Role] that IAM supports, or every custom role
-   * that is defined for an organization or project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRoles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every predefined [Role][google.iam.admin.v1.Role] that IAM supports, or every custom
+   * role that is defined for an organization or project.
    *
    * <p>Sample code:
    *
@@ -3695,7 +3855,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the definition of a [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRole(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Gets the definition of a [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3750,7 +3916,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Creates a new custom [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3809,7 +3981,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the definition of a custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Updates the definition of a custom [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3884,7 +4062,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Deletes a custom [Role][google.iam.admin.v1.Role].
    *
    * <p>When you delete a custom role, the following changes occur immediately:
    *
@@ -3958,7 +4142,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes a custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code undeleteRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Undeletes a custom [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -4054,7 +4244,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every permission that you can test on a resource. A permission is testable if you can
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryTestablePermissions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every permission that you can test on a resource. A permission is testable if you can
    * check whether a principal has that permission on the resource.
    *
    * <p>Sample code:
@@ -4128,7 +4325,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of services that allow you to opt into audit logs that are not generated by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAuditableServices(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Returns a list of services that allow you to opt into audit logs that are not generated by
    * default.
    *
    * <p>To learn more about audit logs, see the [Logging
@@ -4192,7 +4396,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lints, or validates, an IAM policy. Currently checks the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lintPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Lints, or validates, an IAM policy. Currently checks the
    * [google.iam.v1.Binding.condition][google.iam.v1.Binding.condition] field, which contains a
    * condition expression for a role binding.
    *

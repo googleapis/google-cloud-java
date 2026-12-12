@@ -304,6 +304,16 @@ public class ServiceUsageClient implements BackgroundResource {
   /**
    * Enable a service so that it can be used with a project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -320,7 +330,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnableServiceResponse, OperationMetadata> enableServiceAsync(
       EnableServiceRequest request) {
@@ -329,7 +338,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a service so that it can be used with a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableServiceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enable a service so that it can be used with a project.
    *
    * <p>Sample code:
    *
@@ -356,7 +374,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a service so that it can be used with a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableServiceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Enable a service so that it can be used with a project.
    *
    * <p>Sample code:
    *
@@ -388,6 +414,16 @@ public class ServiceUsageClient implements BackgroundResource {
    * Callers will receive a `FAILED_PRECONDITION` status if the target service is not currently
    * enabled.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -407,7 +443,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DisableServiceResponse, OperationMetadata> disableServiceAsync(
       DisableServiceRequest request) {
@@ -416,7 +451,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a service so that it can no longer be used with a project. This prevents unintended
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableServiceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disable a service so that it can no longer be used with a project. This prevents unintended
    * usage that may cause unexpected billing charges or security leaks.
    *
    * <p>It is not valid to call the disable method on a service that is not currently enabled.
@@ -451,7 +495,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a service so that it can no longer be used with a project. This prevents unintended
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableServiceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Disable a service so that it can no longer be used with a project. This prevents unintended
    * usage that may cause unexpected billing charges or security leaks.
    *
    * <p>It is not valid to call the disable method on a service that is not currently enabled.
@@ -509,7 +561,13 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the service configuration and enabled state for a given service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getService(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ServiceUsageSettings}.
+   *
+   * <p>Returns the service configuration and enabled state for a given service.
    *
    * <p>Sample code:
    *
@@ -616,11 +674,18 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all services available to the specified project, and the current state of those services
-   * with respect to the project. The list includes all public services, all services for which the
-   * calling user has the `servicemanagement.services.bind` permission, and all services that have
-   * already been enabled on the project. The list can be filtered to only include services in a
-   * specific state, for example to only include services enabled on the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>List all services available to the specified project, and the current state of those
+   * services with respect to the project. The list includes all public services, all services for
+   * which the calling user has the `servicemanagement.services.bind` permission, and all services
+   * that have already been enabled on the project. The list can be filtered to only include
+   * services in a specific state, for example to only include services enabled on the project.
    *
    * <p>WARNING: If you need to query enabled services frequently or across an organization, you
    * should use [Cloud Asset Inventory API](https://cloud.google.com/asset-inventory/docs/apis),
@@ -667,6 +732,16 @@ public class ServiceUsageClient implements BackgroundResource {
    * then the entire batch fails, and no state changes occur. To enable a single service, use the
    * `EnableService` method instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -687,7 +762,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchEnableServicesResponse, OperationMetadata>
       batchEnableServicesAsync(BatchEnableServicesRequest request) {
@@ -696,9 +770,18 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable multiple services on a project. The operation is atomic: if enabling any service fails,
-   * then the entire batch fails, and no state changes occur. To enable a single service, use the
-   * `EnableService` method instead.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchEnableServicesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enable multiple services on a project. The operation is atomic: if enabling any service
+   * fails, then the entire batch fails, and no state changes occur. To enable a single service, use
+   * the `EnableService` method instead.
    *
    * <p>Sample code:
    *
@@ -729,9 +812,17 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable multiple services on a project. The operation is atomic: if enabling any service fails,
-   * then the entire batch fails, and no state changes occur. To enable a single service, use the
-   * `EnableService` method instead.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchEnableServicesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Enable multiple services on a project. The operation is atomic: if enabling any service
+   * fails, then the entire batch fails, and no state changes occur. To enable a single service, use
+   * the `EnableService` method instead.
    *
    * <p>Sample code:
    *
@@ -789,7 +880,14 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the service configurations and enabled states for a given list of services.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchGetServices(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Returns the service configurations and enabled states for a given list of services.
    *
    * <p>Sample code:
    *

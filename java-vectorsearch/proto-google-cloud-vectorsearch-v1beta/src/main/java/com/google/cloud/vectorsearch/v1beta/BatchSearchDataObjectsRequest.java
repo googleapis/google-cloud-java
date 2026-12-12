@@ -175,6 +175,92 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
      * @return The topK.
      */
     int getTopK();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    java.util.List<
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                .SortSpec>
+        getSortsList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+            .SortSpec
+        getSorts(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    int getSortsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    java.util.List<
+            ? extends
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpecOrBuilder>
+        getSortsOrBuilderList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+            .SortSpecOrBuilder
+        getSortsOrBuilder(int index);
   }
 
   /**
@@ -208,7 +294,9 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
       super(builder);
     }
 
-    private CombineResultsOptions() {}
+    private CombineResultsOptions() {
+      sorts_ = java.util.Collections.emptyList();
+    }
 
     public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
       return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
@@ -225,6 +313,1337 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
                   .CombineResultsOptions.class,
               com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
                   .CombineResultsOptions.Builder.class);
+    }
+
+    public interface SortSpecOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by, resolved against the
+       * collection's data schema. Supports nested (dotted) paths, e.g.
+       * `"product.price"`.
+       *
+       * String values are compared in UTF-8 lexicographic (case-sensitive)
+       * order; numeric values are compared as doubles; boolean values as
+       * `false &lt; true`. Missing values sort to the end regardless of
+       * `direction`.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return Whether the field field is set.
+       */
+      boolean hasField();
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by, resolved against the
+       * collection's data schema. Supports nested (dotted) paths, e.g.
+       * `"product.price"`.
+       *
+       * String values are compared in UTF-8 lexicographic (case-sensitive)
+       * order; numeric values are compared as doubles; boolean values as
+       * `false &lt; true`. Missing values sort to the end regardless of
+       * `direction`.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The field.
+       */
+      java.lang.String getField();
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by, resolved against the
+       * collection's data schema. Supports nested (dotted) paths, e.g.
+       * `"product.price"`.
+       *
+       * String values are compared in UTF-8 lexicographic (case-sensitive)
+       * order; numeric values are compared as doubles; boolean values as
+       * `false &lt; true`. Missing values sort to the end regardless of
+       * `direction`.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The bytes for field.
+       */
+      com.google.protobuf.ByteString getFieldBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+       * by `field`.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for direction.
+       */
+      int getDirectionValue();
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+       * by `field`.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The direction.
+       */
+      com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+              .SortSpec.Direction
+          getDirection();
+
+      com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+              .SortSpec.KeyCase
+          getKeyCase();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Sort specification applied to the merged combine results, before
+     * `top_k` truncation. Sorting runs after the ranker and reranker, so
+     * their scoring quality is unaffected.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec}
+     */
+    public static final class SortSpec extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec)
+        SortSpecOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "SortSpec");
+      }
+
+      // Use SortSpec.newBuilder() to construct.
+      private SortSpec(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private SortSpec() {
+        direction_ = 0;
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpec.class,
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpec.Builder.class);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * The direction in which to sort.
+       * </pre>
+       *
+       * Protobuf enum {@code
+       * google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction}
+       */
+      public enum Direction implements com.google.protobuf.ProtocolMessageEnum {
+        /**
+         *
+         *
+         * <pre>
+         * Defaults to `ASC` for a `field` key.
+         * </pre>
+         *
+         * <code>DIRECTION_UNSPECIFIED = 0;</code>
+         */
+        DIRECTION_UNSPECIFIED(0),
+        /**
+         *
+         *
+         * <pre>
+         * Ascending order.
+         * </pre>
+         *
+         * <code>ASC = 1;</code>
+         */
+        ASC(1),
+        /**
+         *
+         *
+         * <pre>
+         * Descending order.
+         * </pre>
+         *
+         * <code>DESC = 2;</code>
+         */
+        DESC(2),
+        UNRECOGNIZED(-1),
+        ;
+
+        static {
+          com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+              com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+              /* major= */ 4,
+              /* minor= */ 33,
+              /* patch= */ 6,
+              /* suffix= */ "",
+              "Direction");
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Defaults to `ASC` for a `field` key.
+         * </pre>
+         *
+         * <code>DIRECTION_UNSPECIFIED = 0;</code>
+         */
+        public static final int DIRECTION_UNSPECIFIED_VALUE = 0;
+
+        /**
+         *
+         *
+         * <pre>
+         * Ascending order.
+         * </pre>
+         *
+         * <code>ASC = 1;</code>
+         */
+        public static final int ASC_VALUE = 1;
+
+        /**
+         *
+         *
+         * <pre>
+         * Descending order.
+         * </pre>
+         *
+         * <code>DESC = 2;</code>
+         */
+        public static final int DESC_VALUE = 2;
+
+        public final int getNumber() {
+          if (this == UNRECOGNIZED) {
+            throw new java.lang.IllegalArgumentException(
+                "Can't get the number of an unknown enum value.");
+          }
+          return value;
+        }
+
+        /**
+         * @param value The numeric wire value of the corresponding enum entry.
+         * @return The enum associated with the given numeric wire value.
+         * @deprecated Use {@link #forNumber(int)} instead.
+         */
+        @java.lang.Deprecated
+        public static Direction valueOf(int value) {
+          return forNumber(value);
+        }
+
+        /**
+         * @param value The numeric wire value of the corresponding enum entry.
+         * @return The enum associated with the given numeric wire value.
+         */
+        public static Direction forNumber(int value) {
+          switch (value) {
+            case 0:
+              return DIRECTION_UNSPECIFIED;
+            case 1:
+              return ASC;
+            case 2:
+              return DESC;
+            default:
+              return null;
+          }
+        }
+
+        public static com.google.protobuf.Internal.EnumLiteMap<Direction> internalGetValueMap() {
+          return internalValueMap;
+        }
+
+        private static final com.google.protobuf.Internal.EnumLiteMap<Direction> internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<Direction>() {
+              public Direction findValueByNumber(int number) {
+                return Direction.forNumber(number);
+              }
+            };
+
+        public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+          if (this == UNRECOGNIZED) {
+            throw new java.lang.IllegalStateException(
+                "Can't get the descriptor of an unrecognized enum value.");
+          }
+          return getDescriptor().getValues().get(ordinal());
+        }
+
+        public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+          return getDescriptor();
+        }
+
+        public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+          return com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec.getDescriptor()
+              .getEnumTypes()
+              .get(0);
+        }
+
+        private static final Direction[] VALUES = values();
+
+        public static Direction valueOf(com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+          if (desc.getType() != getDescriptor()) {
+            throw new java.lang.IllegalArgumentException(
+                "EnumValueDescriptor is not for this type.");
+          }
+          if (desc.getIndex() == -1) {
+            return UNRECOGNIZED;
+          }
+          return VALUES[desc.getIndex()];
+        }
+
+        private final int value;
+
+        private Direction(int value) {
+          this.value = value;
+        }
+
+        // @@protoc_insertion_point(enum_scope:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction)
+      }
+
+      private int keyCase_ = 0;
+
+      @SuppressWarnings("serial")
+      private java.lang.Object key_;
+
+      public enum KeyCase
+          implements
+              com.google.protobuf.Internal.EnumLite,
+              com.google.protobuf.AbstractMessage.InternalOneOfEnum {
+        FIELD(1),
+        KEY_NOT_SET(0);
+        private final int value;
+
+        private KeyCase(int value) {
+          this.value = value;
+        }
+
+        /**
+         * @param value The number of the enum to look for.
+         * @return The enum associated with the given number.
+         * @deprecated Use {@link #forNumber(int)} instead.
+         */
+        @java.lang.Deprecated
+        public static KeyCase valueOf(int value) {
+          return forNumber(value);
+        }
+
+        public static KeyCase forNumber(int value) {
+          switch (value) {
+            case 1:
+              return FIELD;
+            case 0:
+              return KEY_NOT_SET;
+            default:
+              return null;
+          }
+        }
+
+        public int getNumber() {
+          return this.value;
+        }
+      };
+
+      public KeyCase getKeyCase() {
+        return KeyCase.forNumber(keyCase_);
+      }
+
+      public static final int FIELD_FIELD_NUMBER = 1;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by, resolved against the
+       * collection's data schema. Supports nested (dotted) paths, e.g.
+       * `"product.price"`.
+       *
+       * String values are compared in UTF-8 lexicographic (case-sensitive)
+       * order; numeric values are compared as doubles; boolean values as
+       * `false &lt; true`. Missing values sort to the end regardless of
+       * `direction`.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return Whether the field field is set.
+       */
+      public boolean hasField() {
+        return keyCase_ == 1;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by, resolved against the
+       * collection's data schema. Supports nested (dotted) paths, e.g.
+       * `"product.price"`.
+       *
+       * String values are compared in UTF-8 lexicographic (case-sensitive)
+       * order; numeric values are compared as doubles; boolean values as
+       * `false &lt; true`. Missing values sort to the end regardless of
+       * `direction`.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The field.
+       */
+      public java.lang.String getField() {
+        java.lang.Object ref = "";
+        if (keyCase_ == 1) {
+          ref = key_;
+        }
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (keyCase_ == 1) {
+            key_ = s;
+          }
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by, resolved against the
+       * collection's data schema. Supports nested (dotted) paths, e.g.
+       * `"product.price"`.
+       *
+       * String values are compared in UTF-8 lexicographic (case-sensitive)
+       * order; numeric values are compared as doubles; boolean values as
+       * `false &lt; true`. Missing values sort to the end regardless of
+       * `direction`.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The bytes for field.
+       */
+      public com.google.protobuf.ByteString getFieldBytes() {
+        java.lang.Object ref = "";
+        if (keyCase_ == 1) {
+          ref = key_;
+        }
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          if (keyCase_ == 1) {
+            key_ = b;
+          }
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int DIRECTION_FIELD_NUMBER = 2;
+      private int direction_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+       * by `field`.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for direction.
+       */
+      @java.lang.Override
+      public int getDirectionValue() {
+        return direction_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+       * by `field`.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The direction.
+       */
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec.Direction
+          getDirection() {
+        com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                .SortSpec.Direction
+            result =
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpec.Direction.forNumber(direction_);
+        return result == null
+            ? com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec.Direction.UNRECOGNIZED
+            : result;
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (keyCase_ == 1) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 1, key_);
+        }
+        if (direction_
+            != com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec.Direction.DIRECTION_UNSPECIFIED
+                .getNumber()) {
+          output.writeEnum(2, direction_);
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (keyCase_ == 1) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(1, key_);
+        }
+        if (direction_
+            != com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec.Direction.DIRECTION_UNSPECIFIED
+                .getNumber()) {
+          size += com.google.protobuf.CodedOutputStream.computeEnumSize(2, direction_);
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                .SortSpec)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                .SortSpec
+            other =
+                (com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                        .CombineResultsOptions.SortSpec)
+                    obj;
+
+        if (direction_ != other.direction_) return false;
+        if (!getKeyCase().equals(other.getKeyCase())) return false;
+        switch (keyCase_) {
+          case 1:
+            if (!getField().equals(other.getField())) return false;
+            break;
+          case 0:
+          default:
+        }
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + DIRECTION_FIELD_NUMBER;
+        hash = (53 * hash) + direction_;
+        switch (keyCase_) {
+          case 1:
+            hash = (37 * hash) + FIELD_FIELD_NUMBER;
+            hash = (53 * hash) + getField().hashCode();
+            break;
+          case 0:
+          default:
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Sort specification applied to the merged combine results, before
+       * `top_k` truncation. Sorting runs after the ranker and reranker, so
+       * their scoring quality is unaffected.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec)
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+              .SortSpecOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+              .internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+              .internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec.class,
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec.Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.newBuilder()
+        private Builder() {}
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          direction_ = 0;
+          keyCase_ = 0;
+          key_ = null;
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+              .internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec
+            getDefaultInstanceForType() {
+          return com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec.getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec
+            build() {
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec
+            buildPartial() {
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec
+              result =
+                  new com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec(this);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          buildPartialOneofs(result);
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartial0(
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                    .SortSpec
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            result.direction_ = direction_;
+          }
+        }
+
+        private void buildPartialOneofs(
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                    .SortSpec
+                result) {
+          result.keyCase_ = keyCase_;
+          result.key_ = this.key_;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec) {
+            return mergeFrom(
+                (com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                        .CombineResultsOptions.SortSpec)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                    .SortSpec
+                other) {
+          if (other
+              == com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec.getDefaultInstance()) return this;
+          if (other.direction_ != 0) {
+            setDirectionValue(other.getDirectionValue());
+          }
+          switch (other.getKeyCase()) {
+            case FIELD:
+              {
+                keyCase_ = 1;
+                key_ = other.key_;
+                onChanged();
+                break;
+              }
+            case KEY_NOT_SET:
+              {
+                break;
+              }
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 10:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    keyCase_ = 1;
+                    key_ = s;
+                    break;
+                  } // case 10
+                case 16:
+                  {
+                    direction_ = input.readEnum();
+                    bitField0_ |= 0x00000002;
+                    break;
+                  } // case 16
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int keyCase_ = 0;
+        private java.lang.Object key_;
+
+        public KeyCase getKeyCase() {
+          return KeyCase.forNumber(keyCase_);
+        }
+
+        public Builder clearKey() {
+          keyCase_ = 0;
+          key_ = null;
+          onChanged();
+          return this;
+        }
+
+        private int bitField0_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The data field to sort by, resolved against the
+         * collection's data schema. Supports nested (dotted) paths, e.g.
+         * `"product.price"`.
+         *
+         * String values are compared in UTF-8 lexicographic (case-sensitive)
+         * order; numeric values are compared as doubles; boolean values as
+         * `false &lt; true`. Missing values sort to the end regardless of
+         * `direction`.
+         * </pre>
+         *
+         * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+         *
+         * @return Whether the field field is set.
+         */
+        @java.lang.Override
+        public boolean hasField() {
+          return keyCase_ == 1;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The data field to sort by, resolved against the
+         * collection's data schema. Supports nested (dotted) paths, e.g.
+         * `"product.price"`.
+         *
+         * String values are compared in UTF-8 lexicographic (case-sensitive)
+         * order; numeric values are compared as doubles; boolean values as
+         * `false &lt; true`. Missing values sort to the end regardless of
+         * `direction`.
+         * </pre>
+         *
+         * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+         *
+         * @return The field.
+         */
+        @java.lang.Override
+        public java.lang.String getField() {
+          java.lang.Object ref = "";
+          if (keyCase_ == 1) {
+            ref = key_;
+          }
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            if (keyCase_ == 1) {
+              key_ = s;
+            }
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The data field to sort by, resolved against the
+         * collection's data schema. Supports nested (dotted) paths, e.g.
+         * `"product.price"`.
+         *
+         * String values are compared in UTF-8 lexicographic (case-sensitive)
+         * order; numeric values are compared as doubles; boolean values as
+         * `false &lt; true`. Missing values sort to the end regardless of
+         * `direction`.
+         * </pre>
+         *
+         * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+         *
+         * @return The bytes for field.
+         */
+        @java.lang.Override
+        public com.google.protobuf.ByteString getFieldBytes() {
+          java.lang.Object ref = "";
+          if (keyCase_ == 1) {
+            ref = key_;
+          }
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            if (keyCase_ == 1) {
+              key_ = b;
+            }
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The data field to sort by, resolved against the
+         * collection's data schema. Supports nested (dotted) paths, e.g.
+         * `"product.price"`.
+         *
+         * String values are compared in UTF-8 lexicographic (case-sensitive)
+         * order; numeric values are compared as doubles; boolean values as
+         * `false &lt; true`. Missing values sort to the end regardless of
+         * `direction`.
+         * </pre>
+         *
+         * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+         *
+         * @param value The field to set.
+         * @return This builder for chaining.
+         */
+        public Builder setField(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          keyCase_ = 1;
+          key_ = value;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The data field to sort by, resolved against the
+         * collection's data schema. Supports nested (dotted) paths, e.g.
+         * `"product.price"`.
+         *
+         * String values are compared in UTF-8 lexicographic (case-sensitive)
+         * order; numeric values are compared as doubles; boolean values as
+         * `false &lt; true`. Missing values sort to the end regardless of
+         * `direction`.
+         * </pre>
+         *
+         * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearField() {
+          if (keyCase_ == 1) {
+            keyCase_ = 0;
+            key_ = null;
+            onChanged();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The data field to sort by, resolved against the
+         * collection's data schema. Supports nested (dotted) paths, e.g.
+         * `"product.price"`.
+         *
+         * String values are compared in UTF-8 lexicographic (case-sensitive)
+         * order; numeric values are compared as doubles; boolean values as
+         * `false &lt; true`. Missing values sort to the end regardless of
+         * `direction`.
+         * </pre>
+         *
+         * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+         *
+         * @param value The bytes for field to set.
+         * @return This builder for chaining.
+         */
+        public Builder setFieldBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          keyCase_ = 1;
+          key_ = value;
+          onChanged();
+          return this;
+        }
+
+        private int direction_ = 0;
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+         * by `field`.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+         * </code>
+         *
+         * @return The enum numeric value on the wire for direction.
+         */
+        @java.lang.Override
+        public int getDirectionValue() {
+          return direction_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+         * by `field`.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+         * </code>
+         *
+         * @param value The enum numeric value on the wire for direction to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDirectionValue(int value) {
+          direction_ = value;
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+         * by `field`.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+         * </code>
+         *
+         * @return The direction.
+         */
+        @java.lang.Override
+        public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec.Direction
+            getDirection() {
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec.Direction
+              result =
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec.Direction.forNumber(direction_);
+          return result == null
+              ? com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec.Direction.UNRECOGNIZED
+              : result;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+         * by `field`.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+         * </code>
+         *
+         * @param value The direction to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDirection(
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                    .SortSpec.Direction
+                value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          bitField0_ |= 0x00000002;
+          direction_ = value.getNumber();
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional. The sort direction. If unset, defaults to `ASC` when sorting
+         * by `field`.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec.Direction direction = 2 [(.google.api.field_behavior) = OPTIONAL];
+         * </code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearDirection() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          direction_ = 0;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec)
+      private static final com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                .CombineResultsOptions.SortSpec();
+      }
+
+      public static com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<SortSpec> PARSER =
+          new com.google.protobuf.AbstractParser<SortSpec>() {
+            @java.lang.Override
+            public SortSpec parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<SortSpec> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<SortSpec> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
     }
 
     private int bitField0_;
@@ -366,6 +1785,115 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
       return topK_;
     }
 
+    public static final int SORTS_FIELD_NUMBER = 4;
+
+    @SuppressWarnings("serial")
+    private java.util.List<
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                .SortSpec>
+        sorts_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                .SortSpec>
+        getSortsList() {
+      return sorts_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            ? extends
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpecOrBuilder>
+        getSortsOrBuilderList() {
+      return sorts_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public int getSortsCount() {
+      return sorts_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+            .SortSpec
+        getSorts(int index) {
+      return sorts_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ordered list of sort keys applied to merged results before
+     * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+     * final deterministic tie-break is `data_object_id` ascending.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+            .SortSpecOrBuilder
+        getSortsOrBuilder(int index) {
+      return sorts_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
 
     @java.lang.Override
@@ -389,6 +1917,9 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
       if (topK_ != 0) {
         output.writeInt32(3, topK_);
       }
+      for (int i = 0; i < sorts_.size(); i++) {
+        output.writeMessage(4, sorts_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -406,6 +1937,9 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
       }
       if (topK_ != 0) {
         size += com.google.protobuf.CodedOutputStream.computeInt32Size(3, topK_);
+      }
+      for (int i = 0; i < sorts_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, sorts_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -438,6 +1972,7 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
         if (!getOutputFields().equals(other.getOutputFields())) return false;
       }
       if (getTopK() != other.getTopK()) return false;
+      if (!getSortsList().equals(other.getSortsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -459,6 +1994,10 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
       }
       hash = (37 * hash) + TOP_K_FIELD_NUMBER;
       hash = (53 * hash) + getTopK();
+      if (getSortsCount() > 0) {
+        hash = (37 * hash) + SORTS_FIELD_NUMBER;
+        hash = (53 * hash) + getSortsList().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -627,6 +2166,7 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           internalGetRankerFieldBuilder();
           internalGetOutputFieldsFieldBuilder();
+          internalGetSortsFieldBuilder();
         }
       }
 
@@ -645,6 +2185,13 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
           outputFieldsBuilder_ = null;
         }
         topK_ = 0;
+        if (sortsBuilder_ == null) {
+          sorts_ = java.util.Collections.emptyList();
+        } else {
+          sorts_ = null;
+          sortsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -682,11 +2229,26 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
             result =
                 new com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
                     .CombineResultsOptions(this);
+        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) {
           buildPartial0(result);
         }
         onBuilt();
         return result;
+      }
+
+      private void buildPartialRepeatedFields(
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+              result) {
+        if (sortsBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0)) {
+            sorts_ = java.util.Collections.unmodifiableList(sorts_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.sorts_ = sorts_;
+        } else {
+          result.sorts_ = sortsBuilder_.build();
+        }
       }
 
       private void buildPartial0(
@@ -740,6 +2302,33 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
         if (other.getTopK() != 0) {
           setTopK(other.getTopK());
         }
+        if (sortsBuilder_ == null) {
+          if (!other.sorts_.isEmpty()) {
+            if (sorts_.isEmpty()) {
+              sorts_ = other.sorts_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureSortsIsMutable();
+              sorts_.addAll(other.sorts_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.sorts_.isEmpty()) {
+            if (sortsBuilder_.isEmpty()) {
+              sortsBuilder_.dispose();
+              sortsBuilder_ = null;
+              sorts_ = other.sorts_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              sortsBuilder_ =
+                  com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                      ? internalGetSortsFieldBuilder()
+                      : null;
+            } else {
+              sortsBuilder_.addAllMessages(other.sorts_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -786,6 +2375,23 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
                   bitField0_ |= 0x00000004;
                   break;
                 } // case 24
+              case 34:
+                {
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                          .CombineResultsOptions.SortSpec
+                      m =
+                          input.readMessage(
+                              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                                  .CombineResultsOptions.SortSpec.parser(),
+                              extensionRegistry);
+                  if (sortsBuilder_ == null) {
+                    ensureSortsIsMutable();
+                    sorts_.add(m);
+                  } else {
+                    sortsBuilder_.addMessage(m);
+                  }
+                  break;
+                } // case 34
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1289,6 +2895,505 @@ public final class BatchSearchDataObjectsRequest extends com.google.protobuf.Gen
         topK_ = 0;
         onChanged();
         return this;
+      }
+
+      private java.util.List<
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec>
+          sorts_ = java.util.Collections.emptyList();
+
+      private void ensureSortsIsMutable() {
+        if (!((bitField0_ & 0x00000008) != 0)) {
+          sorts_ =
+              new java.util.ArrayList<
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec>(sorts_);
+          bitField0_ |= 0x00000008;
+        }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec,
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec.Builder,
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpecOrBuilder>
+          sortsBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec>
+          getSortsList() {
+        if (sortsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(sorts_);
+        } else {
+          return sortsBuilder_.getMessageList();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public int getSortsCount() {
+        if (sortsBuilder_ == null) {
+          return sorts_.size();
+        } else {
+          return sortsBuilder_.getCount();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec
+          getSorts(int index) {
+        if (sortsBuilder_ == null) {
+          return sorts_.get(index);
+        } else {
+          return sortsBuilder_.getMessage(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setSorts(
+          int index,
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec
+              value) {
+        if (sortsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSortsIsMutable();
+          sorts_.set(index, value);
+          onChanged();
+        } else {
+          sortsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setSorts(
+          int index,
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec.Builder
+              builderForValue) {
+        if (sortsBuilder_ == null) {
+          ensureSortsIsMutable();
+          sorts_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          sortsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder addSorts(
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec
+              value) {
+        if (sortsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSortsIsMutable();
+          sorts_.add(value);
+          onChanged();
+        } else {
+          sortsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder addSorts(
+          int index,
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec
+              value) {
+        if (sortsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSortsIsMutable();
+          sorts_.add(index, value);
+          onChanged();
+        } else {
+          sortsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder addSorts(
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec.Builder
+              builderForValue) {
+        if (sortsBuilder_ == null) {
+          ensureSortsIsMutable();
+          sorts_.add(builderForValue.build());
+          onChanged();
+        } else {
+          sortsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder addSorts(
+          int index,
+          com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions
+                  .SortSpec.Builder
+              builderForValue) {
+        if (sortsBuilder_ == null) {
+          ensureSortsIsMutable();
+          sorts_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          sortsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder addAllSorts(
+          java.lang.Iterable<
+                  ? extends
+                      com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                          .CombineResultsOptions.SortSpec>
+              values) {
+        if (sortsBuilder_ == null) {
+          ensureSortsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, sorts_);
+          onChanged();
+        } else {
+          sortsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder clearSorts() {
+        if (sortsBuilder_ == null) {
+          sorts_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          sortsBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder removeSorts(int index) {
+        if (sortsBuilder_ == null) {
+          ensureSortsIsMutable();
+          sorts_.remove(index);
+          onChanged();
+        } else {
+          sortsBuilder_.remove(index);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec.Builder
+          getSortsBuilder(int index) {
+        return internalGetSortsFieldBuilder().getBuilder(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpecOrBuilder
+          getSortsOrBuilder(int index) {
+        if (sortsBuilder_ == null) {
+          return sorts_.get(index);
+        } else {
+          return sortsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public java.util.List<
+              ? extends
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpecOrBuilder>
+          getSortsOrBuilderList() {
+        if (sortsBuilder_ != null) {
+          return sortsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(sorts_);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec.Builder
+          addSortsBuilder() {
+        return internalGetSortsFieldBuilder()
+            .addBuilder(
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpec.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+              .CombineResultsOptions.SortSpec.Builder
+          addSortsBuilder(int index) {
+        return internalGetSortsFieldBuilder()
+            .addBuilder(
+                index,
+                com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                    .CombineResultsOptions.SortSpec.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ordered list of sort keys applied to merged results before
+       * `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+       * final deterministic tie-break is `data_object_id` ascending.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions.SortSpec sorts = 4 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec.Builder>
+          getSortsBuilderList() {
+        return internalGetSortsFieldBuilder().getBuilderList();
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec,
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpec.Builder,
+              com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                  .CombineResultsOptions.SortSpecOrBuilder>
+          internalGetSortsFieldBuilder() {
+        if (sortsBuilder_ == null) {
+          sortsBuilder_ =
+              new com.google.protobuf.RepeatedFieldBuilder<
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec,
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpec.Builder,
+                  com.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest
+                      .CombineResultsOptions.SortSpecOrBuilder>(
+                  sorts_, ((bitField0_ & 0x00000008) != 0), getParentForChildren(), isClean());
+          sorts_ = null;
+        }
+        return sortsBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptions)

@@ -252,7 +252,14 @@ public class SolarClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Locates the building whose centroid is closest to a query point. Returns an error with code
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * findClosestBuildingInsights(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SolarSettings}.
+   *
+   * <p>Locates the building whose centroid is closest to a query point. Returns an error with code
    * `NOT_FOUND` if there are no buildings within approximately 50m of the query point.
    *
    * <p>Sample code:
@@ -321,7 +328,13 @@ public class SolarClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets solar information for a region surrounding a location. Returns an error with code
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataLayers(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SolarSettings}.
+   *
+   * <p>Gets solar information for a region surrounding a location. Returns an error with code
    * `NOT_FOUND` if the location is outside the coverage area.
    *
    * <p>Sample code:
@@ -380,7 +393,13 @@ public class SolarClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns an image by its ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGeoTiff(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SolarSettings}.
+   *
+   * <p>Returns an image by its ID.
    *
    * <p>Sample code:
    *

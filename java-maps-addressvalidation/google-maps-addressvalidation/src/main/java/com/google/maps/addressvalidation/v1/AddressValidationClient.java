@@ -241,7 +241,13 @@ public class AddressValidationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates an address.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validateAddress(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AddressValidationSettings}.
+   *
+   * <p>Validates an address.
    *
    * <p>Sample code:
    *
@@ -306,10 +312,17 @@ public class AddressValidationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Feedback about the outcome of the sequence of validation attempts. This should be the last call
-   * made after a sequence of validation calls for the same address, and should be called once the
-   * transaction is concluded. This should only be sent once for the sequence of `ValidateAddress`
-   * requests needed to validate an address fully.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * provideValidationFeedback(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AddressValidationSettings}.
+   *
+   * <p>Feedback about the outcome of the sequence of validation attempts. This should be the last
+   * call made after a sequence of validation calls for the same address, and should be called once
+   * the transaction is concluded. This should only be sent once for the sequence of
+   * `ValidateAddress` requests needed to validate an address fully.
    *
    * <p>Sample code:
    *

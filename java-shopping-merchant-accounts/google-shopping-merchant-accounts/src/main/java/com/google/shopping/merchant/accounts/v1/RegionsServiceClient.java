@@ -406,7 +406,13 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a region defined in your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Retrieves a region defined in your Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -538,7 +544,13 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a region definition in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Creates a region definition in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -598,7 +610,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates one or more regions in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateRegions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Creates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -690,7 +709,13 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a region definition in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Updates a region definition in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -749,7 +774,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates one or more regions in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateRegions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Updates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -866,8 +898,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a region definition from your Merchant Center account. Executing this method requires
-   * admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Deletes a region definition from your Merchant Center account. Executing this method
+   * requires admin access.
    *
    * <p>Sample code:
    *
@@ -924,7 +962,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes multiple regions by name from your Merchant Center account. Executing this method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteRegions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Deletes multiple regions by name from your Merchant Center account. Executing this method
    * requires admin access.
    *
    * <p>Sample code:
@@ -1078,7 +1123,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the regions in your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRegions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Lists the regions in your Merchant Center account.
    *
    * <p>Sample code:
    *

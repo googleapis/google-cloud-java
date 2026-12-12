@@ -348,7 +348,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * QueryProducts provides a list of all possible products which can be used to filter database
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>QueryProducts provides a list of all possible products which can be used to filter database
    * resources.
    *
    * <p>Sample code:
@@ -460,7 +467,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * AggregateFleet provides statistics about the fleet grouped by various fields.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregateFleet(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>AggregateFleet provides statistics about the fleet grouped by various fields.
    *
    * <p>Sample code:
    *
@@ -580,7 +594,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * QueryDatabaseResourceGroups returns paginated results of database groups.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryDatabaseResourceGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>QueryDatabaseResourceGroups returns paginated results of database groups.
    *
    * <p>Sample code:
    *
@@ -656,7 +677,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * AggregateIssueStats provides database resource issues statistics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code aggregateIssueStats(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>AggregateIssueStats provides database resource issues statistics.
    *
    * <p>Sample code:
    *
@@ -759,7 +787,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * AggregateQueryStats provides database resource query execution statistics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregateQueryStats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>AggregateQueryStats provides database resource query execution statistics.
    *
    * <p>Sample code:
    *
@@ -912,7 +947,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * QueryIssues provides a list of issues and recommendations that a user has access to and that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryIssues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>QueryIssues provides a list of issues and recommendations that a user has access to and that
    * are within the requested scope.
    *
    * <p>Sample code:

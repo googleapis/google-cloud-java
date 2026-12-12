@@ -324,7 +324,14 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the state of a terms of service agreement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getTermsOfServiceAgreementState(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceAgreementStateServiceSettings}.
+   *
+   * <p>Returns the state of a terms of service agreement.
    *
    * <p>Sample code:
    *
@@ -465,7 +472,14 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the state of the agreement for the application terms of service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveForApplicationTermsOfServiceAgreementState(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceAgreementStateServiceSettings}.
+   *
+   * <p>Retrieves the state of the agreement for the application terms of service.
    *
    * <p>Application terms of service covers permissions related to the usage of data provided
    * through Merchant Center, CSS Center, Manufacturer Center, and more.

@@ -444,7 +444,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists QuotaInfos of all quotas for a given project, folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQuotaInfos(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Lists QuotaInfos of all quotas for a given project, folder or organization.
    *
    * <p>Sample code:
    *
@@ -578,7 +585,13 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the QuotaInfo of a quota for a project, folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQuotaInfo(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudQuotasSettings}.
+   *
+   * <p>Retrieve the QuotaInfo of a quota for a project, folder or organization.
    *
    * <p>Sample code:
    *
@@ -749,7 +762,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists QuotaPreferences in a given project, folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQuotaPreferences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Lists QuotaPreferences in a given project, folder or organization.
    *
    * <p>Sample code:
    *
@@ -885,7 +905,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single QuotaPreference.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQuotaPreference(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Gets details of a single QuotaPreference.
    *
    * <p>Sample code:
    *
@@ -1094,7 +1121,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new QuotaPreference that declares the desired value for a quota.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createQuotaPreference(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Creates a new QuotaPreference that declares the desired value for a quota.
    *
    * <p>Sample code:
    *
@@ -1197,7 +1231,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single QuotaPreference. It can updates the config in any states,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateQuotaPreference(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Updates the parameters of a single QuotaPreference. It can updates the config in any states,
    * not just the ones pending approval.
    *
    * <p>Sample code:

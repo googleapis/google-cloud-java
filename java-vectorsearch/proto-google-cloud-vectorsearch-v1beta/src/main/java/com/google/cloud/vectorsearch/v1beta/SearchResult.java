@@ -315,7 +315,22 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * this distance corresponds to.
        * </pre>
        *
-       * <code>int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the searchIndex field is set.
+       */
+      boolean hasSearchIndex();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The index of the search in the
+       * [BatchSearchDataObjectsRequest.searches][google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.searches]
+       * this distance corresponds to.
+       * </pre>
+       *
+       * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The searchIndex.
        */
@@ -329,7 +344,21 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * starting at 1 for the top (best-ranked) result.
        * </pre>
        *
-       * <code>int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the rank field is set.
+       */
+      boolean hasRank();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The order of this data object in the search's result list,
+       * starting at 1 for the top (best-ranked) result.
+       * </pre>
+       *
+       * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The rank.
        */
@@ -343,7 +372,21 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * search.
        * </pre>
        *
-       * <code>double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the distance field is set.
+       */
+      boolean hasDistance();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The similarity distance of this data object for the
+       * search.
+       * </pre>
+       *
+       * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The distance.
        */
@@ -401,6 +444,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                     .SearchDistance.Builder.class);
       }
 
+      private int bitField0_;
       public static final int SEARCH_INDEX_FIELD_NUMBER = 1;
       private int searchIndex_ = 0;
 
@@ -413,7 +457,25 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * this distance corresponds to.
        * </pre>
        *
-       * <code>int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the searchIndex field is set.
+       */
+      @java.lang.Override
+      public boolean hasSearchIndex() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The index of the search in the
+       * [BatchSearchDataObjectsRequest.searches][google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.searches]
+       * this distance corresponds to.
+       * </pre>
+       *
+       * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The searchIndex.
        */
@@ -433,7 +495,24 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * starting at 1 for the top (best-ranked) result.
        * </pre>
        *
-       * <code>int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the rank field is set.
+       */
+      @java.lang.Override
+      public boolean hasRank() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The order of this data object in the search's result list,
+       * starting at 1 for the top (best-ranked) result.
+       * </pre>
+       *
+       * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The rank.
        */
@@ -453,7 +532,24 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * search.
        * </pre>
        *
-       * <code>double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the distance field is set.
+       */
+      @java.lang.Override
+      public boolean hasDistance() {
+        return ((bitField0_ & 0x00000004) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The similarity distance of this data object for the
+       * search.
+       * </pre>
+       *
+       * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The distance.
        */
@@ -476,13 +572,13 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
 
       @java.lang.Override
       public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
-        if (searchIndex_ != 0) {
+        if (((bitField0_ & 0x00000001) != 0)) {
           output.writeInt32(1, searchIndex_);
         }
-        if (rank_ != 0) {
+        if (((bitField0_ & 0x00000002) != 0)) {
           output.writeInt32(2, rank_);
         }
-        if (java.lang.Double.doubleToRawLongBits(distance_) != 0) {
+        if (((bitField0_ & 0x00000004) != 0)) {
           output.writeDouble(3, distance_);
         }
         getUnknownFields().writeTo(output);
@@ -494,13 +590,13 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
         if (size != -1) return size;
 
         size = 0;
-        if (searchIndex_ != 0) {
+        if (((bitField0_ & 0x00000001) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeInt32Size(1, searchIndex_);
         }
-        if (rank_ != 0) {
+        if (((bitField0_ & 0x00000002) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeInt32Size(2, rank_);
         }
-        if (java.lang.Double.doubleToRawLongBits(distance_) != 0) {
+        if (((bitField0_ & 0x00000004) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeDoubleSize(3, distance_);
         }
         size += getUnknownFields().getSerializedSize();
@@ -525,10 +621,19 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                         .SearchDistance)
                     obj;
 
-        if (getSearchIndex() != other.getSearchIndex()) return false;
-        if (getRank() != other.getRank()) return false;
-        if (java.lang.Double.doubleToLongBits(getDistance())
-            != java.lang.Double.doubleToLongBits(other.getDistance())) return false;
+        if (hasSearchIndex() != other.hasSearchIndex()) return false;
+        if (hasSearchIndex()) {
+          if (getSearchIndex() != other.getSearchIndex()) return false;
+        }
+        if (hasRank() != other.hasRank()) return false;
+        if (hasRank()) {
+          if (getRank() != other.getRank()) return false;
+        }
+        if (hasDistance() != other.hasDistance()) return false;
+        if (hasDistance()) {
+          if (java.lang.Double.doubleToLongBits(getDistance())
+              != java.lang.Double.doubleToLongBits(other.getDistance())) return false;
+        }
         if (!getUnknownFields().equals(other.getUnknownFields())) return false;
         return true;
       }
@@ -540,15 +645,21 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
         }
         int hash = 41;
         hash = (19 * hash) + getDescriptor().hashCode();
-        hash = (37 * hash) + SEARCH_INDEX_FIELD_NUMBER;
-        hash = (53 * hash) + getSearchIndex();
-        hash = (37 * hash) + RANK_FIELD_NUMBER;
-        hash = (53 * hash) + getRank();
-        hash = (37 * hash) + DISTANCE_FIELD_NUMBER;
-        hash =
-            (53 * hash)
-                + com.google.protobuf.Internal.hashLong(
-                    java.lang.Double.doubleToLongBits(getDistance()));
+        if (hasSearchIndex()) {
+          hash = (37 * hash) + SEARCH_INDEX_FIELD_NUMBER;
+          hash = (53 * hash) + getSearchIndex();
+        }
+        if (hasRank()) {
+          hash = (37 * hash) + RANK_FIELD_NUMBER;
+          hash = (53 * hash) + getRank();
+        }
+        if (hasDistance()) {
+          hash = (37 * hash) + DISTANCE_FIELD_NUMBER;
+          hash =
+              (53 * hash)
+                  + com.google.protobuf.Internal.hashLong(
+                      java.lang.Double.doubleToLongBits(getDistance()));
+        }
         hash = (29 * hash) + getUnknownFields().hashCode();
         memoizedHashCode = hash;
         return hash;
@@ -767,15 +878,20 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
             com.google.cloud.vectorsearch.v1beta.SearchResult.SearchResultMetadata.SearchDistance
                 result) {
           int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
           if (((from_bitField0_ & 0x00000001) != 0)) {
             result.searchIndex_ = searchIndex_;
+            to_bitField0_ |= 0x00000001;
           }
           if (((from_bitField0_ & 0x00000002) != 0)) {
             result.rank_ = rank_;
+            to_bitField0_ |= 0x00000002;
           }
           if (((from_bitField0_ & 0x00000004) != 0)) {
             result.distance_ = distance_;
+            to_bitField0_ |= 0x00000004;
           }
+          result.bitField0_ |= to_bitField0_;
         }
 
         @java.lang.Override
@@ -800,13 +916,13 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
           if (other
               == com.google.cloud.vectorsearch.v1beta.SearchResult.SearchResultMetadata
                   .SearchDistance.getDefaultInstance()) return this;
-          if (other.getSearchIndex() != 0) {
+          if (other.hasSearchIndex()) {
             setSearchIndex(other.getSearchIndex());
           }
-          if (other.getRank() != 0) {
+          if (other.hasRank()) {
             setRank(other.getRank());
           }
-          if (java.lang.Double.doubleToRawLongBits(other.getDistance()) != 0) {
+          if (other.hasDistance()) {
             setDistance(other.getDistance());
           }
           this.mergeUnknownFields(other.getUnknownFields());
@@ -883,7 +999,27 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * this distance corresponds to.
          * </pre>
          *
-         * <code>int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return Whether the searchIndex field is set.
+         */
+        @java.lang.Override
+        public boolean hasSearchIndex() {
+          return ((bitField0_ & 0x00000001) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The index of the search in the
+         * [BatchSearchDataObjectsRequest.searches][google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.searches]
+         * this distance corresponds to.
+         * </pre>
+         *
+         * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
          *
          * @return The searchIndex.
          */
@@ -901,7 +1037,8 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * this distance corresponds to.
          * </pre>
          *
-         * <code>int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
          *
          * @param value The searchIndex to set.
          * @return This builder for chaining.
@@ -923,7 +1060,8 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * this distance corresponds to.
          * </pre>
          *
-         * <code>int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 search_index = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
          *
          * @return This builder for chaining.
          */
@@ -944,7 +1082,24 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * starting at 1 for the top (best-ranked) result.
          * </pre>
          *
-         * <code>int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return Whether the rank field is set.
+         */
+        @java.lang.Override
+        public boolean hasRank() {
+          return ((bitField0_ & 0x00000002) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The order of this data object in the search's result list,
+         * starting at 1 for the top (best-ranked) result.
+         * </pre>
+         *
+         * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return The rank.
          */
@@ -961,7 +1116,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * starting at 1 for the top (best-ranked) result.
          * </pre>
          *
-         * <code>int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @param value The rank to set.
          * @return This builder for chaining.
@@ -982,7 +1137,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * starting at 1 for the top (best-ranked) result.
          * </pre>
          *
-         * <code>int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return This builder for chaining.
          */
@@ -1003,7 +1158,24 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * search.
          * </pre>
          *
-         * <code>double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return Whether the distance field is set.
+         */
+        @java.lang.Override
+        public boolean hasDistance() {
+          return ((bitField0_ & 0x00000004) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The similarity distance of this data object for the
+         * search.
+         * </pre>
+         *
+         * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return The distance.
          */
@@ -1020,7 +1192,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * search.
          * </pre>
          *
-         * <code>double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @param value The distance to set.
          * @return This builder for chaining.
@@ -1041,7 +1213,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * search.
          * </pre>
          *
-         * <code>double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double distance = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return This builder for chaining.
          */
@@ -1123,7 +1295,20 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The rank of this data object after RRF combination.
        * </pre>
        *
-       * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the rank field is set.
+       */
+      boolean hasRank();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The rank of this data object after RRF combination.
+       * </pre>
+       *
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The rank.
        */
@@ -1136,7 +1321,20 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The score of this data object after RRF combination.
        * </pre>
        *
-       * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the score field is set.
+       */
+      boolean hasScore();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The score of this data object after RRF combination.
+       * </pre>
+       *
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The score.
        */
@@ -1194,6 +1392,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                     .RrfRankerResult.Builder.class);
       }
 
+      private int bitField0_;
       public static final int RANK_FIELD_NUMBER = 1;
       private int rank_ = 0;
 
@@ -1204,7 +1403,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The rank of this data object after RRF combination.
        * </pre>
        *
-       * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the rank field is set.
+       */
+      @java.lang.Override
+      public boolean hasRank() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The rank of this data object after RRF combination.
+       * </pre>
+       *
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The rank.
        */
@@ -1223,7 +1438,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The score of this data object after RRF combination.
        * </pre>
        *
-       * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the score field is set.
+       */
+      @java.lang.Override
+      public boolean hasScore() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The score of this data object after RRF combination.
+       * </pre>
+       *
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The score.
        */
@@ -1246,10 +1477,10 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
 
       @java.lang.Override
       public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
-        if (rank_ != 0) {
+        if (((bitField0_ & 0x00000001) != 0)) {
           output.writeInt32(1, rank_);
         }
-        if (java.lang.Double.doubleToRawLongBits(score_) != 0) {
+        if (((bitField0_ & 0x00000002) != 0)) {
           output.writeDouble(2, score_);
         }
         getUnknownFields().writeTo(output);
@@ -1261,10 +1492,10 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
         if (size != -1) return size;
 
         size = 0;
-        if (rank_ != 0) {
+        if (((bitField0_ & 0x00000001) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeInt32Size(1, rank_);
         }
-        if (java.lang.Double.doubleToRawLongBits(score_) != 0) {
+        if (((bitField0_ & 0x00000002) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeDoubleSize(2, score_);
         }
         size += getUnknownFields().getSerializedSize();
@@ -1289,9 +1520,15 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                         .RrfRankerResult)
                     obj;
 
-        if (getRank() != other.getRank()) return false;
-        if (java.lang.Double.doubleToLongBits(getScore())
-            != java.lang.Double.doubleToLongBits(other.getScore())) return false;
+        if (hasRank() != other.hasRank()) return false;
+        if (hasRank()) {
+          if (getRank() != other.getRank()) return false;
+        }
+        if (hasScore() != other.hasScore()) return false;
+        if (hasScore()) {
+          if (java.lang.Double.doubleToLongBits(getScore())
+              != java.lang.Double.doubleToLongBits(other.getScore())) return false;
+        }
         if (!getUnknownFields().equals(other.getUnknownFields())) return false;
         return true;
       }
@@ -1303,13 +1540,17 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
         }
         int hash = 41;
         hash = (19 * hash) + getDescriptor().hashCode();
-        hash = (37 * hash) + RANK_FIELD_NUMBER;
-        hash = (53 * hash) + getRank();
-        hash = (37 * hash) + SCORE_FIELD_NUMBER;
-        hash =
-            (53 * hash)
-                + com.google.protobuf.Internal.hashLong(
-                    java.lang.Double.doubleToLongBits(getScore()));
+        if (hasRank()) {
+          hash = (37 * hash) + RANK_FIELD_NUMBER;
+          hash = (53 * hash) + getRank();
+        }
+        if (hasScore()) {
+          hash = (37 * hash) + SCORE_FIELD_NUMBER;
+          hash =
+              (53 * hash)
+                  + com.google.protobuf.Internal.hashLong(
+                      java.lang.Double.doubleToLongBits(getScore()));
+        }
         hash = (29 * hash) + getUnknownFields().hashCode();
         memoizedHashCode = hash;
         return hash;
@@ -1530,12 +1771,16 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
             com.google.cloud.vectorsearch.v1beta.SearchResult.SearchResultMetadata.RrfRankerResult
                 result) {
           int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
           if (((from_bitField0_ & 0x00000001) != 0)) {
             result.rank_ = rank_;
+            to_bitField0_ |= 0x00000001;
           }
           if (((from_bitField0_ & 0x00000002) != 0)) {
             result.score_ = score_;
+            to_bitField0_ |= 0x00000002;
           }
+          result.bitField0_ |= to_bitField0_;
         }
 
         @java.lang.Override
@@ -1560,10 +1805,10 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
           if (other
               == com.google.cloud.vectorsearch.v1beta.SearchResult.SearchResultMetadata
                   .RrfRankerResult.getDefaultInstance()) return this;
-          if (other.getRank() != 0) {
+          if (other.hasRank()) {
             setRank(other.getRank());
           }
-          if (java.lang.Double.doubleToRawLongBits(other.getScore()) != 0) {
+          if (other.hasScore()) {
             setScore(other.getScore());
           }
           this.mergeUnknownFields(other.getUnknownFields());
@@ -1632,7 +1877,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The rank of this data object after RRF combination.
          * </pre>
          *
-         * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return Whether the rank field is set.
+         */
+        @java.lang.Override
+        public boolean hasRank() {
+          return ((bitField0_ & 0x00000001) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The rank of this data object after RRF combination.
+         * </pre>
+         *
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return The rank.
          */
@@ -1648,7 +1909,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The rank of this data object after RRF combination.
          * </pre>
          *
-         * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @param value The rank to set.
          * @return This builder for chaining.
@@ -1668,7 +1929,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The rank of this data object after RRF combination.
          * </pre>
          *
-         * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return This builder for chaining.
          */
@@ -1688,7 +1949,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The score of this data object after RRF combination.
          * </pre>
          *
-         * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return Whether the score field is set.
+         */
+        @java.lang.Override
+        public boolean hasScore() {
+          return ((bitField0_ & 0x00000002) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The score of this data object after RRF combination.
+         * </pre>
+         *
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return The score.
          */
@@ -1704,7 +1981,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The score of this data object after RRF combination.
          * </pre>
          *
-         * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @param value The score to set.
          * @return This builder for chaining.
@@ -1724,7 +2001,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The score of this data object after RRF combination.
          * </pre>
          *
-         * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return This builder for chaining.
          */
@@ -1806,7 +2083,20 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The rank of this data object after Vertex re-ranking.
        * </pre>
        *
-       * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the rank field is set.
+       */
+      boolean hasRank();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The rank of this data object after Vertex re-ranking.
+       * </pre>
+       *
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The rank.
        */
@@ -1819,7 +2109,20 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The score of this data object after Vertex re-ranking.
        * </pre>
        *
-       * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the score field is set.
+       */
+      boolean hasScore();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The score of this data object after Vertex re-ranking.
+       * </pre>
+       *
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The score.
        */
@@ -1876,6 +2179,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                     .VertexRankerResult.Builder.class);
       }
 
+      private int bitField0_;
       public static final int RANK_FIELD_NUMBER = 1;
       private int rank_ = 0;
 
@@ -1886,7 +2190,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The rank of this data object after Vertex re-ranking.
        * </pre>
        *
-       * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the rank field is set.
+       */
+      @java.lang.Override
+      public boolean hasRank() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The rank of this data object after Vertex re-ranking.
+       * </pre>
+       *
+       * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The rank.
        */
@@ -1905,7 +2225,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
        * Output only. The score of this data object after Vertex re-ranking.
        * </pre>
        *
-       * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return Whether the score field is set.
+       */
+      @java.lang.Override
+      public boolean hasScore() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The score of this data object after Vertex re-ranking.
+       * </pre>
+       *
+       * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
        *
        * @return The score.
        */
@@ -1928,10 +2264,10 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
 
       @java.lang.Override
       public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
-        if (rank_ != 0) {
+        if (((bitField0_ & 0x00000001) != 0)) {
           output.writeInt32(1, rank_);
         }
-        if (java.lang.Double.doubleToRawLongBits(score_) != 0) {
+        if (((bitField0_ & 0x00000002) != 0)) {
           output.writeDouble(2, score_);
         }
         getUnknownFields().writeTo(output);
@@ -1943,10 +2279,10 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
         if (size != -1) return size;
 
         size = 0;
-        if (rank_ != 0) {
+        if (((bitField0_ & 0x00000001) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeInt32Size(1, rank_);
         }
-        if (java.lang.Double.doubleToRawLongBits(score_) != 0) {
+        if (((bitField0_ & 0x00000002) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeDoubleSize(2, score_);
         }
         size += getUnknownFields().getSerializedSize();
@@ -1971,9 +2307,15 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                         .VertexRankerResult)
                     obj;
 
-        if (getRank() != other.getRank()) return false;
-        if (java.lang.Double.doubleToLongBits(getScore())
-            != java.lang.Double.doubleToLongBits(other.getScore())) return false;
+        if (hasRank() != other.hasRank()) return false;
+        if (hasRank()) {
+          if (getRank() != other.getRank()) return false;
+        }
+        if (hasScore() != other.hasScore()) return false;
+        if (hasScore()) {
+          if (java.lang.Double.doubleToLongBits(getScore())
+              != java.lang.Double.doubleToLongBits(other.getScore())) return false;
+        }
         if (!getUnknownFields().equals(other.getUnknownFields())) return false;
         return true;
       }
@@ -1985,13 +2327,17 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
         }
         int hash = 41;
         hash = (19 * hash) + getDescriptor().hashCode();
-        hash = (37 * hash) + RANK_FIELD_NUMBER;
-        hash = (53 * hash) + getRank();
-        hash = (37 * hash) + SCORE_FIELD_NUMBER;
-        hash =
-            (53 * hash)
-                + com.google.protobuf.Internal.hashLong(
-                    java.lang.Double.doubleToLongBits(getScore()));
+        if (hasRank()) {
+          hash = (37 * hash) + RANK_FIELD_NUMBER;
+          hash = (53 * hash) + getRank();
+        }
+        if (hasScore()) {
+          hash = (37 * hash) + SCORE_FIELD_NUMBER;
+          hash =
+              (53 * hash)
+                  + com.google.protobuf.Internal.hashLong(
+                      java.lang.Double.doubleToLongBits(getScore()));
+        }
         hash = (29 * hash) + getUnknownFields().hashCode();
         memoizedHashCode = hash;
         return hash;
@@ -2212,12 +2558,16 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
                     .VertexRankerResult
                 result) {
           int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
           if (((from_bitField0_ & 0x00000001) != 0)) {
             result.rank_ = rank_;
+            to_bitField0_ |= 0x00000001;
           }
           if (((from_bitField0_ & 0x00000002) != 0)) {
             result.score_ = score_;
+            to_bitField0_ |= 0x00000002;
           }
+          result.bitField0_ |= to_bitField0_;
         }
 
         @java.lang.Override
@@ -2243,10 +2593,10 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
           if (other
               == com.google.cloud.vectorsearch.v1beta.SearchResult.SearchResultMetadata
                   .VertexRankerResult.getDefaultInstance()) return this;
-          if (other.getRank() != 0) {
+          if (other.hasRank()) {
             setRank(other.getRank());
           }
-          if (java.lang.Double.doubleToRawLongBits(other.getScore()) != 0) {
+          if (other.hasScore()) {
             setScore(other.getScore());
           }
           this.mergeUnknownFields(other.getUnknownFields());
@@ -2315,7 +2665,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The rank of this data object after Vertex re-ranking.
          * </pre>
          *
-         * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return Whether the rank field is set.
+         */
+        @java.lang.Override
+        public boolean hasRank() {
+          return ((bitField0_ & 0x00000001) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The rank of this data object after Vertex re-ranking.
+         * </pre>
+         *
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return The rank.
          */
@@ -2331,7 +2697,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The rank of this data object after Vertex re-ranking.
          * </pre>
          *
-         * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @param value The rank to set.
          * @return This builder for chaining.
@@ -2351,7 +2717,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The rank of this data object after Vertex re-ranking.
          * </pre>
          *
-         * <code>int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional int32 rank = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return This builder for chaining.
          */
@@ -2371,7 +2737,23 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The score of this data object after Vertex re-ranking.
          * </pre>
          *
-         * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return Whether the score field is set.
+         */
+        @java.lang.Override
+        public boolean hasScore() {
+          return ((bitField0_ & 0x00000002) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The score of this data object after Vertex re-ranking.
+         * </pre>
+         *
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return The score.
          */
@@ -2387,7 +2769,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The score of this data object after Vertex re-ranking.
          * </pre>
          *
-         * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @param value The score to set.
          * @return This builder for chaining.
@@ -2407,7 +2789,7 @@ public final class SearchResult extends com.google.protobuf.GeneratedMessage
          * Output only. The score of this data object after Vertex re-ranking.
          * </pre>
          *
-         * <code>double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         * <code>optional double score = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
          *
          * @return This builder for chaining.
          */

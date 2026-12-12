@@ -481,7 +481,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `ProposalLineItem` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProposalLineItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Retrieves a `ProposalLineItem` object.
    *
    * <p>Sample code:
    *
@@ -653,7 +660,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Lists `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -799,7 +813,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `ProposalLineItem` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createProposalLineItem(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Creates a `ProposalLineItem` object.
    *
    * <p>Sample code:
    *
@@ -938,7 +959,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Creates `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1036,7 +1064,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `ProposalLineItem` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProposalLineItem(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Updates a `ProposalLineItem` object.
    *
    * <p>Sample code:
    *
@@ -1175,7 +1210,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch updates `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1313,7 +1355,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch archives `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchArchiveProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch archives `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1451,7 +1500,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch unarchives `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUnarchiveProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch unarchives `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1591,7 +1647,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch releases `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchReleaseProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch releases `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1736,7 +1799,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch pauses `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchPauseProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch pauses `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1875,7 +1945,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch resumes `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchResumeProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch resumes `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *
@@ -2014,7 +2091,14 @@ public class ProposalLineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch reserves `ProposalLineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchReserveProposalLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProposalLineItemServiceSettings}.
+   *
+   * <p>Batch reserves `ProposalLineItem` objects.
    *
    * <p>Sample code:
    *

@@ -438,7 +438,13 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * A [policy][google.cloud.binaryauthorization.v1.Policy] specifies the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>A [policy][google.cloud.binaryauthorization.v1.Policy] specifies the
    * [attestors][google.cloud.binaryauthorization.v1.Attestor] that must attest to a container
    * image, before the project is allowed to deploy that image. There is at most one policy per
    * project. All image admission requests are permitted if a project has no policy.
@@ -541,7 +547,13 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and
    * returns a copy of the new [policy][google.cloud.binaryauthorization.v1.Policy]. A policy is
    * always updated as a whole, to avoid race conditions with concurrent policy enforcement (or
    * management!) requests. Returns `NOT_FOUND` if the project does not exist, `INVALID_ARGUMENT` if
@@ -698,8 +710,14 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the
-   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of
+   * the new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * project does not exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.
    *
@@ -825,7 +843,13 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -917,8 +941,14 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
-   * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if
+   * the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
    *
@@ -1086,8 +1116,15 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT` if
-   * the project does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAttestors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT`
+   * if the project does not exist.
    *
    * <p>Sample code:
    *
@@ -1220,8 +1257,14 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
-   * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if
+   * the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
    *

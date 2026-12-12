@@ -557,7 +557,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `CheckOnboardingStatus` reports the onboarding status for a project/folder/organization. Any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code checkOnboardingStatus(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`CheckOnboardingStatus` reports the onboarding status for a project/folder/organization. Any
    * findings reported by this API need to be fixed before PAM can be used on the resource.
    *
    * <p>Sample code:
@@ -791,7 +798,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists entitlements in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitlements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Lists entitlements in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -905,7 +919,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `SearchEntitlements` returns entitlements on which the caller has the specified access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchEntitlements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`SearchEntitlements` returns entitlements on which the caller has the specified access.
    *
    * <p>Sample code:
    *
@@ -1039,7 +1060,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEntitlement(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Gets details of a single entitlement.
    *
    * <p>Sample code:
    *
@@ -1072,6 +1099,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1106,7 +1143,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       @Nullable FolderLocationName parent, Entitlement entitlement, String entitlementId) {
@@ -1122,6 +1158,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1156,7 +1202,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       @Nullable LocationName parent, Entitlement entitlement, String entitlementId) {
@@ -1172,6 +1217,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1206,7 +1261,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       @Nullable OrganizationLocationName parent, Entitlement entitlement, String entitlementId) {
@@ -1222,6 +1276,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1256,7 +1320,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       String parent, Entitlement entitlement, String entitlementId) {
@@ -1272,6 +1335,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1295,7 +1368,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       CreateEntitlementRequest request) {
@@ -1304,7 +1376,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new entitlement in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new entitlement in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -1337,7 +1418,15 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new entitlement in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>Creates a new entitlement in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -1372,6 +1461,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1390,7 +1489,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> deleteEntitlementAsync(
       @Nullable EntitlementName name) {
@@ -1405,6 +1503,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1425,7 +1533,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> deleteEntitlementAsync(String name) {
     DeleteEntitlementRequest request = DeleteEntitlementRequest.newBuilder().setName(name).build();
@@ -1436,6 +1543,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1461,7 +1578,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> deleteEntitlementAsync(
       DeleteEntitlementRequest request) {
@@ -1470,7 +1586,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single entitlement. This method can only be called when there are no in-progress
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
    * <p>Sample code:
@@ -1506,7 +1631,15 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single entitlement. This method can only be called when there are no in-progress
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
    * <p>Sample code:
@@ -1555,6 +1688,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *
    * <p>Note that updates are allowed on the list of approvers in an approval workflow step.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1581,7 +1724,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     the resource and not to the request. (e.g. `MaxRequestDuration`; &#42;not&#42;
    *     `entitlement.MaxRequestDuration`) A value of '&#42;' for this field refers to full
    *     replacement of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> updateEntitlementAsync(
       Entitlement entitlement, FieldMask updateMask) {
@@ -1609,6 +1751,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *
    * <p>Note that updates are allowed on the list of approvers in an approval workflow step.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1629,7 +1781,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> updateEntitlementAsync(
       UpdateEntitlementRequest request) {
@@ -1638,9 +1789,18 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the entitlement specified in the request. Updated fields in the entitlement need to be
-   * specified in an update mask. The changes made to an entitlement are applicable only on future
-   * grants of the entitlement. However, if new approvers are added or existing approvers are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the entitlement specified in the request. Updated fields in the entitlement need to
+   * be specified in an update mask. The changes made to an entitlement are applicable only on
+   * future grants of the entitlement. However, if new approvers are added or existing approvers are
    * removed from the approval workflow, the changes are effective on existing grants.
    *
    * <p>The following fields are not supported for updates:
@@ -1681,9 +1841,17 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the entitlement specified in the request. Updated fields in the entitlement need to be
-   * specified in an update mask. The changes made to an entitlement are applicable only on future
-   * grants of the entitlement. However, if new approvers are added or existing approvers are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>Updates the entitlement specified in the request. Updated fields in the entitlement need to
+   * be specified in an update mask. The changes made to an entitlement are applicable only on
+   * future grants of the entitlement. However, if new approvers are added or existing approvers are
    * removed from the approval workflow, the changes are effective on existing grants.
    *
    * <p>The following fields are not supported for updates:
@@ -1863,7 +2031,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists grants for a given entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGrants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Lists grants for a given entitlement.
    *
    * <p>Sample code:
    *
@@ -1983,7 +2158,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `SearchGrants` returns grants that are related to the calling user in the specified way.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchGrants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`SearchGrants` returns grants that are related to the calling user in the specified way.
    *
    * <p>Sample code:
    *
@@ -2119,7 +2301,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get details of a single grant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGrant(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Get details of a single grant.
    *
    * <p>Sample code:
    *
@@ -2253,7 +2441,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new grant in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createGrant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Creates a new grant in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -2321,8 +2515,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ApproveGrant` is used to approve a grant. This method can only be called on a grant when it's
-   * in the `APPROVAL_AWAITED` state. This operation can't be undone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code approveGrant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`ApproveGrant` is used to approve a grant. This method can only be called on a grant when
+   * it's in the `APPROVAL_AWAITED` state. This operation can't be undone.
    *
    * <p>Sample code:
    *
@@ -2389,8 +2589,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `DenyGrant` is used to deny a grant. This method can only be called on a grant when it's in the
-   * `APPROVAL_AWAITED` state. This operation can't be undone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code denyGrant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`DenyGrant` is used to deny a grant. This method can only be called on a grant when it's in
+   * the `APPROVAL_AWAITED` state. This operation can't be undone.
    *
    * <p>Sample code:
    *
@@ -2426,6 +2632,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * `RevokeGrant` is used to immediately revoke access for a grant. This method can be called when
    * the grant is in a non-terminal state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2449,7 +2665,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Grant, OperationMetadata> revokeGrantAsync(
       RevokeGrantRequest request) {
@@ -2458,8 +2673,17 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `RevokeGrant` is used to immediately revoke access for a grant. This method can be called when
-   * the grant is in a non-terminal state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code revokeGrantAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>`RevokeGrant` is used to immediately revoke access for a grant. This method can be called
+   * when the grant is in a non-terminal state.
    *
    * <p>Sample code:
    *
@@ -2493,8 +2717,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `RevokeGrant` is used to immediately revoke access for a grant. This method can be called when
-   * the grant is in a non-terminal state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code revokeGrantAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>`RevokeGrant` is used to immediately revoke access for a grant. This method can be called
+   * when the grant is in a non-terminal state.
    *
    * <p>Sample code:
    *
@@ -2596,7 +2828,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2663,7 +2902,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

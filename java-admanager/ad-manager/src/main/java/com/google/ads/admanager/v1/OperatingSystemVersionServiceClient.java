@@ -311,7 +311,14 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `OperatingSystemVersion` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getOperatingSystemVersion(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OperatingSystemVersionServiceSettings}.
+   *
+   * <p>Retrieves a `OperatingSystemVersion` object.
    *
    * <p>Sample code:
    *
@@ -490,7 +497,14 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `OperatingSystemVersion` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOperatingSystemVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OperatingSystemVersionServiceSettings}.
+   *
+   * <p>Lists `OperatingSystemVersion` objects.
    *
    * <p>Sample code:
    *

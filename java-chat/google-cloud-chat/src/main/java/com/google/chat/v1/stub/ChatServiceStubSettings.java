@@ -26,6 +26,7 @@ import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
@@ -56,8 +57,11 @@ import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.chat.v1.AppendStreamMessageContentRequest;
 import com.google.chat.v1.Attachment;
 import com.google.chat.v1.Availability;
+import com.google.chat.v1.CommitStreamMessageRequest;
+import com.google.chat.v1.CommitStreamMessageResponse;
 import com.google.chat.v1.CompleteImportSpaceRequest;
 import com.google.chat.v1.CompleteImportSpaceResponse;
 import com.google.chat.v1.CreateCustomEmojiRequest;
@@ -67,6 +71,7 @@ import com.google.chat.v1.CreateMessageRequest;
 import com.google.chat.v1.CreateReactionRequest;
 import com.google.chat.v1.CreateSectionRequest;
 import com.google.chat.v1.CreateSpaceRequest;
+import com.google.chat.v1.CreateStreamMessageRequest;
 import com.google.chat.v1.CustomEmoji;
 import com.google.chat.v1.DeleteCustomEmojiRequest;
 import com.google.chat.v1.DeleteMembershipRequest;
@@ -75,6 +80,7 @@ import com.google.chat.v1.DeleteMessageRequest;
 import com.google.chat.v1.DeleteReactionRequest;
 import com.google.chat.v1.DeleteSectionRequest;
 import com.google.chat.v1.DeleteSpaceRequest;
+import com.google.chat.v1.DeleteStreamMessageRequest;
 import com.google.chat.v1.FindDirectMessageRequest;
 import com.google.chat.v1.FindGroupChatsRequest;
 import com.google.chat.v1.FindGroupChatsResponse;
@@ -88,6 +94,7 @@ import com.google.chat.v1.GetSpaceNotificationSettingRequest;
 import com.google.chat.v1.GetSpaceReadStateRequest;
 import com.google.chat.v1.GetSpaceRequest;
 import com.google.chat.v1.GetThreadReadStateRequest;
+import com.google.chat.v1.GetThreadRequest;
 import com.google.chat.v1.ListCustomEmojisRequest;
 import com.google.chat.v1.ListCustomEmojisResponse;
 import com.google.chat.v1.ListMembershipsRequest;
@@ -106,6 +113,8 @@ import com.google.chat.v1.ListSpaceEventsRequest;
 import com.google.chat.v1.ListSpaceEventsResponse;
 import com.google.chat.v1.ListSpacesRequest;
 import com.google.chat.v1.ListSpacesResponse;
+import com.google.chat.v1.ListThreadsRequest;
+import com.google.chat.v1.ListThreadsResponse;
 import com.google.chat.v1.MarkAsActiveRequest;
 import com.google.chat.v1.MarkAsAwayRequest;
 import com.google.chat.v1.MarkAsDoNotDisturbRequest;
@@ -131,6 +140,8 @@ import com.google.chat.v1.Space;
 import com.google.chat.v1.SpaceEvent;
 import com.google.chat.v1.SpaceNotificationSetting;
 import com.google.chat.v1.SpaceReadState;
+import com.google.chat.v1.StreamMessage;
+import com.google.chat.v1.Thread;
 import com.google.chat.v1.ThreadReadState;
 import com.google.chat.v1.UpdateAvailabilityRequest;
 import com.google.chat.v1.UpdateMembershipRequest;
@@ -139,7 +150,9 @@ import com.google.chat.v1.UpdateSectionRequest;
 import com.google.chat.v1.UpdateSpaceNotificationSettingRequest;
 import com.google.chat.v1.UpdateSpaceReadStateRequest;
 import com.google.chat.v1.UpdateSpaceRequest;
+import com.google.chat.v1.UpdateStreamMessageRequest;
 import com.google.chat.v1.UpdateThreadReadStateRequest;
+import com.google.chat.v1.UpdateThreadRequest;
 import com.google.chat.v1.UploadAttachmentRequest;
 import com.google.chat.v1.UploadAttachmentResponse;
 import com.google.common.collect.ImmutableList;
@@ -267,6 +280,15 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
   private final PagedCallSettings<
           SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
       searchMessagesSettings;
+  private final UnaryCallSettings<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageSettings;
+  private final UnaryCallSettings<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentSettings;
+  private final UnaryCallSettings<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageSettings;
+  private final UnaryCallSettings<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageSettings;
+  private final UnaryCallSettings<DeleteStreamMessageRequest, Empty> deleteStreamMessageSettings;
   private final UnaryCallSettings<GetAttachmentRequest, Attachment> getAttachmentSettings;
   private final UnaryCallSettings<UploadAttachmentRequest, UploadAttachmentResponse>
       uploadAttachmentSettings;
@@ -313,6 +335,10 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       updateThreadReadStateSettings;
   private final UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings;
+  private final UnaryCallSettings<GetThreadRequest, Thread> getThreadSettings;
+  private final UnaryCallSettings<UpdateThreadRequest, Thread> updateThreadSettings;
+  private final PagedCallSettings<ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+      listThreadsSettings;
   private final UnaryCallSettings<GetAvailabilityRequest, Availability> getAvailabilitySettings;
   private final UnaryCallSettings<MarkAsActiveRequest, Availability> markAsActiveSettings;
   private final UnaryCallSettings<MarkAsAwayRequest, Availability> markAsAwaySettings;
@@ -664,6 +690,40 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
             }
           };
 
+  private static final PagedListDescriptor<ListThreadsRequest, ListThreadsResponse, Thread>
+      LIST_THREADS_PAGE_STR_DESC =
+          new PagedListDescriptor<ListThreadsRequest, ListThreadsResponse, Thread>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListThreadsRequest injectToken(ListThreadsRequest payload, String token) {
+              return ListThreadsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListThreadsRequest injectPageSize(ListThreadsRequest payload, int pageSize) {
+              return ListThreadsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListThreadsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListThreadsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Thread> extractResources(ListThreadsResponse payload) {
+              return payload.getThreadsList();
+            }
+          };
+
   private static final PagedListDescriptor<
           ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent>
       LIST_SPACE_EVENTS_PAGE_STR_DESC =
@@ -930,6 +990,23 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
           };
 
   private static final PagedListResponseFactory<
+          ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+      LIST_THREADS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>() {
+            @Override
+            public ApiFuture<ListThreadsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListThreadsRequest, ListThreadsResponse> callable,
+                ListThreadsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListThreadsResponse> futureResponse) {
+              PageContext<ListThreadsRequest, ListThreadsResponse, Thread> pageContext =
+                  PageContext.create(callable, LIST_THREADS_PAGE_STR_DESC, request, context);
+              return ListThreadsPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
           ListSpaceEventsRequest, ListSpaceEventsResponse, ListSpaceEventsPagedResponse>
       LIST_SPACE_EVENTS_PAGE_STR_FACT =
           new PagedListResponseFactory<
@@ -1025,6 +1102,35 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
           SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
       searchMessagesSettings() {
     return searchMessagesSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createStreamMessage. */
+  public UnaryCallSettings<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageSettings() {
+    return createStreamMessageSettings;
+  }
+
+  /** Returns the object with the settings used for calls to appendStreamMessageContent. */
+  public UnaryCallSettings<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentSettings() {
+    return appendStreamMessageContentSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateStreamMessage. */
+  public UnaryCallSettings<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageSettings() {
+    return updateStreamMessageSettings;
+  }
+
+  /** Returns the object with the settings used for calls to commitStreamMessage. */
+  public UnaryCallSettings<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageSettings() {
+    return commitStreamMessageSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteStreamMessage. */
+  public UnaryCallSettings<DeleteStreamMessageRequest, Empty> deleteStreamMessageSettings() {
+    return deleteStreamMessageSettings;
   }
 
   /** Returns the object with the settings used for calls to getAttachment. */
@@ -1184,6 +1290,22 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
   public UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings() {
     return getThreadReadStateSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getThread. */
+  public UnaryCallSettings<GetThreadRequest, Thread> getThreadSettings() {
+    return getThreadSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateThread. */
+  public UnaryCallSettings<UpdateThreadRequest, Thread> updateThreadSettings() {
+    return updateThreadSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listThreads. */
+  public PagedCallSettings<ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+      listThreadsSettings() {
+    return listThreadsSettings;
   }
 
   /** Returns the object with the settings used for calls to getAvailability. */
@@ -1400,6 +1522,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     updateMessageSettings = settingsBuilder.updateMessageSettings().build();
     deleteMessageSettings = settingsBuilder.deleteMessageSettings().build();
     searchMessagesSettings = settingsBuilder.searchMessagesSettings().build();
+    createStreamMessageSettings = settingsBuilder.createStreamMessageSettings().build();
+    appendStreamMessageContentSettings =
+        settingsBuilder.appendStreamMessageContentSettings().build();
+    updateStreamMessageSettings = settingsBuilder.updateStreamMessageSettings().build();
+    commitStreamMessageSettings = settingsBuilder.commitStreamMessageSettings().build();
+    deleteStreamMessageSettings = settingsBuilder.deleteStreamMessageSettings().build();
     getAttachmentSettings = settingsBuilder.getAttachmentSettings().build();
     uploadAttachmentSettings = settingsBuilder.uploadAttachmentSettings().build();
     listSpacesSettings = settingsBuilder.listSpacesSettings().build();
@@ -1429,6 +1557,9 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     updateSpaceReadStateSettings = settingsBuilder.updateSpaceReadStateSettings().build();
     updateThreadReadStateSettings = settingsBuilder.updateThreadReadStateSettings().build();
     getThreadReadStateSettings = settingsBuilder.getThreadReadStateSettings().build();
+    getThreadSettings = settingsBuilder.getThreadSettings().build();
+    updateThreadSettings = settingsBuilder.updateThreadSettings().build();
+    listThreadsSettings = settingsBuilder.listThreadsSettings().build();
     getAvailabilitySettings = settingsBuilder.getAvailabilitySettings().build();
     markAsActiveSettings = settingsBuilder.markAsActiveSettings().build();
     markAsAwaySettings = settingsBuilder.markAsAwaySettings().build();
@@ -1476,6 +1607,16 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     private final PagedCallSettings.Builder<
             SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
         searchMessagesSettings;
+    private final UnaryCallSettings.Builder<CreateStreamMessageRequest, StreamMessage>
+        createStreamMessageSettings;
+    private final UnaryCallSettings.Builder<AppendStreamMessageContentRequest, StreamMessage>
+        appendStreamMessageContentSettings;
+    private final UnaryCallSettings.Builder<UpdateStreamMessageRequest, StreamMessage>
+        updateStreamMessageSettings;
+    private final UnaryCallSettings.Builder<CommitStreamMessageRequest, CommitStreamMessageResponse>
+        commitStreamMessageSettings;
+    private final UnaryCallSettings.Builder<DeleteStreamMessageRequest, Empty>
+        deleteStreamMessageSettings;
     private final UnaryCallSettings.Builder<GetAttachmentRequest, Attachment> getAttachmentSettings;
     private final UnaryCallSettings.Builder<UploadAttachmentRequest, UploadAttachmentResponse>
         uploadAttachmentSettings;
@@ -1532,6 +1673,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
         updateThreadReadStateSettings;
     private final UnaryCallSettings.Builder<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateSettings;
+    private final UnaryCallSettings.Builder<GetThreadRequest, Thread> getThreadSettings;
+    private final UnaryCallSettings.Builder<UpdateThreadRequest, Thread> updateThreadSettings;
+    private final PagedCallSettings.Builder<
+            ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+        listThreadsSettings;
     private final UnaryCallSettings.Builder<GetAvailabilityRequest, Availability>
         getAvailabilitySettings;
     private final UnaryCallSettings.Builder<MarkAsActiveRequest, Availability> markAsActiveSettings;
@@ -1614,6 +1760,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       updateMessageSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteMessageSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       searchMessagesSettings = PagedCallSettings.newBuilder(SEARCH_MESSAGES_PAGE_STR_FACT);
+      createStreamMessageSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      appendStreamMessageContentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateStreamMessageSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      commitStreamMessageSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      deleteStreamMessageSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getAttachmentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       uploadAttachmentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listSpacesSettings = PagedCallSettings.newBuilder(LIST_SPACES_PAGE_STR_FACT);
@@ -1643,6 +1794,9 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       updateSpaceReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       updateThreadReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getThreadReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getThreadSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateThreadSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listThreadsSettings = PagedCallSettings.newBuilder(LIST_THREADS_PAGE_STR_FACT);
       getAvailabilitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       markAsActiveSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       markAsAwaySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -1671,6 +1825,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               updateMessageSettings,
               deleteMessageSettings,
               searchMessagesSettings,
+              createStreamMessageSettings,
+              appendStreamMessageContentSettings,
+              updateStreamMessageSettings,
+              commitStreamMessageSettings,
+              deleteStreamMessageSettings,
               getAttachmentSettings,
               uploadAttachmentSettings,
               listSpacesSettings,
@@ -1700,6 +1859,9 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               updateSpaceReadStateSettings,
               updateThreadReadStateSettings,
               getThreadReadStateSettings,
+              getThreadSettings,
+              updateThreadSettings,
+              listThreadsSettings,
               getAvailabilitySettings,
               markAsActiveSettings,
               markAsAwaySettings,
@@ -1731,6 +1893,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       updateMessageSettings = settings.updateMessageSettings.toBuilder();
       deleteMessageSettings = settings.deleteMessageSettings.toBuilder();
       searchMessagesSettings = settings.searchMessagesSettings.toBuilder();
+      createStreamMessageSettings = settings.createStreamMessageSettings.toBuilder();
+      appendStreamMessageContentSettings = settings.appendStreamMessageContentSettings.toBuilder();
+      updateStreamMessageSettings = settings.updateStreamMessageSettings.toBuilder();
+      commitStreamMessageSettings = settings.commitStreamMessageSettings.toBuilder();
+      deleteStreamMessageSettings = settings.deleteStreamMessageSettings.toBuilder();
       getAttachmentSettings = settings.getAttachmentSettings.toBuilder();
       uploadAttachmentSettings = settings.uploadAttachmentSettings.toBuilder();
       listSpacesSettings = settings.listSpacesSettings.toBuilder();
@@ -1760,6 +1927,9 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       updateSpaceReadStateSettings = settings.updateSpaceReadStateSettings.toBuilder();
       updateThreadReadStateSettings = settings.updateThreadReadStateSettings.toBuilder();
       getThreadReadStateSettings = settings.getThreadReadStateSettings.toBuilder();
+      getThreadSettings = settings.getThreadSettings.toBuilder();
+      updateThreadSettings = settings.updateThreadSettings.toBuilder();
+      listThreadsSettings = settings.listThreadsSettings.toBuilder();
       getAvailabilitySettings = settings.getAvailabilitySettings.toBuilder();
       markAsActiveSettings = settings.markAsActiveSettings.toBuilder();
       markAsAwaySettings = settings.markAsAwaySettings.toBuilder();
@@ -1790,6 +1960,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               updateMessageSettings,
               deleteMessageSettings,
               searchMessagesSettings,
+              createStreamMessageSettings,
+              appendStreamMessageContentSettings,
+              updateStreamMessageSettings,
+              commitStreamMessageSettings,
+              deleteStreamMessageSettings,
               getAttachmentSettings,
               uploadAttachmentSettings,
               listSpacesSettings,
@@ -1819,6 +1994,9 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               updateSpaceReadStateSettings,
               updateThreadReadStateSettings,
               getThreadReadStateSettings,
+              getThreadSettings,
+              updateThreadSettings,
+              listThreadsSettings,
               getAvailabilitySettings,
               markAsActiveSettings,
               markAsAwaySettings,
@@ -1900,6 +2078,31 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
 
       builder
           .searchMessagesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .createStreamMessageSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .appendStreamMessageContentSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateStreamMessageSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .commitStreamMessageSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .deleteStreamMessageSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -2045,6 +2248,21 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
 
       builder
           .getThreadReadStateSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .getThreadSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateThreadSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .listThreadsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -2195,6 +2413,36 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
             SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
         searchMessagesSettings() {
       return searchMessagesSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createStreamMessage. */
+    public UnaryCallSettings.Builder<CreateStreamMessageRequest, StreamMessage>
+        createStreamMessageSettings() {
+      return createStreamMessageSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to appendStreamMessageContent. */
+    public UnaryCallSettings.Builder<AppendStreamMessageContentRequest, StreamMessage>
+        appendStreamMessageContentSettings() {
+      return appendStreamMessageContentSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateStreamMessage. */
+    public UnaryCallSettings.Builder<UpdateStreamMessageRequest, StreamMessage>
+        updateStreamMessageSettings() {
+      return updateStreamMessageSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to commitStreamMessage. */
+    public UnaryCallSettings.Builder<CommitStreamMessageRequest, CommitStreamMessageResponse>
+        commitStreamMessageSettings() {
+      return commitStreamMessageSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteStreamMessage. */
+    public UnaryCallSettings.Builder<DeleteStreamMessageRequest, Empty>
+        deleteStreamMessageSettings() {
+      return deleteStreamMessageSettings;
     }
 
     /** Returns the builder for the settings used for calls to getAttachment. */
@@ -2362,6 +2610,23 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     public UnaryCallSettings.Builder<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateSettings() {
       return getThreadReadStateSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getThread. */
+    public UnaryCallSettings.Builder<GetThreadRequest, Thread> getThreadSettings() {
+      return getThreadSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateThread. */
+    public UnaryCallSettings.Builder<UpdateThreadRequest, Thread> updateThreadSettings() {
+      return updateThreadSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listThreads. */
+    public PagedCallSettings.Builder<
+            ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+        listThreadsSettings() {
+      return listThreadsSettings;
     }
 
     /** Returns the builder for the settings used for calls to getAvailability. */

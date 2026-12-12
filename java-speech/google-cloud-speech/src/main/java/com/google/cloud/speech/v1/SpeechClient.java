@@ -308,7 +308,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs synchronous speech recognition: receive results after all audio has been sent and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code recognize(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Performs synchronous speech recognition: receive results after all audio has been sent and
    * processed.
    *
    * <p>Sample code:
@@ -342,6 +348,16 @@ public class SpeechClient implements BackgroundResource {
    * `LongRunningRecognizeResponse` message. For more information on asynchronous speech
    * recognition, see the [how-to](https://cloud.google.com/speech-to-text/docs/async-recognize).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -361,7 +377,6 @@ public class SpeechClient implements BackgroundResource {
    * @param config Required. Provides information to the recognizer that specifies how to process
    *     the request.
    * @param audio Required. The audio data to be recognized.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LongRunningRecognizeResponse, LongRunningRecognizeMetadata>
       longRunningRecognizeAsync(RecognitionConfig config, RecognitionAudio audio) {
@@ -376,6 +391,16 @@ public class SpeechClient implements BackgroundResource {
    * interface. Returns either an `Operation.error` or an `Operation.response` which contains a
    * `LongRunningRecognizeResponse` message. For more information on asynchronous speech
    * recognition, see the [how-to](https://cloud.google.com/speech-to-text/docs/async-recognize).
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -397,7 +422,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LongRunningRecognizeResponse, LongRunningRecognizeMetadata>
       longRunningRecognizeAsync(LongRunningRecognizeRequest request) {
@@ -406,10 +430,20 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs asynchronous speech recognition: receive results via the google.longrunning.Operations
-   * interface. Returns either an `Operation.error` or an `Operation.response` which contains a
-   * `LongRunningRecognizeResponse` message. For more information on asynchronous speech
-   * recognition, see the [how-to](https://cloud.google.com/speech-to-text/docs/async-recognize).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code longRunningRecognizeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Performs asynchronous speech recognition: receive results via the
+   * google.longrunning.Operations interface. Returns either an `Operation.error` or an
+   * `Operation.response` which contains a `LongRunningRecognizeResponse` message. For more
+   * information on asynchronous speech recognition, see the
+   * [how-to](https://cloud.google.com/speech-to-text/docs/async-recognize).
    *
    * <p>Sample code:
    *
@@ -441,10 +475,19 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs asynchronous speech recognition: receive results via the google.longrunning.Operations
-   * interface. Returns either an `Operation.error` or an `Operation.response` which contains a
-   * `LongRunningRecognizeResponse` message. For more information on asynchronous speech
-   * recognition, see the [how-to](https://cloud.google.com/speech-to-text/docs/async-recognize).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code longRunningRecognizeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Performs asynchronous speech recognition: receive results via the
+   * google.longrunning.Operations interface. Returns either an `Operation.error` or an
+   * `Operation.response` which contains a `LongRunningRecognizeResponse` message. For more
+   * information on asynchronous speech recognition, see the
+   * [how-to](https://cloud.google.com/speech-to-text/docs/async-recognize).
    *
    * <p>Sample code:
    *

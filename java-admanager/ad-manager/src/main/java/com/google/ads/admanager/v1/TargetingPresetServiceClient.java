@@ -389,7 +389,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `TargetingPreset` object. Note: Deactivated targeting presets are "logically
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTargetingPreset(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Retrieves a `TargetingPreset` object. Note: Deactivated targeting presets are "logically
    * deleted" (filtered out) by the get logic in the manager layer, so they will not be returned by
    * the `GetTargetingPreset` RPC.
    *
@@ -563,7 +570,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Lists `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -709,7 +723,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `TargetingPreset` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTargetingPreset(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Creates a `TargetingPreset` object.
    *
    * <p>Sample code:
    *
@@ -848,7 +869,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Creates `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -946,7 +974,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `TargetingPreset` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTargetingPreset(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Updates a `TargetingPreset` object.
    *
    * <p>Sample code:
    *
@@ -1085,7 +1120,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Batch updates `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -1219,7 +1261,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch deactivates `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Batch deactivates `TargetingPreset` objects.
    *
    * <p>Sample code:
    *

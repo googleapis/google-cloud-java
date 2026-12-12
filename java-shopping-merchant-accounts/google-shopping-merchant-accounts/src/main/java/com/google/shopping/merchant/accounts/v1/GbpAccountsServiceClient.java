@@ -352,7 +352,14 @@ public class GbpAccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the GBP accounts for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGbpAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GbpAccountsServiceSettings}.
+   *
+   * <p>List the GBP accounts for a given merchant.
    *
    * <p>Sample code:
    *
@@ -490,7 +497,13 @@ public class GbpAccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Link the specified merchant to a GBP account for all countries.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code linkGbpAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GbpAccountsServiceSettings}.
+   *
+   * <p>Link the specified merchant to a GBP account for all countries.
    *
    * <p>To run this method, you must have admin access to the Merchant Center account. If you don't
    * have admin access, the request fails with the error message `User is not an administrator of

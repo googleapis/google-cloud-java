@@ -372,7 +372,14 @@ public class ReportErrorsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Report an individual error event and record the event to a log.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportErrorEvent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReportErrorsServiceSettings}.
+   *
+   * <p>Report an individual error event and record the event to a log.
    *
    * <p>This endpoint accepts &#42;&#42;either&#42;&#42; an OAuth token,
    *

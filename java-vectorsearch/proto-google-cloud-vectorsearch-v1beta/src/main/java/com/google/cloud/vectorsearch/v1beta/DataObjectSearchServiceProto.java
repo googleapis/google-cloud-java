@@ -77,6 +77,14 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_vectorsearch_v1beta_TextSearch_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_vectorsearch_v1beta_StructuredQuery_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_vectorsearch_v1beta_StructuredQuery_fieldAccessorTable;
@@ -96,6 +104,18 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
       internal_static_google_cloud_vectorsearch_v1beta_CombinedQuery_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_vectorsearch_v1beta_CombinedQuery_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_ValueFacet_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_ValueFacet_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_Range_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_Range_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -129,6 +149,14 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_vectorsearch_v1beta_SearchResponseMetadata_IndexInfo_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_FacetResult_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_FacetResult_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_FacetResult_Bucket_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_FacetResult_Bucket_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsResponse_fieldAccessorTable;
@@ -156,6 +184,10 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
       internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_BatchSearchMetadataOptions_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -257,7 +289,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
           + "\005top_k\030\004 \001(\005B\004\342A\001\001H\000\210\001\001\022G\n"
           + "\013search_hint\030\007"
           + " \001(\0132,.google.cloud.vectorsearch.v1beta.SearchHintB\004\342A\001\001B\010\n"
-          + "\006_top_k\"\272\002\n\n"
+          + "\006_top_k\"\214\007\n\n"
           + "TextSearch\022\031\n"
           + "\013search_text\030\001 \001(\tB\004\342A\001\001\022\036\n"
           + "\020data_field_names\030\002 \003(\tB\004\342A\001\001\022K\n\r"
@@ -266,11 +298,34 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
           + "\005top_k\030\004 \001(\005B\004\342A\001\001H\000\210\001\001\022-\n"
           + "\006filter\030\005 \001(\0132\027.google.protobuf.StructB\004\342A\001\001\022Q\n"
           + "\020structured_query\030\006"
-          + " \001(\01321.google.cloud.vectorsearch.v1beta.StructuredQueryB\004\342A\001\001B\010\n"
+          + " \001(\01321.google.cloud.vectorsearch.v1beta.StructuredQueryB\004\342A\001\001\022J\n"
+          + "\005sorts\030\007"
+          + " \003(\01325.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecB\004\342A\001\001\022L\n"
+          + "\006facets\030\010 "
+          + "\003(\01326.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecB\004\342A\001\001\022"
+          + " \n"
+          + "\022return_total_count\030\t \001(\010B\004\342A\001\001\032\330\001\n"
+          + "\010SortSpec\022\025\n"
+          + "\005field\030\001 \001(\tB\004\342A\001\001H\000\022\031\n"
+          + "\trelevance\030\002 \001(\010B\004\342A\001\001H\000\022X\n"
+          + "\tdirection\030\003 \001(\0162?.google.cloud.vec"
+          + "torsearch.v1beta.TextSearch.SortSpec.DirectionB\004\342A\001\001\"9\n"
+          + "\tDirection\022\031\n"
+          + "\025DIRECTION_UNSPECIFIED\020\000\022\007\n"
+          + "\003ASC\020\001\022\010\n"
+          + "\004DESC\020\002B\005\n"
+          + "\003key\032\270\001\n"
+          + "\tFacetSpec\022C\n"
+          + "\005value\030\002 \001(\0132,.google.clo"
+          + "ud.vectorsearch.v1beta.ValueFacetB\004\342A\001\001H\000\022C\n"
+          + "\005range\030\003"
+          + " \001(\0132,.google.cloud.vectorsearch.v1beta.RangeFacetB\004\342A\001\001H\000\022\023\n"
+          + "\005field\030\001 \001(\tB\004\342A\001\002B\014\n\n"
+          + "facet_typeB\010\n"
           + "\006_top_k\"\206\002\n"
           + "\017StructuredQuery\022A\n"
-          + "\004text\030\001 \001(\0132+.go"
-          + "ogle.cloud.vectorsearch.v1beta.TextQueryB\004\342A\001\001H\000\022C\n"
+          + "\004text\030\001 \001(\0132+.google.c"
+          + "loud.vectorsearch.v1beta.TextQueryB\004\342A\001\001H\000\022C\n"
           + "\005unary\030\002"
           + " \001(\0132,.google.cloud.vectorsearch.v1beta.UnaryQueryB\004\342A\001\001H\000\022H\n"
           + "\007combine\030\003"
@@ -280,10 +335,10 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
           + "\tTextQuery\022\022\n"
           + "\004text\030\001 \001(\tB\004\342A\001\002\022\024\n"
           + "\006fields\030\002 \003(\tB\004\342A\001\002\022O\n\n"
-          + "match_type\030\003 \001(\01625.google.cloud.ve"
-          + "ctorsearch.v1beta.TextQuery.MatchTypeB\004\342A\001\001\022S\n"
-          + "\021query_enhancement\030\004 \001(\01322.google."
-          + "cloud.vectorsearch.v1beta.QueryEnhancementB\004\342A\001\001\"<\n"
+          + "match_type\030\003"
+          + " \001(\01625.google.cloud.vectorsearch.v1beta.TextQuery.MatchTypeB\004\342A\001\001\022S\n"
+          + "\021query_enhancement\030\004 \001(\01322.google.cloud."
+          + "vectorsearch.v1beta.QueryEnhancementB\004\342A\001\001\"<\n"
           + "\tMatchType\022\032\n"
           + "\026MATCH_TYPE_UNSPECIFIED\020\000\022\010\n"
           + "\004TEXT\020\001\022\t\n"
@@ -292,79 +347,111 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
           + "\007enabled\030\001 \001(\010B\004\342A\001\001\022\033\n\r"
           + "language_code\030\002 \001(\tB\004\342A\001\001\"\320\001\n\n"
           + "UnaryQuery\022G\n"
-          + "\002op\030\001"
-          + " \001(\01625.google.cloud.vectorsearch.v1beta.UnaryQuery.OperatorB\004\342A\001\002\022J\n"
-          + "\tsub_query\030\002"
-          + " \001(\01321.google.cloud.vectorsearch.v1beta.StructuredQueryB\004\342A\001\002\"-\n"
+          + "\002op\030\001 "
+          + "\001(\01625.google.cloud.vectorsearch.v1beta.UnaryQuery.OperatorB\004\342A\001\002\022J\n"
+          + "\tsub_query\030\002 "
+          + "\001(\01321.google.cloud.vectorsearch.v1beta.StructuredQueryB\004\342A\001\002\"-\n"
           + "\010Operator\022\030\n"
           + "\024OPERATOR_UNSPECIFIED\020\000\022\007\n"
           + "\003NOT\020\001\"\340\001\n\r"
           + "CombinedQuery\022J\n"
-          + "\002op\030\001 \001(\01628.google.cloud.v"
-          + "ectorsearch.v1beta.CombinedQuery.OperatorB\004\342A\001\002\022L\n"
-          + "\013sub_queries\030\002 \003(\01321.google.cl"
-          + "oud.vectorsearch.v1beta.StructuredQueryB\004\342A\001\002\"5\n"
+          + "\002op\030\001 \001(\01628.google.cloud.vectors"
+          + "earch.v1beta.CombinedQuery.OperatorB\004\342A\001\002\022L\n"
+          + "\013sub_queries\030\002 \003(\01321.google.cloud.ve"
+          + "ctorsearch.v1beta.StructuredQueryB\004\342A\001\002\"5\n"
           + "\010Operator\022\030\n"
           + "\024OPERATOR_UNSPECIFIED\020\000\022\007\n"
           + "\003AND\020\001\022\006\n"
-          + "\002OR\020\002\"\376\002\n"
+          + "\002OR\020\002\",\n\n"
+          + "ValueFacet\022\036\n"
+          + "\020max_bucket_count\030\001 \001(\005B\004\342A\001\001\"\273\001\n\n"
+          + "RangeFacet\022H\n"
+          + "\006ranges\030\001"
+          + " \003(\01322.google.cloud.vectorsearch.v1beta.RangeFacet.RangeB\004\342A\001\002\032c\n"
+          + "\005Range\022\036\n"
+          + "\013start_value\030\001 \001(\001B\004\342A\001\001H\000\210\001\001\022\034\n"
+          + "\tend_value\030\002 \001(\001B\004\342A\001\001H\001\210\001\001B\016\n"
+          + "\014_start_valueB\014\n\n"
+          + "_end_value\"\376\002\n"
           + "\030SearchDataObjectsRequest\022G\n\r"
-          + "vector_search\030\002 \001(\0132..googl"
-          + "e.cloud.vectorsearch.v1beta.VectorSearchH\000\022K\n"
-          + "\017semantic_search\030\004 \001(\01320.google.clo"
-          + "ud.vectorsearch.v1beta.SemanticSearchH\000\022I\n"
+          + "vector_search\030\002"
+          + " \001(\0132..google.cloud.vectorsearch.v1beta.VectorSearchH\000\022K\n"
+          + "\017semantic_search\030\004"
+          + " \001(\01320.google.cloud.vectorsearch.v1beta.SemanticSearchH\000\022I\n"
           + "\013text_search\030\007"
           + " \001(\0132,.google.cloud.vectorsearch.v1beta.TextSearchB\004\342A\001\001H\000\022?\n"
           + "\006parent\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&vectorsearch.googleapis.com/Collection\022\027\n"
           + "\tpage_size\030\005 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\006 \001(\tB\004\342A\001\001B\r\n"
-          + "\013search_type\"\300\006\n"
+          + "\013search_type\"\261\007\n"
           + "\014SearchResult\022G\n"
-          + "\013data_object\030\001 "
-          + "\001(\0132,.google.cloud.vectorsearch.v1beta.DataObjectB\004\342A\001\003\022\033\n"
+          + "\013data_object\030\001 \001(\0132,.goog"
+          + "le.cloud.vectorsearch.v1beta.DataObjectB\004\342A\001\003\022\033\n"
           + "\010distance\030\002 \001(\001B\004\342A\001\003H\000\210\001\001\022i\n"
-          + "\026search_result_metadata\030\003 \001(\0132C.g"
-          + "oogle.cloud.vectorsearch.v1beta.SearchResult.SearchResultMetadataB\004\342A\001\003\032\321\004\n"
+          + "\026search_result_metadata\030\003 \001(\0132C.google.clou"
+          + "d.vectorsearch.v1beta.SearchResult.SearchResultMetadataB\004\342A\001\003\032\302\005\n"
           + "\024SearchResultMetadata\022r\n"
-          + "\020search_distances\030\001 \003(\0132R.google.cloud.vectorsearch.v1beta.Se"
-          + "archResult.SearchResultMetadata.SearchDistanceB\004\342A\001\003\022t\n"
-          + "\021rrf_ranker_result\030\002 \001(\0132S.google.cloud.vectorsearch.v1beta.Searc"
-          + "hResult.SearchResultMetadata.RrfRankerResultB\004\342A\001\003\022z\n"
-          + "\024vertex_ranker_result\030\003 \001(\0132V.google.cloud.vectorsearch.v1beta.Sear"
-          + "chResult.SearchResultMetadata.VertexRankerResultB\004\342A\001\003\032X\n"
-          + "\016SearchDistance\022\032\n"
-          + "\014search_index\030\001 \001(\005B\004\342A\001\003\022\022\n"
-          + "\004rank\030\002 \001(\005B\004\342A\001\003\022\026\n"
-          + "\010distance\030\003 \001(\001B\004\342A\001\003\032:\n"
-          + "\017RrfRankerResult\022\022\n"
-          + "\004rank\030\001 \001(\005B\004\342A\001\003\022\023\n"
-          + "\005score\030\002 \001(\001B\004\342A\001\003\032=\n"
-          + "\022VertexRankerResult\022\022\n"
-          + "\004rank\030\001 \001(\005B\004\342A\001\003\022\023\n"
-          + "\005score\030\002 \001(\001B\004\342A\001\003B\013\n"
+          + "\020search_distances\030\001 \003(\0132R.google.cloud.vectorsearch.v1beta.SearchResult"
+          + ".SearchResultMetadata.SearchDistanceB\004\342A\001\003\022t\n"
+          + "\021rrf_ranker_result\030\002 \001(\0132S.google.c"
+          + "loud.vectorsearch.v1beta.SearchResult.Se"
+          + "archResultMetadata.RrfRankerResultB\004\342A\001\003\022z\n"
+          + "\024vertex_ranker_result\030\003 \001(\0132V.google."
+          + "cloud.vectorsearch.v1beta.SearchResult.S"
+          + "earchResultMetadata.VertexRankerResultB\004\342A\001\003\032\216\001\n"
+          + "\016SearchDistance\022\037\n"
+          + "\014search_index\030\001 \001(\005B\004\342A\001\003H\000\210\001\001\022\027\n"
+          + "\004rank\030\002 \001(\005B\004\342A\001\003H\001\210\001\001\022\033\n"
+          + "\010distance\030\003 \001(\001B\004\342A\001\003H\002\210\001\001B\017\n\r"
+          + "_search_indexB\007\n"
+          + "\005_rankB\013\n"
+          + "\t_distance\032W\n"
+          + "\017RrfRankerResult\022\027\n"
+          + "\004rank\030\001 \001(\005B\004\342A\001\003H\000\210\001\001\022\030\n"
+          + "\005score\030\002 \001(\001B\004\342A\001\003H\001\210\001\001B\007\n"
+          + "\005_rankB\010\n"
+          + "\006_score\032Z\n"
+          + "\022VertexRankerResult\022\027\n"
+          + "\004rank\030\001 \001(\005B\004\342A\001\003H\000\210\001\001\022\030\n"
+          + "\005score\030\002 \001(\001B\004\342A\001\003H\001\210\001\001B\007\n"
+          + "\005_rankB\010\n"
+          + "\006_scoreB\013\n"
           + "\t_distance\"\215\002\n"
           + "\026SearchResponseMetadata\022X\n\n"
-          + "used_index\030\001"
-          + " \001(\0132B.google.cloud.vectorsearch.v1beta.SearchResponseMetadata.IndexInfoH\000\022\030\n"
+          + "used_index\030\001 \001(\0132B.google."
+          + "cloud.vectorsearch.v1beta.SearchResponseMetadata.IndexInfoH\000\022\030\n"
           + "\010used_knn\030\002 \001(\010B\004\342A\001\003H\000\022*\n"
           + "\010warnings\030\003 \003(\0132\022.google.rpc.StatusB\004\342A\001\003\032E\n"
           + "\tIndexInfo\0228\n"
           + "\004name\030\001 \001(\tB*\342A\001\003\372A#\n"
           + "!vectorsearch.googleapis.com/IndexB\014\n\n"
-          + "index_type\"\343\001\n"
+          + "index_type\"\370\001\n"
+          + "\013FacetResult\022\023\n"
+          + "\005field\030\001 \001(\tB\004\342A\001\003\022K\n"
+          + "\007buckets\030\002 \003(\01324.google.c"
+          + "loud.vectorsearch.v1beta.FacetResult.BucketB\004\342A\001\003\032\206\001\n"
+          + "\006Bucket\022\025\n"
+          + "\005value\030\001 \001(\tB\004\342A\001\003H\000\022I\n"
+          + "\005range\030\002 \001(\01322.google.cloud.vector"
+          + "search.v1beta.RangeFacet.RangeB\004\342A\001\003H\000\022\023\n"
+          + "\005count\030\003 \001(\003B\004\342A\001\003B\005\n"
+          + "\003key\"\312\002\n"
           + "\031SearchDataObjectsResponse\022E\n"
-          + "\007results\030\001 \003(\0132"
-          + "..google.cloud.vectorsearch.v1beta.SearchResultB\004\342A\001\003\022\035\n"
+          + "\007results\030\001 \003(\0132..goog"
+          + "le.cloud.vectorsearch.v1beta.SearchResultB\004\342A\001\003\022\035\n"
           + "\017next_page_token\030\002 \001(\tB\004\342A\001\003\022`\n"
-          + "\030search_response_metadata\030\003 \001(\01328"
-          + ".google.cloud.vectorsearch.v1beta.SearchResponseMetadataB\004\342A\001\003\"\333\001\n"
+          + "\030search_response_metadata\030\003 \001(\01328.googl"
+          + "e.cloud.vectorsearch.v1beta.SearchResponseMetadataB\004\342A\001\003\022J\n\r"
+          + "facet_results\030\004 \003(\0132"
+          + "-.google.cloud.vectorsearch.v1beta.FacetResultB\004\342A\001\003\022\031\n"
+          + "\013total_count\030\005 \001(\003B\004\342A\001\003\"\333\001\n"
           + "\033AggregateDataObjectsRequest\022?\n"
           + "\006parent\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&vectorsearch.googleapis.com/Collection\022-\n"
           + "\006filter\030\002 \001(\0132\027.google.protobuf.StructB\004\342A\001\001\022L\n"
-          + "\taggregate\030\003 \001(\01623.google.cloud"
-          + ".vectorsearch.v1beta.AggregationMethodB\004\342A\001\002\"X\n"
+          + "\taggregate\030\003 \001"
+          + "(\01623.google.cloud.vectorsearch.v1beta.AggregationMethodB\004\342A\001\002\"X\n"
           + "\034AggregateDataObjectsResponse\0228\n"
           + "\021aggregate_results\030\001"
           + " \003(\0132\027.google.protobuf.StructB\004\342A\001\003\"\211\002\n"
@@ -372,43 +459,54 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
           + "\006parent\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&vectorsearch.googleapis.com/Collection\022-\n"
           + "\006filter\030\002 \001(\0132\027.google.protobuf.StructB\004\342A\001\001\022K\n\r"
-          + "output_fields\030\007"
-          + " \001(\0132..google.cloud.vectorsearch.v1beta.OutputFieldsB\004\342A\001\001\022\027\n"
+          + "output_fields\030\007 \001(\0132..goo"
+          + "gle.cloud.vectorsearch.v1beta.OutputFieldsB\004\342A\001\001\022\027\n"
           + "\tpage_size\030\005 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\006 \001(\tB\004\342A\001\001\"\203\001\n"
           + "\030QueryDataObjectsResponse\022H\n"
-          + "\014data_objects\030\004"
-          + " \003(\0132,.google.cloud.vectorsearch.v1beta.DataObjectB\004\342A\001\003\022\035\n"
-          + "\017next_page_token\030\003 \001(\tB\004\342A\001\003\"\214\005\n"
+          + "\014data_objects\030\004 \003(\0132,.google."
+          + "cloud.vectorsearch.v1beta.DataObjectB\004\342A\001\003\022\035\n"
+          + "\017next_page_token\030\003 \001(\tB\004\342A\001\003\"\353\007\n"
           + "\035BatchSearchDataObjectsRequest\022?\n"
           + "\006parent\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&vectorsearch.googleapis.com/Collection\022@\n"
-          + "\010searches\030\002"
-          + " \003(\0132(.google.cloud.vectorsearch.v1beta.SearchB\004\342A\001\002\022l\n"
-          + "\007combine\030\003 \001(\0132U.google.cloud.vectorsearch.v1beta.BatchS"
-          + "earchDataObjectsRequest.CombineResultsOptionsB\004\342A\001\001\022z\n"
-          + "\020metadata_options\030\004 \001(\0132Z.google.cloud.vectorsearch.v1beta.BatchSe"
-          + "archDataObjectsRequest.BatchSearchMetadataOptionsB\004\342A\001\001\032\271\001\n"
+          + "\010searches\030\002 \003(\0132(.google."
+          + "cloud.vectorsearch.v1beta.SearchB\004\342A\001\002\022l\n"
+          + "\007combine\030\003 \001(\0132U.google.cloud.vectorsea"
+          + "rch.v1beta.BatchSearchDataObjectsRequest.CombineResultsOptionsB\004\342A\001\001\022z\n"
+          + "\020metadata_options\030\004 \001(\0132Z.google.cloud.vectorsear"
+          + "ch.v1beta.BatchSearchDataObjectsRequest.BatchSearchMetadataOptionsB\004\342A\001\001\032\230\004\n"
           + "\025CombineResultsOptions\022>\n"
-          + "\006ranker\030\001"
-          + " \001(\0132(.google.cloud.vectorsearch.v1beta.RankerB\004\342A\001\002\022K\n\r"
-          + "output_fields\030\002"
-          + " \001(\0132..google.cloud.vectorsearch.v1beta.OutputFieldsB\004\342A\001\001\022\023\n"
-          + "\005top_k\030\003 \001(\005B\004\342A\001\001\032B\n"
+          + "\006ranker\030\001 \001(\0132(.goo"
+          + "gle.cloud.vectorsearch.v1beta.RankerB\004\342A\001\002\022K\n\r"
+          + "output_fields\030\002 \001(\0132..google.cloud"
+          + ".vectorsearch.v1beta.OutputFieldsB\004\342A\001\001\022\023\n"
+          + "\005top_k\030\003 \001(\005B\004\342A\001\001\022s\n"
+          + "\005sorts\030\004 \003(\0132^.google.cloud.vectorsearch.v1beta.BatchSear"
+          + "chDataObjectsRequest.CombineResultsOptions.SortSpecB\004\342A\001\001\032\347\001\n"
+          + "\010SortSpec\022\025\n"
+          + "\005field\030\001 \001(\tB\004\342A\001\001H\000\022\201\001\n"
+          + "\tdirection\030\002 \001(\0162h.google.cloud.vectorsearch.v1beta.BatchSearch"
+          + "DataObjectsRequest.CombineResultsOptions.SortSpec.DirectionB\004\342A\001\001\"9\n"
+          + "\tDirection\022\031\n"
+          + "\025DIRECTION_UNSPECIFIED\020\000\022\007\n"
+          + "\003ASC\020\001\022\010\n"
+          + "\004DESC\020\002B\005\n"
+          + "\003key\032B\n"
           + "\032BatchSearchMetadataOptions\022$\n"
           + "\026search_signals_enabled\030\001 \001(\010B\004\342A\001\001\"\264\001\n"
           + "\006Ranker\022E\n"
-          + "\003rrf\030\001"
-          + " \001(\01326.google.cloud.vectorsearch.v1beta.ReciprocalRankFusionH\000\022M\n\r"
-          + "vertex_ranker\030\002"
-          + " \001(\0132..google.cloud.vectorsearch.v1beta.VertexRankerB\004\342A\001\001H\001B\010\n"
+          + "\003rrf\030\001 \001(\01326.google.cloud.v"
+          + "ectorsearch.v1beta.ReciprocalRankFusionH\000\022M\n\r"
+          + "vertex_ranker\030\002 \001(\0132..google.cloud."
+          + "vectorsearch.v1beta.VertexRankerB\004\342A\001\001H\001B\010\n"
           + "\006rankerB\n\n"
           + "\010reranker\"-\n"
           + "\024ReciprocalRankFusion\022\025\n"
           + "\007weights\030\001 \003(\001B\004\342A\001\002\"\207\002\n"
           + "\014VertexRanker\022Y\n"
-          + "\020text_record_spec\030\006 \001(\0132=.google.cloud."
-          + "vectorsearch.v1beta.VertexRanker.TextRecordSpecH\000\022\023\n"
+          + "\020text_record_spec\030\006 \001(\0132=.googl"
+          + "e.cloud.vectorsearch.v1beta.VertexRanker.TextRecordSpecH\000\022\023\n"
           + "\005model\030\004 \001(\tB\004\342A\001\002\022\023\n"
           + "\005top_n\030\005 \001(\005B\004\342A\001\002\032c\n"
           + "\016TextRecordSpec\022\023\n"
@@ -417,34 +515,39 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
           + "\020content_template\030\003 \001(\tB\004\342A\001\001B\r\n"
           + "\013record_spec\"t\n"
           + "\036BatchSearchDataObjectsResponse\022R\n"
-          + "\007results\030\001 \003(\0132;.google.cloud.vector"
-          + "search.v1beta.SearchDataObjectsResponseB\004\342A\001\003*B\n"
+          + "\007results\030\001 \003(\0132;.google.clou"
+          + "d.vectorsearch.v1beta.SearchDataObjectsResponseB\004\342A\001\003*B\n"
           + "\021AggregationMethod\022\"\n"
           + "\036AGGREGATION_METHOD_UNSPECIFIED\020\000\022\t\n"
-          + "\005COUNT\020\0012\226\010\n"
+          + "\005COUNT\020\0012\373\010\n"
           + "\027DataObjectSearchService\022\341\001\n"
-          + "\021SearchDataObjects\022:.google.cloud.vectorsearch.v1beta.S"
-          + "earchDataObjectsRequest\032;.google.cloud.vectorsearch.v1beta.SearchDataObjectsResp"
-          + "onse\"S\202\323\344\223\002M\"H/v1beta/{parent=projects/*"
-          + "/locations/*/collections/*}/dataObjects:search:\001*\022\335\001\n"
-          + "\020QueryDataObjects\0229.google.cloud.vectorsearch.v1beta.QueryDataObjec"
-          + "tsRequest\032:.google.cloud.vectorsearch.v1"
-          + "beta.QueryDataObjectsResponse\"R\202\323\344\223\002L\"G/"
-          + "v1beta/{parent=projects/*/locations/*/collections/*}/dataObjects:query:\001*\022\355\001\n"
-          + "\024AggregateDataObjects\022=.google.cloud.vector"
-          + "search.v1beta.AggregateDataObjectsRequest\032>.google.cloud.vectorsearch.v1beta.Agg"
-          + "regateDataObjectsResponse\"V\202\323\344\223\002P\"K/v1be"
-          + "ta/{parent=projects/*/locations/*/collections/*}/dataObjects:aggregate:\001*\022\365\001\n"
-          + "\026BatchSearchDataObjects\022?.google.cloud.vect"
-          + "orsearch.v1beta.BatchSearchDataObjectsRequest\032@.google.cloud.vectorsearch.v1beta"
-          + ".BatchSearchDataObjectsResponse\"X\202\323\344\223\002R\""
-          + "M/v1beta/{parent=projects/*/locations/*/collections/*}/dataObjects:batchSearch:\001"
-          + "*\032O\312A\033vectorsearch.googleapis.com\322A.http"
-          + "s://www.googleapis.com/auth/cloud-platformB\374\001\n"
-          + "$com.google.cloud.vectorsearch.v1betaB\034DataObjectSearchServiceProtoP\001ZHclo"
-          + "ud.google.com/go/vectorsearch/apiv1beta/vectorsearchpb;vectorsearchpb\252\002"
-          + " Google.Cloud.VectorSearch.V1Beta\312\002 Google\\Cloud\\"
-          + "VectorSearch\\V1beta\352\002#Google::Cloud::VectorSearch::V1betab\006proto3"
+          + "\021SearchDataObjects\022:.google.cloud.vectorsearch."
+          + "v1beta.SearchDataObjectsRequest\032;.google.cloud.vectorsearch.v1beta.SearchDataObj"
+          + "ectsResponse\"S\202\323\344\223\002M\"H/v1beta/{parent=pr"
+          + "ojects/*/locations/*/collections/*}/dataObjects:search:\001*\022\335\001\n"
+          + "\020QueryDataObjects\0229.google.cloud.vectorsearch.v1beta.QueryD"
+          + "ataObjectsRequest\032:.google.cloud.vectors"
+          + "earch.v1beta.QueryDataObjectsResponse\"R\202"
+          + "\323\344\223\002L\"G/v1beta/{parent=projects/*/locati"
+          + "ons/*/collections/*}/dataObjects:query:\001*\022\355\001\n"
+          + "\024AggregateDataObjects\022=.google.cloud.vectorsearch.v1beta.AggregateDataObjec"
+          + "tsRequest\032>.google.cloud.vectorsearch.v1"
+          + "beta.AggregateDataObjectsResponse\"V\202\323\344\223\002"
+          + "P\"K/v1beta/{parent=projects/*/locations/"
+          + "*/collections/*}/dataObjects:aggregate:\001*\022\365\001\n"
+          + "\026BatchSearchDataObjects\022?.google.cloud.vectorsearch.v1beta.BatchSearchDataO"
+          + "bjectsRequest\032@.google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsResponse\""
+          + "X\202\323\344\223\002R\"M/v1beta/{parent=projects/*/loca"
+          + "tions/*/collections/*}/dataObjects:batch"
+          + "Search:\001*\032\263\001\312A\033vectorsearch.googleapis.c"
+          + "om\322A\221\001https://www.googleapis.com/auth/cl"
+          + "oud-platform,https://www.googleapis.com/"
+          + "auth/vectorsearch,https://www.googleapis.com/auth/vectorsearch.readonlyB\374\001\n"
+          + "$com.google.cloud.vectorsearch.v1betaB\034DataOb"
+          + "jectSearchServiceProtoP\001ZHcloud.google.c"
+          + "om/go/vectorsearch/apiv1beta/vectorsearchpb;vectorsearchpb\252\002"
+          + " Google.Cloud.VectorSearch.V1Beta\312\002 Google\\Cloud\\VectorSearc"
+          + "h\\V1beta\352\002#Google::Cloud::VectorSearch::V1betab\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -543,7 +646,31 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_TextSearch_descriptor,
             new java.lang.String[] {
-              "SearchText", "DataFieldNames", "OutputFields", "TopK", "Filter", "StructuredQuery",
+              "SearchText",
+              "DataFieldNames",
+              "OutputFields",
+              "TopK",
+              "Filter",
+              "StructuredQuery",
+              "Sorts",
+              "Facets",
+              "ReturnTotalCount",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_descriptor =
+        internal_static_google_cloud_vectorsearch_v1beta_TextSearch_descriptor.getNestedType(0);
+    internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_descriptor,
+            new java.lang.String[] {
+              "Field", "Relevance", "Direction", "Key",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_descriptor =
+        internal_static_google_cloud_vectorsearch_v1beta_TextSearch_descriptor.getNestedType(1);
+    internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_descriptor,
+            new java.lang.String[] {
+              "Value", "Range", "Field", "FacetType",
             });
     internal_static_google_cloud_vectorsearch_v1beta_StructuredQuery_descriptor =
         getDescriptor().getMessageType(6);
@@ -585,8 +712,32 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
             new java.lang.String[] {
               "Op", "SubQueries",
             });
-    internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsRequest_descriptor =
+    internal_static_google_cloud_vectorsearch_v1beta_ValueFacet_descriptor =
         getDescriptor().getMessageType(11);
+    internal_static_google_cloud_vectorsearch_v1beta_ValueFacet_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_ValueFacet_descriptor,
+            new java.lang.String[] {
+              "MaxBucketCount",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_descriptor =
+        getDescriptor().getMessageType(12);
+    internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_descriptor,
+            new java.lang.String[] {
+              "Ranges",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_Range_descriptor =
+        internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_descriptor.getNestedType(0);
+    internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_Range_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_RangeFacet_Range_descriptor,
+            new java.lang.String[] {
+              "StartValue", "EndValue",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsRequest_descriptor =
+        getDescriptor().getMessageType(13);
     internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsRequest_descriptor,
@@ -600,7 +751,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "SearchType",
             });
     internal_static_google_cloud_vectorsearch_v1beta_SearchResult_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(14);
     internal_static_google_cloud_vectorsearch_v1beta_SearchResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_SearchResult_descriptor,
@@ -643,7 +794,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "Rank", "Score",
             });
     internal_static_google_cloud_vectorsearch_v1beta_SearchResponseMetadata_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(15);
     internal_static_google_cloud_vectorsearch_v1beta_SearchResponseMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_SearchResponseMetadata_descriptor,
@@ -659,16 +810,32 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
             new java.lang.String[] {
               "Name",
             });
+    internal_static_google_cloud_vectorsearch_v1beta_FacetResult_descriptor =
+        getDescriptor().getMessageType(16);
+    internal_static_google_cloud_vectorsearch_v1beta_FacetResult_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_FacetResult_descriptor,
+            new java.lang.String[] {
+              "Field", "Buckets",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_FacetResult_Bucket_descriptor =
+        internal_static_google_cloud_vectorsearch_v1beta_FacetResult_descriptor.getNestedType(0);
+    internal_static_google_cloud_vectorsearch_v1beta_FacetResult_Bucket_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_FacetResult_Bucket_descriptor,
+            new java.lang.String[] {
+              "Value", "Range", "Count", "Key",
+            });
     internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsResponse_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(17);
     internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_SearchDataObjectsResponse_descriptor,
             new java.lang.String[] {
-              "Results", "NextPageToken", "SearchResponseMetadata",
+              "Results", "NextPageToken", "SearchResponseMetadata", "FacetResults", "TotalCount",
             });
     internal_static_google_cloud_vectorsearch_v1beta_AggregateDataObjectsRequest_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(18);
     internal_static_google_cloud_vectorsearch_v1beta_AggregateDataObjectsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_AggregateDataObjectsRequest_descriptor,
@@ -676,7 +843,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "Parent", "Filter", "Aggregate",
             });
     internal_static_google_cloud_vectorsearch_v1beta_AggregateDataObjectsResponse_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_vectorsearch_v1beta_AggregateDataObjectsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_AggregateDataObjectsResponse_descriptor,
@@ -684,7 +851,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "AggregateResults",
             });
     internal_static_google_cloud_vectorsearch_v1beta_QueryDataObjectsRequest_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(20);
     internal_static_google_cloud_vectorsearch_v1beta_QueryDataObjectsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_QueryDataObjectsRequest_descriptor,
@@ -692,7 +859,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "Parent", "Filter", "OutputFields", "PageSize", "PageToken",
             });
     internal_static_google_cloud_vectorsearch_v1beta_QueryDataObjectsResponse_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_vectorsearch_v1beta_QueryDataObjectsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_QueryDataObjectsResponse_descriptor,
@@ -700,7 +867,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "DataObjects", "NextPageToken",
             });
     internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_descriptor,
@@ -714,7 +881,16 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_descriptor,
             new java.lang.String[] {
-              "Ranker", "OutputFields", "TopK",
+              "Ranker", "OutputFields", "TopK", "Sorts",
+            });
+    internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_descriptor =
+        internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_CombineResultsOptions_SortSpec_descriptor,
+            new java.lang.String[] {
+              "Field", "Direction", "Key",
             });
     internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_BatchSearchMetadataOptions_descriptor =
         internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsRequest_descriptor
@@ -726,7 +902,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "SearchSignalsEnabled",
             });
     internal_static_google_cloud_vectorsearch_v1beta_Ranker_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_vectorsearch_v1beta_Ranker_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_Ranker_descriptor,
@@ -734,7 +910,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "Rrf", "VertexRanker", "Ranker", "Reranker",
             });
     internal_static_google_cloud_vectorsearch_v1beta_ReciprocalRankFusion_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_vectorsearch_v1beta_ReciprocalRankFusion_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_ReciprocalRankFusion_descriptor,
@@ -742,7 +918,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "Weights",
             });
     internal_static_google_cloud_vectorsearch_v1beta_VertexRanker_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_vectorsearch_v1beta_VertexRanker_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_VertexRanker_descriptor,
@@ -758,7 +934,7 @@ public final class DataObjectSearchServiceProto extends com.google.protobuf.Gene
               "Query", "TitleTemplate", "ContentTemplate",
             });
     internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsResponse_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_vectorsearch_v1beta_BatchSearchDataObjectsResponse_descriptor,

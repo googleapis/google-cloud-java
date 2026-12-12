@@ -289,7 +289,13 @@ public class RegionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified Region resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionsSettings}.
+   *
+   * <p>Returns the specified Region resource.
    *
    * <p>To decrease latency for this method, you can optionally omit any unneeded information from
    * the response by using a field mask. This practice is especially recommended for unused quota
@@ -464,7 +470,14 @@ public class RegionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of region resources available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsSettings}.
+   *
+   * <p>Retrieves the list of region resources available to the specified project.
    *
    * <p>To decrease latency for this method, you can optionally omit any unneeded information from
    * the response by using a field mask. This practice is especially recommended for unused quota

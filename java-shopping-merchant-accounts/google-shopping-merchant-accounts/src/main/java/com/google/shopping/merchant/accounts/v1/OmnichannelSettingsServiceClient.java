@@ -369,7 +369,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the omnichannel settings for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOmnichannelSetting(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Get the omnichannel settings for a given merchant.
    *
    * <p>Sample code:
    *
@@ -537,7 +544,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all the omnichannel settings for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOmnichannelSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>List all the omnichannel settings for a given merchant.
    *
    * <p>Sample code:
    *
@@ -682,7 +696,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create the omnichannel settings for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createOmnichannelSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Create the omnichannel settings for a given merchant.
    *
    * <p>Sample code:
    *
@@ -786,7 +807,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the omnichannel setting for a given merchant in a given country.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateOmnichannelSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Update the omnichannel setting for a given merchant in a given country.
    *
    * <p>Sample code:
    *
@@ -911,7 +939,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests inventory verification for a given merchant in a given country.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * requestInventoryVerification(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Requests inventory verification for a given merchant in a given country.
    *
    * <p>Sample code:
    *

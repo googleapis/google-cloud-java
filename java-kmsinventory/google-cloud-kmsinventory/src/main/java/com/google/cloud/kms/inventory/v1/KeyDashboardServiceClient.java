@@ -341,8 +341,15 @@ public class KeyDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns cryptographic keys managed by Cloud KMS in a given Cloud project. Note that this data
-   * is sourced from snapshots, meaning it may not completely reflect the actual state of key
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCryptoKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyDashboardServiceSettings}.
+   *
+   * <p>Returns cryptographic keys managed by Cloud KMS in a given Cloud project. Note that this
+   * data is sourced from snapshots, meaning it may not completely reflect the actual state of key
    * metadata at call time.
    *
    * <p>Sample code:

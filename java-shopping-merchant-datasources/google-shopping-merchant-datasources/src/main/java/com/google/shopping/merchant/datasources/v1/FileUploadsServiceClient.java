@@ -278,7 +278,14 @@ public class FileUploadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the latest data source file upload. Only the `latest` alias is accepted for a file upload.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFileUpload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FileUploadsServiceSettings}.
+   *
+   * <p>Gets the latest data source file upload. Only the `latest` alias is accepted for a file
+   * upload.
    *
    * <p>Sample code:
    *

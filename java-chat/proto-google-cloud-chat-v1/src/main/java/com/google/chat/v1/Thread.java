@@ -74,6 +74,7 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
             com.google.chat.v1.Thread.class, com.google.chat.v1.Thread.Builder.class);
   }
 
+  private int bitField0_;
   public static final int NAME_FIELD_NUMBER = 1;
 
   @SuppressWarnings("serial")
@@ -198,6 +199,71 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int THREAD_METADATA_FIELD_NUMBER = 5;
+  private com.google.chat.v1.ThreadMetadata threadMetadata_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the threadMetadata field is set.
+   */
+  @java.lang.Override
+  public boolean hasThreadMetadata() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The threadMetadata.
+   */
+  @java.lang.Override
+  public com.google.chat.v1.ThreadMetadata getThreadMetadata() {
+    return threadMetadata_ == null
+        ? com.google.chat.v1.ThreadMetadata.getDefaultInstance()
+        : threadMetadata_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.chat.v1.ThreadMetadataOrBuilder getThreadMetadataOrBuilder() {
+    return threadMetadata_ == null
+        ? com.google.chat.v1.ThreadMetadata.getDefaultInstance()
+        : threadMetadata_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -218,6 +284,9 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(threadKey_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, threadKey_);
     }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      output.writeMessage(5, getThreadMetadata());
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -232,6 +301,9 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(threadKey_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, threadKey_);
+    }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getThreadMetadata());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -250,6 +322,10 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
 
     if (!getName().equals(other.getName())) return false;
     if (!getThreadKey().equals(other.getThreadKey())) return false;
+    if (hasThreadMetadata() != other.hasThreadMetadata()) return false;
+    if (hasThreadMetadata()) {
+      if (!getThreadMetadata().equals(other.getThreadMetadata())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -265,6 +341,10 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
     hash = (53 * hash) + getName().hashCode();
     hash = (37 * hash) + THREAD_KEY_FIELD_NUMBER;
     hash = (53 * hash) + getThreadKey().hashCode();
+    if (hasThreadMetadata()) {
+      hash = (37 * hash) + THREAD_METADATA_FIELD_NUMBER;
+      hash = (53 * hash) + getThreadMetadata().hashCode();
+    }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -398,10 +478,19 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
     }
 
     // Construct using com.google.chat.v1.Thread.newBuilder()
-    private Builder() {}
+    private Builder() {
+      maybeForceBuilderInitialization();
+    }
 
     private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
       super(parent);
+      maybeForceBuilderInitialization();
+    }
+
+    private void maybeForceBuilderInitialization() {
+      if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        internalGetThreadMetadataFieldBuilder();
+      }
     }
 
     @java.lang.Override
@@ -410,6 +499,11 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
       bitField0_ = 0;
       name_ = "";
       threadKey_ = "";
+      threadMetadata_ = null;
+      if (threadMetadataBuilder_ != null) {
+        threadMetadataBuilder_.dispose();
+        threadMetadataBuilder_ = null;
+      }
       return this;
     }
 
@@ -450,6 +544,13 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000002) != 0)) {
         result.threadKey_ = threadKey_;
       }
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000004) != 0)) {
+        result.threadMetadata_ =
+            threadMetadataBuilder_ == null ? threadMetadata_ : threadMetadataBuilder_.build();
+        to_bitField0_ |= 0x00000001;
+      }
+      result.bitField0_ |= to_bitField0_;
     }
 
     @java.lang.Override
@@ -473,6 +574,9 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
         threadKey_ = other.threadKey_;
         bitField0_ |= 0x00000002;
         onChanged();
+      }
+      if (other.hasThreadMetadata()) {
+        mergeThreadMetadata(other.getThreadMetadata());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -512,6 +616,13 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000002;
                 break;
               } // case 26
+            case 42:
+              {
+                input.readMessage(
+                    internalGetThreadMetadataFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 42
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -796,6 +907,236 @@ public final class Thread extends com.google.protobuf.GeneratedMessage
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
+    }
+
+    private com.google.chat.v1.ThreadMetadata threadMetadata_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.chat.v1.ThreadMetadata,
+            com.google.chat.v1.ThreadMetadata.Builder,
+            com.google.chat.v1.ThreadMetadataOrBuilder>
+        threadMetadataBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the threadMetadata field is set.
+     */
+    public boolean hasThreadMetadata() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The threadMetadata.
+     */
+    public com.google.chat.v1.ThreadMetadata getThreadMetadata() {
+      if (threadMetadataBuilder_ == null) {
+        return threadMetadata_ == null
+            ? com.google.chat.v1.ThreadMetadata.getDefaultInstance()
+            : threadMetadata_;
+      } else {
+        return threadMetadataBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setThreadMetadata(com.google.chat.v1.ThreadMetadata value) {
+      if (threadMetadataBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        threadMetadata_ = value;
+      } else {
+        threadMetadataBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setThreadMetadata(com.google.chat.v1.ThreadMetadata.Builder builderForValue) {
+      if (threadMetadataBuilder_ == null) {
+        threadMetadata_ = builderForValue.build();
+      } else {
+        threadMetadataBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeThreadMetadata(com.google.chat.v1.ThreadMetadata value) {
+      if (threadMetadataBuilder_ == null) {
+        if (((bitField0_ & 0x00000004) != 0)
+            && threadMetadata_ != null
+            && threadMetadata_ != com.google.chat.v1.ThreadMetadata.getDefaultInstance()) {
+          getThreadMetadataBuilder().mergeFrom(value);
+        } else {
+          threadMetadata_ = value;
+        }
+      } else {
+        threadMetadataBuilder_.mergeFrom(value);
+      }
+      if (threadMetadata_ != null) {
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearThreadMetadata() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      threadMetadata_ = null;
+      if (threadMetadataBuilder_ != null) {
+        threadMetadataBuilder_.dispose();
+        threadMetadataBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.chat.v1.ThreadMetadata.Builder getThreadMetadataBuilder() {
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return internalGetThreadMetadataFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.chat.v1.ThreadMetadataOrBuilder getThreadMetadataOrBuilder() {
+      if (threadMetadataBuilder_ != null) {
+        return threadMetadataBuilder_.getMessageOrBuilder();
+      } else {
+        return threadMetadata_ == null
+            ? com.google.chat.v1.ThreadMetadata.getDefaultInstance()
+            : threadMetadata_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Thread metadata for rendering and managing this thread as a
+     * session. For details, see [Organize conversations into
+     * sessions](https://developers.google.com/workspace/chat/sessions).
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.chat.v1.ThreadMetadata,
+            com.google.chat.v1.ThreadMetadata.Builder,
+            com.google.chat.v1.ThreadMetadataOrBuilder>
+        internalGetThreadMetadataFieldBuilder() {
+      if (threadMetadataBuilder_ == null) {
+        threadMetadataBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.chat.v1.ThreadMetadata,
+                com.google.chat.v1.ThreadMetadata.Builder,
+                com.google.chat.v1.ThreadMetadataOrBuilder>(
+                getThreadMetadata(), getParentForChildren(), isClean());
+        threadMetadata_ = null;
+      }
+      return threadMetadataBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.chat.v1.Thread)

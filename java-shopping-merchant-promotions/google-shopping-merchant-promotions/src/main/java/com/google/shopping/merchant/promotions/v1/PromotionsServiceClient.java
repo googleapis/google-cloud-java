@@ -274,8 +274,14 @@ public class PromotionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a promotion for your Merchant Center account. If the promotion already exists, then it
-   * updates the promotion instead.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertPromotion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PromotionsServiceSettings}.
+   *
+   * <p>Inserts a promotion for your Merchant Center account. If the promotion already exists, then
+   * it updates the promotion instead.
    *
    * <p>Sample code:
    *
@@ -397,7 +403,13 @@ public class PromotionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the promotion from your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPromotion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PromotionsServiceSettings}.
+   *
+   * <p>Retrieves the promotion from your Merchant Center account.
    *
    * <p>After inserting or updating a promotion input, it may take several minutes before the
    * updated promotion can be retrieved.
@@ -537,7 +549,14 @@ public class PromotionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the promotions in your Merchant Center account. The response might contain fewer items
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPromotions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PromotionsServiceSettings}.
+   *
+   * <p>Lists the promotions in your Merchant Center account. The response might contain fewer items
    * than specified by `pageSize`. Rely on `pageToken` to determine if there are more items to be
    * requested.
    *

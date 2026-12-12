@@ -428,7 +428,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getForecastAdjustment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Retrieves a `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -603,7 +610,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Lists `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -751,7 +765,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createForecastAdjustment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Creates a `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -890,7 +911,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Creates `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1028,7 +1056,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Activates a list of `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1166,7 +1201,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Deactivates a list of `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1269,7 +1311,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateForecastAdjustment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Updates a `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -1408,7 +1457,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Batch updates `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1550,7 +1606,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Calculates daily ad opportunity counts for a prospective `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * calculateDailyAdOpportunityCounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Calculates daily ad opportunity counts for a prospective `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *

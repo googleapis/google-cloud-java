@@ -616,7 +616,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists insights for the specified Cloud Resource. Requires the recommender.&#42;.list IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInsights(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Lists insights for the specified Cloud Resource. Requires the recommender.&#42;.list IAM
    * permission for the specified insight type.
    *
    * <p>Sample code:
@@ -751,8 +758,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested insight. Requires the recommender.&#42;.get IAM permission for the specified
-   * insight type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInsight(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested insight. Requires the recommender.&#42;.get IAM permission for the
+   * specified insight type.
    *
    * <p>Sample code:
    *
@@ -909,9 +922,16 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Insight State as Accepted. Users can use this method to indicate to the Recommender
-   * API that they have applied some action based on the insight. This stops the insight content
-   * from being updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markInsightAccepted(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Insight State as Accepted. Users can use this method to indicate to the
+   * Recommender API that they have applied some action based on the insight. This stops the insight
+   * content from being updated.
    *
    * <p>MarkInsightAccepted can be applied to insights in ACTIVE state. Requires the
    * recommender.&#42;.update IAM permission for the specified insight.
@@ -1308,8 +1328,15 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists recommendations for the specified Cloud Resource. Requires the recommender.&#42;.list IAM
-   * permission for the specified recommender.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRecommendations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Lists recommendations for the specified Cloud Resource. Requires the recommender.&#42;.list
+   * IAM permission for the specified recommender.
    *
    * <p>Sample code:
    *
@@ -1447,7 +1474,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested recommendation. Requires the recommender.&#42;.get IAM permission for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecommendation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested recommendation. Requires the recommender.&#42;.get IAM permission for the
    * specified recommender.
    *
    * <p>Sample code:
@@ -1517,7 +1551,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Mark the Recommendation State as Dismissed. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationDismissed(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Mark the Recommendation State as Dismissed. Users can use this method to indicate to the
    * Recommender API that an ACTIVE recommendation has to be marked back as DISMISSED.
    *
    * <p>MarkRecommendationDismissed can be applied to recommendations in ACTIVE state.
@@ -1695,7 +1736,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Recommendation State as Claimed. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationClaimed(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Recommendation State as Claimed. Users can use this method to indicate to the
    * Recommender API that they are starting to apply the recommendation themselves. This stops the
    * recommendation content from being updated. Associated insights are frozen and placed in the
    * ACCEPTED state.
@@ -1878,7 +1926,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Recommendation State as Succeeded. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationSucceeded(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Recommendation State as Succeeded. Users can use this method to indicate to the
    * Recommender API that they have applied the recommendation themselves, and the operation was
    * successful. This stops the recommendation content from being updated. Associated insights are
    * frozen and placed in the ACCEPTED state.
@@ -2060,7 +2115,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Recommendation State as Failed. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationFailed(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Recommendation State as Failed. Users can use this method to indicate to the
    * Recommender API that they have applied the recommendation themselves, and the operation failed.
    * This stops the recommendation content from being updated. Associated insights are frozen and
    * placed in the ACCEPTED state.
@@ -2225,7 +2287,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested Recommender Config. There is only one instance of the config for each
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecommenderConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested Recommender Config. There is only one instance of the config for each
    * Recommender.
    *
    * <p>Sample code:
@@ -2322,7 +2391,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Recommender Config. This will create a new revision of the config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRecommenderConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Updates a Recommender Config. This will create a new revision of the config.
    *
    * <p>Sample code:
    *
@@ -2476,7 +2552,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested InsightTypeConfig. There is only one instance of the config for each
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInsightTypeConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested InsightTypeConfig. There is only one instance of the config for each
    * InsightType.
    *
    * <p>Sample code:
@@ -2573,7 +2656,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an InsightTypeConfig change. This will create a new revision of the config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateInsightTypeConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Updates an InsightTypeConfig change. This will create a new revision of the config.
    *
    * <p>Sample code:
    *

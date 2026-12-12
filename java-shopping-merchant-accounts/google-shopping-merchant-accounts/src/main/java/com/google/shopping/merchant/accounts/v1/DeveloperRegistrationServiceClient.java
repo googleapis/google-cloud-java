@@ -279,7 +279,13 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the GCP used for the API call to the shopping account passed in the request. Will
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code registerGcp(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Registers the GCP used for the API call to the shopping account passed in the request. Will
    * create a user with an "API developer" and add the "developer_email" as a contact with "API
    * notifications" email preference on.
    *
@@ -403,7 +409,14 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a developer registration for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDeveloperRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Retrieves a developer registration for a merchant.
    *
    * <p>Sample code:
    *
@@ -463,8 +476,14 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unregister the calling GCP from the calling shopping account. Note that the GCP will still be
-   * able to access the API for at most 1 day from the unregister succussful call.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unregisterGcp(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Unregister the calling GCP from the calling shopping account. Note that the GCP will still
+   * be able to access the API for at most 1 day from the unregister succussful call.
    *
    * <p>Sample code:
    *
@@ -520,7 +539,14 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the merchant account that the calling GCP is registered with.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAccountForGcpRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Retrieves the merchant account that the calling GCP is registered with.
    *
    * <p>Sample code:
    *

@@ -229,7 +229,13 @@ public class CompletionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Completes the specified prefix with keyword suggestions. Intended for use by a job search
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code completeQuery(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CompletionSettings}.
+   *
+   * <p>Completes the specified prefix with keyword suggestions. Intended for use by a job search
    * auto-complete search box.
    *
    * <p>Sample code:

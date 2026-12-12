@@ -377,8 +377,15 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the accounts under the specified CSS account ID, and optionally filters by label ID
-   * and account name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChildAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Lists all the accounts under the specified CSS account ID, and optionally filters by label
+   * ID and account name.
    *
    * <p>Sample code:
    *
@@ -502,7 +509,13 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a single CSS/MC account by ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Retrieves a single CSS/MC account by ID.
    *
    * <p>Sample code:
    *
@@ -616,7 +629,13 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates labels assigned to CSS/MC accounts by a CSS domain.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLabels(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Updates labels assigned to CSS/MC accounts by a CSS domain.
    *
    * <p>Sample code:
    *

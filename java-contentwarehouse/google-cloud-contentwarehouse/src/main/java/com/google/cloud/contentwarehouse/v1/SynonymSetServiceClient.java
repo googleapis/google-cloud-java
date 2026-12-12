@@ -377,8 +377,15 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SynonymSet for a single context. Throws an ALREADY_EXISTS exception if a synonymset
-   * already exists for the context.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSynonymSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Creates a SynonymSet for a single context. Throws an ALREADY_EXISTS exception if a
+   * synonymset already exists for the context.
    *
    * <p>Sample code:
    *
@@ -493,8 +500,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a SynonymSet for a particular context. Throws a NOT_FOUND exception if the Synonymset does
-   * not exist
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSynonymSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SynonymSetServiceSettings}.
+   *
+   * <p>Gets a SynonymSet for a particular context. Throws a NOT_FOUND exception if the Synonymset
+   * does not exist
    *
    * <p>Sample code:
    *
@@ -617,7 +630,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Remove the existing SynonymSet for the context and replaces it with a new one. Throws a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSynonymSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Remove the existing SynonymSet for the context and replaces it with a new one. Throws a
    * NOT_FOUND exception if the SynonymSet is not found.
    *
    * <p>Sample code:
@@ -733,8 +753,15 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a SynonymSet for a given context. Throws a NOT_FOUND exception if the SynonymSet is not
-   * found.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSynonymSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Deletes a SynonymSet for a given context. Throws a NOT_FOUND exception if the SynonymSet is
+   * not found.
    *
    * <p>Sample code:
    *
@@ -888,7 +915,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all SynonymSets (for all contexts) for the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSynonymSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Returns all SynonymSets (for all contexts) for the specified location.
    *
    * <p>Sample code:
    *

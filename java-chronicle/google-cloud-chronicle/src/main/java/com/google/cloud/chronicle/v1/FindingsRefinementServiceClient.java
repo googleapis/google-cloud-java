@@ -459,7 +459,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single findings refinement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFindingsRefinement(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Gets a single findings refinement.
    *
    * <p>Sample code:
    *
@@ -630,7 +637,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists a collection of findings refinements.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFindingsRefinements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Lists a collection of findings refinements.
    *
    * <p>Sample code:
    *
@@ -775,7 +789,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new findings refinement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createFindingsRefinement(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Creates a new findings refinement.
    *
    * <p>Sample code:
    *
@@ -877,7 +898,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a findings refinement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateFindingsRefinement(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Updates a findings refinement.
    *
    * <p>Sample code:
    *
@@ -1010,7 +1038,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a findings refinement deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getFindingsRefinementDeployment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Gets a findings refinement deployment.
    *
    * <p>Sample code:
    *
@@ -1118,7 +1153,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a findings refinement deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateFindingsRefinementDeployment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Updates a findings refinement deployment.
    *
    * <p>Sample code:
    *
@@ -1303,7 +1345,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all findings refinement deployments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAllFindingsRefinementDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Lists all findings refinement deployments.
    *
    * <p>Sample code:
    *
@@ -1455,7 +1504,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns findings refinement activity for a specific findings refinement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * computeFindingsRefinementActivity(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Returns findings refinement activity for a specific findings refinement.
    *
    * <p>Sample code:
    *
@@ -1589,7 +1645,14 @@ public class FindingsRefinementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns findings refinement activity for all findings refinements.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * computeAllFindingsRefinementActivities(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FindingsRefinementServiceSettings}.
+   *
+   * <p>Returns findings refinement activity for all findings refinements.
    *
    * <p>Sample code:
    *

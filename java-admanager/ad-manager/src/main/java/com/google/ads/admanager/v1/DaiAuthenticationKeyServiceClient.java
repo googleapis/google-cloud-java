@@ -418,7 +418,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `DaiAuthenticationKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDaiAuthenticationKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Retrieves a `DaiAuthenticationKey` object.
    *
    * <p>Sample code:
    *
@@ -595,7 +602,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Lists `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -745,7 +759,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `DaiAuthenticationKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDaiAuthenticationKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Creates a `DaiAuthenticationKey` object.
    *
    * <p>Sample code:
    *
@@ -886,7 +907,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Batch creates `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -990,7 +1018,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `DaiAuthenticationKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDaiAuthenticationKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Updates a `DaiAuthenticationKey` object.
    *
    * <p>Sample code:
    *
@@ -1131,7 +1166,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Batch updates `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -1269,7 +1311,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Activates a list of `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -1407,7 +1456,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Deactivates a list of `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *

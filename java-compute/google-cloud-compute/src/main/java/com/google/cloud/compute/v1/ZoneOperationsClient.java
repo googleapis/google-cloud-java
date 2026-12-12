@@ -308,7 +308,13 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified zone-specific Operations resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code delete(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZoneOperationsSettings}.
+   *
+   * <p>Deletes the specified zone-specific Operations resource.
    *
    * <p>Sample code:
    *
@@ -404,7 +410,13 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified zone-specific Operations resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZoneOperationsSettings}.
+   *
+   * <p>Retrieves the specified zone-specific Operations resource.
    *
    * <p>Sample code:
    *
@@ -533,7 +545,14 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of Operation resources contained within the specified zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ZoneOperationsSettings}.
+   *
+   * <p>Retrieves a list of Operation resources contained within the specified zone.
    *
    * <p>Sample code:
    *
@@ -659,10 +678,16 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Waits for the specified Operation resource to return as `DONE` or for the request to approach
-   * the 2 minute deadline, and retrieves the specified Operation resource. This method waits for no
-   * more than the 2 minutes and then returns the current state of the operation, which might be
-   * `DONE` or still in progress.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code wait(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZoneOperationsSettings}.
+   *
+   * <p>Waits for the specified Operation resource to return as `DONE` or for the request to
+   * approach the 2 minute deadline, and retrieves the specified Operation resource. This method
+   * waits for no more than the 2 minutes and then returns the current state of the operation, which
+   * might be `DONE` or still in progress.
    *
    * <p>This method is called on a best-effort basis. Specifically:
    *

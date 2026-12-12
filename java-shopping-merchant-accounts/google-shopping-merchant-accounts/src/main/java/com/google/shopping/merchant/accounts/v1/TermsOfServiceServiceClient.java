@@ -317,7 +317,14 @@ public class TermsOfServiceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the `TermsOfService` associated with the provided version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTermsOfService(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceServiceSettings}.
+   *
+   * <p>Retrieves the `TermsOfService` associated with the provided version.
    *
    * <p>Sample code:
    *
@@ -377,7 +384,14 @@ public class TermsOfServiceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the latest version of the `TermsOfService` for a given `kind` and `region_code`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveLatestTermsOfService(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceServiceSettings}.
+   *
+   * <p>Retrieves the latest version of the `TermsOfService` for a given `kind` and `region_code`.
    *
    * <p>Sample code:
    *
@@ -504,7 +518,14 @@ public class TermsOfServiceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Accepts a `TermsOfService`. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code acceptTermsOfService(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceServiceSettings}.
+   *
+   * <p>Accepts a `TermsOfService`. Executing this method requires admin access.
    *
    * <p>Sample code:
    *

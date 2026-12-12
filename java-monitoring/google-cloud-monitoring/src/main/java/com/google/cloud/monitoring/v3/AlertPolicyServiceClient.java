@@ -502,7 +502,14 @@ public class AlertPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing alerting policies for the workspace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAlertPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlertPolicyServiceSettings}.
+   *
+   * <p>Lists the existing alerting policies for the workspace.
    *
    * <p>Sample code:
    *
@@ -631,7 +638,13 @@ public class AlertPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single alerting policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAlertPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlertPolicyServiceSettings}.
+   *
+   * <p>Gets a single alerting policy.
    *
    * <p>Sample code:
    *
@@ -876,7 +889,14 @@ public class AlertPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new alerting policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAlertPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlertPolicyServiceSettings}.
+   *
+   * <p>Creates a new alerting policy.
    *
    * <p>Design your application to single-thread API calls that modify the state of alerting
    * policies in a single project. This includes calls to CreateAlertPolicy, DeleteAlertPolicy and
@@ -1012,7 +1032,14 @@ public class AlertPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an alerting policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAlertPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlertPolicyServiceSettings}.
+   *
+   * <p>Deletes an alerting policy.
    *
    * <p>Design your application to single-thread API calls that modify the state of alerting
    * policies in a single project. This includes calls to CreateAlertPolicy, DeleteAlertPolicy and
@@ -1135,9 +1162,16 @@ public class AlertPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an alerting policy. You can either replace the entire policy with a new one or replace
-   * only certain fields in the current alerting policy by specifying the fields to be updated via
-   * `updateMask`. Returns the updated alerting policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAlertPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlertPolicyServiceSettings}.
+   *
+   * <p>Updates an alerting policy. You can either replace the entire policy with a new one or
+   * replace only certain fields in the current alerting policy by specifying the fields to be
+   * updated via `updateMask`. Returns the updated alerting policy.
    *
    * <p>Design your application to single-thread API calls that modify the state of alerting
    * policies in a single project. This includes calls to CreateAlertPolicy, DeleteAlertPolicy and
