@@ -26,6 +26,7 @@ import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.Schema;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 import java.util.List;
 
 /** An implementation of {@link BigQueryBaseArray} used to represent Array values from Json data. */
@@ -70,31 +71,18 @@ class BigQueryJsonArray extends BigQueryBaseArray {
 
   @Override
   public ResultSet getResultSet() {
-    ensureValid();
-    LOG.finestTrace("getResultSet");
-    if (this.values == null) {
-      return new BigQueryJsonResultSet();
-    }
-    BigQueryFieldValueListWrapper bigQueryFieldValueListWrapper =
-        getNestedFieldValueListWrapper(FieldList.of(singleElementSchema()), this.values);
-    return BigQueryJsonResultSet.getNestedResultSet(
-        Schema.of(this.schema),
-        bigQueryFieldValueListWrapper,
-        0,
-        this.values.size(),
-        this.enableTimestampPicos);
+    return getResultSet(1, values == null ? 0 : values.size());
   }
 
   @Override
   public ResultSet getResultSet(long index, int count) {
     ensureValid();
     LOG.finestTrace("getResultSet");
-    if (this.values == null) {
-      return new BigQueryJsonResultSet();
-    }
-    Tuple<Integer, Integer> range = createRange(index, count, this.values.size());
+    Tuple<Integer, Integer> range =
+        values == null ? Tuple.of(0, 0) : createRange(index, count, values.size());
     BigQueryFieldValueListWrapper bigQueryFieldValueListWrapper =
-        getNestedFieldValueListWrapper(FieldList.of(singleElementSchema()), this.values);
+        getNestedFieldValueListWrapper(
+            FieldList.of(singleElementSchema()), values == null ? Collections.emptyList() : values);
     return BigQueryJsonResultSet.getNestedResultSet(
         Schema.of(this.schema),
         bigQueryFieldValueListWrapper,

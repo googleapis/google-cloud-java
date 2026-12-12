@@ -46,7 +46,6 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
   private final int fromIndex;
   private final int toIndexExclusive;
   private final Future<?>[] ownedTasks;
-  private final boolean enableTimestampPicos;
 
   private BigQueryJsonResultSet(
       Schema schema,
@@ -61,7 +60,7 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       BigQuery bigQuery,
       Job job,
       boolean enableTimestampPicos) {
-    super(bigQuery, statement, schema, isNested, job);
+    super(bigQuery, statement, schema, isNested, job, enableTimestampPicos);
     this.totalRows = totalRows;
     this.buffer = buffer;
     this.cursor = cursor;
@@ -69,7 +68,6 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
     this.toIndexExclusive = toIndexExclusive;
     this.nestedRowIndex = fromIndex - 1;
     this.ownedTasks = ownedTasks;
-    this.enableTimestampPicos = enableTimestampPicos;
   }
 
   /**
@@ -152,10 +150,6 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
     return of(schema, totalRows, buffer, statement, (Future<?>[]) null);
   }
 
-  BigQueryJsonResultSet() {
-    this(null);
-  }
-
   BigQueryJsonResultSet(Schema schema) {
     super(null, null, schema, false);
     totalRows = 0;
@@ -163,7 +157,6 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
     fromIndex = 0;
     ownedTasks = new Future<?>[0];
     toIndexExclusive = 0;
-    this.enableTimestampPicos = false;
   }
 
   //

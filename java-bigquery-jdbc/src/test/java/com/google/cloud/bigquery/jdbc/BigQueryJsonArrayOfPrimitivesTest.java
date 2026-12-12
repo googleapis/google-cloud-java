@@ -418,6 +418,8 @@ public class BigQueryJsonArrayOfPrimitivesTest {
         .inOrder();
 
     ResultSet rs = array.getResultSet();
+    assertThat(rs.getMetaData().getColumnType(2)).isEqualTo(Types.VARCHAR);
+    assertThat(rs.getMetaData().getScale(2)).isEqualTo(12);
     assertThat(rs.next()).isTrue();
     assertThat(rs.getInt(1)).isEqualTo(1);
     assertThat(rs.getString(2)).isEqualTo("2023-03-30 11:14:19.123456789123");

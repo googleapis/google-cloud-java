@@ -85,7 +85,6 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
   private VectorLoader vectorLoader;
   // producer task's reference
   private final Future<?> ownedTask;
-  private final boolean enableTimestampPicos;
 
   private BigQueryArrowResultSet(
       Schema schema,
@@ -102,7 +101,7 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
       Job job,
       boolean enableTimestampPicos)
       throws SQLException {
-    super(bigQuery, statement, schema, isNested, job);
+    super(bigQuery, statement, schema, isNested, job, enableTimestampPicos);
     LOG.finestTrace("<init>");
     this.totalRows = totalRows;
     this.buffer = buffer;
@@ -111,7 +110,6 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
     this.toIndexExclusive = toIndexExclusive;
     this.nestedRowIndex = fromIndex - 1;
     this.ownedTask = ownedTask;
-    this.enableTimestampPicos = enableTimestampPicos;
     if (!isNested && arrowSchema != null) {
       try {
         this.arrowDeserializer = new ArrowDeserializer(arrowSchema);
@@ -163,20 +161,6 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
         bigQuery,
         job,
         statement != null && statement.isEnableTimestampPicos());
-  }
-
-  BigQueryArrowResultSet() throws SQLException {
-    super(null, null, null, false);
-    this.totalRows = 0;
-    this.buffer = null;
-    this.currentNestedBatch = null;
-    this.fromIndex = 0;
-    this.toIndexExclusive = 0;
-    this.ownedTask = null;
-    this.arrowDeserializer = null;
-    this.vectorSchemaRoot = null;
-    this.vectorLoader = null;
-    this.enableTimestampPicos = false;
   }
 
   static BigQueryArrowResultSet getNestedResultSet(
