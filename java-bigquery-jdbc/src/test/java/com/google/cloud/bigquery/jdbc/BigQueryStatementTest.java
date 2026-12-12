@@ -110,6 +110,10 @@ import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import java.util.stream.Stream;
 import org.apache.arrow.memory.RootAllocator;
 import org.apache.arrow.vector.BitVector;
@@ -1950,6 +1954,110 @@ public class BigQueryStatementTest {
       telemetry.verify(
           () -> TelemetryManager.recordStatementExecution(any(), anyLong()), Mockito.times(1));
     }
+  }
+
+  @Test
+  public void testInternalStatement_ignoresLargeResultProperties() throws Exception {
+    doReturn(true).when(bigQueryConnection).isAllowLargeResults();
+    doReturn("user_large_results").when(bigQueryConnection).getDestinationDataset();
+    doReturn("user_table").when(bigQueryConnection).getDestinationTable();
+    doReturn(7_200_000L).when(bigQueryConnection).getDestinationDatasetExpirationTime();
+
+    BigQueryStatement userStatement = new BigQueryStatement(bigQueryConnection);
+    assertEquals("user_large_results", userStatement.querySettings.getDestinationDataset());
+    assertEquals("user_table", userStatement.querySettings.getDestinationTable());
+    assertEquals(7_200_000L, userStatement.querySettings.getDestinationDatasetExpirationTime());
+    assertTrue(userStatement.isLargeResultsEnabled());
+
+    TableResult tableResultMock = setupMockQueryResults(null, StatementType.SELECT, null);
+    BigQueryStatement internalStatement = new BigQueryStatement(bigQueryConnection, false);
+    assertNull(internalStatement.querySettings.getDestinationDataset());
+    assertNull(internalStatement.querySettings.getDestinationTable());
+    assertEquals(0L, internalStatement.querySettings.getDestinationDatasetExpirationTime());
+    assertFalse(internalStatement.isLargeResultsEnabled());
+
+    BigQueryStatement internalSpy = Mockito.spy(internalStatement);
+    doReturn(mock(BigQueryJsonResultSet.class))
+        .when(internalSpy)
+        .processJsonResultSet(eq(tableResultMock), any());
+
+    internalSpy.executeQuery("SELECT 1");
+
+    ArgumentCaptor<QueryJobConfiguration> captor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    verify(bigquery).queryWithTimeout(captor.capture(), any(), any());
+    assertNull(captor.getValue().getDestinationTable());
+    verify(bigquery, Mockito.never()).getDataset(any(DatasetId.class));
+    verify(bigquery, Mockito.never()).create(any(DatasetInfo.class));
+  }
+
+  @Test
+  public void testLargeResultTable_withoutLargeResultDatasetUnderStandardSqlThrowsJdbcException()
+      throws Exception {
+    doReturn("only_table").when(bigQueryConnection).getDestinationTable();
+    doReturn(null).when(bigQueryConnection).getDestinationDataset();
+    Job dryRunJob = getJobMock(null, null, StatementType.SELECT);
+    doReturn(dryRunJob).when(bigquery).create(any(JobInfo.class));
+
+    BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+
+    BigQueryJdbcException queryEx =
+        assertThrows(BigQueryJdbcException.class, () -> statement.executeQuery("SELECT 1"));
+    assertThat(queryEx.getMessage()).contains("LargeResultDataset");
+
+    BigQueryJdbcException executeEx =
+        assertThrows(BigQueryJdbcException.class, () -> statement.execute("SELECT 1"));
+    assertThat(executeEx.getMessage()).contains("LargeResultDataset");
+
+    verify(bigquery, Mockito.never()).getDataset(any(DatasetId.class));
+    verify(bigquery, Mockito.never()).create(any(DatasetInfo.class));
+    verify(bigquery, Mockito.never()).queryWithTimeout(any(), any(), any());
+  }
+
+  @Test
+  public void testLogQueryExecutionStart_sanitizesControlCharactersInQuerySettings()
+      throws SQLException {
+    doReturn("bad\r\nFORGED_LINE\t\u007f").when(bigQueryConnection).getDestinationDataset();
+    BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+
+    Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
+    Level originalLevel = rootLogger.getLevel();
+    List<String> messages = new ArrayList<>();
+    Handler capturingHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record != null && record.getMessage() != null) {
+              messages.add(record.getMessage());
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    rootLogger.addHandler(capturingHandler);
+    rootLogger.setLevel(Level.INFO);
+    try {
+      statement.logQueryExecutionStart("SELECT 1");
+    } finally {
+      rootLogger.removeHandler(capturingHandler);
+      rootLogger.setLevel(originalLevel);
+    }
+
+    String settingsLog =
+        messages.stream()
+            .filter(msg -> msg.startsWith("Using query settings:"))
+            .findFirst()
+            .orElse(null);
+    assertNotNull(settingsLog);
+    assertThat(settingsLog).contains("destinationDataset=bad??FORGED_LINE??");
+    assertThat(settingsLog).doesNotContain("\r");
+    assertThat(settingsLog).doesNotContain("\n");
+    assertThat(settingsLog).doesNotContain("\t");
+    assertThat(settingsLog).doesNotContain("\u007f");
   }
 
   /** Runs {@code action} and asserts how many times {@code feature} was recorded by it. */

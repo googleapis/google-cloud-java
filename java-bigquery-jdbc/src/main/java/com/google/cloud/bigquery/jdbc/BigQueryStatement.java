@@ -258,13 +258,15 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     if (this.connection.getJobTimeoutInSeconds() > 0) {
       querySettings.setJobTimeoutMs(this.connection.getJobTimeoutInSeconds() * 1000L);
     }
-    if (this.connection.getDestinationTable() != null) {
-      querySettings.setDestinationTable(this.connection.getDestinationTable());
-    }
-    if (this.connection.getDestinationDataset() != null) {
-      querySettings.setDestinationDataset(this.connection.getDestinationDataset());
-      querySettings.setDestinationDatasetExpirationTime(
-          this.connection.getDestinationDatasetExpirationTime());
+    if (!isInternal()) {
+      if (this.connection.getDestinationTable() != null) {
+        querySettings.setDestinationTable(this.connection.getDestinationTable());
+      }
+      if (this.connection.getDestinationDataset() != null) {
+        querySettings.setDestinationDataset(this.connection.getDestinationDataset());
+        querySettings.setDestinationDatasetExpirationTime(
+            this.connection.getDestinationDatasetExpirationTime());
+      }
     }
     // only create session if enable session and session info is null
     if (this.connection.isSessionEnabled()) {
@@ -785,24 +787,26 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       QueryJobConfiguration.Builder jobConfigurationBuilder) throws BigQueryJdbcException {
     String destinationTable = this.querySettings.getDestinationTable();
     String destinationDataset = this.querySettings.getDestinationDataset();
-    if (destinationDataset != null || destinationTable != null) {
-      if (destinationDataset != null) {
-        checkIfDatasetExistElseCreate(destinationDataset);
-      }
-      if (getUseLegacySql() && destinationDataset == null) {
-        checkIfDatasetExistElseCreate(DEFAULT_DATASET_NAME);
-        destinationDataset = DEFAULT_DATASET_NAME;
-      }
-      if (destinationTable == null) {
-        destinationTable = getDefaultDestinationTable();
-      }
-      return jobConfigurationBuilder
-          .setAllowLargeResults(this.querySettings.getAllowLargeResults())
-          .setDestinationTable(TableId.of(destinationDataset, destinationTable))
-          .setCreateDisposition(JobInfo.CreateDisposition.CREATE_IF_NEEDED)
-          .setWriteDisposition(JobInfo.WriteDisposition.WRITE_TRUNCATE);
+    if (destinationDataset == null && destinationTable == null) {
+      return jobConfigurationBuilder;
     }
-    return jobConfigurationBuilder;
+    if (destinationDataset != null) {
+      checkIfDatasetExistElseCreate(destinationDataset);
+    } else if (getUseLegacySql()) {
+      checkIfDatasetExistElseCreate(DEFAULT_DATASET_NAME);
+      destinationDataset = DEFAULT_DATASET_NAME;
+    } else {
+      throw new BigQueryJdbcException(
+          "LargeResultDataset must be specified when LargeResultTable is set with Standard SQL.");
+    }
+    if (destinationTable == null) {
+      destinationTable = getDefaultDestinationTable();
+    }
+    return jobConfigurationBuilder
+        .setAllowLargeResults(this.querySettings.getAllowLargeResults())
+        .setDestinationTable(TableId.of(destinationDataset, destinationTable))
+        .setCreateDisposition(JobInfo.CreateDisposition.CREATE_IF_NEEDED)
+        .setWriteDisposition(JobInfo.WriteDisposition.WRITE_TRUNCATE);
   }
 
   Job getNextJob() {
@@ -1988,12 +1992,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   protected void logQueryExecutionStart(String sql) {
-    if (sql == null) {
+    if (sql == null || !LOG.isLoggable(Level.INFO)) {
       return;
     }
-    String truncatedSql = truncateQuery(sql);
-    LOG.info("Executing query: " + truncatedSql);
-    LOG.info("Using query settings: " + this.querySettings.toString());
+    LOG.info("Executing query: %s", truncateQuery(sql));
+    LOG.info(
+        "Using query settings: %s",
+        BigQueryConnection.sanitizeForLog(this.querySettings.toString()));
   }
 
   private String truncateQuery(String sql) {
