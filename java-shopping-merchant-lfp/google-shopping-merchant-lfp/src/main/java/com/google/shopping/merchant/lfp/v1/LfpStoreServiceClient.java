@@ -347,7 +347,13 @@ public class LfpStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves information about a store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLfpStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LfpStoreServiceSettings}.
+   *
+   * <p>Retrieves information about a store.
    *
    * <p>Sample code:
    *
@@ -467,8 +473,14 @@ public class LfpStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a store for the target merchant. If the store with the same store code already exists,
-   * it will be replaced.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertLfpStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LfpStoreServiceSettings}.
+   *
+   * <p>Inserts a store for the target merchant. If the store with the same store code already
+   * exists, it will be replaced.
    *
    * <p>Sample code:
    *
@@ -580,7 +592,13 @@ public class LfpStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a store for a target merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteLfpStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LfpStoreServiceSettings}.
+   *
+   * <p>Deletes a store for a target merchant.
    *
    * <p>Sample code:
    *
@@ -733,7 +751,14 @@ public class LfpStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the stores of the target merchant, specified by the filter in `ListLfpStoresRequest`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLfpStores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LfpStoreServiceSettings}.
+   *
+   * <p>Lists the stores of the target merchant, specified by the filter in `ListLfpStoresRequest`.
    *
    * <p>Sample code:
    *

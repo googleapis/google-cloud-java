@@ -267,8 +267,15 @@ public class QueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Queries time series by using Monitoring Query Language (MQL). We recommend using PromQL instead
-   * of MQL. For more information about the status of MQL, see the [MQL deprecation
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryTimeSeries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link QueryServiceSettings}.
+   *
+   * <p>Queries time series by using Monitoring Query Language (MQL). We recommend using PromQL
+   * instead of MQL. For more information about the status of MQL, see the [MQL deprecation
    * notice](https://cloud.google.com/stackdriver/docs/deprecations/mql).
    *
    * <p>Sample code:

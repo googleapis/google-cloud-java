@@ -231,7 +231,14 @@ public class FlexTemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Launch a job with a FlexTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code launchFlexTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FlexTemplatesServiceSettings}.
+   *
+   * <p>Launch a job with a FlexTemplate.
    *
    * <p>Sample code:
    *

@@ -1037,7 +1037,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Redis clusters owned by a project in either the specified location (region) or all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all Redis clusters owned by a project in either the specified location (region) or all
    * locations.
    *
    * <p>The location should have the following format:
@@ -1254,7 +1261,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all ACL policies owned by a project in either the specified location (region) or all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAclPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all ACL policies owned by a project in either the specified location (region) or all
    * locations.
    *
    * <p>The location should have the following format:
@@ -1389,7 +1403,13 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific Redis cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets the details of a specific Redis cluster.
    *
    * <p>Sample code:
    *
@@ -1501,7 +1521,13 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific Redis Cluster ACL policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAclPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets the details of a specific Redis Cluster ACL policy.
    *
    * <p>Sample code:
    *
@@ -1535,6 +1561,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * The returned operation is automatically deleted after a few hours, so there is no need to call
    * DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1555,7 +1591,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *     this field. The elements of the repeated paths field may only include these fields from
    *     [Cluster][google.cloud.redis.cluster.v1beta1.Cluster]:
    *     <p>&#42; `size_gb` &#42; `replica_count`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> updateClusterAsync(
       Cluster cluster, FieldMask updateMask) {
@@ -1571,6 +1606,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * <p>Completed longrunning.Operation will contain the new cluster object in the response field.
    * The returned operation is automatically deleted after a few hours, so there is no need to call
    * DeleteOperation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1592,7 +1637,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> updateClusterAsync(UpdateClusterRequest request) {
     return updateClusterOperationCallable().futureCall(request);
@@ -1600,7 +1644,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata and configuration of a specific Redis cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the metadata and configuration of a specific Redis cluster.
    *
    * <p>Completed longrunning.Operation will contain the new cluster object in the response field.
    * The returned operation is automatically deleted after a few hours, so there is no need to call
@@ -1635,7 +1688,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata and configuration of a specific Redis cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Updates the metadata and configuration of a specific Redis cluster.
    *
    * <p>Completed longrunning.Operation will contain the new cluster object in the response field.
    * The returned operation is automatically deleted after a few hours, so there is no need to call
@@ -1679,6 +1740,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * <p>Completed longrunning.Operation will contain the new ACL policy object in the response
    * field.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1700,7 +1771,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *     this field. The elements of the repeated paths field may only include these fields from
    *     `AclPolicy`:
    *     <p>&#42; `rules`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AclPolicy, OperationMetadata> updateAclPolicyAsync(
       AclPolicy aclPolicy, FieldMask updateMask) {
@@ -1724,6 +1794,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * <p>Completed longrunning.Operation will contain the new ACL policy object in the response
    * field.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1744,7 +1824,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AclPolicy, OperationMetadata> updateAclPolicyAsync(
       UpdateAclPolicyRequest request) {
@@ -1753,7 +1832,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the ACL policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAclPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the ACL policy.
    *
    * <p>The operation applies the updated ACL policy to all of the linked clusters. If Memorystore
    * can apply the policy to all clusters, then the operation returns a SUCCESS status. If
@@ -1792,7 +1880,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the ACL policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAclPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Updates the ACL policy.
    *
    * <p>The operation applies the updated ACL policy to all of the linked clusters. If Memorystore
    * can apply the policy to all clusters, then the operation returns a SUCCESS status. If
@@ -1832,6 +1928,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1849,7 +1955,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. Redis cluster resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id`
    *     refers to a GCP region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteClusterAsync(@Nullable ClusterName name) {
     DeleteClusterRequest request =
@@ -1860,6 +1965,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1878,7 +1993,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. Redis cluster resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id`
    *     refers to a GCP region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteClusterAsync(String name) {
     DeleteClusterRequest request = DeleteClusterRequest.newBuilder().setName(name).build();
@@ -1888,6 +2002,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1908,7 +2032,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteClusterAsync(DeleteClusterRequest request) {
     return deleteClusterOperationCallable().futureCall(request);
@@ -1916,7 +2039,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
    *
    * <p>Sample code:
    *
@@ -1946,7 +2078,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Deletes a specific Redis cluster. Cluster stops serving and data is deleted.
    *
    * <p>Sample code:
    *
@@ -1978,6 +2118,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
    * associated with it. An ACL policy cannot be deleted if it is attached to a cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1995,7 +2145,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. Redis ACL policy resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}` where
    *     `location_id` refers to a Google Cloud region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAclPolicyAsync(
       @Nullable AclPolicyName name) {
@@ -2008,6 +2157,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
    * associated with it. An ACL policy cannot be deleted if it is attached to a cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2026,7 +2185,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. Redis ACL policy resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}` where
    *     `location_id` refers to a Google Cloud region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAclPolicyAsync(String name) {
     DeleteAclPolicyRequest request = DeleteAclPolicyRequest.newBuilder().setName(name).build();
@@ -2037,6 +2195,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
    * associated with it. An ACL policy cannot be deleted if it is attached to a cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2058,7 +2226,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAclPolicyAsync(
       DeleteAclPolicyRequest request) {
@@ -2067,7 +2234,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAclPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
    * associated with it. An ACL policy cannot be deleted if it is attached to a cluster.
    *
    * <p>Sample code:
@@ -2099,7 +2275,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAclPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Deletes a specific ACL policy. This action will delete the ACL policy and all the rules
    * associated with it. An ACL policy cannot be deleted if it is attached to a cluster.
    *
    * <p>Sample code:
@@ -2223,7 +2407,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a specific ACL policy revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAclPolicyRevision(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets details of a specific ACL policy revision.
    *
    * <p>Sample code:
    *
@@ -2386,7 +2577,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all ACL policy revisions in a given ACL policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAclPolicyRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all ACL policy revisions in a given ACL policy.
    *
    * <p>Sample code:
    *
@@ -2434,6 +2632,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2463,8 +2671,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *       <li>Must end with a number or a letter.
    *       <li>Must be unique within the customer project / location
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> createClusterAsync(
       @Nullable LocationName parent, Cluster cluster, String clusterId) {
@@ -2486,6 +2692,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2516,8 +2732,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *       <li>Must end with a number or a letter.
    *       <li>Must be unique within the customer project / location
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> createClusterAsync(
       String parent, Cluster cluster, String clusterId) {
@@ -2540,6 +2754,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2561,7 +2785,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> createClusterAsync(CreateClusterRequest request) {
     return createClusterOperationCallable().futureCall(request);
@@ -2569,7 +2792,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Redis cluster based on the specified properties. The creation is executed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Redis cluster based on the specified properties. The creation is executed
    * asynchronously and callers may check the returned operation to track its progress. Once the
    * operation is completed the Redis cluster will be fully functional. The completed
    * longrunning.Operation will contain the new cluster object in the response field.
@@ -2607,7 +2839,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Redis cluster based on the specified properties. The creation is executed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Creates a Redis cluster based on the specified properties. The creation is executed
    * asynchronously and callers may check the returned operation to track its progress. Once the
    * operation is completed the Redis cluster will be fully functional. The completed
    * longrunning.Operation will contain the new cluster object in the response field.
@@ -2771,8 +3011,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an ACL policy. The creation is executed synchronously and the policy is available for
-   * use immediately after the RPC returns.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAclPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudRedisClusterSettings}.
+   *
+   * <p>Creates an ACL policy. The creation is executed synchronously and the policy is available
+   * for use immediately after the RPC returns.
    *
    * <p>Sample code:
    *
@@ -2896,7 +3142,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of certificate authority information for Redis cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getClusterCertificateAuthority(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets the details of certificate authority information for Redis cluster.
    *
    * <p>Sample code:
    *
@@ -3022,7 +3275,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of regional certificate authority information for Redis cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSharedRegionalCertificateAuthority(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets the details of regional certificate authority information for Redis cluster.
    *
    * <p>Sample code:
    *
@@ -3057,6 +3317,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Reschedules upcoming maintenance event.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3084,7 +3354,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *     as well.
    * @param scheduleTime Optional. Timestamp when the maintenance shall be rescheduled to if
    *     reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> rescheduleClusterMaintenanceAsync(
       @Nullable ClusterName name,
@@ -3102,6 +3371,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Reschedules upcoming maintenance event.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3130,7 +3409,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *     as well.
    * @param scheduleTime Optional. Timestamp when the maintenance shall be rescheduled to if
    *     reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> rescheduleClusterMaintenanceAsync(
       String name,
@@ -3148,6 +3426,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Reschedules upcoming maintenance event.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3168,7 +3456,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> rescheduleClusterMaintenanceAsync(
       RescheduleClusterMaintenanceRequest request) {
@@ -3177,7 +3464,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reschedules upcoming maintenance event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code rescheduleClusterMaintenanceAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Reschedules upcoming maintenance event.
    *
    * <p>Sample code:
    *
@@ -3209,7 +3505,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reschedules upcoming maintenance event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code rescheduleClusterMaintenanceAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Reschedules upcoming maintenance event.
    *
    * <p>Sample code:
    *
@@ -3387,7 +3692,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all backup collections owned by a consumer project in either the specified location
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupCollections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all backup collections owned by a consumer project in either the specified location
    * (region) or all locations.
    *
    * <p>If `location_id` is specified as `-` (wildcard), then all regions available to the project
@@ -3523,7 +3835,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a backup collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupCollection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Get a backup collection.
    *
    * <p>Sample code:
    *
@@ -3686,7 +4005,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all backups owned by a backup collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all backups owned by a backup collection.
    *
    * <p>Sample code:
    *
@@ -3812,7 +4138,13 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets the details of a specific backup.
    *
    * <p>Sample code:
    *
@@ -3843,6 +4175,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Deletes a specific backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3859,7 +4201,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *
    * @param name Required. Redis backup resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}/backups/{backup_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteBackupAsync(@Nullable BackupName name) {
     DeleteBackupRequest request =
@@ -3870,6 +4211,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific backup.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3888,7 +4239,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *
    * @param name Required. Redis backup resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}/backups/{backup_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteBackupAsync(String name) {
     DeleteBackupRequest request = DeleteBackupRequest.newBuilder().setName(name).build();
@@ -3898,6 +4248,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific backup.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3920,7 +4280,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteBackupAsync(DeleteBackupRequest request) {
     return deleteBackupOperationCallable().futureCall(request);
@@ -3928,7 +4287,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific backup.
    *
    * <p>Sample code:
    *
@@ -3959,7 +4327,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Deletes a specific backup.
    *
    * <p>Sample code:
    *
@@ -3992,6 +4368,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Exports a specific backup to a customer target Cloud Storage URI.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4012,7 +4398,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, Any> exportBackupAsync(ExportBackupRequest request) {
     return exportBackupOperationCallable().futureCall(request);
@@ -4020,7 +4405,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports a specific backup to a customer target Cloud Storage URI.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports a specific backup to a customer target Cloud Storage URI.
    *
    * <p>Sample code:
    *
@@ -4050,7 +4444,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports a specific backup to a customer target Cloud Storage URI.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Exports a specific backup to a customer target Cloud Storage URI.
    *
    * <p>Sample code:
    *
@@ -4090,6 +4492,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * subsequent backups will not require critical update. After preview, there will be no critical
    * update needed for backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4107,7 +4519,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. Redis cluster resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id`
    *     refers to a GCP region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> backupClusterAsync(@Nullable ClusterName name) {
     BackupClusterRequest request =
@@ -4127,6 +4538,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * subsequent backups will not require critical update. After preview, there will be no critical
    * update needed for backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4144,7 +4565,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. Redis cluster resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id`
    *     refers to a GCP region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> backupClusterAsync(String name) {
     BackupClusterRequest request = BackupClusterRequest.newBuilder().setName(name).build();
@@ -4162,6 +4582,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * internal software version is updated to the minimum version required by the backup feature,
    * subsequent backups will not require critical update. After preview, there will be no critical
    * update needed for backup.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4183,7 +4613,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, Any> backupClusterAsync(BackupClusterRequest request) {
     return backupClusterOperationCallable().futureCall(request);
@@ -4191,15 +4620,24 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Backup Redis Cluster. If this is the first time a backup is being created, a backup collection
-   * will be created at the backend, and this backup belongs to this collection. Both collection and
-   * backup will have a resource name. Backup will be executed for each shard. A replica (primary if
-   * nonHA) will be selected to perform the execution. Backup call will be rejected if there is an
-   * ongoing backup or update operation. Be aware that during preview, if the cluster's internal
-   * software version is too old, critical update will be performed before actual backup. Once the
-   * internal software version is updated to the minimum version required by the backup feature,
-   * subsequent backups will not require critical update. After preview, there will be no critical
-   * update needed for backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code backupClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Backup Redis Cluster. If this is the first time a backup is being created, a backup
+   * collection will be created at the backend, and this backup belongs to this collection. Both
+   * collection and backup will have a resource name. Backup will be executed for each shard. A
+   * replica (primary if nonHA) will be selected to perform the execution. Backup call will be
+   * rejected if there is an ongoing backup or update operation. Be aware that during preview, if
+   * the cluster's internal software version is too old, critical update will be performed before
+   * actual backup. Once the internal software version is updated to the minimum version required by
+   * the backup feature, subsequent backups will not require critical update. After preview, there
+   * will be no critical update needed for backup.
    *
    * <p>Sample code:
    *
@@ -4230,15 +4668,23 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Backup Redis Cluster. If this is the first time a backup is being created, a backup collection
-   * will be created at the backend, and this backup belongs to this collection. Both collection and
-   * backup will have a resource name. Backup will be executed for each shard. A replica (primary if
-   * nonHA) will be selected to perform the execution. Backup call will be rejected if there is an
-   * ongoing backup or update operation. Be aware that during preview, if the cluster's internal
-   * software version is too old, critical update will be performed before actual backup. Once the
-   * internal software version is updated to the minimum version required by the backup feature,
-   * subsequent backups will not require critical update. After preview, there will be no critical
-   * update needed for backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code backupClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Backup Redis Cluster. If this is the first time a backup is being created, a backup
+   * collection will be created at the backend, and this backup belongs to this collection. Both
+   * collection and backup will have a resource name. Backup will be executed for each shard. A
+   * replica (primary if nonHA) will be selected to perform the execution. Backup call will be
+   * rejected if there is an ongoing backup or update operation. Be aware that during preview, if
+   * the cluster's internal software version is too old, critical update will be performed before
+   * actual backup. Once the internal software version is updated to the minimum version required by
+   * the backup feature, subsequent backups will not require critical update. After preview, there
+   * will be no critical update needed for backup.
    *
    * <p>Sample code:
    *
@@ -4403,7 +4849,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the token auth users for a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTokenAuthUsers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all the token auth users for a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -4535,7 +4988,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific token auth user for a basic auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTokenAuthUser(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets a specific token auth user for a basic auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -4702,7 +5162,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the auth tokens for a specific token auth user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAuthTokens(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists all the auth tokens for a specific token auth user.
    *
    * <p>Sample code:
    *
@@ -4841,7 +5308,13 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific auth token for a specific token auth user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAuthToken(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets a specific auth token for a specific token auth user.
    *
    * <p>Sample code:
    *
@@ -4878,6 +5351,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Adds a token auth user for a token based auth enabled cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4898,7 +5381,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param cluster Required. The cluster resource that this token auth user will be added for.
    *     Format: projects/{project}/locations/{location}/clusters/{cluster}
    * @param tokenAuthUser Required. The id of the token auth user to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> addTokenAuthUserAsync(
       @Nullable ClusterName cluster, @Nullable TokenAuthUserName tokenAuthUser) {
@@ -4914,6 +5396,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Adds a token auth user for a token based auth enabled cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4935,7 +5427,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param cluster Required. The cluster resource that this token auth user will be added for.
    *     Format: projects/{project}/locations/{location}/clusters/{cluster}
    * @param tokenAuthUser Required. The id of the token auth user to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> addTokenAuthUserAsync(
       @Nullable ClusterName cluster, String tokenAuthUser) {
@@ -4950,6 +5441,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Adds a token auth user for a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4971,7 +5472,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param cluster Required. The cluster resource that this token auth user will be added for.
    *     Format: projects/{project}/locations/{location}/clusters/{cluster}
    * @param tokenAuthUser Required. The id of the token auth user to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> addTokenAuthUserAsync(
       String cluster, @Nullable TokenAuthUserName tokenAuthUser) {
@@ -4986,6 +5486,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Adds a token auth user for a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5008,7 +5518,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param cluster Required. The cluster resource that this token auth user will be added for.
    *     Format: projects/{project}/locations/{location}/clusters/{cluster}
    * @param tokenAuthUser Required. The id of the token auth user to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> addTokenAuthUserAsync(
       String cluster, String tokenAuthUser) {
@@ -5023,6 +5532,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Adds a token auth user for a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5045,7 +5564,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> addTokenAuthUserAsync(
       AddTokenAuthUserRequest request) {
@@ -5054,7 +5572,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a token auth user for a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addTokenAuthUserAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds a token auth user for a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -5086,7 +5613,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a token auth user for a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addTokenAuthUserAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Adds a token auth user for a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -5119,6 +5654,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Deletes a token auth user for a token based auth enabled cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5136,7 +5681,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *
    * @param name Required. The name of the token auth user to delete. Format:
    *     projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTokenAuthUserAsync(
       @Nullable TokenAuthUserName name) {
@@ -5150,6 +5694,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a token auth user for a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5169,7 +5723,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *
    * @param name Required. The name of the token auth user to delete. Format:
    *     projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTokenAuthUserAsync(String name) {
     DeleteTokenAuthUserRequest request =
@@ -5180,6 +5733,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a token auth user for a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5203,7 +5766,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTokenAuthUserAsync(
       DeleteTokenAuthUserRequest request) {
@@ -5212,7 +5774,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a token auth user for a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTokenAuthUserAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a token auth user for a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -5245,7 +5816,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a token auth user for a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTokenAuthUserAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Deletes a token auth user for a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -5279,6 +5858,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Adds a auth token for a user of a token based auth enabled cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5300,7 +5889,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *     will be added for. Format:
    *     projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}
    * @param authToken Required. The auth token to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TokenAuthUser, OperationMetadata> addAuthTokenAsync(
       @Nullable TokenAuthUserName tokenAuthUser, AuthToken authToken) {
@@ -5315,6 +5903,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Adds a auth token for a user of a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5338,7 +5936,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    *     will be added for. Format:
    *     projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}
    * @param authToken Required. The auth token to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TokenAuthUser, OperationMetadata> addAuthTokenAsync(
       String tokenAuthUser, AuthToken authToken) {
@@ -5353,6 +5950,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Adds a auth token for a user of a token based auth enabled cluster.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5375,7 +5982,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TokenAuthUser, OperationMetadata> addAuthTokenAsync(
       AddAuthTokenRequest request) {
@@ -5384,7 +5990,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a auth token for a user of a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addAuthTokenAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds a auth token for a user of a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -5416,7 +6031,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a auth token for a user of a token based auth enabled cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addAuthTokenAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Adds a auth token for a user of a token based auth enabled cluster.
    *
    * <p>Sample code:
    *
@@ -5449,6 +6072,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   /**
    * Removes a auth token for a user of a token based auth enabled instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5468,7 +6101,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. The name of the token auth user resource that this auth token will be
    *     deleted from. Format:
    *     projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAuthTokenAsync(
       @Nullable AuthTokenName name) {
@@ -5480,6 +6112,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Removes a auth token for a user of a token based auth enabled instance.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5501,7 +6143,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * @param name Required. The name of the token auth user resource that this auth token will be
    *     deleted from. Format:
    *     projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAuthTokenAsync(String name) {
     DeleteAuthTokenRequest request = DeleteAuthTokenRequest.newBuilder().setName(name).build();
@@ -5511,6 +6152,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Removes a auth token for a user of a token based auth enabled instance.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5537,7 +6188,6 @@ public class CloudRedisClusterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAuthTokenAsync(
       DeleteAuthTokenRequest request) {
@@ -5546,7 +6196,16 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a auth token for a user of a token based auth enabled instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAuthTokenAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes a auth token for a user of a token based auth enabled instance.
    *
    * <p>Sample code:
    *
@@ -5582,7 +6241,15 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a auth token for a user of a token based auth enabled instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAuthTokenAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudRedisClusterSettings}.
+   *
+   * <p>Removes a auth token for a user of a token based auth enabled instance.
    *
    * <p>Sample code:
    *
@@ -5684,7 +6351,14 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudRedisClusterSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -5749,7 +6423,13 @@ public class CloudRedisClusterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudRedisClusterSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

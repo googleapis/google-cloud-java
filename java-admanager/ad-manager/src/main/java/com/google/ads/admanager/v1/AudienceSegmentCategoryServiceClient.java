@@ -313,7 +313,14 @@ public class AudienceSegmentCategoryServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `AudienceSegmentCategory` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAudienceSegmentCategory(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AudienceSegmentCategoryServiceSettings}.
+   *
+   * <p>Retrieves a `AudienceSegmentCategory` object.
    *
    * <p>Sample code:
    *
@@ -495,7 +502,14 @@ public class AudienceSegmentCategoryServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `AudienceSegmentCategory` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAudienceSegmentCategories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AudienceSegmentCategoryServiceSettings}.
+   *
+   * <p>Lists `AudienceSegmentCategory` objects.
    *
    * <p>Sample code:
    *

@@ -340,8 +340,15 @@ public class EventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Report events issued when end user interacts with customer's application that uses Cloud Talent
-   * Solution. You may inspect the created events in [self service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createClientEvent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventServiceSettings}.
+   *
+   * <p>Report events issued when end user interacts with customer's application that uses Cloud
+   * Talent Solution. You may inspect the created events in [self service
    * tools](https://console.cloud.google.com/talent-solution/overview). [Learn
    * more](https://cloud.google.com/talent-solution/docs/management-tools) about self service tools.
    *

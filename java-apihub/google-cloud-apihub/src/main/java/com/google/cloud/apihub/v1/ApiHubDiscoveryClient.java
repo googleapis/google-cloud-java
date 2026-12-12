@@ -417,7 +417,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DiscoveredAPIObservations in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiscoveredApiObservations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Lists all the DiscoveredAPIObservations in a given project and location.
    *
    * <p>Sample code:
    *
@@ -554,7 +561,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DiscoveredAPIObservation in a given project, location and ApiObservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDiscoveredApiObservation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Gets a DiscoveredAPIObservation in a given project, location and ApiObservation.
    *
    * <p>Sample code:
    *
@@ -731,7 +745,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DiscoveredAPIOperations in a given project, location and ApiObservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiscoveredApiOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Lists all the DiscoveredAPIOperations in a given project, location and ApiObservation.
    *
    * <p>Sample code:
    *
@@ -880,7 +901,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DiscoveredAPIOperation in a given project, location, ApiObservation and ApiOperation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDiscoveredApiOperation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Gets a DiscoveredAPIOperation in a given project, location, ApiObservation and ApiOperation.
    *
    * <p>Sample code:
    *
@@ -1006,7 +1034,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1083,7 +1118,13 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

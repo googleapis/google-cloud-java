@@ -421,7 +421,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a catalog item.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCatalogItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Creates a catalog item.
    *
    * <p>Sample code:
    *
@@ -539,7 +546,13 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific catalog item.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCatalogItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CatalogServiceSettings}.
+   *
+   * <p>Gets a specific catalog item.
    *
    * <p>Sample code:
    *
@@ -707,7 +720,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of catalog items.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCatalogItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Gets a list of catalog items.
    *
    * <p>Sample code:
    *
@@ -862,7 +882,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a catalog item. Partial updating is supported. Non-existing items will be created.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCatalogItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Updates a catalog item. Partial updating is supported. Non-existing items will be created.
    *
    * <p>Sample code:
    *
@@ -986,7 +1013,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog item.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCatalogItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Deletes a catalog item.
    *
    * <p>Sample code:
    *
@@ -1023,6 +1057,16 @@ public class CatalogServiceClient implements BackgroundResource {
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1050,7 +1094,6 @@ public class CatalogServiceClient implements BackgroundResource {
    *     google.longrunning.Operation.name in the response.
    * @param inputConfig Required. The desired input location of the data.
    * @param errorsConfig Optional. The desired location of errors incurred during the Import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportCatalogItemsResponse, ImportMetadata> importCatalogItemsAsync(
       @Nullable CatalogName parent,
@@ -1074,6 +1117,16 @@ public class CatalogServiceClient implements BackgroundResource {
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1102,7 +1155,6 @@ public class CatalogServiceClient implements BackgroundResource {
    *     google.longrunning.Operation.name in the response.
    * @param inputConfig Required. The desired input location of the data.
    * @param errorsConfig Optional. The desired location of errors incurred during the Import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportCatalogItemsResponse, ImportMetadata> importCatalogItemsAsync(
       String parent, String requestId, InputConfig inputConfig, ImportErrorsConfig errorsConfig) {
@@ -1123,6 +1175,16 @@ public class CatalogServiceClient implements BackgroundResource {
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1146,7 +1208,6 @@ public class CatalogServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportCatalogItemsResponse, ImportMetadata> importCatalogItemsAsync(
       ImportCatalogItemsRequest request) {
@@ -1155,7 +1216,16 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple catalog items. Request processing may be synchronous. No partial
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importCatalogItemsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CatalogServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Bulk import of multiple catalog items. Request processing may be synchronous. No partial
    * updating supported. Non-existing items will be created.
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
@@ -1192,7 +1262,15 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple catalog items. Request processing may be synchronous. No partial
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importCatalogItemsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CatalogServiceSettings}.
+   *
+   * <p>Bulk import of multiple catalog items. Request processing may be synchronous. No partial
    * updating supported. Non-existing items will be created.
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the

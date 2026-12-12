@@ -384,7 +384,13 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `PricingRule` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPricingRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PricingRuleServiceSettings}.
+   *
+   * <p>API to retrieve a `PricingRule` object.
    *
    * <p>Sample code:
    *
@@ -545,7 +551,14 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `PricingRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPricingRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PricingRuleServiceSettings}.
+   *
+   * <p>API to retrieve a list of `PricingRule` objects.
    *
    * <p>Sample code:
    *
@@ -681,7 +694,14 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `PricingRule` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPricingRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PricingRuleServiceSettings}.
+   *
+   * <p>API to create a `PricingRule` object.
    *
    * <p>Sample code:
    *
@@ -772,7 +792,14 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `PricingRule` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePricingRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PricingRuleServiceSettings}.
+   *
+   * <p>API to update a `PricingRule` object.
    *
    * <p>Sample code:
    *
@@ -901,7 +928,14 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `PricingRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivatePricingRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PricingRuleServiceSettings}.
+   *
+   * <p>Activates a list of `PricingRule` objects.
    *
    * <p>Sample code:
    *
@@ -1034,7 +1068,14 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `PricingRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivatePricingRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PricingRuleServiceSettings}.
+   *
+   * <p>Deactivates a list of `PricingRule` objects.
    *
    * <p>Sample code:
    *
@@ -1168,7 +1209,14 @@ public class PricingRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables target CPM for a list of `PricingRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchEnableTargetCpmPricingRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PricingRuleServiceSettings}.
+   *
+   * <p>Enables target CPM for a list of `PricingRule` objects.
    *
    * <p>Sample code:
    *

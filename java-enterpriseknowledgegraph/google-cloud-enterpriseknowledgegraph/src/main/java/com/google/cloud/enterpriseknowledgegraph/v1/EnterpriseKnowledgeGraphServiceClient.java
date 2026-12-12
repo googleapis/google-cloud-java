@@ -478,7 +478,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a EntityReconciliationJob. A EntityReconciliationJob once created will right away be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Creates a EntityReconciliationJob. A EntityReconciliationJob once created will right away be
    * attempted to start.
    *
    * <p>Sample code:
@@ -612,7 +619,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a EntityReconciliationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Gets a EntityReconciliationJob.
    *
    * <p>Sample code:
    *
@@ -791,7 +805,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Entity Reconciliation Jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntityReconciliationJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Lists Entity Reconciliation Jobs.
    *
    * <p>Sample code:
    *
@@ -931,7 +952,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a EntityReconciliationJob. Success of cancellation is not guaranteed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * cancelEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Cancels a EntityReconciliationJob. Success of cancellation is not guaranteed.
    *
    * <p>Sample code:
    *
@@ -1064,7 +1092,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a EntityReconciliationJob. It only deletes the job when the job state is in FAILED,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Deletes a EntityReconciliationJob. It only deletes the job when the job state is in FAILED,
    * SUCCEEDED, and CANCELLED.
    *
    * <p>Sample code:
@@ -1195,7 +1230,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finds the Cloud KG entities with CKG ID(s).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookup(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Finds the Cloud KG entities with CKG ID(s).
    *
    * <p>Sample code:
    *
@@ -1323,7 +1364,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches the Cloud KG entities with entity name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code search(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Searches the Cloud KG entities with entity name.
    *
    * <p>Sample code:
    *
@@ -1456,7 +1503,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finds the public KG entities with public KG ID(s).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupPublicKg(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Finds the public KG entities with public KG ID(s).
    *
    * <p>Sample code:
    *
@@ -1589,7 +1642,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches the public KG entities with entity name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchPublicKg(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Searches the public KG entities with entity name.
    *
    * <p>Sample code:
    *

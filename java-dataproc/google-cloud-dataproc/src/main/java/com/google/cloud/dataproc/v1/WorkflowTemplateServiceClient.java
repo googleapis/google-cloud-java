@@ -580,7 +580,14 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new workflow template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createWorkflowTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Creates new workflow template.
    *
    * <p>Sample code:
    *
@@ -737,7 +744,14 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the latest workflow template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkflowTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Retrieves the latest workflow template.
    *
    * <p>Can retrieve previously instantiated template by specifying optional version parameter.
    *
@@ -791,6 +805,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -820,8 +844,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *           template has the following format:
    *           `projects/{project_id}/locations/{location}/workflowTemplates/{template_id}`
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateWorkflowTemplateAsync(
       @Nullable WorkflowTemplateName name) {
@@ -851,6 +873,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -882,8 +914,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *           template has the following format:
    *           `projects/{project_id}/locations/{location}/workflowTemplates/{template_id}`
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateWorkflowTemplateAsync(
       String name) {
@@ -911,6 +941,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -945,7 +985,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *
    * @param parameters Optional. Map from parameter names to values that should be used for those
    *     parameters. Values may not exceed 1000 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateWorkflowTemplateAsync(
       @Nullable WorkflowTemplateName name, Map<String, String> parameters) {
@@ -977,6 +1016,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1011,7 +1060,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *
    * @param parameters Optional. Map from parameter names to values that should be used for those
    *     parameters. Values may not exceed 1000 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateWorkflowTemplateAsync(
       String name, Map<String, String> parameters) {
@@ -1043,6 +1091,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1068,7 +1126,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateWorkflowTemplateAsync(
       InstantiateWorkflowTemplateRequest request) {
@@ -1077,7 +1134,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Instantiates a template and begins execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code instantiateWorkflowTemplateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowTemplateServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Instantiates a template and begins execution.
    *
    * <p>The returned Operation can be used to track execution of workflow by polling
    * [operations.get][google.longrunning.Operations.GetOperation]. The Operation will complete when
@@ -1131,7 +1197,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Instantiates a template and begins execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code instantiateWorkflowTemplateAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowTemplateServiceSettings}.
+   *
+   * <p>Instantiates a template and begins execution.
    *
    * <p>The returned Operation can be used to track execution of workflow by polling
    * [operations.get][google.longrunning.Operations.GetOperation]. The Operation will complete when
@@ -1206,6 +1281,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1234,7 +1319,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *     </ul>
    *
    * @param template Required. The workflow template to instantiate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateInlineWorkflowTemplateAsync(
       @Nullable LocationName parent, WorkflowTemplate template) {
@@ -1271,6 +1355,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1299,7 +1393,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *     </ul>
    *
    * @param template Required. The workflow template to instantiate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateInlineWorkflowTemplateAsync(
       @Nullable RegionName parent, WorkflowTemplate template) {
@@ -1336,6 +1429,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1364,7 +1467,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    *     </ul>
    *
    * @param template Required. The workflow template to instantiate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateInlineWorkflowTemplateAsync(
       String parent, WorkflowTemplate template) {
@@ -1401,6 +1503,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * <p>On successful completion, [Operation.response][google.longrunning.Operation.response] will
    * be [Empty][google.protobuf.Empty].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1422,7 +1534,6 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, WorkflowMetadata> instantiateInlineWorkflowTemplateAsync(
       InstantiateInlineWorkflowTemplateRequest request) {
@@ -1431,7 +1542,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Instantiates a template and begins execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code instantiateInlineWorkflowTemplateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowTemplateServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Instantiates a template and begins execution.
    *
    * <p>This method is equivalent to executing the sequence
    * [CreateWorkflowTemplate][google.cloud.dataproc.v1.WorkflowTemplateService.CreateWorkflowTemplate],
@@ -1486,7 +1606,16 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Instantiates a template and begins execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code instantiateInlineWorkflowTemplateAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkflowTemplateServiceSettings}.
+   *
+   * <p>Instantiates a template and begins execution.
    *
    * <p>This method is equivalent to executing the sequence
    * [CreateWorkflowTemplate][google.cloud.dataproc.v1.WorkflowTemplateService.CreateWorkflowTemplate],
@@ -1601,7 +1730,14 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates (replaces) workflow template. The updated template must contain version that matches
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateWorkflowTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Updates (replaces) workflow template. The updated template must contain version that matches
    * the current server version.
    *
    * <p>Sample code:
@@ -1830,7 +1966,14 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists workflows that match the specified filter in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkflowTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Lists workflows that match the specified filter in the request.
    *
    * <p>Sample code:
    *
@@ -1991,7 +2134,14 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a workflow template. It does not cancel in-progress workflows.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteWorkflowTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Deletes a workflow template. It does not cancel in-progress workflows.
    *
    * <p>Sample code:
    *
@@ -2061,7 +2211,13 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -2131,7 +2287,13 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -2204,8 +2366,15 @@ public class WorkflowTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkflowTemplateServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without

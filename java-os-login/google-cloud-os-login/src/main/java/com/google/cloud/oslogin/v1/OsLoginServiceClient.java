@@ -414,7 +414,14 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create an SSH public key
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSshPublicKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsLoginServiceSettings}.
+   *
+   * <p>Create an SSH public key
    *
    * <p>Sample code:
    *
@@ -532,7 +539,14 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a POSIX account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePosixAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsLoginServiceSettings}.
+   *
+   * <p>Deletes a POSIX account.
    *
    * <p>Sample code:
    *
@@ -648,7 +662,14 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an SSH public key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSshPublicKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsLoginServiceSettings}.
+   *
+   * <p>Deletes an SSH public key.
    *
    * <p>Sample code:
    *
@@ -762,7 +783,13 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the profile information used for logging in to a virtual machine on Google Compute
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLoginProfile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OsLoginServiceSettings}.
+   *
+   * <p>Retrieves the profile information used for logging in to a virtual machine on Google Compute
    * Engine.
    *
    * <p>Sample code:
@@ -878,7 +905,13 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an SSH public key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSshPublicKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OsLoginServiceSettings}.
+   *
+   * <p>Retrieves an SSH public key.
    *
    * <p>Sample code:
    *
@@ -1085,8 +1118,15 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds an SSH public key and returns the profile information. Default POSIX account information
-   * is set when no username and UID exist as part of the login profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importSshPublicKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsLoginServiceSettings}.
+   *
+   * <p>Adds an SSH public key and returns the profile information. Default POSIX account
+   * information is set when no username and UID exist as part of the login profile.
    *
    * <p>Sample code:
    *
@@ -1302,7 +1342,14 @@ public class OsLoginServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an SSH public key and returns the profile information. This method supports patch
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSshPublicKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsLoginServiceSettings}.
+   *
+   * <p>Updates an SSH public key and returns the profile information. This method supports patch
    * semantics.
    *
    * <p>Sample code:

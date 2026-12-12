@@ -405,7 +405,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `CreativeWrapper` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCreativeWrapper(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Retrieves a `CreativeWrapper` object.
    *
    * <p>Sample code:
    *
@@ -577,7 +584,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `CreativeWrapper` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCreativeWrappers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Lists `CreativeWrapper` objects.
    *
    * <p>Sample code:
    *
@@ -723,7 +737,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `CreativeWrapper` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCreativeWrapper(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Creates a `CreativeWrapper` object.
    *
    * <p>Sample code:
    *
@@ -862,7 +883,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `CreativeWrapper` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateCreativeWrappers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Creates `CreativeWrapper` objects.
    *
    * <p>Sample code:
    *
@@ -960,7 +988,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `CreativeWrapper` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCreativeWrapper(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Updates a `CreativeWrapper` object.
    *
    * <p>Sample code:
    *
@@ -1099,7 +1134,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `CreativeWrapper` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateCreativeWrappers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Batch updates `CreativeWrapper` objects.
    *
    * <p>Sample code:
    *
@@ -1235,7 +1277,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch activates `CreativeWrapper` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateCreativeWrappers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Batch activates `CreativeWrapper` objects.
    *
    * <p>Sample code:
    *
@@ -1371,7 +1420,14 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `CreativeWrapper` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCreativeWrappers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeWrapperServiceSettings}.
+   *
+   * <p>Deactivates a list of `CreativeWrapper` objects.
    *
    * <p>Sample code:
    *

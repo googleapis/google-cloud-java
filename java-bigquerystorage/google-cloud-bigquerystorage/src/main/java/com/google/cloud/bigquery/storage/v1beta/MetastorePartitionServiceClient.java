@@ -279,7 +279,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds metastore partitions to a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateMetastorePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Adds metastore partitions to a table.
    *
    * <p>Sample code:
    *
@@ -346,7 +353,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes metastore partitions from a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeleteMetastorePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Deletes metastore partitions from a table.
    *
    * <p>Sample code:
    *
@@ -413,7 +427,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates metastore partitions in a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateMetastorePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Updates metastore partitions in a table.
    *
    * <p>Sample code:
    *
@@ -543,7 +564,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metastore partitions from a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listMetastorePartitions(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Gets metastore partitions from a table.
    *
    * <p>Sample code:
    *

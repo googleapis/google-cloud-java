@@ -381,7 +381,13 @@ public class UserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a Merchant Center account user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUser(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link UserServiceSettings}.
+   *
+   * <p>Retrieves a Merchant Center account user.
    *
    * <p>Sample code:
    *
@@ -508,7 +514,13 @@ public class UserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Merchant Center account user. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUser(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserServiceSettings}.
+   *
+   * <p>Creates a Merchant Center account user. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -627,8 +639,14 @@ public class UserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Merchant Center account user. Executing this method requires admin access. The user
-   * to be deleted can't be the last admin user of that account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUser(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserServiceSettings}.
+   *
+   * <p>Deletes a Merchant Center account user. Executing this method requires admin access. The
+   * user to be deleted can't be the last admin user of that account.
    *
    * <p>Sample code:
    *
@@ -716,7 +734,13 @@ public class UserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Merchant Center account user. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUser(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserServiceSettings}.
+   *
+   * <p>Updates a Merchant Center account user. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -866,7 +890,14 @@ public class UserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all users of a Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUsers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserServiceSettings}.
+   *
+   * <p>Lists all users of a Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -987,7 +1018,13 @@ public class UserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the user that is represented by the caller from pending to verified.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code verifySelf(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserServiceSettings}.
+   *
+   * <p>Updates the user that is represented by the caller from pending to verified.
    *
    * <p>Sample code:
    *

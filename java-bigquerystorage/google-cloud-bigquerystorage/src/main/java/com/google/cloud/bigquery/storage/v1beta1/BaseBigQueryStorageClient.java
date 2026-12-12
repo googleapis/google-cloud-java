@@ -406,8 +406,15 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new read session. A read session divides the contents of a BigQuery table into one or
-   * more streams, which can then be used to read data from the table. The read session also
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReadSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Creates a new read session. A read session divides the contents of a BigQuery table into one
+   * or more streams, which can then be used to read data from the table. The read session also
    * specifies properties of the data to be read, such as a list of columns or a push-down filter
    * describing the rows to be returned.
    *
@@ -556,7 +563,14 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates additional streams for a ReadSession. This API can be used to dynamically adjust the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateReadSessionStreams(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Creates additional streams for a ReadSession. This API can be used to dynamically adjust the
    * parallelism of a batch processing task upwards by adding additional workers.
    *
    * <p>Sample code:
@@ -664,8 +678,14 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Causes a single stream in a ReadSession to gracefully stop. This API can be used to dynamically
-   * adjust the parallelism of a batch processing task downwards without losing data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code finalizeStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Causes a single stream in a ReadSession to gracefully stop. This API can be used to
+   * dynamically adjust the parallelism of a batch processing task downwards without losing data.
    *
    * <p>This API does not delete the stream -- it remains visible in the ReadSession, and any data
    * processed by the stream is not released to other streams. However, no additional data will be
@@ -780,8 +800,14 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Splits a given read stream into two Streams. These streams are referred to as the primary and
-   * the residual of the split. The original stream can still be read from in the same manner as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code splitReadStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Splits a given read stream into two Streams. These streams are referred to as the primary
+   * and the residual of the split. The original stream can still be read from in the same manner as
    * before. Both of the returned streams can also be read from, and the total rows return by both
    * child streams will be the same as the rows read from the original stream.
    *

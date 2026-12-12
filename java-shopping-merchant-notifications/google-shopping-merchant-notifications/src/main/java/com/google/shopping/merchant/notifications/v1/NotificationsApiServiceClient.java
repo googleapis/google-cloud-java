@@ -408,7 +408,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets notification subscriptions for an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Gets notification subscriptions for an account.
    *
    * <p>Sample code:
    *
@@ -605,9 +612,16 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a notification subscription for a business. For standalone or subaccounts accounts, the
-   * business can create a subscription for self. For MCAs, the business can create a subscription
-   * for all managed accounts or for a specific subaccount.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Creates a notification subscription for a business. For standalone or subaccounts accounts,
+   * the business can create a subscription for self. For MCAs, the business can create a
+   * subscription for all managed accounts or for a specific subaccount.
    *
    * <p>We will allow the following types of notification subscriptions to exist together (per
    * business as a subscriber per event type):
@@ -727,7 +741,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing notification subscription for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Updates an existing notification subscription for a merchant.
    *
    * <p>Sample code:
    *
@@ -851,7 +872,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a notification subscription for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Deletes a notification subscription for a merchant.
    *
    * <p>Sample code:
    *
@@ -1025,7 +1053,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets all the notification subscriptions for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Gets all the notification subscriptions for a merchant.
    *
    * <p>Sample code:
    *
@@ -1173,7 +1208,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves notification subscription health metrics for a merchant. We recommend calling this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationSubscriptionHealthMetrics(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Retrieves notification subscription health metrics for a merchant. We recommend calling this
    * periodically (hourly or daily) to monitor health of your callback endpoint.
    *
    * <p>Sample code:

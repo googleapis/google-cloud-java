@@ -26,6 +26,7 @@ import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
@@ -857,6 +858,317 @@ public class ChatServiceClientTest {
   }
 
   @Test
+  public void createStreamMessageTest() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+    StreamMessage streamMessage = StreamMessage.newBuilder().build();
+
+    StreamMessage actualResponse = client.createStreamMessage(parent, streamMessage);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateStreamMessageRequest actualRequest = ((CreateStreamMessageRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent.toString(), actualRequest.getParent());
+    Assert.assertEquals(streamMessage, actualRequest.getStreamMessage());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createStreamMessageExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      StreamMessage streamMessage = StreamMessage.newBuilder().build();
+      client.createStreamMessage(parent, streamMessage);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createStreamMessageTest2() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    String parent = "parent-995424086";
+    StreamMessage streamMessage = StreamMessage.newBuilder().build();
+
+    StreamMessage actualResponse = client.createStreamMessage(parent, streamMessage);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateStreamMessageRequest actualRequest = ((CreateStreamMessageRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent, actualRequest.getParent());
+    Assert.assertEquals(streamMessage, actualRequest.getStreamMessage());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createStreamMessageExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      String parent = "parent-995424086";
+      StreamMessage streamMessage = StreamMessage.newBuilder().build();
+      client.createStreamMessage(parent, streamMessage);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void appendStreamMessageContentTest() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    AppendStreamMessageContentRequest request =
+        AppendStreamMessageContentRequest.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setChunkToken("chunkToken-1535827060")
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .build();
+
+    StreamMessage actualResponse = client.appendStreamMessageContent(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    AppendStreamMessageContentRequest actualRequest =
+        ((AppendStreamMessageContentRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getChunkToken(), actualRequest.getChunkToken());
+    Assert.assertEquals(request.getProgressText(), actualRequest.getProgressText());
+    Assert.assertEquals(
+        request.getStreamContentChunksList(), actualRequest.getStreamContentChunksList());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void appendStreamMessageContentExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      AppendStreamMessageContentRequest request =
+          AppendStreamMessageContentRequest.newBuilder()
+              .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+              .setChunkToken("chunkToken-1535827060")
+              .setProgressText("progressText717593850")
+              .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+              .build();
+      client.appendStreamMessageContent(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void updateStreamMessageTest() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    StreamMessage streamMessage = StreamMessage.newBuilder().build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    StreamMessage actualResponse = client.updateStreamMessage(streamMessage, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    UpdateStreamMessageRequest actualRequest = ((UpdateStreamMessageRequest) actualRequests.get(0));
+
+    Assert.assertEquals(streamMessage, actualRequest.getStreamMessage());
+    Assert.assertEquals(updateMask, actualRequest.getUpdateMask());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void updateStreamMessageExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      StreamMessage streamMessage = StreamMessage.newBuilder().build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateStreamMessage(streamMessage, updateMask);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void commitStreamMessageTest() throws Exception {
+    CommitStreamMessageResponse expectedResponse =
+        CommitStreamMessageResponse.newBuilder().setMessage(Message.newBuilder().build()).build();
+    mockChatService.addResponse(expectedResponse);
+
+    CommitStreamMessageRequest request =
+        CommitStreamMessageRequest.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setChunkToken("chunkToken-1535827060")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .build();
+
+    CommitStreamMessageResponse actualResponse = client.commitStreamMessage(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CommitStreamMessageRequest actualRequest = ((CommitStreamMessageRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getChunkToken(), actualRequest.getChunkToken());
+    Assert.assertEquals(
+        request.getStreamContentChunksList(), actualRequest.getStreamContentChunksList());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void commitStreamMessageExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      CommitStreamMessageRequest request =
+          CommitStreamMessageRequest.newBuilder()
+              .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+              .setChunkToken("chunkToken-1535827060")
+              .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+              .build();
+      client.commitStreamMessage(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteStreamMessageTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockChatService.addResponse(expectedResponse);
+
+    StreamMessageName name = StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]");
+
+    client.deleteStreamMessage(name);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DeleteStreamMessageRequest actualRequest = ((DeleteStreamMessageRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void deleteStreamMessageExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      StreamMessageName name = StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]");
+      client.deleteStreamMessage(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteStreamMessageTest2() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockChatService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    client.deleteStreamMessage(name);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DeleteStreamMessageRequest actualRequest = ((DeleteStreamMessageRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void deleteStreamMessageExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.deleteStreamMessage(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void getAttachmentTest() throws Exception {
     Attachment expectedResponse =
         Attachment.newBuilder()
@@ -1100,6 +1412,7 @@ public class ChatServiceClientTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockChatService.addResponse(expectedResponse);
@@ -1153,6 +1466,7 @@ public class ChatServiceClientTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockChatService.addResponse(expectedResponse);
@@ -1206,6 +1520,7 @@ public class ChatServiceClientTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockChatService.addResponse(expectedResponse);
@@ -1259,6 +1574,7 @@ public class ChatServiceClientTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockChatService.addResponse(expectedResponse);
@@ -1324,6 +1640,7 @@ public class ChatServiceClientTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockChatService.addResponse(expectedResponse);
@@ -1488,6 +1805,7 @@ public class ChatServiceClientTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockChatService.addResponse(expectedResponse);
@@ -2750,6 +3068,217 @@ public class ChatServiceClientTest {
     try {
       String name = "name3373707";
       client.getThreadReadState(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getThreadTest() throws Exception {
+    Thread expectedResponse =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    ThreadName name = ThreadName.of("[SPACE]", "[THREAD]");
+
+    Thread actualResponse = client.getThread(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    GetThreadRequest actualRequest = ((GetThreadRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void getThreadExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      ThreadName name = ThreadName.of("[SPACE]", "[THREAD]");
+      client.getThread(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getThreadTest2() throws Exception {
+    Thread expectedResponse =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    Thread actualResponse = client.getThread(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    GetThreadRequest actualRequest = ((GetThreadRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void getThreadExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.getThread(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void updateThreadTest() throws Exception {
+    Thread expectedResponse =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    Thread thread = Thread.newBuilder().build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    Thread actualResponse = client.updateThread(thread, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    UpdateThreadRequest actualRequest = ((UpdateThreadRequest) actualRequests.get(0));
+
+    Assert.assertEquals(thread, actualRequest.getThread());
+    Assert.assertEquals(updateMask, actualRequest.getUpdateMask());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void updateThreadExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      Thread thread = Thread.newBuilder().build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateThread(thread, updateMask);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listThreadsTest() throws Exception {
+    Thread responsesElement = Thread.newBuilder().build();
+    ListThreadsResponse expectedResponse =
+        ListThreadsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllThreads(Arrays.asList(responsesElement))
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+
+    ListThreadsPagedResponse pagedListResponse = client.listThreads(parent);
+
+    List<Thread> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getThreadsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    ListThreadsRequest actualRequest = ((ListThreadsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent.toString(), actualRequest.getParent());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void listThreadsExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      client.listThreads(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listThreadsTest2() throws Exception {
+    Thread responsesElement = Thread.newBuilder().build();
+    ListThreadsResponse expectedResponse =
+        ListThreadsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllThreads(Arrays.asList(responsesElement))
+            .build();
+    mockChatService.addResponse(expectedResponse);
+
+    String parent = "parent-995424086";
+
+    ListThreadsPagedResponse pagedListResponse = client.listThreads(parent);
+
+    List<Thread> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getThreadsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockChatService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    ListThreadsRequest actualRequest = ((ListThreadsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent, actualRequest.getParent());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void listThreadsExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockChatService.addException(exception);
+
+    try {
+      String parent = "parent-995424086";
+      client.listThreads(parent);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

@@ -1444,6 +1444,16 @@ public class SecurityCenterClient implements BackgroundResource {
    * an organization, folder or project. The findings matched by the filter will be muted after the
    * LRO is done.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1460,7 +1470,6 @@ public class SecurityCenterClient implements BackgroundResource {
    *
    * @param parent Required. The parent, at which bulk action needs to be applied. Its format is
    *     `organizations/[organization_id]`, `folders/[folder_id]`, `projects/[project_id]`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkMuteFindingsResponse, Empty> bulkMuteFindingsAsync(
       @Nullable ResourceName parent) {
@@ -1476,6 +1485,16 @@ public class SecurityCenterClient implements BackgroundResource {
    * Kicks off an LRO to bulk mute findings for a parent based on a filter. The parent can be either
    * an organization, folder or project. The findings matched by the filter will be muted after the
    * LRO is done.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1493,7 +1512,6 @@ public class SecurityCenterClient implements BackgroundResource {
    *
    * @param parent Required. The parent, at which bulk action needs to be applied. Its format is
    *     `organizations/[organization_id]`, `folders/[folder_id]`, `projects/[project_id]`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkMuteFindingsResponse, Empty> bulkMuteFindingsAsync(
       String parent) {
@@ -1507,6 +1525,16 @@ public class SecurityCenterClient implements BackgroundResource {
    * Kicks off an LRO to bulk mute findings for a parent based on a filter. The parent can be either
    * an organization, folder or project. The findings matched by the filter will be muted after the
    * LRO is done.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1528,7 +1556,6 @@ public class SecurityCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkMuteFindingsResponse, Empty> bulkMuteFindingsAsync(
       BulkMuteFindingsRequest request) {
@@ -1537,9 +1564,18 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Kicks off an LRO to bulk mute findings for a parent based on a filter. The parent can be either
-   * an organization, folder or project. The findings matched by the filter will be muted after the
-   * LRO is done.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkMuteFindingsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Kicks off an LRO to bulk mute findings for a parent based on a filter. The parent can be
+   * either an organization, folder or project. The findings matched by the filter will be muted
+   * after the LRO is done.
    *
    * <p>Sample code:
    *
@@ -1570,9 +1606,17 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Kicks off an LRO to bulk mute findings for a parent based on a filter. The parent can be either
-   * an organization, folder or project. The findings matched by the filter will be muted after the
-   * LRO is done.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkMuteFindingsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityCenterSettings}.
+   *
+   * <p>Kicks off an LRO to bulk mute findings for a parent based on a filter. The parent can be
+   * either an organization, folder or project. The findings matched by the filter will be muted
+   * after the LRO is done.
    *
    * <p>Sample code:
    *
@@ -1727,7 +1771,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a resident SecurityHealthAnalyticsCustomModule at the scope of the given CRM parent,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a resident SecurityHealthAnalyticsCustomModule at the scope of the given CRM parent,
    * and also creates inherited SecurityHealthAnalyticsCustomModules for all CRM descendants of the
    * given parent. These modules are enabled by default.
    *
@@ -1859,7 +1910,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a source.
    *
    * <p>Sample code:
    *
@@ -1997,7 +2054,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a finding. The corresponding source must exist for finding creation to succeed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFinding(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a finding. The corresponding source must exist for finding creation to succeed.
    *
    * <p>Sample code:
    *
@@ -2561,7 +2624,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a mute config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMuteConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a mute config.
    *
    * <p>Sample code:
    *
@@ -2930,7 +3000,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a notification config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createNotificationConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a notification config.
    *
    * <p>Sample code:
    *
@@ -3056,7 +3133,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing mute config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMuteConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Deletes an existing mute config.
    *
    * <p>Sample code:
    *
@@ -3183,7 +3267,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a notification config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteNotificationConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Deletes a notification config.
    *
    * <p>Sample code:
    *
@@ -3318,8 +3409,15 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified SecurityHealthAnalyticsCustomModule and all of its descendants in the CRM
-   * hierarchy. This method is only supported for resident custom modules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Deletes the specified SecurityHealthAnalyticsCustomModule and all of its descendants in the
+   * CRM hierarchy. This method is only supported for resident custom modules.
    *
    * <p>Sample code:
    *
@@ -3438,7 +3536,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the simulation by name or the latest simulation for the given organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSimulation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Get the simulation by name or the latest simulation for the given organization.
    *
    * <p>Sample code:
    *
@@ -3557,7 +3661,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the valued resource by name
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getValuedResource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Get the valued resource by name
    *
    * <p>Sample code:
    *
@@ -3680,7 +3791,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a BigQuery export.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Gets a BigQuery export.
    *
    * <p>Sample code:
    *
@@ -3797,7 +3915,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy on the specified Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Gets the access control policy on the specified Source.
    *
    * <p>Sample code:
    *
@@ -3921,7 +4045,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a mute config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMuteConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Gets a mute config.
    *
    * <p>Sample code:
    *
@@ -4049,7 +4179,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a notification config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNotificationConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Gets a notification config.
    *
    * <p>Sample code:
    *
@@ -4169,7 +4306,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the settings for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrganizationSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Gets the settings for an organization.
    *
    * <p>Sample code:
    *
@@ -4307,7 +4451,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an EffectiveSecurityHealthAnalyticsCustomModule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEffectiveSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Retrieves an EffectiveSecurityHealthAnalyticsCustomModule.
    *
    * <p>Sample code:
    *
@@ -4448,7 +4599,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a SecurityHealthAnalyticsCustomModule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Retrieves a SecurityHealthAnalyticsCustomModule.
    *
    * <p>Sample code:
    *
@@ -4564,7 +4722,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Gets a source.
    *
    * <p>Sample code:
    *
@@ -4669,7 +4833,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Filters an organization's assets and groups them by their specified properties.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code groupAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Filters an organization's assets and groups them by their specified properties.
    *
    * <p>Sample code:
    *
@@ -4895,7 +5066,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Filters an organization or source's findings and groups them by their specified properties.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code groupFindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Filters an organization or source's findings and groups them by their specified properties.
    *
    * <p>To group across all sources provide a `-` as the source id. Example:
    * /v1/organizations/{organization_id}/sources/-/findings,
@@ -5022,7 +5200,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists an organization's assets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists an organization's assets.
    *
    * <p>Sample code:
    *
@@ -5229,8 +5414,15 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all resident SecurityHealthAnalyticsCustomModules under the given CRM parent
-   * and all of the parent’s CRM descendants.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDescendantSecurityHealthAnalyticsCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Returns a list of all resident SecurityHealthAnalyticsCustomModules under the given CRM
+   * parent and all of the parent’s CRM descendants.
    *
    * <p>Sample code:
    *
@@ -5361,7 +5553,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists an organization or source's findings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists an organization or source's findings.
    *
    * <p>To list across all sources provide a `-` as the source id. Example:
    * /v1/organizations/{organization_id}/sources/-/findings
@@ -5696,7 +5895,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists mute configs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMuteConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists mute configs.
    *
    * <p>Sample code:
    *
@@ -5940,7 +6146,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists notification configs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists notification configs.
    *
    * <p>Sample code:
    *
@@ -6145,9 +6358,16 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all EffectiveSecurityHealthAnalyticsCustomModules for the given parent. This
-   * includes resident modules defined at the scope of the parent, and inherited modules, inherited
-   * from CRM ancestors.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEffectiveSecurityHealthAnalyticsCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Returns a list of all EffectiveSecurityHealthAnalyticsCustomModules for the given parent.
+   * This includes resident modules defined at the scope of the parent, and inherited modules,
+   * inherited from CRM ancestors.
    *
    * <p>Sample code:
    *
@@ -6351,9 +6571,16 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all SecurityHealthAnalyticsCustomModules for the given parent. This includes
-   * resident modules defined at the scope of the parent, and inherited modules, inherited from CRM
-   * ancestors.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecurityHealthAnalyticsCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Returns a list of all SecurityHealthAnalyticsCustomModules for the given parent. This
+   * includes resident modules defined at the scope of the parent, and inherited modules, inherited
+   * from CRM ancestors.
    *
    * <p>Sample code:
    *
@@ -6588,7 +6815,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all sources belonging to an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists all sources belonging to an organization.
    *
    * <p>Sample code:
    *
@@ -6631,6 +6865,16 @@ public class SecurityCenterClient implements BackgroundResource {
    * <p>This API can only be called with limited frequency for an organization. If it is called too
    * frequently the caller will receive a TOO_MANY_REQUESTS error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6648,7 +6892,6 @@ public class SecurityCenterClient implements BackgroundResource {
    *
    * @param parent Required. Name of the organization to run asset discovery for. Its format is
    *     `organizations/[organization_id]`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -6668,6 +6911,16 @@ public class SecurityCenterClient implements BackgroundResource {
    * <p>This API can only be called with limited frequency for an organization. If it is called too
    * frequently the caller will receive a TOO_MANY_REQUESTS error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6685,7 +6938,6 @@ public class SecurityCenterClient implements BackgroundResource {
    *
    * @param parent Required. Name of the organization to run asset discovery for. Its format is
    *     `organizations/[organization_id]`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -6702,6 +6954,16 @@ public class SecurityCenterClient implements BackgroundResource {
    *
    * <p>This API can only be called with limited frequency for an organization. If it is called too
    * frequently the caller will receive a TOO_MANY_REQUESTS error.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -6722,7 +6984,6 @@ public class SecurityCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -6733,7 +6994,16 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs asset discovery. The discovery is tracked with a long-running operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runAssetDiscoveryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Runs asset discovery. The discovery is tracked with a long-running operation.
    *
    * <p>This API can only be called with limited frequency for an organization. If it is called too
    * frequently the caller will receive a TOO_MANY_REQUESTS error.
@@ -6768,7 +7038,15 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs asset discovery. The discovery is tracked with a long-running operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runAssetDiscoveryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityCenterSettings}.
+   *
+   * <p>Runs asset discovery. The discovery is tracked with a long-running operation.
    *
    * <p>This API can only be called with limited frequency for an organization. If it is called too
    * frequently the caller will receive a TOO_MANY_REQUESTS error.
@@ -6918,7 +7196,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the state of a finding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setFindingState(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Updates the state of a finding.
    *
    * <p>Sample code:
    *
@@ -7054,7 +7338,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the mute state of a finding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setMute(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Updates the mute state of a finding.
    *
    * <p>Sample code:
    *
@@ -7182,7 +7472,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Sets the access control policy on the specified Source.
    *
    * <p>Sample code:
    *
@@ -7316,7 +7612,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the permissions that a caller has on the specified source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Returns the permissions that a caller has on the specified source.
    *
    * <p>Sample code:
    *
@@ -7427,7 +7730,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Simulates a given SecurityHealthAnalyticsCustomModule and Resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * simulateSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Simulates a given SecurityHealthAnalyticsCustomModule and Resource.
    *
    * <p>Sample code:
    *
@@ -7528,7 +7838,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates external system. This is for a given finding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateExternalSystem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates external system. This is for a given finding.
    *
    * <p>Sample code:
    *
@@ -7618,7 +7935,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates a finding. The corresponding source must exist for a finding creation to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFinding(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Creates or updates a finding. The corresponding source must exist for a finding creation to
    * succeed.
    *
    * <p>Sample code:
@@ -7709,7 +8032,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a mute config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMuteConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates a mute config.
    *
    * <p>Sample code:
    *
@@ -7836,7 +8166,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a notification config. The following update fields are allowed: description,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateNotificationConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates a notification config. The following update fields are allowed: description,
    * pubsub_topic, streaming_config.filter
    *
    * <p>Sample code:
@@ -7928,7 +8265,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an organization's settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateOrganizationSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates an organization's settings.
    *
    * <p>Sample code:
    *
@@ -8036,10 +8380,17 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the SecurityHealthAnalyticsCustomModule under the given name based on the given update
-   * mask. Updating the enablement state is supported on both resident and inherited modules (though
-   * resident modules cannot have an enablement state of "inherited"). Updating the display name and
-   * custom config of a module is supported on resident modules only.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates the SecurityHealthAnalyticsCustomModule under the given name based on the given
+   * update mask. Updating the enablement state is supported on both resident and inherited modules
+   * (though resident modules cannot have an enablement state of "inherited"). Updating the display
+   * name and custom config of a module is supported on resident modules only.
    *
    * <p>Sample code:
    *
@@ -8128,7 +8479,13 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettings}.
+   *
+   * <p>Updates a source.
    *
    * <p>Sample code:
    *
@@ -8213,7 +8570,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates security marks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSecurityMarks(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates security marks.
    *
    * <p>Sample code:
    *
@@ -8434,7 +8798,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a BigQuery export.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a BigQuery export.
    *
    * <p>Sample code:
    *
@@ -8559,7 +8930,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing BigQuery export.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Deletes an existing BigQuery export.
    *
    * <p>Sample code:
    *
@@ -8653,7 +9031,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a BigQuery export.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates a BigQuery export.
    *
    * <p>Sample code:
    *
@@ -8895,10 +9280,17 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BigQuery exports. Note that when requesting BigQuery exports at a given level all exports
-   * under that level are also returned e.g. if requesting BigQuery exports under a folder, then all
-   * BigQuery exports immediately under the folder plus the ones created under the projects within
-   * the folder are returned.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBigQueryExports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists BigQuery exports. Note that when requesting BigQuery exports at a given level all
+   * exports under that level are also returned e.g. if requesting BigQuery exports under a folder,
+   * then all BigQuery exports immediately under the folder plus the ones created under the projects
+   * within the folder are returned.
    *
    * <p>Sample code:
    *
@@ -9062,7 +9454,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a resident Event Threat Detection custom module at the scope of the given Resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a resident Event Threat Detection custom module at the scope of the given Resource
    * Manager parent, and also creates inherited custom modules for all descendants of the given
    * parent. These modules are enabled by default.
    *
@@ -9208,7 +9607,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified Event Threat Detection custom module and all of its descendants in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Deletes the specified Event Threat Detection custom module and all of its descendants in the
    * Resource Manager hierarchy. This method is only supported for resident custom modules.
    *
    * <p>Sample code:
@@ -9352,7 +9758,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an Event Threat Detection custom module.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Gets an Event Threat Detection custom module.
    *
    * <p>Sample code:
    *
@@ -9546,7 +9959,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all resident Event Threat Detection custom modules under the given Resource Manager
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDescendantEventThreatDetectionCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists all resident Event Threat Detection custom modules under the given Resource Manager
    * parent and its descendants.
    *
    * <p>Sample code:
@@ -9748,7 +10168,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Event Threat Detection custom modules for the given Resource Manager parent. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEventThreatDetectionCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists all Event Threat Detection custom modules for the given Resource Manager parent. This
    * includes resident modules defined at the scope of the parent along with modules inherited from
    * ancestors.
    *
@@ -9871,8 +10298,15 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Event Threat Detection custom module with the given name based on the given update
-   * mask. Updating the enablement state is supported for both resident and inherited modules
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates the Event Threat Detection custom module with the given name based on the given
+   * update mask. Updating the enablement state is supported for both resident and inherited modules
    * (though resident modules cannot have an enablement state of "inherited"). Updating the display
    * name or configuration of a module is supported for resident modules only. The type of a module
    * cannot be changed.
@@ -9941,7 +10375,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates the given Event Threat Detection custom module.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * validateEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Validates the given Event Threat Detection custom module.
    *
    * <p>Sample code:
    *
@@ -10087,7 +10528,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an effective Event Threat Detection custom module at the given level.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEffectiveEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Gets an effective Event Threat Detection custom module at the given level.
    *
    * <p>Sample code:
    *
@@ -10288,9 +10736,16 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all effective Event Threat Detection custom modules for the given parent. This includes
-   * resident modules defined at the scope of the parent along with modules inherited from its
-   * ancestors.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEffectiveEventThreatDetectionCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists all effective Event Threat Detection custom modules for the given parent. This
+   * includes resident modules defined at the scope of the parent along with modules inherited from
+   * its ancestors.
    *
    * <p>Sample code:
    *
@@ -10440,7 +10895,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ResourceValueConfig for an organization. Maps user's tags to difference resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateResourceValueConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Creates a ResourceValueConfig for an organization. Maps user's tags to difference resource
    * values for use by the attack path simulation.
    *
    * <p>Sample code:
@@ -10560,7 +11022,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ResourceValueConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteResourceValueConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Deletes a ResourceValueConfig.
    *
    * <p>Sample code:
    *
@@ -10681,7 +11150,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ResourceValueConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getResourceValueConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Gets a ResourceValueConfig.
    *
    * <p>Sample code:
    *
@@ -10844,7 +11320,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all ResourceValueConfigs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listResourceValueConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists all ResourceValueConfigs.
    *
    * <p>Sample code:
    *
@@ -10949,7 +11432,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing ResourceValueConfigs with new rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateResourceValueConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Updates an existing ResourceValueConfigs with new rules.
    *
    * <p>Sample code:
    *
@@ -11118,7 +11608,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the valued resources for a set of simulation results and filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listValuedResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists the valued resources for a set of simulation results and filter.
    *
    * <p>Sample code:
    *
@@ -11300,7 +11797,14 @@ public class SecurityCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the attack paths for a set of simulation results or valued resources and filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAttackPaths(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettings}.
+   *
+   * <p>Lists the attack paths for a set of simulation results or valued resources and filter.
    *
    * <p>Sample code:
    *

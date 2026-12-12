@@ -276,7 +276,14 @@ public class AuthorizedDomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all domains the user is authorized to administer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAuthorizedDomains(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuthorizedDomainsSettings}.
+   *
+   * <p>Lists all domains the user is authorized to administer.
    *
    * <p>Sample code:
    *

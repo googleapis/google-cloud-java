@@ -587,8 +587,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the frameworks (both built-in and custom) that are available within the parent resource.
-   * The latest major version of each framework is returned. This method supports pagination.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFrameworks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists the frameworks (both built-in and custom) that are available within the parent
+   * resource. The latest major version of each framework is returned. This method supports
+   * pagination.
    *
    * <p>Sample code:
    *
@@ -732,7 +740,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a framework. This method retrieves the latest major version of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a framework. This method retrieves the latest major version of the
    * framework.
    *
    * <p>To retrieve a specific major version, include `major_revision_id` in the request.
@@ -919,7 +933,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom framework in a given parent resource. You can't create built-in frameworks
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Creates a custom framework in a given parent resource. You can't create built-in frameworks
    * because those are managed by Google.
    *
    * <p>Sample code:
@@ -1030,7 +1050,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a custom framework. This method allows for partial updates of a framework. Use the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Updates a custom framework. This method allows for partial updates of a framework. Use the
    * `update_mask` to specify which fields to update. Consider the following:
    *
    * <p>- If you provide an `update_mask`, only the fields that are specified in the mask are
@@ -1177,7 +1203,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom framework, including all its major and minor revisions. Consider the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Deletes a custom framework, including all its major and minor revisions. Consider the
    * following:
    *
    * <p>- You can't delete built-in frameworks. You can only delete frameworks with type `CUSTOM`. -
@@ -1388,7 +1420,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the cloud controls (both built-in and custom) that are available in a given parent
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCloudControls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists the cloud controls (both built-in and custom) that are available in a given parent
    * resource. The latest major version of each cloud control is returned. This method supports
    * pagination.
    *
@@ -1537,8 +1576,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a cloud control. This method retrieves the latest major version of a cloud
-   * control that you identify by name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCloudControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a cloud control. This method retrieves the latest major version of a
+   * cloud control that you identify by name.
    *
    * <p>By default, the latest major version of the cloud control is returned. To retrieve a
    * specific major version, include `major_revision_id` in the request.
@@ -1726,7 +1771,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom cloud control in a given parent resource. You can't create built-in cloud
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCloudControl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Creates a custom cloud control in a given parent resource. You can't create built-in cloud
    * controls because those are managed by Google.
    *
    * <p>Sample code:
@@ -1839,8 +1891,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a custom cloud control. This method allows for partial updates of a cloud control. Use
-   * the `update_mask` to specify which fields to update. Consider the following:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCloudControl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Updates a custom cloud control. This method allows for partial updates of a cloud control.
+   * Use the `update_mask` to specify which fields to update. Consider the following:
    *
    * <p>- If you provide an `update_mask`, only the fields that are specified in the mask are
    * updated. - If you don't provide an `update_mask`, all the fields that are present in the
@@ -1989,7 +2048,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom cloud control, including all its major and minor revisions. Consider the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCloudControl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Deletes a custom cloud control, including all its major and minor revisions. Consider the
    * following:
    *
    * <p>- You can't delete built-in cloud controls. You can only delete cloud controls with type
@@ -2114,7 +2180,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2190,7 +2263,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

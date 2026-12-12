@@ -338,7 +338,14 @@ public class AuthorizedCertificatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all SSL certificates the user is authorized to administer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAuthorizedCertificates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuthorizedCertificatesSettings}.
+   *
+   * <p>Lists all SSL certificates the user is authorized to administer.
    *
    * <p>Sample code:
    *
@@ -412,7 +419,14 @@ public class AuthorizedCertificatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the specified SSL certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAuthorizedCertificate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuthorizedCertificatesSettings}.
+   *
+   * <p>Gets the specified SSL certificate.
    *
    * <p>Sample code:
    *
@@ -475,7 +489,14 @@ public class AuthorizedCertificatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads the specified SSL certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAuthorizedCertificate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuthorizedCertificatesSettings}.
+   *
+   * <p>Uploads the specified SSL certificate.
    *
    * <p>Sample code:
    *
@@ -542,8 +563,15 @@ public class AuthorizedCertificatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified SSL certificate. To renew a certificate and maintain its existing domain
-   * mappings, update `certificate_data` with a new certificate. The new certificate must be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAuthorizedCertificate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuthorizedCertificatesSettings}.
+   *
+   * <p>Updates the specified SSL certificate. To renew a certificate and maintain its existing
+   * domain mappings, update `certificate_data` with a new certificate. The new certificate must be
    * applicable to the same domains as the original certificate. The certificate `display_name` may
    * also be updated.
    *
@@ -604,7 +632,14 @@ public class AuthorizedCertificatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified SSL certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteAuthorizedCertificate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuthorizedCertificatesSettings}.
+   *
+   * <p>Deletes the specified SSL certificate.
    *
    * <p>Sample code:
    *

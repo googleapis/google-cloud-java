@@ -302,7 +302,14 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a report defined by a search query. The response might contain fewer rows than
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code search(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReportServiceSettings}.
+   *
+   * <p>Retrieves a report defined by a search query. The response might contain fewer rows than
    * specified by `page_size`. Rely on `next_page_token` to determine if there are more rows to be
    * requested.
    *

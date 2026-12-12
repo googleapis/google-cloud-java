@@ -54,6 +54,8 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
   private TextSearch() {
     searchText_ = "";
     dataFieldNames_ = com.google.protobuf.LazyStringArrayList.emptyList();
+    sorts_ = java.util.Collections.emptyList();
+    facets_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -69,6 +71,2790 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
         .ensureFieldAccessorsInitialized(
             com.google.cloud.vectorsearch.v1beta.TextSearch.class,
             com.google.cloud.vectorsearch.v1beta.TextSearch.Builder.class);
+  }
+
+  public interface SortSpecOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.cloud.vectorsearch.v1beta.TextSearch.SortSpec)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The data field to sort by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the field field is set.
+     */
+    boolean hasField();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The data field to sort by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The field.
+     */
+    java.lang.String getField();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The data field to sort by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for field.
+     */
+    com.google.protobuf.ByteString getFieldBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If `true`, sort by the relevance score.
+     * </pre>
+     *
+     * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the relevance field is set.
+     */
+    boolean hasRelevance();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If `true`, sort by the relevance score.
+     * </pre>
+     *
+     * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The relevance.
+     */
+    boolean getRelevance();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+     * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+     * must be sorted in descending order; specifying `ASC` with `relevance`
+     * returns an `INVALID_ARGUMENT` error.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for direction.
+     */
+    int getDirectionValue();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+     * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+     * must be sorted in descending order; specifying `ASC` with `relevance`
+     * returns an `INVALID_ARGUMENT` error.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The direction.
+     */
+    com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction getDirection();
+
+    com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.KeyCase getKeyCase();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Specifies how to sort search results by a single key. Multiple specs on a
+   * request act as successive tie-breakers.
+   * </pre>
+   *
+   * Protobuf type {@code google.cloud.vectorsearch.v1beta.TextSearch.SortSpec}
+   */
+  public static final class SortSpec extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.cloud.vectorsearch.v1beta.TextSearch.SortSpec)
+      SortSpecOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "SortSpec");
+    }
+
+    // Use SortSpec.newBuilder() to construct.
+    private SortSpec(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private SortSpec() {
+      direction_ = 0;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+          .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+          .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.class,
+              com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder.class);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The direction in which to sort.
+     * </pre>
+     *
+     * Protobuf enum {@code google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction}
+     */
+    public enum Direction implements com.google.protobuf.ProtocolMessageEnum {
+      /**
+       *
+       *
+       * <pre>
+       * Defaults to `ASC` for a `field` key and `DESC` for a `relevance` key.
+       * </pre>
+       *
+       * <code>DIRECTION_UNSPECIFIED = 0;</code>
+       */
+      DIRECTION_UNSPECIFIED(0),
+      /**
+       *
+       *
+       * <pre>
+       * Ascending order.
+       * </pre>
+       *
+       * <code>ASC = 1;</code>
+       */
+      ASC(1),
+      /**
+       *
+       *
+       * <pre>
+       * Descending order.
+       * </pre>
+       *
+       * <code>DESC = 2;</code>
+       */
+      DESC(2),
+      UNRECOGNIZED(-1),
+      ;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "Direction");
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Defaults to `ASC` for a `field` key and `DESC` for a `relevance` key.
+       * </pre>
+       *
+       * <code>DIRECTION_UNSPECIFIED = 0;</code>
+       */
+      public static final int DIRECTION_UNSPECIFIED_VALUE = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Ascending order.
+       * </pre>
+       *
+       * <code>ASC = 1;</code>
+       */
+      public static final int ASC_VALUE = 1;
+
+      /**
+       *
+       *
+       * <pre>
+       * Descending order.
+       * </pre>
+       *
+       * <code>DESC = 2;</code>
+       */
+      public static final int DESC_VALUE = 2;
+
+      public final int getNumber() {
+        if (this == UNRECOGNIZED) {
+          throw new java.lang.IllegalArgumentException(
+              "Can't get the number of an unknown enum value.");
+        }
+        return value;
+      }
+
+      /**
+       * @param value The numeric wire value of the corresponding enum entry.
+       * @return The enum associated with the given numeric wire value.
+       * @deprecated Use {@link #forNumber(int)} instead.
+       */
+      @java.lang.Deprecated
+      public static Direction valueOf(int value) {
+        return forNumber(value);
+      }
+
+      /**
+       * @param value The numeric wire value of the corresponding enum entry.
+       * @return The enum associated with the given numeric wire value.
+       */
+      public static Direction forNumber(int value) {
+        switch (value) {
+          case 0:
+            return DIRECTION_UNSPECIFIED;
+          case 1:
+            return ASC;
+          case 2:
+            return DESC;
+          default:
+            return null;
+        }
+      }
+
+      public static com.google.protobuf.Internal.EnumLiteMap<Direction> internalGetValueMap() {
+        return internalValueMap;
+      }
+
+      private static final com.google.protobuf.Internal.EnumLiteMap<Direction> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<Direction>() {
+            public Direction findValueByNumber(int number) {
+              return Direction.forNumber(number);
+            }
+          };
+
+      public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+        if (this == UNRECOGNIZED) {
+          throw new java.lang.IllegalStateException(
+              "Can't get the descriptor of an unrecognized enum value.");
+        }
+        return getDescriptor().getValues().get(ordinal());
+      }
+
+      public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+        return getDescriptor();
+      }
+
+      public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+        return com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.getDescriptor()
+            .getEnumTypes()
+            .get(0);
+      }
+
+      private static final Direction[] VALUES = values();
+
+      public static Direction valueOf(com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+        if (desc.getType() != getDescriptor()) {
+          throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+        }
+        if (desc.getIndex() == -1) {
+          return UNRECOGNIZED;
+        }
+        return VALUES[desc.getIndex()];
+      }
+
+      private final int value;
+
+      private Direction(int value) {
+        this.value = value;
+      }
+
+      // @@protoc_insertion_point(enum_scope:google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction)
+    }
+
+    private int keyCase_ = 0;
+
+    @SuppressWarnings("serial")
+    private java.lang.Object key_;
+
+    public enum KeyCase
+        implements
+            com.google.protobuf.Internal.EnumLite,
+            com.google.protobuf.AbstractMessage.InternalOneOfEnum {
+      FIELD(1),
+      RELEVANCE(2),
+      KEY_NOT_SET(0);
+      private final int value;
+
+      private KeyCase(int value) {
+        this.value = value;
+      }
+
+      /**
+       * @param value The number of the enum to look for.
+       * @return The enum associated with the given number.
+       * @deprecated Use {@link #forNumber(int)} instead.
+       */
+      @java.lang.Deprecated
+      public static KeyCase valueOf(int value) {
+        return forNumber(value);
+      }
+
+      public static KeyCase forNumber(int value) {
+        switch (value) {
+          case 1:
+            return FIELD;
+          case 2:
+            return RELEVANCE;
+          case 0:
+            return KEY_NOT_SET;
+          default:
+            return null;
+        }
+      }
+
+      public int getNumber() {
+        return this.value;
+      }
+    };
+
+    public KeyCase getKeyCase() {
+      return KeyCase.forNumber(keyCase_);
+    }
+
+    public static final int FIELD_FIELD_NUMBER = 1;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The data field to sort by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the field field is set.
+     */
+    public boolean hasField() {
+      return keyCase_ == 1;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The data field to sort by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The field.
+     */
+    public java.lang.String getField() {
+      java.lang.Object ref = "";
+      if (keyCase_ == 1) {
+        ref = key_;
+      }
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (keyCase_ == 1) {
+          key_ = s;
+        }
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The data field to sort by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for field.
+     */
+    public com.google.protobuf.ByteString getFieldBytes() {
+      java.lang.Object ref = "";
+      if (keyCase_ == 1) {
+        ref = key_;
+      }
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        if (keyCase_ == 1) {
+          key_ = b;
+        }
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int RELEVANCE_FIELD_NUMBER = 2;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If `true`, sort by the relevance score.
+     * </pre>
+     *
+     * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the relevance field is set.
+     */
+    @java.lang.Override
+    public boolean hasRelevance() {
+      return keyCase_ == 2;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If `true`, sort by the relevance score.
+     * </pre>
+     *
+     * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The relevance.
+     */
+    @java.lang.Override
+    public boolean getRelevance() {
+      if (keyCase_ == 2) {
+        return (java.lang.Boolean) key_;
+      }
+      return false;
+    }
+
+    public static final int DIRECTION_FIELD_NUMBER = 3;
+    private int direction_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+     * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+     * must be sorted in descending order; specifying `ASC` with `relevance`
+     * returns an `INVALID_ARGUMENT` error.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for direction.
+     */
+    @java.lang.Override
+    public int getDirectionValue() {
+      return direction_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+     * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+     * must be sorted in descending order; specifying `ASC` with `relevance`
+     * returns an `INVALID_ARGUMENT` error.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The direction.
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction getDirection() {
+      com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction result =
+          com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction.forNumber(direction_);
+      return result == null
+          ? com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction.UNRECOGNIZED
+          : result;
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (keyCase_ == 1) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, key_);
+      }
+      if (keyCase_ == 2) {
+        output.writeBool(2, (boolean) ((java.lang.Boolean) key_));
+      }
+      if (direction_
+          != com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction
+              .DIRECTION_UNSPECIFIED
+              .getNumber()) {
+        output.writeEnum(3, direction_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (keyCase_ == 1) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, key_);
+      }
+      if (keyCase_ == 2) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeBoolSize(
+                2, (boolean) ((java.lang.Boolean) key_));
+      }
+      if (direction_
+          != com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction
+              .DIRECTION_UNSPECIFIED
+              .getNumber()) {
+        size += com.google.protobuf.CodedOutputStream.computeEnumSize(3, direction_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec)) {
+        return super.equals(obj);
+      }
+      com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec other =
+          (com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec) obj;
+
+      if (direction_ != other.direction_) return false;
+      if (!getKeyCase().equals(other.getKeyCase())) return false;
+      switch (keyCase_) {
+        case 1:
+          if (!getField().equals(other.getField())) return false;
+          break;
+        case 2:
+          if (getRelevance() != other.getRelevance()) return false;
+          break;
+        case 0:
+        default:
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DIRECTION_FIELD_NUMBER;
+      hash = (53 * hash) + direction_;
+      switch (keyCase_) {
+        case 1:
+          hash = (37 * hash) + FIELD_FIELD_NUMBER;
+          hash = (53 * hash) + getField().hashCode();
+          break;
+        case 2:
+          hash = (37 * hash) + RELEVANCE_FIELD_NUMBER;
+          hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getRelevance());
+          break;
+        case 0:
+        default:
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Specifies how to sort search results by a single key. Multiple specs on a
+     * request act as successive tie-breakers.
+     * </pre>
+     *
+     * Protobuf type {@code google.cloud.vectorsearch.v1beta.TextSearch.SortSpec}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.cloud.vectorsearch.v1beta.TextSearch.SortSpec)
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.class,
+                com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder.class);
+      }
+
+      // Construct using com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        direction_ = 0;
+        keyCase_ = 0;
+        key_ = null;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_SortSpec_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec getDefaultInstanceForType() {
+        return com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec build() {
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec buildPartial() {
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec result =
+            new com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        buildPartialOneofs(result);
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.direction_ = direction_;
+        }
+      }
+
+      private void buildPartialOneofs(
+          com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec result) {
+        result.keyCase_ = keyCase_;
+        result.key_ = this.key_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec) {
+          return mergeFrom((com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec other) {
+        if (other == com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.getDefaultInstance())
+          return this;
+        if (other.direction_ != 0) {
+          setDirectionValue(other.getDirectionValue());
+        }
+        switch (other.getKeyCase()) {
+          case FIELD:
+            {
+              keyCase_ = 1;
+              key_ = other.key_;
+              onChanged();
+              break;
+            }
+          case RELEVANCE:
+            {
+              setRelevance(other.getRelevance());
+              break;
+            }
+          case KEY_NOT_SET:
+            {
+              break;
+            }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  java.lang.String s = input.readStringRequireUtf8();
+                  keyCase_ = 1;
+                  key_ = s;
+                  break;
+                } // case 10
+              case 16:
+                {
+                  key_ = input.readBool();
+                  keyCase_ = 2;
+                  break;
+                } // case 16
+              case 24:
+                {
+                  direction_ = input.readEnum();
+                  bitField0_ |= 0x00000004;
+                  break;
+                } // case 24
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int keyCase_ = 0;
+      private java.lang.Object key_;
+
+      public KeyCase getKeyCase() {
+        return KeyCase.forNumber(keyCase_);
+      }
+
+      public Builder clearKey() {
+        keyCase_ = 0;
+        key_ = null;
+        onChanged();
+        return this;
+      }
+
+      private int bitField0_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return Whether the field field is set.
+       */
+      @java.lang.Override
+      public boolean hasField() {
+        return keyCase_ == 1;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The field.
+       */
+      @java.lang.Override
+      public java.lang.String getField() {
+        java.lang.Object ref = "";
+        if (keyCase_ == 1) {
+          ref = key_;
+        }
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (keyCase_ == 1) {
+            key_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The bytes for field.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getFieldBytes() {
+        java.lang.Object ref = "";
+        if (keyCase_ == 1) {
+          ref = key_;
+        }
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          if (keyCase_ == 1) {
+            key_ = b;
+          }
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The field to set.
+       * @return This builder for chaining.
+       */
+      public Builder setField(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        keyCase_ = 1;
+        key_ = value;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearField() {
+        if (keyCase_ == 1) {
+          keyCase_ = 0;
+          key_ = null;
+          onChanged();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The data field to sort by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The bytes for field to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFieldBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        keyCase_ = 1;
+        key_ = value;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If `true`, sort by the relevance score.
+       * </pre>
+       *
+       * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return Whether the relevance field is set.
+       */
+      public boolean hasRelevance() {
+        return keyCase_ == 2;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If `true`, sort by the relevance score.
+       * </pre>
+       *
+       * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The relevance.
+       */
+      public boolean getRelevance() {
+        if (keyCase_ == 2) {
+          return (java.lang.Boolean) key_;
+        }
+        return false;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If `true`, sort by the relevance score.
+       * </pre>
+       *
+       * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The relevance to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRelevance(boolean value) {
+
+        keyCase_ = 2;
+        key_ = value;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If `true`, sort by the relevance score.
+       * </pre>
+       *
+       * <code>bool relevance = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearRelevance() {
+        if (keyCase_ == 2) {
+          keyCase_ = 0;
+          key_ = null;
+          onChanged();
+        }
+        return this;
+      }
+
+      private int direction_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+       * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+       * must be sorted in descending order; specifying `ASC` with `relevance`
+       * returns an `INVALID_ARGUMENT` error.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for direction.
+       */
+      @java.lang.Override
+      public int getDirectionValue() {
+        return direction_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+       * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+       * must be sorted in descending order; specifying `ASC` with `relevance`
+       * returns an `INVALID_ARGUMENT` error.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The enum numeric value on the wire for direction to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDirectionValue(int value) {
+        direction_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+       * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+       * must be sorted in descending order; specifying `ASC` with `relevance`
+       * returns an `INVALID_ARGUMENT` error.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The direction.
+       */
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction getDirection() {
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction result =
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction.forNumber(
+                direction_);
+        return result == null
+            ? com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction.UNRECOGNIZED
+            : result;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+       * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+       * must be sorted in descending order; specifying `ASC` with `relevance`
+       * returns an `INVALID_ARGUMENT` error.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The direction to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDirection(
+          com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000004;
+        direction_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+       * `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+       * must be sorted in descending order; specifying `ASC` with `relevance`
+       * returns an `INVALID_ARGUMENT` error.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Direction direction = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDirection() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        direction_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.cloud.vectorsearch.v1beta.TextSearch.SortSpec)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.cloud.vectorsearch.v1beta.TextSearch.SortSpec)
+    private static final com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec();
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SortSpec> PARSER =
+        new com.google.protobuf.AbstractParser<SortSpec>() {
+          @java.lang.Override
+          public SortSpec parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<SortSpec> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SortSpec> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
+  public interface FacetSpecOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts of distinct field values.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the value field is set.
+     */
+    boolean hasValue();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts of distinct field values.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The value.
+     */
+    com.google.cloud.vectorsearch.v1beta.ValueFacet getValue();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts of distinct field values.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    com.google.cloud.vectorsearch.v1beta.ValueFacetOrBuilder getValueOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts over bucketed numeric ranges.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the range field is set.
+     */
+    boolean hasRange();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts over bucketed numeric ranges.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The range.
+     */
+    com.google.cloud.vectorsearch.v1beta.RangeFacet getRange();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts over bucketed numeric ranges.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    com.google.cloud.vectorsearch.v1beta.RangeFacetOrBuilder getRangeOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The data field to group by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The field.
+     */
+    java.lang.String getField();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The data field to group by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for field.
+     */
+    com.google.protobuf.ByteString getFieldBytes();
+
+    com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.FacetTypeCase getFacetTypeCase();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Specifies a facet to compute over the matched results. `value` facets
+   * require a scalar string, number, integer or boolean field; `range` facets
+   * require a scalar number or integer field. Other field types are rejected
+   * with `FAILED_PRECONDITION`, and fields not in the collection's
+   * `data_schema` with `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * Protobuf type {@code google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec}
+   */
+  public static final class FacetSpec extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec)
+      FacetSpecOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "FacetSpec");
+    }
+
+    // Use FacetSpec.newBuilder() to construct.
+    private FacetSpec(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private FacetSpec() {
+      field_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+          .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+          .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.class,
+              com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder.class);
+    }
+
+    private int facetTypeCase_ = 0;
+
+    @SuppressWarnings("serial")
+    private java.lang.Object facetType_;
+
+    public enum FacetTypeCase
+        implements
+            com.google.protobuf.Internal.EnumLite,
+            com.google.protobuf.AbstractMessage.InternalOneOfEnum {
+      VALUE(2),
+      RANGE(3),
+      FACETTYPE_NOT_SET(0);
+      private final int value;
+
+      private FacetTypeCase(int value) {
+        this.value = value;
+      }
+
+      /**
+       * @param value The number of the enum to look for.
+       * @return The enum associated with the given number.
+       * @deprecated Use {@link #forNumber(int)} instead.
+       */
+      @java.lang.Deprecated
+      public static FacetTypeCase valueOf(int value) {
+        return forNumber(value);
+      }
+
+      public static FacetTypeCase forNumber(int value) {
+        switch (value) {
+          case 2:
+            return VALUE;
+          case 3:
+            return RANGE;
+          case 0:
+            return FACETTYPE_NOT_SET;
+          default:
+            return null;
+        }
+      }
+
+      public int getNumber() {
+        return this.value;
+      }
+    };
+
+    public FacetTypeCase getFacetTypeCase() {
+      return FacetTypeCase.forNumber(facetTypeCase_);
+    }
+
+    public static final int VALUE_FIELD_NUMBER = 2;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts of distinct field values.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the value field is set.
+     */
+    @java.lang.Override
+    public boolean hasValue() {
+      return facetTypeCase_ == 2;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts of distinct field values.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The value.
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.ValueFacet getValue() {
+      if (facetTypeCase_ == 2) {
+        return (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_;
+      }
+      return com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts of distinct field values.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.ValueFacetOrBuilder getValueOrBuilder() {
+      if (facetTypeCase_ == 2) {
+        return (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_;
+      }
+      return com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance();
+    }
+
+    public static final int RANGE_FIELD_NUMBER = 3;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts over bucketed numeric ranges.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the range field is set.
+     */
+    @java.lang.Override
+    public boolean hasRange() {
+      return facetTypeCase_ == 3;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts over bucketed numeric ranges.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The range.
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.RangeFacet getRange() {
+      if (facetTypeCase_ == 3) {
+        return (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_;
+      }
+      return com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Counts over bucketed numeric ranges.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.RangeFacetOrBuilder getRangeOrBuilder() {
+      if (facetTypeCase_ == 3) {
+        return (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_;
+      }
+      return com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance();
+    }
+
+    public static final int FIELD_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object field_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The data field to group by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The field.
+     */
+    @java.lang.Override
+    public java.lang.String getField() {
+      java.lang.Object ref = field_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        field_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The data field to group by.
+     * </pre>
+     *
+     * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for field.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getFieldBytes() {
+      java.lang.Object ref = field_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        field_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(field_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, field_);
+      }
+      if (facetTypeCase_ == 2) {
+        output.writeMessage(2, (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_);
+      }
+      if (facetTypeCase_ == 3) {
+        output.writeMessage(3, (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(field_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, field_);
+      }
+      if (facetTypeCase_ == 2) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(
+                2, (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_);
+      }
+      if (facetTypeCase_ == 3) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(
+                3, (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec)) {
+        return super.equals(obj);
+      }
+      com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec other =
+          (com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec) obj;
+
+      if (!getField().equals(other.getField())) return false;
+      if (!getFacetTypeCase().equals(other.getFacetTypeCase())) return false;
+      switch (facetTypeCase_) {
+        case 2:
+          if (!getValue().equals(other.getValue())) return false;
+          break;
+        case 3:
+          if (!getRange().equals(other.getRange())) return false;
+          break;
+        case 0:
+        default:
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + FIELD_FIELD_NUMBER;
+      hash = (53 * hash) + getField().hashCode();
+      switch (facetTypeCase_) {
+        case 2:
+          hash = (37 * hash) + VALUE_FIELD_NUMBER;
+          hash = (53 * hash) + getValue().hashCode();
+          break;
+        case 3:
+          hash = (37 * hash) + RANGE_FIELD_NUMBER;
+          hash = (53 * hash) + getRange().hashCode();
+          break;
+        case 0:
+        default:
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Specifies a facet to compute over the matched results. `value` facets
+     * require a scalar string, number, integer or boolean field; `range` facets
+     * require a scalar number or integer field. Other field types are rejected
+     * with `FAILED_PRECONDITION`, and fields not in the collection's
+     * `data_schema` with `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * Protobuf type {@code google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec)
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.class,
+                com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder.class);
+      }
+
+      // Construct using com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (valueBuilder_ != null) {
+          valueBuilder_.clear();
+        }
+        if (rangeBuilder_ != null) {
+          rangeBuilder_.clear();
+        }
+        field_ = "";
+        facetTypeCase_ = 0;
+        facetType_ = null;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloud.vectorsearch.v1beta.DataObjectSearchServiceProto
+            .internal_static_google_cloud_vectorsearch_v1beta_TextSearch_FacetSpec_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec getDefaultInstanceForType() {
+        return com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec build() {
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec buildPartial() {
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec result =
+            new com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        buildPartialOneofs(result);
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.field_ = field_;
+        }
+      }
+
+      private void buildPartialOneofs(
+          com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec result) {
+        result.facetTypeCase_ = facetTypeCase_;
+        result.facetType_ = this.facetType_;
+        if (facetTypeCase_ == 2 && valueBuilder_ != null) {
+          result.facetType_ = valueBuilder_.build();
+        }
+        if (facetTypeCase_ == 3 && rangeBuilder_ != null) {
+          result.facetType_ = rangeBuilder_.build();
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec) {
+          return mergeFrom((com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec other) {
+        if (other == com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.getDefaultInstance())
+          return this;
+        if (!other.getField().isEmpty()) {
+          field_ = other.field_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        switch (other.getFacetTypeCase()) {
+          case VALUE:
+            {
+              mergeValue(other.getValue());
+              break;
+            }
+          case RANGE:
+            {
+              mergeRange(other.getRange());
+              break;
+            }
+          case FACETTYPE_NOT_SET:
+            {
+              break;
+            }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  field_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000004;
+                  break;
+                } // case 10
+              case 18:
+                {
+                  input.readMessage(internalGetValueFieldBuilder().getBuilder(), extensionRegistry);
+                  facetTypeCase_ = 2;
+                  break;
+                } // case 18
+              case 26:
+                {
+                  input.readMessage(internalGetRangeFieldBuilder().getBuilder(), extensionRegistry);
+                  facetTypeCase_ = 3;
+                  break;
+                } // case 26
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int facetTypeCase_ = 0;
+      private java.lang.Object facetType_;
+
+      public FacetTypeCase getFacetTypeCase() {
+        return FacetTypeCase.forNumber(facetTypeCase_);
+      }
+
+      public Builder clearFacetType() {
+        facetTypeCase_ = 0;
+        facetType_ = null;
+        onChanged();
+        return this;
+      }
+
+      private int bitField0_;
+
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.vectorsearch.v1beta.ValueFacet,
+              com.google.cloud.vectorsearch.v1beta.ValueFacet.Builder,
+              com.google.cloud.vectorsearch.v1beta.ValueFacetOrBuilder>
+          valueBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the value field is set.
+       */
+      @java.lang.Override
+      public boolean hasValue() {
+        return facetTypeCase_ == 2;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The value.
+       */
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.ValueFacet getValue() {
+        if (valueBuilder_ == null) {
+          if (facetTypeCase_ == 2) {
+            return (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_;
+          }
+          return com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance();
+        } else {
+          if (facetTypeCase_ == 2) {
+            return valueBuilder_.getMessage();
+          }
+          return com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setValue(com.google.cloud.vectorsearch.v1beta.ValueFacet value) {
+        if (valueBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          facetType_ = value;
+          onChanged();
+        } else {
+          valueBuilder_.setMessage(value);
+        }
+        facetTypeCase_ = 2;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setValue(
+          com.google.cloud.vectorsearch.v1beta.ValueFacet.Builder builderForValue) {
+        if (valueBuilder_ == null) {
+          facetType_ = builderForValue.build();
+          onChanged();
+        } else {
+          valueBuilder_.setMessage(builderForValue.build());
+        }
+        facetTypeCase_ = 2;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder mergeValue(com.google.cloud.vectorsearch.v1beta.ValueFacet value) {
+        if (valueBuilder_ == null) {
+          if (facetTypeCase_ == 2
+              && facetType_
+                  != com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance()) {
+            facetType_ =
+                com.google.cloud.vectorsearch.v1beta.ValueFacet.newBuilder(
+                        (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_)
+                    .mergeFrom(value)
+                    .buildPartial();
+          } else {
+            facetType_ = value;
+          }
+          onChanged();
+        } else {
+          if (facetTypeCase_ == 2) {
+            valueBuilder_.mergeFrom(value);
+          } else {
+            valueBuilder_.setMessage(value);
+          }
+        }
+        facetTypeCase_ = 2;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder clearValue() {
+        if (valueBuilder_ == null) {
+          if (facetTypeCase_ == 2) {
+            facetTypeCase_ = 0;
+            facetType_ = null;
+            onChanged();
+          }
+        } else {
+          if (facetTypeCase_ == 2) {
+            facetTypeCase_ = 0;
+            facetType_ = null;
+          }
+          valueBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.ValueFacet.Builder getValueBuilder() {
+        return internalGetValueFieldBuilder().getBuilder();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.ValueFacetOrBuilder getValueOrBuilder() {
+        if ((facetTypeCase_ == 2) && (valueBuilder_ != null)) {
+          return valueBuilder_.getMessageOrBuilder();
+        } else {
+          if (facetTypeCase_ == 2) {
+            return (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_;
+          }
+          return com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts of distinct field values.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.ValueFacet value = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.vectorsearch.v1beta.ValueFacet,
+              com.google.cloud.vectorsearch.v1beta.ValueFacet.Builder,
+              com.google.cloud.vectorsearch.v1beta.ValueFacetOrBuilder>
+          internalGetValueFieldBuilder() {
+        if (valueBuilder_ == null) {
+          if (!(facetTypeCase_ == 2)) {
+            facetType_ = com.google.cloud.vectorsearch.v1beta.ValueFacet.getDefaultInstance();
+          }
+          valueBuilder_ =
+              new com.google.protobuf.SingleFieldBuilder<
+                  com.google.cloud.vectorsearch.v1beta.ValueFacet,
+                  com.google.cloud.vectorsearch.v1beta.ValueFacet.Builder,
+                  com.google.cloud.vectorsearch.v1beta.ValueFacetOrBuilder>(
+                  (com.google.cloud.vectorsearch.v1beta.ValueFacet) facetType_,
+                  getParentForChildren(),
+                  isClean());
+          facetType_ = null;
+        }
+        facetTypeCase_ = 2;
+        onChanged();
+        return valueBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.vectorsearch.v1beta.RangeFacet,
+              com.google.cloud.vectorsearch.v1beta.RangeFacet.Builder,
+              com.google.cloud.vectorsearch.v1beta.RangeFacetOrBuilder>
+          rangeBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the range field is set.
+       */
+      @java.lang.Override
+      public boolean hasRange() {
+        return facetTypeCase_ == 3;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The range.
+       */
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.RangeFacet getRange() {
+        if (rangeBuilder_ == null) {
+          if (facetTypeCase_ == 3) {
+            return (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_;
+          }
+          return com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance();
+        } else {
+          if (facetTypeCase_ == 3) {
+            return rangeBuilder_.getMessage();
+          }
+          return com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setRange(com.google.cloud.vectorsearch.v1beta.RangeFacet value) {
+        if (rangeBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          facetType_ = value;
+          onChanged();
+        } else {
+          rangeBuilder_.setMessage(value);
+        }
+        facetTypeCase_ = 3;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setRange(
+          com.google.cloud.vectorsearch.v1beta.RangeFacet.Builder builderForValue) {
+        if (rangeBuilder_ == null) {
+          facetType_ = builderForValue.build();
+          onChanged();
+        } else {
+          rangeBuilder_.setMessage(builderForValue.build());
+        }
+        facetTypeCase_ = 3;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder mergeRange(com.google.cloud.vectorsearch.v1beta.RangeFacet value) {
+        if (rangeBuilder_ == null) {
+          if (facetTypeCase_ == 3
+              && facetType_
+                  != com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance()) {
+            facetType_ =
+                com.google.cloud.vectorsearch.v1beta.RangeFacet.newBuilder(
+                        (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_)
+                    .mergeFrom(value)
+                    .buildPartial();
+          } else {
+            facetType_ = value;
+          }
+          onChanged();
+        } else {
+          if (facetTypeCase_ == 3) {
+            rangeBuilder_.mergeFrom(value);
+          } else {
+            rangeBuilder_.setMessage(value);
+          }
+        }
+        facetTypeCase_ = 3;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder clearRange() {
+        if (rangeBuilder_ == null) {
+          if (facetTypeCase_ == 3) {
+            facetTypeCase_ = 0;
+            facetType_ = null;
+            onChanged();
+          }
+        } else {
+          if (facetTypeCase_ == 3) {
+            facetTypeCase_ = 0;
+            facetType_ = null;
+          }
+          rangeBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.vectorsearch.v1beta.RangeFacet.Builder getRangeBuilder() {
+        return internalGetRangeFieldBuilder().getBuilder();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.vectorsearch.v1beta.RangeFacetOrBuilder getRangeOrBuilder() {
+        if ((facetTypeCase_ == 3) && (rangeBuilder_ != null)) {
+          return rangeBuilder_.getMessageOrBuilder();
+        } else {
+          if (facetTypeCase_ == 3) {
+            return (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_;
+          }
+          return com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Counts over bucketed numeric ranges.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.vectorsearch.v1beta.RangeFacet range = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.vectorsearch.v1beta.RangeFacet,
+              com.google.cloud.vectorsearch.v1beta.RangeFacet.Builder,
+              com.google.cloud.vectorsearch.v1beta.RangeFacetOrBuilder>
+          internalGetRangeFieldBuilder() {
+        if (rangeBuilder_ == null) {
+          if (!(facetTypeCase_ == 3)) {
+            facetType_ = com.google.cloud.vectorsearch.v1beta.RangeFacet.getDefaultInstance();
+          }
+          rangeBuilder_ =
+              new com.google.protobuf.SingleFieldBuilder<
+                  com.google.cloud.vectorsearch.v1beta.RangeFacet,
+                  com.google.cloud.vectorsearch.v1beta.RangeFacet.Builder,
+                  com.google.cloud.vectorsearch.v1beta.RangeFacetOrBuilder>(
+                  (com.google.cloud.vectorsearch.v1beta.RangeFacet) facetType_,
+                  getParentForChildren(),
+                  isClean());
+          facetType_ = null;
+        }
+        facetTypeCase_ = 3;
+        onChanged();
+        return rangeBuilder_;
+      }
+
+      private java.lang.Object field_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The data field to group by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The field.
+       */
+      public java.lang.String getField() {
+        java.lang.Object ref = field_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          field_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The data field to group by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The bytes for field.
+       */
+      public com.google.protobuf.ByteString getFieldBytes() {
+        java.lang.Object ref = field_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          field_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The data field to group by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The field to set.
+       * @return This builder for chaining.
+       */
+      public Builder setField(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        field_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The data field to group by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearField() {
+        field_ = getDefaultInstance().getField();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The data field to group by.
+       * </pre>
+       *
+       * <code>string field = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The bytes for field to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFieldBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        field_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec)
+    private static final com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec();
+    }
+
+    public static com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<FacetSpec> PARSER =
+        new com.google.protobuf.AbstractParser<FacetSpec>() {
+          @java.lang.Override
+          public FacetSpec parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<FacetSpec> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<FacetSpec> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
   }
 
   private int bitField0_;
@@ -300,6 +3086,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
    * represented as a `google.protobuf.Struct`.
+   *
+   * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+   * object in the filter must have exactly one key: either a field name mapped
+   * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+   * or `$or` with a list of filters, or `$not` with one filter. Field
+   * operators and their values: `$eq` and `$ne` take a string, number or bool;
+   * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+   * take a list of strings; `$exists` takes a bool. Several keys in one object
+   * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+   * use `$and` and `$eq` instead.
+   *
+   * Logical operators can be nested at most 2 levels deep, e.g.
+   * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+   * filters are rejected with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -317,6 +3117,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
    * represented as a `google.protobuf.Struct`.
+   *
+   * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+   * object in the filter must have exactly one key: either a field name mapped
+   * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+   * or `$or` with a list of filters, or `$not` with one filter. Field
+   * operators and their values: `$eq` and `$ne` take a string, number or bool;
+   * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+   * take a list of strings; `$exists` takes a bool. Several keys in one object
+   * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+   * use `$and` and `$eq` instead.
+   *
+   * Logical operators can be nested at most 2 levels deep, e.g.
+   * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+   * filters are rejected with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -334,6 +3148,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
    * represented as a `google.protobuf.Struct`.
+   *
+   * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+   * object in the filter must have exactly one key: either a field name mapped
+   * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+   * or `$or` with a list of filters, or `$not` with one filter. Field
+   * operators and their values: `$eq` and `$ne` take a string, number or bool;
+   * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+   * take a list of strings; `$exists` takes a bool. Several keys in one object
+   * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+   * use `$and` and `$eq` instead.
+   *
+   * Logical operators can be nested at most 2 levels deep, e.g.
+   * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+   * filters are rejected with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -415,6 +3243,222 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
         : structuredQuery_;
   }
 
+  public static final int SORTS_FIELD_NUMBER = 7;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec> sorts_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec> getSortsList() {
+    return sorts_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder>
+      getSortsOrBuilderList() {
+    return sorts_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public int getSortsCount() {
+    return sorts_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec getSorts(int index) {
+    return sorts_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder getSortsOrBuilder(
+      int index) {
+    return sorts_.get(index);
+  }
+
+  public static final int FACETS_FIELD_NUMBER = 8;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec> facets_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec> getFacetsList() {
+    return facets_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<
+          ? extends com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder>
+      getFacetsOrBuilderList() {
+    return facets_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public int getFacetsCount() {
+    return facets_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec getFacets(int index) {
+    return facets_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder getFacetsOrBuilder(
+      int index) {
+    return facets_.get(index);
+  }
+
+  public static final int RETURN_TOTAL_COUNT_FIELD_NUMBER = 9;
+  private boolean returnTotalCount_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If true, the total number of matched results is returned in
+   * `SearchDataObjectsResponse.total_count`, computed over the full match set,
+   * independent of `top_k`.
+   * </pre>
+   *
+   * <code>bool return_total_count = 9 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The returnTotalCount.
+   */
+  @java.lang.Override
+  public boolean getReturnTotalCount() {
+    return returnTotalCount_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -447,6 +3491,15 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000008) != 0)) {
       output.writeMessage(6, getStructuredQuery());
     }
+    for (int i = 0; i < sorts_.size(); i++) {
+      output.writeMessage(7, sorts_.get(i));
+    }
+    for (int i = 0; i < facets_.size(); i++) {
+      output.writeMessage(8, facets_.get(i));
+    }
+    if (returnTotalCount_ != false) {
+      output.writeBool(9, returnTotalCount_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -478,6 +3531,15 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
     }
     if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, getStructuredQuery());
+    }
+    for (int i = 0; i < sorts_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(7, sorts_.get(i));
+    }
+    for (int i = 0; i < facets_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(8, facets_.get(i));
+    }
+    if (returnTotalCount_ != false) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(9, returnTotalCount_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -513,6 +3575,9 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
     if (hasStructuredQuery()) {
       if (!getStructuredQuery().equals(other.getStructuredQuery())) return false;
     }
+    if (!getSortsList().equals(other.getSortsList())) return false;
+    if (!getFacetsList().equals(other.getFacetsList())) return false;
+    if (getReturnTotalCount() != other.getReturnTotalCount()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -546,6 +3611,16 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + STRUCTURED_QUERY_FIELD_NUMBER;
       hash = (53 * hash) + getStructuredQuery().hashCode();
     }
+    if (getSortsCount() > 0) {
+      hash = (37 * hash) + SORTS_FIELD_NUMBER;
+      hash = (53 * hash) + getSortsList().hashCode();
+    }
+    if (getFacetsCount() > 0) {
+      hash = (37 * hash) + FACETS_FIELD_NUMBER;
+      hash = (53 * hash) + getFacetsList().hashCode();
+    }
+    hash = (37 * hash) + RETURN_TOTAL_COUNT_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getReturnTotalCount());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -690,6 +3765,8 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
         internalGetOutputFieldsFieldBuilder();
         internalGetFilterFieldBuilder();
         internalGetStructuredQueryFieldBuilder();
+        internalGetSortsFieldBuilder();
+        internalGetFacetsFieldBuilder();
       }
     }
 
@@ -715,6 +3792,21 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
         structuredQueryBuilder_.dispose();
         structuredQueryBuilder_ = null;
       }
+      if (sortsBuilder_ == null) {
+        sorts_ = java.util.Collections.emptyList();
+      } else {
+        sorts_ = null;
+        sortsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000040);
+      if (facetsBuilder_ == null) {
+        facets_ = java.util.Collections.emptyList();
+      } else {
+        facets_ = null;
+        facetsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000080);
+      returnTotalCount_ = false;
       return this;
     }
 
@@ -742,11 +3834,34 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
     public com.google.cloud.vectorsearch.v1beta.TextSearch buildPartial() {
       com.google.cloud.vectorsearch.v1beta.TextSearch result =
           new com.google.cloud.vectorsearch.v1beta.TextSearch(this);
+      buildPartialRepeatedFields(result);
       if (bitField0_ != 0) {
         buildPartial0(result);
       }
       onBuilt();
       return result;
+    }
+
+    private void buildPartialRepeatedFields(
+        com.google.cloud.vectorsearch.v1beta.TextSearch result) {
+      if (sortsBuilder_ == null) {
+        if (((bitField0_ & 0x00000040) != 0)) {
+          sorts_ = java.util.Collections.unmodifiableList(sorts_);
+          bitField0_ = (bitField0_ & ~0x00000040);
+        }
+        result.sorts_ = sorts_;
+      } else {
+        result.sorts_ = sortsBuilder_.build();
+      }
+      if (facetsBuilder_ == null) {
+        if (((bitField0_ & 0x00000080) != 0)) {
+          facets_ = java.util.Collections.unmodifiableList(facets_);
+          bitField0_ = (bitField0_ & ~0x00000080);
+        }
+        result.facets_ = facets_;
+      } else {
+        result.facets_ = facetsBuilder_.build();
+      }
     }
 
     private void buildPartial0(com.google.cloud.vectorsearch.v1beta.TextSearch result) {
@@ -776,6 +3891,9 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
         result.structuredQuery_ =
             structuredQueryBuilder_ == null ? structuredQuery_ : structuredQueryBuilder_.build();
         to_bitField0_ |= 0x00000008;
+      }
+      if (((from_bitField0_ & 0x00000100) != 0)) {
+        result.returnTotalCount_ = returnTotalCount_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -819,6 +3937,63 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasStructuredQuery()) {
         mergeStructuredQuery(other.getStructuredQuery());
+      }
+      if (sortsBuilder_ == null) {
+        if (!other.sorts_.isEmpty()) {
+          if (sorts_.isEmpty()) {
+            sorts_ = other.sorts_;
+            bitField0_ = (bitField0_ & ~0x00000040);
+          } else {
+            ensureSortsIsMutable();
+            sorts_.addAll(other.sorts_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.sorts_.isEmpty()) {
+          if (sortsBuilder_.isEmpty()) {
+            sortsBuilder_.dispose();
+            sortsBuilder_ = null;
+            sorts_ = other.sorts_;
+            bitField0_ = (bitField0_ & ~0x00000040);
+            sortsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetSortsFieldBuilder()
+                    : null;
+          } else {
+            sortsBuilder_.addAllMessages(other.sorts_);
+          }
+        }
+      }
+      if (facetsBuilder_ == null) {
+        if (!other.facets_.isEmpty()) {
+          if (facets_.isEmpty()) {
+            facets_ = other.facets_;
+            bitField0_ = (bitField0_ & ~0x00000080);
+          } else {
+            ensureFacetsIsMutable();
+            facets_.addAll(other.facets_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.facets_.isEmpty()) {
+          if (facetsBuilder_.isEmpty()) {
+            facetsBuilder_.dispose();
+            facetsBuilder_ = null;
+            facets_ = other.facets_;
+            bitField0_ = (bitField0_ & ~0x00000080);
+            facetsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetFacetsFieldBuilder()
+                    : null;
+          } else {
+            facetsBuilder_.addAllMessages(other.facets_);
+          }
+        }
+      }
+      if (other.getReturnTotalCount() != false) {
+        setReturnTotalCount(other.getReturnTotalCount());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -885,6 +4060,40 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000020;
                 break;
               } // case 50
+            case 58:
+              {
+                com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec m =
+                    input.readMessage(
+                        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.parser(),
+                        extensionRegistry);
+                if (sortsBuilder_ == null) {
+                  ensureSortsIsMutable();
+                  sorts_.add(m);
+                } else {
+                  sortsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 58
+            case 66:
+              {
+                com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec m =
+                    input.readMessage(
+                        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.parser(),
+                        extensionRegistry);
+                if (facetsBuilder_ == null) {
+                  ensureFacetsIsMutable();
+                  facets_.add(m);
+                } else {
+                  facetsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 66
+            case 72:
+              {
+                returnTotalCount_ = input.readBool();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 72
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1506,6 +4715,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1522,6 +4745,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1542,6 +4779,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1566,6 +4817,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1587,6 +4852,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1616,6 +4895,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1637,6 +4930,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1653,6 +4960,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1671,6 +4992,20 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
      * represented as a `google.protobuf.Struct`.
+     *
+     * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+     * object in the filter must have exactly one key: either a field name mapped
+     * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+     * or `$or` with a list of filters, or `$not` with one filter. Field
+     * operators and their values: `$eq` and `$ne` take a string, number or bool;
+     * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+     * take a list of strings; `$exists` takes a bool. Several keys in one object
+     * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+     * use `$and` and `$eq` instead.
+     *
+     * Logical operators can be nested at most 2 levels deep, e.g.
+     * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+     * filters are rejected with `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1943,6 +5278,974 @@ public final class TextSearch extends com.google.protobuf.GeneratedMessage
         structuredQuery_ = null;
       }
       return structuredQueryBuilder_;
+    }
+
+    private java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec> sorts_ =
+        java.util.Collections.emptyList();
+
+    private void ensureSortsIsMutable() {
+      if (!((bitField0_ & 0x00000040) != 0)) {
+        sorts_ =
+            new java.util.ArrayList<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec>(
+                sorts_);
+        bitField0_ |= 0x00000040;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder>
+        sortsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec> getSortsList() {
+      if (sortsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(sorts_);
+      } else {
+        return sortsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public int getSortsCount() {
+      if (sortsBuilder_ == null) {
+        return sorts_.size();
+      } else {
+        return sortsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec getSorts(int index) {
+      if (sortsBuilder_ == null) {
+        return sorts_.get(index);
+      } else {
+        return sortsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setSorts(
+        int index, com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec value) {
+      if (sortsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureSortsIsMutable();
+        sorts_.set(index, value);
+        onChanged();
+      } else {
+        sortsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setSorts(
+        int index,
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder builderForValue) {
+      if (sortsBuilder_ == null) {
+        ensureSortsIsMutable();
+        sorts_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        sortsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addSorts(com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec value) {
+      if (sortsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureSortsIsMutable();
+        sorts_.add(value);
+        onChanged();
+      } else {
+        sortsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addSorts(
+        int index, com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec value) {
+      if (sortsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureSortsIsMutable();
+        sorts_.add(index, value);
+        onChanged();
+      } else {
+        sortsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addSorts(
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder builderForValue) {
+      if (sortsBuilder_ == null) {
+        ensureSortsIsMutable();
+        sorts_.add(builderForValue.build());
+        onChanged();
+      } else {
+        sortsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addSorts(
+        int index,
+        com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder builderForValue) {
+      if (sortsBuilder_ == null) {
+        ensureSortsIsMutable();
+        sorts_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        sortsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addAllSorts(
+        java.lang.Iterable<? extends com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec>
+            values) {
+      if (sortsBuilder_ == null) {
+        ensureSortsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, sorts_);
+        onChanged();
+      } else {
+        sortsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearSorts() {
+      if (sortsBuilder_ == null) {
+        sorts_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+      } else {
+        sortsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeSorts(int index) {
+      if (sortsBuilder_ == null) {
+        ensureSortsIsMutable();
+        sorts_.remove(index);
+        onChanged();
+      } else {
+        sortsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder getSortsBuilder(
+        int index) {
+      return internalGetSortsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder getSortsOrBuilder(
+        int index) {
+      if (sortsBuilder_ == null) {
+        return sorts_.get(index);
+      } else {
+        return sortsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<
+            ? extends com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder>
+        getSortsOrBuilderList() {
+      if (sortsBuilder_ != null) {
+        return sortsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(sorts_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder addSortsBuilder() {
+      return internalGetSortsFieldBuilder()
+          .addBuilder(
+              com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder addSortsBuilder(
+        int index) {
+      return internalGetSortsFieldBuilder()
+          .addBuilder(
+              index, com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The order in which to sort the search results. Each entry is
+     * applied as a successive tie-breaker. If empty, results are sorted by
+     * relevance score.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder>
+        getSortsBuilderList() {
+      return internalGetSortsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder>
+        internalGetSortsFieldBuilder() {
+      if (sortsBuilder_ == null) {
+        sortsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec,
+                com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec.Builder,
+                com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder>(
+                sorts_, ((bitField0_ & 0x00000040) != 0), getParentForChildren(), isClean());
+        sorts_ = null;
+      }
+      return sortsBuilder_;
+    }
+
+    private java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec> facets_ =
+        java.util.Collections.emptyList();
+
+    private void ensureFacetsIsMutable() {
+      if (!((bitField0_ & 0x00000080) != 0)) {
+        facets_ =
+            new java.util.ArrayList<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec>(
+                facets_);
+        bitField0_ |= 0x00000080;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder>
+        facetsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec>
+        getFacetsList() {
+      if (facetsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(facets_);
+      } else {
+        return facetsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public int getFacetsCount() {
+      if (facetsBuilder_ == null) {
+        return facets_.size();
+      } else {
+        return facetsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec getFacets(int index) {
+      if (facetsBuilder_ == null) {
+        return facets_.get(index);
+      } else {
+        return facetsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setFacets(
+        int index, com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec value) {
+      if (facetsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureFacetsIsMutable();
+        facets_.set(index, value);
+        onChanged();
+      } else {
+        facetsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setFacets(
+        int index,
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder builderForValue) {
+      if (facetsBuilder_ == null) {
+        ensureFacetsIsMutable();
+        facets_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        facetsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addFacets(com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec value) {
+      if (facetsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureFacetsIsMutable();
+        facets_.add(value);
+        onChanged();
+      } else {
+        facetsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addFacets(
+        int index, com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec value) {
+      if (facetsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureFacetsIsMutable();
+        facets_.add(index, value);
+        onChanged();
+      } else {
+        facetsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addFacets(
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder builderForValue) {
+      if (facetsBuilder_ == null) {
+        ensureFacetsIsMutable();
+        facets_.add(builderForValue.build());
+        onChanged();
+      } else {
+        facetsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addFacets(
+        int index,
+        com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder builderForValue) {
+      if (facetsBuilder_ == null) {
+        ensureFacetsIsMutable();
+        facets_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        facetsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addAllFacets(
+        java.lang.Iterable<? extends com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec>
+            values) {
+      if (facetsBuilder_ == null) {
+        ensureFacetsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, facets_);
+        onChanged();
+      } else {
+        facetsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearFacets() {
+      if (facetsBuilder_ == null) {
+        facets_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000080);
+        onChanged();
+      } else {
+        facetsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeFacets(int index) {
+      if (facetsBuilder_ == null) {
+        ensureFacetsIsMutable();
+        facets_.remove(index);
+        onChanged();
+      } else {
+        facetsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder getFacetsBuilder(
+        int index) {
+      return internalGetFacetsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder getFacetsOrBuilder(
+        int index) {
+      if (facetsBuilder_ == null) {
+        return facets_.get(index);
+      } else {
+        return facetsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<
+            ? extends com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder>
+        getFacetsOrBuilderList() {
+      if (facetsBuilder_ != null) {
+        return facetsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(facets_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder addFacetsBuilder() {
+      return internalGetFacetsFieldBuilder()
+          .addBuilder(
+              com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder addFacetsBuilder(
+        int index) {
+      return internalGetFacetsFieldBuilder()
+          .addBuilder(
+              index,
+              com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The facets to compute over the matched results. Facets are
+     * computed over the full match set, independent of `top_k`. By default, at
+     * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder>
+        getFacetsBuilderList() {
+      return internalGetFacetsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder,
+            com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder>
+        internalGetFacetsFieldBuilder() {
+      if (facetsBuilder_ == null) {
+        facetsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec,
+                com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec.Builder,
+                com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder>(
+                facets_, ((bitField0_ & 0x00000080) != 0), getParentForChildren(), isClean());
+        facets_ = null;
+      }
+      return facetsBuilder_;
+    }
+
+    private boolean returnTotalCount_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, the total number of matched results is returned in
+     * `SearchDataObjectsResponse.total_count`, computed over the full match set,
+     * independent of `top_k`.
+     * </pre>
+     *
+     * <code>bool return_total_count = 9 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The returnTotalCount.
+     */
+    @java.lang.Override
+    public boolean getReturnTotalCount() {
+      return returnTotalCount_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, the total number of matched results is returned in
+     * `SearchDataObjectsResponse.total_count`, computed over the full match set,
+     * independent of `top_k`.
+     * </pre>
+     *
+     * <code>bool return_total_count = 9 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The returnTotalCount to set.
+     * @return This builder for chaining.
+     */
+    public Builder setReturnTotalCount(boolean value) {
+
+      returnTotalCount_ = value;
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, the total number of matched results is returned in
+     * `SearchDataObjectsResponse.total_count`, computed over the full match set,
+     * independent of `top_k`.
+     * </pre>
+     *
+     * <code>bool return_total_count = 9 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearReturnTotalCount() {
+      bitField0_ = (bitField0_ & ~0x00000100);
+      returnTotalCount_ = false;
+      onChanged();
+      return this;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.vectorsearch.v1beta.TextSearch)

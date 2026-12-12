@@ -285,7 +285,13 @@ public class AdviceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Advise how, where and when to create the requested amount of instances with specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code calendarMode(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdviceSettings}.
+   *
+   * <p>Advise how, where and when to create the requested amount of instances with specified
    * accelerators, within the specified time and location limits. The method recommends creating
    * future reservations for the requested resources.
    *
@@ -388,8 +394,14 @@ public class AdviceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Advice on making real-time decisions (such as choosing zone or machine types) during deployment
-   * to maximize your chances of obtaining capacity.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code capacity(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link AdviceSettings}.
+   *
+   * <p>Advice on making real-time decisions (such as choosing zone or machine types) during
+   * deployment to maximize your chances of obtaining capacity.
    *
    * <p>Sample code:
    *
@@ -487,7 +499,13 @@ public class AdviceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the capacity history.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code capacityHistory(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdviceSettings}.
+   *
+   * <p>Gets the capacity history.
    *
    * <p>Sample code:
    *

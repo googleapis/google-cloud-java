@@ -391,7 +391,13 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEvaluation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EvaluationServiceSettings}.
+   *
+   * <p>Gets a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
    *
    * <p>Sample code:
    *
@@ -551,7 +557,14 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvaluations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EvaluationServiceSettings}.
+   *
+   * <p>Gets a list of [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation]s.
    *
    * <p>Sample code:
    *
@@ -595,6 +608,16 @@ public class EvaluationServiceClient implements BackgroundResource {
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -614,7 +637,6 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @param evaluation Required. The [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation]
    *     to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, CreateEvaluationMetadata> createEvaluationAsync(
       @Nullable LocationName parent, Evaluation evaluation) {
@@ -631,6 +653,16 @@ public class EvaluationServiceClient implements BackgroundResource {
    * Creates a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -651,7 +683,6 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @param evaluation Required. The [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation]
    *     to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, CreateEvaluationMetadata> createEvaluationAsync(
       String parent, Evaluation evaluation) {
@@ -665,6 +696,16 @@ public class EvaluationServiceClient implements BackgroundResource {
    * Creates a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -685,7 +726,6 @@ public class EvaluationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, CreateEvaluationMetadata> createEvaluationAsync(
       CreateEvaluationRequest request) {
@@ -694,7 +734,16 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEvaluationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EvaluationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
@@ -726,7 +775,15 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEvaluationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EvaluationServiceSettings}.
+   *
+   * <p>Creates a [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
@@ -901,7 +958,14 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of results for a given a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvaluationResults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EvaluationServiceSettings}.
+   *
+   * <p>Gets a list of results for a given a
    * [Evaluation][google.cloud.discoveryengine.v1alpha.Evaluation].
    *
    * <p>Sample code:

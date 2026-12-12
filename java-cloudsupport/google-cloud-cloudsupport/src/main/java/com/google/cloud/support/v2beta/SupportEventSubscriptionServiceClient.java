@@ -441,7 +441,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a support event subscription for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Creates a support event subscription for an organization.
    *
    * <p>Sample code:
    *
@@ -573,7 +580,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Gets a support event subscription.
    *
    * <p>Sample code:
    *
@@ -757,7 +771,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists support event subscriptions for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSupportEventSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Lists support event subscriptions for an organization.
    *
    * <p>Sample code:
    *
@@ -874,7 +895,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Updates a support event subscription.
    *
    * <p>Sample code:
    *
@@ -1006,7 +1034,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Soft deletes a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Soft deletes a support event subscription.
    *
    * <p>Sample code:
    *
@@ -1073,7 +1108,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * undeleteSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Undeletes a support event subscription.
    *
    * <p>Sample code:
    *
@@ -1271,7 +1313,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Expunges a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * expungeSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Expunges a support event subscription.
    *
    * <p>EXAMPLES:
    *

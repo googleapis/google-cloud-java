@@ -269,7 +269,14 @@ public class TextSuggestionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GenerateProductTextSuggestions generates a set of candidate text completions (e.g., product
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateProductTextSuggestions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TextSuggestionsServiceSettings}.
+   *
+   * <p>GenerateProductTextSuggestions generates a set of candidate text completions (e.g., product
    * titles, descriptions) based on provided product information. This endpoint leverages GenAI
    * models to create suggestions for improving existing product text or generating new content.
    *

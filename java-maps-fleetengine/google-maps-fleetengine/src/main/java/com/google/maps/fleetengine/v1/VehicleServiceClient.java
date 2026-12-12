@@ -372,8 +372,14 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Instantiates a new vehicle associated with an on-demand rideshare or deliveries provider. Each
-   * `Vehicle` must have a unique vehicle ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Instantiates a new vehicle associated with an on-demand rideshare or deliveries provider.
+   * Each `Vehicle` must have a unique vehicle ID.
    *
    * <p>The following `Vehicle` fields are required when creating a `Vehicle`:
    *
@@ -464,7 +470,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a vehicle from the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Returns a vehicle from the Fleet Engine.
    *
    * <p>Sample code:
    *
@@ -586,7 +598,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Vehicle from the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Deletes a Vehicle from the Fleet Engine.
    *
    * <p>Returns FAILED_PRECONDITION if the Vehicle has active Trips. assigned to it.
    *
@@ -664,7 +682,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes updated vehicle data to the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Writes updated vehicle data to the Fleet Engine.
    *
    * <p>When updating a `Vehicle`, the following fields cannot be updated since they are managed by
    * the server:
@@ -746,8 +770,15 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Partially updates a vehicle's attributes. Only the attributes mentioned in the request will be
-   * updated, other attributes will NOT be altered. Note: this is different in `UpdateVehicle`,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateVehicleAttributes(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VehicleServiceSettings}.
+   *
+   * <p>Partially updates a vehicle's attributes. Only the attributes mentioned in the request will
+   * be updated, other attributes will NOT be altered. Note: this is different in `UpdateVehicle`,
    * where the whole `attributes` field will be replaced by the one in `UpdateVehicleRequest`,
    * attributes not in the request would be removed.
    *
@@ -869,7 +900,15 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a paginated list of vehicles associated with a provider that match the request options.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVehicles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VehicleServiceSettings}.
+   *
+   * <p>Returns a paginated list of vehicles associated with a provider that match the request
+   * options.
    *
    * <p>Sample code:
    *
@@ -962,7 +1001,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of vehicles that match the request options.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchVehicles(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Returns a list of vehicles that match the request options.
    *
    * <p>Sample code:
    *

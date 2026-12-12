@@ -400,7 +400,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Creates a Control.
    *
    * <p>If the [Control][google.cloud.retail.v2beta.Control] to create already exists, an
    * ALREADY_EXISTS error is returned.
@@ -525,7 +531,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Deletes a Control.
    *
    * <p>If the [Control][google.cloud.retail.v2beta.Control] to delete does not exist, a NOT_FOUND
    * error is returned.
@@ -627,7 +639,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Updates a Control.
    *
    * <p>[Control][google.cloud.retail.v2beta.Control] cannot be set to a different oneof field, if
    * so an INVALID_ARGUMENT is returned. If the [Control][google.cloud.retail.v2beta.Control] to
@@ -743,7 +761,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Gets a Control.
    *
    * <p>Sample code:
    *
@@ -899,7 +923,14 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Controls by their parent [Catalog][google.cloud.retail.v2beta.Catalog].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listControls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ControlServiceSettings}.
+   *
+   * <p>Lists all Controls by their parent [Catalog][google.cloud.retail.v2beta.Catalog].
    *
    * <p>Sample code:
    *

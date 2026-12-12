@@ -54,6 +54,7 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
   private SearchDataObjectsResponse() {
     results_ = java.util.Collections.emptyList();
     nextPageToken_ = "";
+    facetResults_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -275,6 +276,113 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
         : searchResponseMetadata_;
   }
 
+  public static final int FACET_RESULTS_FIELD_NUMBER = 4;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloud.vectorsearch.v1beta.FacetResult> facetResults_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloud.vectorsearch.v1beta.FacetResult> getFacetResultsList() {
+    return facetResults_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder>
+      getFacetResultsOrBuilderList() {
+    return facetResults_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public int getFacetResultsCount() {
+    return facetResults_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.vectorsearch.v1beta.FacetResult getFacetResults(int index) {
+    return facetResults_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder getFacetResultsOrBuilder(
+      int index) {
+    return facetResults_.get(index);
+  }
+
+  public static final int TOTAL_COUNT_FIELD_NUMBER = 5;
+  private long totalCount_ = 0L;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The total number of results matching the query, populated only
+   * when `return_total_count` was set on the request.
+   * </pre>
+   *
+   * <code>int64 total_count = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The totalCount.
+   */
+  @java.lang.Override
+  public long getTotalCount() {
+    return totalCount_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -298,6 +406,12 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
     if (((bitField0_ & 0x00000001) != 0)) {
       output.writeMessage(3, getSearchResponseMetadata());
     }
+    for (int i = 0; i < facetResults_.size(); i++) {
+      output.writeMessage(4, facetResults_.get(i));
+    }
+    if (totalCount_ != 0L) {
+      output.writeInt64(5, totalCount_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -316,6 +430,12 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
     if (((bitField0_ & 0x00000001) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(3, getSearchResponseMetadata());
+    }
+    for (int i = 0; i < facetResults_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, facetResults_.get(i));
+    }
+    if (totalCount_ != 0L) {
+      size += com.google.protobuf.CodedOutputStream.computeInt64Size(5, totalCount_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -339,6 +459,8 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
     if (hasSearchResponseMetadata()) {
       if (!getSearchResponseMetadata().equals(other.getSearchResponseMetadata())) return false;
     }
+    if (!getFacetResultsList().equals(other.getFacetResultsList())) return false;
+    if (getTotalCount() != other.getTotalCount()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -360,6 +482,12 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
       hash = (37 * hash) + SEARCH_RESPONSE_METADATA_FIELD_NUMBER;
       hash = (53 * hash) + getSearchResponseMetadata().hashCode();
     }
+    if (getFacetResultsCount() > 0) {
+      hash = (37 * hash) + FACET_RESULTS_FIELD_NUMBER;
+      hash = (53 * hash) + getFacetResultsList().hashCode();
+    }
+    hash = (37 * hash) + TOTAL_COUNT_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getTotalCount());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -504,6 +632,7 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
       if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
         internalGetResultsFieldBuilder();
         internalGetSearchResponseMetadataFieldBuilder();
+        internalGetFacetResultsFieldBuilder();
       }
     }
 
@@ -524,6 +653,14 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
         searchResponseMetadataBuilder_.dispose();
         searchResponseMetadataBuilder_ = null;
       }
+      if (facetResultsBuilder_ == null) {
+        facetResults_ = java.util.Collections.emptyList();
+      } else {
+        facetResults_ = null;
+        facetResultsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000008);
+      totalCount_ = 0L;
       return this;
     }
 
@@ -571,6 +708,15 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
       } else {
         result.results_ = resultsBuilder_.build();
       }
+      if (facetResultsBuilder_ == null) {
+        if (((bitField0_ & 0x00000008) != 0)) {
+          facetResults_ = java.util.Collections.unmodifiableList(facetResults_);
+          bitField0_ = (bitField0_ & ~0x00000008);
+        }
+        result.facetResults_ = facetResults_;
+      } else {
+        result.facetResults_ = facetResultsBuilder_.build();
+      }
     }
 
     private void buildPartial0(
@@ -586,6 +732,9 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
                 ? searchResponseMetadata_
                 : searchResponseMetadataBuilder_.build();
         to_bitField0_ |= 0x00000001;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.totalCount_ = totalCount_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -638,6 +787,36 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
       }
       if (other.hasSearchResponseMetadata()) {
         mergeSearchResponseMetadata(other.getSearchResponseMetadata());
+      }
+      if (facetResultsBuilder_ == null) {
+        if (!other.facetResults_.isEmpty()) {
+          if (facetResults_.isEmpty()) {
+            facetResults_ = other.facetResults_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+          } else {
+            ensureFacetResultsIsMutable();
+            facetResults_.addAll(other.facetResults_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.facetResults_.isEmpty()) {
+          if (facetResultsBuilder_.isEmpty()) {
+            facetResultsBuilder_.dispose();
+            facetResultsBuilder_ = null;
+            facetResults_ = other.facetResults_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+            facetResultsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetFacetResultsFieldBuilder()
+                    : null;
+          } else {
+            facetResultsBuilder_.addAllMessages(other.facetResults_);
+          }
+        }
+      }
+      if (other.getTotalCount() != 0L) {
+        setTotalCount(other.getTotalCount());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -693,6 +872,26 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+            case 34:
+              {
+                com.google.cloud.vectorsearch.v1beta.FacetResult m =
+                    input.readMessage(
+                        com.google.cloud.vectorsearch.v1beta.FacetResult.parser(),
+                        extensionRegistry);
+                if (facetResultsBuilder_ == null) {
+                  ensureFacetResultsIsMutable();
+                  facetResults_.add(m);
+                } else {
+                  facetResultsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 34
+            case 40:
+              {
+                totalCount_ = input.readInt64();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1456,6 +1655,475 @@ public final class SearchDataObjectsResponse extends com.google.protobuf.Generat
         searchResponseMetadata_ = null;
       }
       return searchResponseMetadataBuilder_;
+    }
+
+    private java.util.List<com.google.cloud.vectorsearch.v1beta.FacetResult> facetResults_ =
+        java.util.Collections.emptyList();
+
+    private void ensureFacetResultsIsMutable() {
+      if (!((bitField0_ & 0x00000008) != 0)) {
+        facetResults_ =
+            new java.util.ArrayList<com.google.cloud.vectorsearch.v1beta.FacetResult>(
+                facetResults_);
+        bitField0_ |= 0x00000008;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.vectorsearch.v1beta.FacetResult,
+            com.google.cloud.vectorsearch.v1beta.FacetResult.Builder,
+            com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder>
+        facetResultsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.vectorsearch.v1beta.FacetResult> getFacetResultsList() {
+      if (facetResultsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(facetResults_);
+      } else {
+        return facetResultsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public int getFacetResultsCount() {
+      if (facetResultsBuilder_ == null) {
+        return facetResults_.size();
+      } else {
+        return facetResultsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.FacetResult getFacetResults(int index) {
+      if (facetResultsBuilder_ == null) {
+        return facetResults_.get(index);
+      } else {
+        return facetResultsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setFacetResults(
+        int index, com.google.cloud.vectorsearch.v1beta.FacetResult value) {
+      if (facetResultsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureFacetResultsIsMutable();
+        facetResults_.set(index, value);
+        onChanged();
+      } else {
+        facetResultsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setFacetResults(
+        int index, com.google.cloud.vectorsearch.v1beta.FacetResult.Builder builderForValue) {
+      if (facetResultsBuilder_ == null) {
+        ensureFacetResultsIsMutable();
+        facetResults_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        facetResultsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addFacetResults(com.google.cloud.vectorsearch.v1beta.FacetResult value) {
+      if (facetResultsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureFacetResultsIsMutable();
+        facetResults_.add(value);
+        onChanged();
+      } else {
+        facetResultsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addFacetResults(
+        int index, com.google.cloud.vectorsearch.v1beta.FacetResult value) {
+      if (facetResultsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureFacetResultsIsMutable();
+        facetResults_.add(index, value);
+        onChanged();
+      } else {
+        facetResultsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addFacetResults(
+        com.google.cloud.vectorsearch.v1beta.FacetResult.Builder builderForValue) {
+      if (facetResultsBuilder_ == null) {
+        ensureFacetResultsIsMutable();
+        facetResults_.add(builderForValue.build());
+        onChanged();
+      } else {
+        facetResultsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addFacetResults(
+        int index, com.google.cloud.vectorsearch.v1beta.FacetResult.Builder builderForValue) {
+      if (facetResultsBuilder_ == null) {
+        ensureFacetResultsIsMutable();
+        facetResults_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        facetResultsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addAllFacetResults(
+        java.lang.Iterable<? extends com.google.cloud.vectorsearch.v1beta.FacetResult> values) {
+      if (facetResultsBuilder_ == null) {
+        ensureFacetResultsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, facetResults_);
+        onChanged();
+      } else {
+        facetResultsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearFacetResults() {
+      if (facetResultsBuilder_ == null) {
+        facetResults_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+      } else {
+        facetResultsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder removeFacetResults(int index) {
+      if (facetResultsBuilder_ == null) {
+        ensureFacetResultsIsMutable();
+        facetResults_.remove(index);
+        onChanged();
+      } else {
+        facetResultsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.FacetResult.Builder getFacetResultsBuilder(
+        int index) {
+      return internalGetFacetResultsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder getFacetResultsOrBuilder(
+        int index) {
+      if (facetResultsBuilder_ == null) {
+        return facetResults_.get(index);
+      } else {
+        return facetResultsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<? extends com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder>
+        getFacetResultsOrBuilderList() {
+      if (facetResultsBuilder_ != null) {
+        return facetResultsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(facetResults_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.FacetResult.Builder addFacetResultsBuilder() {
+      return internalGetFacetResultsFieldBuilder()
+          .addBuilder(com.google.cloud.vectorsearch.v1beta.FacetResult.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.vectorsearch.v1beta.FacetResult.Builder addFacetResultsBuilder(
+        int index) {
+      return internalGetFacetResultsFieldBuilder()
+          .addBuilder(index, com.google.cloud.vectorsearch.v1beta.FacetResult.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The computed facets, one per requested `FacetSpec`.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.vectorsearch.v1beta.FacetResult.Builder>
+        getFacetResultsBuilderList() {
+      return internalGetFacetResultsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.vectorsearch.v1beta.FacetResult,
+            com.google.cloud.vectorsearch.v1beta.FacetResult.Builder,
+            com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder>
+        internalGetFacetResultsFieldBuilder() {
+      if (facetResultsBuilder_ == null) {
+        facetResultsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.vectorsearch.v1beta.FacetResult,
+                com.google.cloud.vectorsearch.v1beta.FacetResult.Builder,
+                com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder>(
+                facetResults_, ((bitField0_ & 0x00000008) != 0), getParentForChildren(), isClean());
+        facetResults_ = null;
+      }
+      return facetResultsBuilder_;
+    }
+
+    private long totalCount_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The total number of results matching the query, populated only
+     * when `return_total_count` was set on the request.
+     * </pre>
+     *
+     * <code>int64 total_count = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The totalCount.
+     */
+    @java.lang.Override
+    public long getTotalCount() {
+      return totalCount_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The total number of results matching the query, populated only
+     * when `return_total_count` was set on the request.
+     * </pre>
+     *
+     * <code>int64 total_count = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The totalCount to set.
+     * @return This builder for chaining.
+     */
+    public Builder setTotalCount(long value) {
+
+      totalCount_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The total number of results matching the query, populated only
+     * when `return_total_count` was set on the request.
+     * </pre>
+     *
+     * <code>int64 total_count = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearTotalCount() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      totalCount_ = 0L;
+      onChanged();
+      return this;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.vectorsearch.v1beta.SearchDataObjectsResponse)

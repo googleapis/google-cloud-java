@@ -322,7 +322,13 @@ public class PartnerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a [Partner][google.ads.admanager.v1.Partner] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPartner(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PartnerServiceSettings}.
+   *
+   * <p>Retrieves a [Partner][google.ads.admanager.v1.Partner] object.
    *
    * <p>Sample code:
    *
@@ -481,7 +487,14 @@ public class PartnerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Partner][google.ads.admanager.v1.Partner] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPartners(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PartnerServiceSettings}.
+   *
+   * <p>Lists [Partner][google.ads.admanager.v1.Partner] objects.
    *
    * <p>Sample code:
    *
@@ -582,7 +595,13 @@ public class PartnerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [Partner][google.ads.admanager.v1.Partner] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePartner(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PartnerServiceSettings}.
+   *
+   * <p>Updates a [Partner][google.ads.admanager.v1.Partner] object.
    *
    * <p>Sample code:
    *
@@ -710,7 +729,14 @@ public class PartnerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates [Partner][google.ads.admanager.v1.Partner] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdatePartners(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PartnerServiceSettings}.
+   *
+   * <p>Batch updates [Partner][google.ads.admanager.v1.Partner] objects.
    *
    * <p>Sample code:
    *

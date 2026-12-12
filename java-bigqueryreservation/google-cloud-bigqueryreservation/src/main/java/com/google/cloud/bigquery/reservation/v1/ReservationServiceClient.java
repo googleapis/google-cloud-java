@@ -934,7 +934,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new reservation resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates a new reservation resource.
    *
    * <p>Sample code:
    *
@@ -1091,7 +1098,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the reservations for the project in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReservations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists all the reservations for the project in the specified location.
    *
    * <p>Sample code:
    *
@@ -1214,7 +1228,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about the reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReservation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Returns information about the reservation.
    *
    * <p>Sample code:
    *
@@ -1330,7 +1350,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
    * assignments.
    *
    * <p>Sample code:
@@ -1420,7 +1447,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing reservation resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing reservation resource.
    *
    * <p>Sample code:
    *
@@ -1481,10 +1515,17 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fail over a reservation to the secondary location. The operation should be done in the current
-   * secondary location, which will be promoted to the new primary location for the reservation.
-   * Attempting to failover a reservation in the current primary location will fail with the error
-   * code `google.rpc.Code.FAILED_PRECONDITION`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code failoverReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Fail over a reservation to the secondary location. The operation should be done in the
+   * current secondary location, which will be promoted to the new primary location for the
+   * reservation. Attempting to failover a reservation in the current primary location will fail
+   * with the error code `google.rpc.Code.FAILED_PRECONDITION`.
    *
    * <p>Sample code:
    *
@@ -1616,7 +1657,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new capacity commitment resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createCapacityCommitment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates a new capacity commitment resource.
    *
    * <p>Sample code:
    *
@@ -1780,7 +1828,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the capacity commitments for the admin project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCapacityCommitments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists all the capacity commitments for the admin project.
    *
    * <p>Sample code:
    *
@@ -1910,7 +1965,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about the capacity commitment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCapacityCommitment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Returns information about the capacity commitment.
    *
    * <p>Sample code:
    *
@@ -2035,7 +2097,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a capacity commitment. Attempting to delete capacity commitment before its
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteCapacityCommitment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a capacity commitment. Attempting to delete capacity commitment before its
    * commitment_end_time will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.
    *
    * <p>Sample code:
@@ -2144,7 +2213,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing capacity commitment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCapacityCommitment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing capacity commitment.
    *
    * <p>Only `plan` and `renewal_plan` fields can be updated.
    *
@@ -2300,7 +2376,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Splits capacity commitment to two commitments of the same plan and `commitment_end_time`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code splitCapacityCommitment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Splits capacity commitment to two commitments of the same plan and `commitment_end_time`.
    *
    * <p>A common use case is to enable downgrading commitments.
    *
@@ -2463,7 +2546,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Merges capacity commitments of the same plan into a single commitment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * mergeCapacityCommitments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Merges capacity commitments of the same plan into a single commitment.
    *
    * <p>The resulting capacity commitment has the greater commitment_end_time out of the
    * to-be-merged capacity commitments.
@@ -2684,7 +2774,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an assignment object which allows the given project to submit jobs of a certain type
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAssignment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates an assignment object which allows the given project to submit jobs of a certain type
    * using slots from the specified reservation.
    *
    * <p>Currently a resource (project, folder, organization) can only have one assignment per each
@@ -2950,7 +3047,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists assignments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists assignments.
    *
    * <p>Only explicitly created assignments will be returned.
    *
@@ -3135,7 +3239,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a assignment. No expansion will happen.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAssignment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a assignment. No expansion will happen.
    *
    * <p>Example:
    *
@@ -3414,7 +3525,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Looks up assignments for a specified resource for a particular region. If the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deprecated: Looks up assignments for a specified resource for a particular region. If the
    * request is about a project:
    *
    * <p>1. Assignments created on the project will be returned if they exist. 2. Otherwise
@@ -3698,8 +3816,15 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up assignments for a specified resource for a particular region. If the request is about
-   * a project:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAllAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Looks up assignments for a specified resource for a particular region. If the request is
+   * about a project:
    *
    * <p>1. Assignments created on the project will be returned if they exist. 2. Otherwise
    * assignments created on the closest ancestor will be returned. 3. Assignments for different
@@ -3946,7 +4071,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an assignment under a new reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code moveAssignment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Moves an assignment under a new reservation.
    *
    * <p>This differs from removing an existing assignment and recreating a new one by providing a
    * transactional change that ensures an assignee always has an associated reservation.
@@ -4047,7 +4178,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing assignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAssignment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing assignment.
    *
    * <p>Only the `priority` field can be updated.
    *
@@ -4161,7 +4299,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a BI reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBiReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Retrieves a BI reservation.
    *
    * <p>Sample code:
    *
@@ -4264,7 +4409,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a BI reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBiReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates a BI reservation.
    *
    * <p>Only fields specified in the `field_mask` are updated.
    *
@@ -4426,7 +4578,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May return:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May return:
    *
    * <ul>
    *   <li>A`NOT_FOUND` error if the resource doesn't exist or you don't have the permission to view
@@ -4588,7 +4746,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets an access control policy for a resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Sets an access control policy for a resource. Replaces any existing policy.
    *
    * <p>Supported resources are: - Reservations
    *
@@ -4662,7 +4826,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets your permissions on a resource. Returns an empty set of permissions if the resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Gets your permissions on a resource. Returns an empty set of permissions if the resource
    * doesn't exist.
    *
    * <p>Supported resources are: - Reservations
@@ -4729,7 +4900,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new reservation group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReservationGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates a new reservation group.
    *
    * <p>Sample code:
    *
@@ -4850,7 +5028,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about the reservation group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReservationGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Returns information about the reservation group.
    *
    * <p>Sample code:
    *
@@ -4974,7 +5159,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReservationGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
    * assignments.
    *
    * <p>Sample code:
@@ -5138,7 +5330,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the reservation groups for the project in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReservationGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists all the reservation groups for the project in the specified location.
    *
    * <p>Sample code:
    *
@@ -5241,7 +5440,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing reservation group resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReservationGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing reservation group resource.
    *
    * <p>Sample code:
    *

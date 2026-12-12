@@ -330,7 +330,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a store's homepage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Retrieves a store's homepage.
    *
    * <p>Sample code:
    *
@@ -415,7 +421,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a store's homepage. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Updates a store's homepage. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -491,7 +503,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Claims a store's homepage. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code claimHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Claims a store's homepage. Executing this method requires admin access.
    *
    * <p>If the homepage is already claimed, this will recheck the verification (unless the business
    * is exempted from claiming, which also exempts from verification) and return a successful
@@ -566,7 +584,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unclaims a store's homepage. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unclaimHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Unclaims a store's homepage. Executing this method requires admin access.
    *
    * <p>Sample code:
    *

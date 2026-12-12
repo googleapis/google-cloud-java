@@ -478,8 +478,15 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Google service account that is used by Storage Transfer Service to access buckets
-   * in the project where transfers run or in other projects. Each Google service account is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGoogleServiceAccount(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Returns the Google service account that is used by Storage Transfer Service to access
+   * buckets in the project where transfers run or in other projects. Each Google service account is
    * associated with one Google Cloud project. Users should add this service account to the Google
    * Cloud Storage bucket ACLs to grant access to Storage Transfer Service. This service account is
    * created and owned by Storage Transfer Service and can only be used by Storage Transfer Service.
@@ -543,7 +550,14 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a transfer job that runs periodically.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTransferJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Creates a transfer job that runs periodically.
    *
    * <p>Sample code:
    *
@@ -613,8 +627,15 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a transfer job. Updating a job's transfer spec does not affect transfer operations that
-   * are running already.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTransferJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Updates a transfer job. Updating a job's transfer spec does not affect transfer operations
+   * that are running already.
    *
    * <p>&#42;&#42;Note:&#42;&#42; The job's [status][google.storagetransfer.v1.TransferJob.status]
    * field can be modified using this RPC (for example, to set a job's status to
@@ -684,7 +705,13 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a transfer job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTransferJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageTransferServiceSettings}.
+   *
+   * <p>Gets a transfer job.
    *
    * <p>Sample code:
    *
@@ -784,7 +811,14 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists transfer jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTransferJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Lists transfer jobs.
    *
    * <p>Sample code:
    *
@@ -853,7 +887,14 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses a transfer operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pauseTransferOperation(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Pauses a transfer operation.
    *
    * <p>Sample code:
    *
@@ -908,7 +949,14 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes a transfer operation that is paused.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumeTransferOperation(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Resumes a transfer operation that is paused.
    *
    * <p>Sample code:
    *
@@ -940,6 +988,16 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * active `TransferOperation`. If this method is called while a `TransferOperation` is active, an
    * error is returned.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -960,7 +1018,6 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, TransferTypes.TransferOperation> runTransferJobAsync(
       TransferProto.RunTransferJobRequest request) {
@@ -969,7 +1026,16 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a new operation for the specified transfer job. A `TransferJob` has a maximum of one
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runTransferJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts a new operation for the specified transfer job. A `TransferJob` has a maximum of one
    * active `TransferOperation`. If this method is called while a `TransferOperation` is active, an
    * error is returned.
    *
@@ -1003,7 +1069,15 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a new operation for the specified transfer job. A `TransferJob` has a maximum of one
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runTransferJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageTransferServiceSettings}.
+   *
+   * <p>Starts a new operation for the specified transfer job. A `TransferJob` has a maximum of one
    * active `TransferOperation`. If this method is called while a `TransferOperation` is active, an
    * error is returned.
    *
@@ -1067,7 +1141,14 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a transfer job. Deleting a transfer job sets its status to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTransferJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Deletes a transfer job. Deleting a transfer job sets its status to
    * [DELETED][google.storagetransfer.v1.TransferJob.Status.DELETED].
    *
    * <p>Sample code:
@@ -1178,7 +1259,13 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an agent pool resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAgentPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageTransferServiceSettings}.
+   *
+   * <p>Creates an agent pool resource.
    *
    * <p>Sample code:
    *
@@ -1299,7 +1386,13 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing agent pool resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAgentPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageTransferServiceSettings}.
+   *
+   * <p>Updates an existing agent pool resource.
    *
    * <p>Sample code:
    *
@@ -1385,7 +1478,13 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an agent pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAgentPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageTransferServiceSettings}.
+   *
+   * <p>Gets an agent pool.
    *
    * <p>Sample code:
    *
@@ -1515,7 +1614,14 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists agent pools.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAgentPools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageTransferServiceSettings}.
+   *
+   * <p>Lists agent pools.
    *
    * <p>Sample code:
    *
@@ -1613,7 +1719,13 @@ public class StorageTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an agent pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAgentPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageTransferServiceSettings}.
+   *
+   * <p>Deletes an agent pool.
    *
    * <p>Sample code:
    *

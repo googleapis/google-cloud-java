@@ -351,7 +351,13 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `Snooze` that will prevent alerts, which match the provided criteria, from being
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSnooze(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SnoozeServiceSettings}.
+   *
+   * <p>Creates a `Snooze` that will prevent alerts, which match the provided criteria, from being
    * opened. The `Snooze` applies for a specific time interval.
    *
    * <p>Sample code:
@@ -513,8 +519,15 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `Snooze`s associated with a project. Can optionally pass in `filter`, which specifies
-   * predicates to match `Snooze`s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSnoozes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SnoozeServiceSettings}.
+   *
+   * <p>Lists the `Snooze`s associated with a project. Can optionally pass in `filter`, which
+   * specifies predicates to match `Snooze`s.
    *
    * <p>Sample code:
    *
@@ -636,7 +649,13 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `Snooze` by `name`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSnooze(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SnoozeServiceSettings}.
+   *
+   * <p>Retrieves a `Snooze` by `name`.
    *
    * <p>Sample code:
    *
@@ -732,7 +751,14 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Snooze`, identified by its `name`, with the parameters in the given `Snooze` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSnooze(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SnoozeServiceSettings}.
+   *
+   * <p>Updates a `Snooze`, identified by its `name`, with the parameters in the given `Snooze`
+   * object.
    *
    * <p>Sample code:
    *

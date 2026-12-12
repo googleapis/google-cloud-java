@@ -472,7 +472,7 @@ public final class Collection extends com.google.protobuf.GeneratedMessage
    * </code>
    *
    * @deprecated google.cloud.vectorsearch.v1beta.Collection.schema is deprecated. See
-   *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=220
+   *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=222
    * @return Whether the schema field is set.
    */
   @java.lang.Override
@@ -493,7 +493,7 @@ public final class Collection extends com.google.protobuf.GeneratedMessage
    * </code>
    *
    * @deprecated google.cloud.vectorsearch.v1beta.Collection.schema is deprecated. See
-   *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=220
+   *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=222
    * @return The schema.
    */
   @java.lang.Override
@@ -2373,7 +2373,7 @@ public final class Collection extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.vectorsearch.v1beta.Collection.schema is deprecated. See
-     *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=220
+     *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=222
      * @return Whether the schema field is set.
      */
     @java.lang.Deprecated
@@ -2393,7 +2393,7 @@ public final class Collection extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.vectorsearch.v1beta.Collection.schema is deprecated. See
-     *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=220
+     *     google/cloud/vectorsearch/v1beta/vectorsearch_service.proto;l=222
      * @return The schema.
      */
     @java.lang.Deprecated

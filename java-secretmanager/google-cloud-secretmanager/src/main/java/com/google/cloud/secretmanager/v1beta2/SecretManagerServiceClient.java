@@ -685,7 +685,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Secrets][google.cloud.secretmanager.v1beta2.Secret].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecrets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Lists [Secrets][google.cloud.secretmanager.v1beta2.Secret].
    *
    * <p>Sample code:
    *
@@ -887,7 +894,13 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [Secret][google.cloud.secretmanager.v1beta2.Secret] containing no
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSecret(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Creates a new [Secret][google.cloud.secretmanager.v1beta2.Secret] containing no
    * [SecretVersions][google.cloud.secretmanager.v1beta2.SecretVersion].
    *
    * <p>Sample code:
@@ -1023,7 +1036,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion] containing
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addSecretVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Creates a new [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion] containing
    * secret data and attaches it to an existing [Secret][google.cloud.secretmanager.v1beta2.Secret].
    *
    * <p>Sample code:
@@ -1142,7 +1162,13 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metadata for a given [Secret][google.cloud.secretmanager.v1beta2.Secret].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSecret(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Gets metadata for a given [Secret][google.cloud.secretmanager.v1beta2.Secret].
    *
    * <p>Sample code:
    *
@@ -1231,7 +1257,13 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates metadata of an existing [Secret][google.cloud.secretmanager.v1beta2.Secret].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSecret(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Updates metadata of an existing [Secret][google.cloud.secretmanager.v1beta2.Secret].
    *
    * <p>Sample code:
    *
@@ -1350,7 +1382,13 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Secret][google.cloud.secretmanager.v1beta2.Secret].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSecret(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Deletes a [Secret][google.cloud.secretmanager.v1beta2.Secret].
    *
    * <p>Sample code:
    *
@@ -1525,7 +1563,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [SecretVersions][google.cloud.secretmanager.v1beta2.SecretVersion]. This call does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecretVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Lists [SecretVersions][google.cloud.secretmanager.v1beta2.SecretVersion]. This call does not
    * return secret data.
    *
    * <p>Sample code:
@@ -1681,7 +1726,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metadata for a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSecretVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Gets metadata for a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
    *
    * <p>`projects/&#42;/secrets/&#42;/versions/latest` is an alias to the most recently created
    * [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
@@ -1836,8 +1888,15 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Accesses a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion]. This call returns
-   * the secret data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code accessSecretVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Accesses a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion]. This call
+   * returns the secret data.
    *
    * <p>`projects/&#42;/secrets/&#42;/versions/latest` is an alias to the most recently created
    * [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
@@ -1987,7 +2046,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableSecretVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Disables a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
    *
    * <p>Sets the [state][google.cloud.secretmanager.v1beta2.SecretVersion.state] of the
    * [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion] to
@@ -2139,7 +2205,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableSecretVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Enables a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
    *
    * <p>Sets the [state][google.cloud.secretmanager.v1beta2.SecretVersion.state] of the
    * [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion] to
@@ -2294,7 +2367,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Destroys a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code destroySecretVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Destroys a [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion].
    *
    * <p>Sets the [state][google.cloud.secretmanager.v1beta2.SecretVersion.state] of the
    * [SecretVersion][google.cloud.secretmanager.v1beta2.SecretVersion] to
@@ -2368,7 +2448,13 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified secret. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified secret. Replaces any existing policy.
    *
    * <p>Permissions on [SecretVersions][google.cloud.secretmanager.v1beta2.SecretVersion] are
    * enforced according to the policy set on the associated
@@ -2434,8 +2520,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a secret. Returns empty policy if the secret exists and does
-   * not have a policy set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Gets the access control policy for a secret. Returns empty policy if the secret exists and
+   * does not have a policy set.
    *
    * <p>Sample code:
    *
@@ -2500,8 +2592,15 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has for the specified secret. If the secret does not exist,
-   * this call returns an empty set of permissions, not a NOT_FOUND error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has for the specified secret. If the secret does not
+   * exist, this call returns an empty set of permissions, not a NOT_FOUND error.
    *
    * <p>Note: This operation is designed to be used for building permission-aware UIs and
    * command-line tools, not for authorization checking. This operation may "fail open" without
@@ -2605,7 +2704,14 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecretManagerServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2672,7 +2778,13 @@ public class SecretManagerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecretManagerServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
