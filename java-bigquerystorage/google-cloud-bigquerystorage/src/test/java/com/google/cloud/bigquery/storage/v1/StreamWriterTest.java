@@ -2645,7 +2645,7 @@ class StreamWriterTest {
             null,
             "bigquerystorage.googleapis.com:443",
             "googleapis.com",
-            MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECI
+            MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECIFIED);
     StreamWriter.ConnectionPoolKey customUniverseKey =
         StreamWriter.ConnectionPoolKey.create(
             "us",
