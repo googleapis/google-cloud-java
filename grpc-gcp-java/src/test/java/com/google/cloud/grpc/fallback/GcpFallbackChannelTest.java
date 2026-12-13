@@ -214,12 +214,18 @@ public class GcpFallbackChannelTest {
   }
 
   private Runnable captureEvalTask(ScheduledExecutorService exec, Duration period) {
+    return captureLatestEvalTask(exec, period, 1);
+  }
+
+  private Runnable captureLatestEvalTask(
+      ScheduledExecutorService exec, Duration period, int expectedInvocations) {
     ArgumentCaptor<Runnable> captor = ArgumentCaptor.forClass(Runnable.class);
     long periodMillis = period.toMillis();
-    verify(exec)
+    verify(exec, times(expectedInvocations))
         .scheduleAtFixedRate(
             captor.capture(), eq(periodMillis), eq(periodMillis), eq(MILLISECONDS));
-    return captor.getValue();
+    List<Runnable> tasks = captor.getAllValues();
+    return tasks.get(tasks.size() - 1);
   }
 
   private List<Runnable> captureProbeTasks(
@@ -1595,6 +1601,9 @@ public class GcpFallbackChannelTest {
       assertTrue(channel2.isInFallbackMode());
       assertEquals(0, channel1.getPrimaryProbeSuccesses());
 
+      // Canary completes a Status.Code.OK RPC to unlock sibling recovery.
+      simulateDefaultPrimaryCall(channel1, Status.OK);
+
       probeTask2.run();
       assertTrue(channel2.isInFallbackMode());
       fakeNanos.addAndGet(minDuration.toNanos());
@@ -1643,6 +1652,9 @@ public class GcpFallbackChannelTest {
     assertEquals(0, siblingCallbackCount.get());
     fallbackCallbackCaptor.getValue().run();
     assertEquals(2, callbackCount.get());
+
+    // Canary completes a Status.Code.OK RPC to unlock sibling recovery.
+    simulateCall(Status.OK, false);
 
     sibling.recordPrimaryProbeResult(true);
     assertEquals(1, siblingCallbackCount.get());
@@ -1746,6 +1758,7 @@ public class GcpFallbackChannelTest {
       assertEquals(1, channel2.getPrimaryProbeSuccesses());
 
       simulateDefaultPrimaryCall(channel1, Status.UNAVAILABLE);
+      checkErrorRates = captureLatestEvalTask(mockExec, options.getPeriod(), 2);
       checkErrorRates.run();
       assertTrue(channel1.isInFallbackMode());
       assertEquals(0, channel1.getPrimaryProbeSuccesses());
@@ -1758,6 +1771,8 @@ public class GcpFallbackChannelTest {
       probeTask2.run();
       assertFalse(channel2.isInFallbackMode());
       assertFalse(sharedState.isInFallbackMode());
+      // Canary verifies recovery with Status.Code.OK before sibling can recover.
+      simulateDefaultPrimaryCall(channel2, Status.OK);
       probeTask1.run();
       probeTask1.run();
       assertFalse(channel1.isInFallbackMode());
@@ -1814,10 +1829,11 @@ public class GcpFallbackChannelTest {
       assertFalse(sharedState.isInFallbackMode());
       assertEquals(1, channel2.getPrimaryProbeSuccesses());
 
+      Runnable rearmedCheckErrorRates = captureLatestEvalTask(mockExec, options.getPeriod(), 2);
       duringNextProbe.set(
           () -> {
             simulateDefaultPrimaryCall(channel1, Status.UNAVAILABLE);
-            checkErrorRates.run();
+            rearmedCheckErrorRates.run();
           });
       probeTask2.run();
       assertTrue(sharedState.getFallbackEpoch() > episode1);
@@ -1851,17 +1867,18 @@ public class GcpFallbackChannelTest {
       assertTrue(channel2.isInFallbackMode());
 
       channel1.recordPrimaryProbeResult(true);
+      simulateDefaultPrimaryCall(channel1, Status.OK);
       channel2.recordPrimaryProbeResult(true);
       assertFalse(sharedState.isInFallbackMode());
       sharedState.triggerFallback();
       long episode2Epoch = sharedState.getFallbackEpoch();
       assertTrue(episode2Epoch > episode1Epoch);
-      sharedState.onChannelRecovered(channel1, episode1Epoch);
+      sharedState.tryRecoverChannel(channel1, episode1Epoch);
       assertTrue(sharedState.isInFallbackMode());
 
       channel1.shutdownNow();
       assertEquals(1, sharedState.getRegisteredChannelCount());
-      sharedState.onChannelRecovered(channel1, episode2Epoch);
+      sharedState.tryRecoverChannel(channel1, episode2Epoch);
       assertTrue(sharedState.isInFallbackMode());
 
       channel2.recordPrimaryProbeResult(true);
@@ -1925,10 +1942,11 @@ public class GcpFallbackChannelTest {
       probeTask1.run();
       assertFalse(channel1.isInFallbackMode());
 
+      Runnable rearmedCheckErrorRates = captureLatestEvalTask(mockExec, options.getPeriod(), 2);
       duringNextProbe.set(
           () -> {
             simulateDefaultPrimaryCall(channel1, Status.UNAVAILABLE);
-            checkErrorRates.run();
+            rearmedCheckErrorRates.run();
             channel2.recordPrimaryProbeResult(true);
           });
       probeTask2.run();
@@ -1939,7 +1957,7 @@ public class GcpFallbackChannelTest {
   }
 
   @Test
-  public void testSharedState_channelRegisteredDuringPartialRecoveryStartsOnPrimary() {
+  public void testSharedState_channelRegisteredDuringCanaryRecoveryStartsInFallbackUntilVerified() {
     ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
     try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
       GcpFallbackChannelOptions options = sharedRecoveryOptions(sharedState).build();
@@ -1950,13 +1968,20 @@ public class GcpFallbackChannelTest {
       assertTrue(channel1.isInFallbackMode());
       assertTrue(channel2.isInFallbackMode());
 
+      // Canary recovers, but recovery is not yet verified by a real Status.Code.OK RPC.
       channel1.recordPrimaryProbeResult(true);
       assertFalse(sharedState.isInFallbackMode());
       assertFalse(channel1.isInFallbackMode());
       assertTrue(channel2.isInFallbackMode());
 
+      // Channel registered while canary is unverified starts in fallback mode.
       GcpFallbackChannel channel3 = newChannel(options);
-      assertFalse(channel3.isInFallbackMode());
+      assertTrue(channel3.isInFallbackMode());
+
+      // Once canary completes a Status.Code.OK RPC, newly registered channels start on primary.
+      simulateDefaultPrimaryCall(channel1, Status.OK);
+      GcpFallbackChannel channel4 = newChannel(options);
+      assertFalse(channel4.isInFallbackMode());
     }
   }
 
@@ -2034,7 +2059,8 @@ public class GcpFallbackChannelTest {
               .build();
       GcpFallbackChannel channel = newChannel(options);
       channel.setNanoTimeSupplier(fakeNanos::get);
-      Runnable probeTask = captureProbeTasks(mockExec, options.getPrimaryProbingInterval(), 1).get(0);
+      Runnable probeTask =
+          captureProbeTasks(mockExec, options.getPrimaryProbingInterval(), 1).get(0);
 
       sharedState.triggerFallback();
 
@@ -2049,7 +2075,8 @@ public class GcpFallbackChannelTest {
   }
 
   @Test
-  public void testSharedState_unregisteringSoleRecoveredChannelRestoresFallbackWithoutDoubleCount() {
+  public void
+      testSharedState_unregisteringSoleRecoveredChannelRestoresFallbackWithoutDoubleCount() {
     ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
     TestMetricExporter exporter = new TestMetricExporter();
     try (OpenTelemetrySdk openTelemetry = prepareOpenTelemetry(exporter);
@@ -2113,6 +2140,7 @@ public class GcpFallbackChannelTest {
           Attributes.of(FROM_CHANNEL_NAME, "fallback", TO_CHANNEL_NAME, "primary"));
 
       simulateDefaultPrimaryCall(channel2, Status.UNAVAILABLE);
+      checkErrorRates = captureLatestEvalTask(mockExec, options.getPeriod(), 3);
       checkErrorRates.run();
       assertTrue(sharedState.getFallbackEpoch() > epoch1);
       assertTrue(sharedState.isInFallbackMode());
@@ -2203,7 +2231,8 @@ public class GcpFallbackChannelTest {
       captureEvalTask(sharedMockExec, Duration.ofSeconds(60));
       captureProbeTasks(sharedMockExec, Duration.ofSeconds(60), 1);
       verify(sharedMockExec)
-          .scheduleWithFixedDelay(any(Runnable.class), eq(120_000L), eq(120_000L), eq(MILLISECONDS));
+          .scheduleWithFixedDelay(
+              any(Runnable.class), eq(120_000L), eq(120_000L), eq(MILLISECONDS));
 
       assertEquals(0L, GcpFallbackChannel.jitteredInitialDelayMillis(0L));
       assertEquals(1L, GcpFallbackChannel.jitteredInitialDelayMillis(1L));
@@ -2216,5 +2245,492 @@ public class GcpFallbackChannelTest {
     }
     verify(sharedMockExec, never()).shutdown();
     verify(sharedMockExec, never()).shutdownNow();
+  }
+
+  @Test
+  public void testSharedState_canaryVerificationRequiresStatusOk() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options = sharedRecoveryOptions(sharedState).build();
+      GcpFallbackChannel channel1 = newChannel(options);
+      GcpFallbackChannel channel2 = newChannel(options);
+
+      sharedState.triggerFallback();
+      assertTrue(channel1.isInFallbackMode());
+      assertTrue(channel2.isInFallbackMode());
+
+      // Channel 1 recovers as canary; channel 2 stays gated in fallback.
+      channel1.recordPrimaryProbeResult(true);
+      assertFalse(channel1.isInFallbackMode());
+      assertFalse(sharedState.isInFallbackMode());
+
+      channel2.recordPrimaryProbeResult(true);
+      assertTrue(channel2.isInFallbackMode());
+
+      // Non-fallback error codes must NOT verify canary recovery.
+      simulateDefaultPrimaryCall(channel1, Status.INTERNAL);
+      channel2.recordPrimaryProbeResult(true);
+      assertTrue(channel2.isInFallbackMode());
+
+      simulateDefaultPrimaryCall(channel1, Status.PERMISSION_DENIED);
+      channel2.recordPrimaryProbeResult(true);
+      assertTrue(channel2.isInFallbackMode());
+
+      simulateDefaultPrimaryCall(channel1, Status.CANCELLED);
+      channel2.recordPrimaryProbeResult(true);
+      assertTrue(channel2.isInFallbackMode());
+
+      // Strict Status.Code.OK unlocks remaining channels.
+      simulateDefaultPrimaryCall(channel1, Status.OK);
+      channel2.recordPrimaryProbeResult(true);
+      assertFalse(channel2.isInFallbackMode());
+    }
+  }
+
+  @Test
+  public void testSharedState_canaryUnregisterPromotesNextSiblingWithoutDoubleReport() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    TestMetricExporter exporter = new TestMetricExporter();
+    try (OpenTelemetrySdk openTelemetry = prepareOpenTelemetry(exporter);
+        GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options =
+          sharedRecoveryOptions(sharedState)
+              .setMinFailedCalls(1)
+              .setErrorRateThreshold(1.0f)
+              .setMinPrimaryProbeSuccessCount(2)
+              .setGcpFallbackOpenTelemetry(
+                  GcpFallbackOpenTelemetry.newBuilder().withSdk(openTelemetry).build())
+              .build();
+      GcpFallbackChannel channel1 = newChannel(options);
+      GcpFallbackChannel channel2 = newChannel(options);
+      GcpFallbackChannel channel3 = newChannel(options);
+
+      Runnable checkErrorRates = captureEvalTask(mockExec, options.getPeriod());
+      simulateDefaultPrimaryCall(channel1, Status.UNAVAILABLE);
+      checkErrorRates.run();
+      long epoch1 = sharedState.getFallbackEpoch();
+
+      // Channel 1 becomes canary (unverified); channel 2 has 1 probe success.
+      channel1.recordPrimaryProbeResult(true);
+      channel1.recordPrimaryProbeResult(true);
+      channel2.recordPrimaryProbeResult(true);
+      assertFalse(channel1.isInFallbackMode());
+      assertFalse(sharedState.isInFallbackMode());
+      assertTrue(channel2.isInFallbackMode());
+      assertTrue(channel3.isInFallbackMode());
+
+      // Canary shuts down before verifying; pool restores fallback without bumping epoch.
+      channel1.shutdown();
+      assertTrue(sharedState.isInFallbackMode());
+      assertEquals(epoch1, sharedState.getFallbackEpoch());
+      assertEquals(1, channel2.getPrimaryProbeSuccesses());
+
+      // Channel 2 completes its 2nd probe and is promoted as the new canary.
+      channel2.recordPrimaryProbeResult(true);
+      assertFalse(channel2.isInFallbackMode());
+      assertFalse(sharedState.isInFallbackMode());
+
+      // Channel 3 is still gated until channel 2 verifies with Status.Code.OK.
+      channel3.recordPrimaryProbeResult(true);
+      channel3.recordPrimaryProbeResult(true);
+      assertTrue(channel3.isInFallbackMode());
+
+      simulateDefaultPrimaryCall(channel2, Status.OK);
+      channel3.recordPrimaryProbeResult(true);
+      assertFalse(channel3.isInFallbackMode());
+
+      openTelemetry.getSdkMeterProvider().forceFlush().join(5, TimeUnit.SECONDS);
+      List<MetricData> metrics = exporter.getExportedMetrics();
+      assertSumMetrics(
+          1,
+          metrics,
+          fullMetricName(FALLBACK_COUNT_METRIC),
+          Attributes.of(FROM_CHANNEL_NAME, "fallback", TO_CHANNEL_NAME, "primary"));
+    }
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testSharedState_epochTaggedPreFallbackRpcsIgnoredAfterRecovery() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options = sharedRecoveryOptions(sharedState).build();
+      GcpFallbackChannel channel1 = newChannel(options);
+      GcpFallbackChannel channel2 = newChannel(options);
+
+      ClientCall<Object, Object> mockCallFail = mock(ClientCall.class);
+      ClientCall<Object, Object> mockCallOk = mock(ClientCall.class);
+      when(mockPrimaryDelegateChannel.newCall(any(MethodDescriptor.class), any(CallOptions.class)))
+          .thenReturn(mockCallFail, mockCallOk, mockPrimaryClientCall);
+
+      // Start two primary RPCs in epoch 0 before fallback.
+      ClientCall<Object, Object> preFailCall = channel1.newCall(methodDescriptor, callOptions);
+      preFailCall.start(mock(ClientCall.Listener.class), new Metadata());
+      ArgumentCaptor<ClientCall.Listener<Object>> failListenerCaptor =
+          ArgumentCaptor.forClass(ClientCall.Listener.class);
+      verify(mockCallFail).start(failListenerCaptor.capture(), any(Metadata.class));
+
+      ClientCall<Object, Object> preOkCall = channel1.newCall(methodDescriptor, callOptions);
+      preOkCall.start(mock(ClientCall.Listener.class), new Metadata());
+      ArgumentCaptor<ClientCall.Listener<Object>> okListenerCaptor =
+          ArgumentCaptor.forClass(ClientCall.Listener.class);
+      verify(mockCallOk).start(okListenerCaptor.capture(), any(Metadata.class));
+
+      clearInvocations(mockPrimaryDelegateChannel, mockPrimaryClientCall);
+
+      // Trigger fallback (epoch 1) and recover channel1 as canary.
+      sharedState.triggerFallback();
+      channel1.recordPrimaryProbeResult(true);
+      assertFalse(channel1.isInFallbackMode());
+      assertTrue(channel2.isInFallbackMode());
+
+      // Pre-fallback UNAVAILABLE completion must not count as a post-recovery failure.
+      failListenerCaptor.getValue().onClose(Status.UNAVAILABLE, new Metadata());
+      assertEquals(0, sharedState.getPrimaryFailures().sum());
+
+      // Pre-fallback OK completion must not count as a post-recovery success or verify canary.
+      okListenerCaptor.getValue().onClose(Status.OK, new Metadata());
+      assertEquals(0, sharedState.getPrimarySuccesses().sum());
+      channel2.recordPrimaryProbeResult(true);
+      assertTrue(channel2.isInFallbackMode());
+
+      // A fresh epoch-1 OK call verifies canary recovery and unlocks channel2.
+      simulateDefaultPrimaryCall(channel1, Status.OK);
+      assertEquals(1, sharedState.getPrimarySuccesses().sum());
+      channel2.recordPrimaryProbeResult(true);
+      assertFalse(channel2.isInFallbackMode());
+    }
+  }
+
+  @Test
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  public void testPrimaryProbing_exponentialBackoffWithJitterCapResetAndShutdown() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    List<ScheduledFuture<?>> futures = new ArrayList<>();
+    when(mockExec.schedule(any(Runnable.class), anyLong(), eq(MILLISECONDS)))
+        .thenAnswer(
+            invocation -> {
+              ScheduledFuture<?> f = mock(ScheduledFuture.class);
+              futures.add(f);
+              return f;
+            });
+
+    AtomicReference<String> probeResult = new AtomicReference<>("UNAVAILABLE");
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options =
+          sharedRecoveryOptions(sharedState)
+              .setPrimaryProbingFunction(channel -> probeResult.get())
+              .setPrimaryProbingInterval(Duration.ofMillis(1000))
+              .setMaxPrimaryProbingInterval(Duration.ofMillis(4000))
+              .setMinPrimaryProbeSuccessCount(2)
+              .build();
+      GcpFallbackChannel channel = newChannel(options);
+
+      ArgumentCaptor<Runnable> runnableCaptor = ArgumentCaptor.forClass(Runnable.class);
+      ArgumentCaptor<Long> delayCaptor = ArgumentCaptor.forClass(Long.class);
+      verify(mockExec, times(1))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      long initialDelay = delayCaptor.getValue();
+      assertTrue(
+          "Initial delay out of bounds: " + initialDelay,
+          initialDelay >= 500L && initialDelay <= 1000L);
+      verify(mockExec, never())
+          .scheduleWithFixedDelay(any(Runnable.class), anyLong(), anyLong(), any(TimeUnit.class));
+
+      sharedState.triggerFallback();
+
+      // Failure 1 -> doubled to 2000ms with jitter [1000, 2000].
+      runnableCaptor.getValue().run();
+      verify(mockExec, times(2))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      long delay1 = delayCaptor.getValue();
+      assertTrue("Failure 1 delay out of bounds: " + delay1, delay1 >= 1000L && delay1 <= 2000L);
+
+      // Failure 2 -> doubled to 4000ms with jitter [2000, 4000].
+      runnableCaptor.getValue().run();
+      verify(mockExec, times(3))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      long delay2 = delayCaptor.getValue();
+      assertTrue("Failure 2 delay out of bounds: " + delay2, delay2 >= 2000L && delay2 <= 4000L);
+
+      // Failure 3 -> capped at 4000ms with jitter [2000, 4000].
+      runnableCaptor.getValue().run();
+      verify(mockExec, times(4))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      long delay3 = delayCaptor.getValue();
+      assertTrue("Failure 3 delay out of bounds: " + delay3, delay3 >= 2000L && delay3 <= 4000L);
+
+      // Success -> resets delay back to base 1000ms.
+      probeResult.set("");
+      runnableCaptor.getValue().run();
+      verify(mockExec, times(5))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      assertEquals(1000L, delayCaptor.getValue().longValue());
+
+      // Back off once (2000ms), then start a new fallback episode to verify backoff resets to base.
+      probeResult.set("UNAVAILABLE");
+      runnableCaptor.getValue().run();
+      verify(mockExec, times(6))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      long backedOffDelay = delayCaptor.getValue();
+      assertTrue(backedOffDelay >= 1000L && backedOffDelay <= 2000L);
+
+      // New fallback episode via markFallbackMode resets backoff to base 1000ms.
+      channel.markFallbackMode(sharedState.getFallbackEpoch() + 1);
+      runnableCaptor.getValue().run();
+      verify(mockExec, times(7))
+          .schedule(runnableCaptor.capture(), delayCaptor.capture(), eq(MILLISECONDS));
+      long postResetDelay = delayCaptor.getValue();
+      assertTrue(
+          "Post-reset failure should double from base 1000ms to [1000, 2000]: " + postResetDelay,
+          postResetDelay >= 1000L && postResetDelay <= 2000L);
+
+      // Shutdown cancels the active future and prevents rescheduling.
+      ScheduledFuture<?> lastFuture = futures.get(futures.size() - 1);
+      Runnable capturedTask = runnableCaptor.getValue();
+      channel.shutdown();
+      verify(lastFuture).cancel(false);
+
+      capturedTask.run();
+      verify(mockExec, times(7)).schedule(any(Runnable.class), anyLong(), eq(MILLISECONDS));
+    }
+  }
+
+  @Test
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  public void testSharedState_staleCheckErrorRatesIgnoredAfterRearm() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    ScheduledFuture<?> initialEvalFuture = mock(ScheduledFuture.class);
+    ScheduledFuture<?> rearmedEvalFuture = mock(ScheduledFuture.class);
+    when(mockExec.scheduleAtFixedRate(any(Runnable.class), anyLong(), anyLong(), eq(MILLISECONDS)))
+        .thenReturn((ScheduledFuture) initialEvalFuture, (ScheduledFuture) rearmedEvalFuture);
+
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options =
+          sharedRecoveryOptions(sharedState)
+              .setMinFailedCalls(1)
+              .setErrorRateThreshold(1.0f)
+              .build();
+      GcpFallbackChannel channel = newChannel(options);
+
+      ArgumentCaptor<Runnable> evalCaptor = ArgumentCaptor.forClass(Runnable.class);
+      verify(mockExec, times(1))
+          .scheduleAtFixedRate(evalCaptor.capture(), anyLong(), anyLong(), eq(MILLISECONDS));
+      Runnable staleEvalTask = evalCaptor.getValue();
+
+      // Trigger fallback and recover to force rearmPeriodicEvaluation().
+      sharedState.triggerFallback();
+      channel.recordPrimaryProbeResult(true);
+      assertFalse(channel.isInFallbackMode());
+
+      verify(mockExec, times(2))
+          .scheduleAtFixedRate(evalCaptor.capture(), anyLong(), anyLong(), eq(MILLISECONDS));
+      Runnable currentEvalTask = evalCaptor.getValue();
+
+      // Record a failure on primary, then run the stale evaluation task.
+      simulateDefaultPrimaryCall(channel, Status.UNAVAILABLE);
+      assertEquals(1, sharedState.getPrimaryFailures().sum());
+
+      staleEvalTask.run();
+      assertFalse("Stale evaluation must not trigger fallback", channel.isInFallbackMode());
+      assertEquals(
+          "Stale evaluation must not drain primary failure counter",
+          1,
+          sharedState.getPrimaryFailures().sum());
+
+      // Running the current generation task evaluates the counter and triggers fallback.
+      currentEvalTask.run();
+      assertTrue(channel.isInFallbackMode());
+    }
+  }
+
+  @Test
+  public void testProbing_nullZeroAndSubMsIntervalsNotScheduled() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      Duration[] invalidIntervals =
+          new Duration[] {null, Duration.ZERO, Duration.ofMillis(-5), Duration.ofNanos(500_000)};
+      for (Duration interval : invalidIntervals) {
+        GcpFallbackChannelOptions options =
+            getDefaultOptionsBuilder()
+                .setSharedState(sharedState)
+                .setPrimaryProbingFunction(channel -> "")
+                .setFallbackProbingFunction(channel -> "")
+                .setPrimaryProbingInterval(interval)
+                .setFallbackProbingInterval(interval)
+                .build();
+        newChannel(options);
+      }
+
+      verify(mockExec, never())
+          .scheduleWithFixedDelay(any(Runnable.class), anyLong(), anyLong(), any(TimeUnit.class));
+      verify(mockExec, never()).schedule(any(Runnable.class), anyLong(), any(TimeUnit.class));
+
+      assertNull(sharedState.scheduleProbeTask(() -> {}, 1, 0, MILLISECONDS));
+      assertNull(sharedState.scheduleProbeTask(() -> {}, 1, -1, MILLISECONDS));
+      assertNull(sharedState.scheduleProbeOnce(() -> {}, 0, MILLISECONDS));
+      assertNull(sharedState.scheduleProbeOnce(() -> {}, -1, MILLISECONDS));
+    }
+  }
+
+  @Test
+  public void testProbing_suppressesMetricsOnStaleAndPostShutdownProbes() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    TestMetricExporter exporter = new TestMetricExporter();
+    AtomicReference<Runnable> duringProbe = new AtomicReference<>();
+    try (OpenTelemetrySdk openTelemetry = prepareOpenTelemetry(exporter);
+        GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options =
+          sharedRecoveryOptions(sharedState)
+              .setPrimaryProbingFunction(
+                  channel -> {
+                    Runnable hook = duringProbe.getAndSet(null);
+                    if (hook != null) {
+                      hook.run();
+                    }
+                    return "stale_or_shutdown_err";
+                  })
+              .setGcpFallbackOpenTelemetry(
+                  GcpFallbackOpenTelemetry.newBuilder().withSdk(openTelemetry).build())
+              .build();
+      GcpFallbackChannel channel1 = newChannel(options);
+      GcpFallbackChannel channel2 = newChannel(options);
+      List<Runnable> probes = captureProbeTasks(mockExec, options.getPrimaryProbingInterval(), 2);
+      Runnable probeTask1 = probes.get(0);
+      Runnable probeTask2 = probes.get(1);
+
+      sharedState.triggerFallback();
+
+      // Positive control: an accepted probe in the active fallback episode reports
+      // eef.probe_result.
+      probeTask2.run();
+      openTelemetry.getSdkMeterProvider().forceFlush().join(5, TimeUnit.SECONDS);
+      assertSumMetrics(
+          1,
+          exporter.getExportedMetrics(),
+          fullMetricName(PROBE_RESULT_METRIC),
+          Attributes.of(CHANNEL_NAME, "primary", PROBE_RESULT, "stale_or_shutdown_err"));
+
+      // Case 1: New fallback episode begins while probeTask2 is in flight -> stale metric dropped.
+      channel1.recordPrimaryProbeResult(true);
+      duringProbe.set(sharedState::triggerFallback);
+      probeTask2.run();
+
+      // Case 2: Channel shuts down while probeTask1 is in flight -> post-shutdown metric dropped.
+      duringProbe.set(channel1::shutdown);
+      probeTask1.run();
+
+      openTelemetry.getSdkMeterProvider().forceFlush().join(5, TimeUnit.SECONDS);
+      assertSumMetrics(
+          1,
+          exporter.getExportedMetrics(),
+          fullMetricName(PROBE_RESULT_METRIC),
+          Attributes.of(CHANNEL_NAME, "primary", PROBE_RESULT, "stale_or_shutdown_err"));
+    }
+  }
+
+  @Test
+  public void testStandaloneChannel_ownedSplitExecutorsShutdownAndTermination()
+      throws InterruptedException {
+    when(mockPrimaryDelegateChannel.isShutdown()).thenReturn(true);
+    when(mockFallbackDelegateChannel.isShutdown()).thenReturn(true);
+    when(mockPrimaryDelegateChannel.isTerminated()).thenReturn(true);
+    when(mockFallbackDelegateChannel.isTerminated()).thenReturn(true);
+    when(mockPrimaryDelegateChannel.awaitTermination(anyLong(), any(TimeUnit.class)))
+        .thenReturn(true);
+    when(mockFallbackDelegateChannel.awaitTermination(anyLong(), any(TimeUnit.class)))
+        .thenReturn(true);
+
+    GcpFallbackChannelOptions options =
+        getDefaultOptionsBuilder()
+            .setPrimaryProbingFunction(channel -> "")
+            .setFallbackProbingFunction(channel -> "")
+            .build();
+    GcpFallbackChannel standalone =
+        new GcpFallbackChannel(options, mockPrimaryDelegateChannel, mockFallbackDelegateChannel);
+
+    ScheduledExecutorService evalExec =
+        standalone.getFallbackState().getEvaluationExecutorService();
+    ScheduledExecutorService probeExec = standalone.getFallbackState().getProbeExecutorService();
+    assertNotSame(evalExec, probeExec);
+    assertFalse(standalone.isShutdown());
+    assertFalse(standalone.isTerminated());
+
+    standalone.shutdown();
+    assertTrue(standalone.awaitTermination(5, TimeUnit.SECONDS));
+    assertTrue(standalone.isShutdown());
+    assertTrue(standalone.isTerminated());
+    assertTrue(evalExec.isShutdown());
+    assertTrue(probeExec.isShutdown());
+    assertTrue(evalExec.isTerminated());
+    assertTrue(probeExec.isTerminated());
+  }
+
+  @Test
+  public void testSharedState_reTriggerFallbackCallbacksOnMixedRecoveredAndFallbackChannels() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions options =
+          sharedRecoveryOptions(sharedState)
+              .setMinFailedCalls(1)
+              .setErrorRateThreshold(1.0f)
+              .build();
+      GcpFallbackChannel channel1 = newChannel(options);
+      GcpFallbackChannel channel2 =
+          track(
+              new GcpFallbackChannel(
+                  options, mock(ManagedChannel.class), mock(ManagedChannel.class)));
+
+      Runnable checkErrorRates = captureEvalTask(mockExec, options.getPeriod());
+
+      // Enter fallback and recover only channel1.
+      sharedState.triggerFallback();
+      channel1.recordPrimaryProbeResult(true);
+      assertFalse(channel1.isInFallbackMode());
+      assertTrue(channel2.isInFallbackMode());
+
+      AtomicLong ch1Callbacks = new AtomicLong(0);
+      AtomicLong ch2Callbacks = new AtomicLong(0);
+      channel1.notifyWhenStateChanged(ConnectivityState.READY, ch1Callbacks::incrementAndGet);
+      channel2.notifyWhenStateChanged(ConnectivityState.READY, ch2Callbacks::incrementAndGet);
+
+      // Re-trigger fallback: channel1 transitions primary -> fallback (callback fires);
+      // channel2 was already in fallback (callback must not fire).
+      simulateDefaultPrimaryCall(channel1, Status.UNAVAILABLE);
+      checkErrorRates = captureLatestEvalTask(mockExec, options.getPeriod(), 2);
+      checkErrorRates.run();
+      assertTrue(channel1.isInFallbackMode());
+      assertTrue(channel2.isInFallbackMode());
+      assertEquals(1, ch1Callbacks.get());
+      assertEquals(0, ch2Callbacks.get());
+    }
+  }
+
+  @Test
+  public void testRecovery_clampsNonPositiveMinCountAndHandlesHugeDuration() {
+    ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions zeroCountOptions =
+          sharedRecoveryOptions(sharedState).setMinPrimaryProbeSuccessCount(0).build();
+      GcpFallbackChannel ch1 = newChannel(zeroCountOptions);
+      sharedState.triggerFallback();
+      assertTrue(ch1.isInFallbackMode());
+      ch1.recordPrimaryProbeResult(true);
+      assertFalse("minPrimaryProbeSuccessCount <= 0 should clamp to 1", ch1.isInFallbackMode());
+    }
+
+    try (GcpFallbackState sharedState = new GcpFallbackState(mockExec)) {
+      GcpFallbackChannelOptions hugeDurationOptions =
+          sharedRecoveryOptions(sharedState)
+              .setMinPrimaryProbeSuccessCount(1)
+              .setMinPrimaryProbeSuccessDuration(Duration.ofDays(365L * 300))
+              .build();
+      GcpFallbackChannel ch2 = newChannel(hugeDurationOptions);
+      sharedState.triggerFallback();
+      ch2.recordPrimaryProbeResult(true);
+      assertTrue(
+          "Huge minPrimaryProbeSuccessDuration must not overflow or recover immediately",
+          ch2.isInFallbackMode());
+    }
   }
 }

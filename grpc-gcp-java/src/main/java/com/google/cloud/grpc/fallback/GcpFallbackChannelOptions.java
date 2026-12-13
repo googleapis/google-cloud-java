@@ -27,6 +27,7 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 
 public class GcpFallbackChannelOptions {
   private final boolean enableFallback;
@@ -37,6 +38,7 @@ public class GcpFallbackChannelOptions {
   private final Function<Channel, String> primaryProbingFunction;
   private final Function<Channel, String> fallbackProbingFunction;
   private final Duration primaryProbingInterval;
+  @Nullable private final Duration maxPrimaryProbingInterval;
   private final Duration fallbackProbingInterval;
   private final int minPrimaryProbeSuccessCount;
   private final Duration minPrimaryProbeSuccessDuration;
@@ -56,6 +58,7 @@ public class GcpFallbackChannelOptions {
     this.primaryProbingFunction = builder.primaryProbingFunction;
     this.fallbackProbingFunction = builder.fallbackProbingFunction;
     this.primaryProbingInterval = builder.primaryProbingInterval;
+    this.maxPrimaryProbingInterval = builder.maxPrimaryProbingInterval;
     this.fallbackProbingInterval = builder.fallbackProbingInterval;
     this.minPrimaryProbeSuccessCount = builder.minPrimaryProbeSuccessCount;
     this.minPrimaryProbeSuccessDuration = builder.minPrimaryProbeSuccessDuration;
@@ -101,6 +104,11 @@ public class GcpFallbackChannelOptions {
 
   public Duration getPrimaryProbingInterval() {
     return primaryProbingInterval;
+  }
+
+  @Nullable
+  public Duration getMaxPrimaryProbingInterval() {
+    return maxPrimaryProbingInterval;
   }
 
   public Duration getFallbackProbingInterval() {
@@ -151,6 +159,7 @@ public class GcpFallbackChannelOptions {
     private Function<Channel, String> fallbackProbingFunction = null;
 
     private Duration primaryProbingInterval = Duration.ofMinutes(1);
+    @Nullable private Duration maxPrimaryProbingInterval = null;
     private Duration fallbackProbingInterval = Duration.ofMinutes(15);
 
     private int minPrimaryProbeSuccessCount = 10;
@@ -216,20 +225,49 @@ public class GcpFallbackChannelOptions {
       return this;
     }
 
+    /**
+     * Sets an optional upper bound for exponential backoff with jitter between failed primary
+     * probes. When {@code null} or less than or equal to {@link #setPrimaryProbingInterval},
+     * primary probes run at a fixed delay of {@code primaryProbingInterval}. When greater than
+     * {@code primaryProbingInterval}, each failed primary probe doubles the delay up to this cap
+     * with jitter; backoff resets to {@code primaryProbingInterval} on probe success and for
+     * subsequent probes on a new fallback episode (without cancelling an already-scheduled timer).
+     */
+    public Builder setMaxPrimaryProbingInterval(@Nullable Duration maxPrimaryProbingInterval) {
+      this.maxPrimaryProbingInterval = maxPrimaryProbingInterval;
+      return this;
+    }
+
     public Builder setFallbackProbingInterval(Duration fallbackProbingInterval) {
       this.fallbackProbingInterval = fallbackProbingInterval;
       return this;
     }
 
     /**
-     * Sets the minimum number of consecutive successful primary probes on a channel before that
-     * channel exits fallback mode.
+     * Sets the minimum number of consecutive successful primary probes required per channel before
+     * that channel is eligible to exit fallback mode. Values {@code <= 0} are clamped to {@code 1}.
+     *
+     * <p>Combined with {@link #setMinPrimaryProbeSuccessDuration}: elapsed duration is measured
+     * between the start of the first and the {@code N}-th consecutive successful probe, so {@code
+     * N} probes spaced by {@code primaryProbingInterval} span approximately {@code (N - 1) *
+     * primaryProbingInterval}. When {@link #setSharedState} is used, the first channel to pass
+     * probing is promoted as a single canary and remaining channels stay in fallback until a
+     * primary RPC completes with {@code Status.Code.OK}.
      */
     public Builder setMinPrimaryProbeSuccessCount(int minPrimaryProbeSuccessCount) {
       this.minPrimaryProbeSuccessCount = minPrimaryProbeSuccessCount;
       return this;
     }
 
+    /**
+     * Sets the minimum elapsed duration required per channel between the start of the first
+     * consecutive successful primary probe and the start of the qualifying successful probe before
+     * that channel is eligible to exit fallback mode.
+     *
+     * <p>Because elapsed time is measured from probe 1 to probe {@code N}, {@code N} consecutive
+     * probes spaced by {@code primaryProbingInterval} span approximately {@code (N - 1) *
+     * primaryProbingInterval}.
+     */
     public Builder setMinPrimaryProbeSuccessDuration(Duration minPrimaryProbeSuccessDuration) {
       this.minPrimaryProbeSuccessDuration = minPrimaryProbeSuccessDuration;
       return this;
