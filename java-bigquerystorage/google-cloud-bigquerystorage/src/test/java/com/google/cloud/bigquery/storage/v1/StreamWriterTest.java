@@ -2641,17 +2641,63 @@ class StreamWriterTest {
   void testConnectionPoolKeyDistinguishesEndpointAndUniverseDomain() {
     StreamWriter.ConnectionPoolKey defaultKey =
         StreamWriter.ConnectionPoolKey.create(
-            "us", null, "bigquerystorage.googleapis.com:443", "googleapis.com");
+            "us",
+            null,
+            "bigquerystorage.googleapis.com:443",
+            "googleapis.com",
+            MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECI
     StreamWriter.ConnectionPoolKey customUniverseKey =
         StreamWriter.ConnectionPoolKey.create(
-            "us", null, "bigquerystorage.custom.example.com:443", "custom.example.com");
+            "us",
+            null,
+            "bigquerystorage.custom.example.com:443",
+            "custom.example.com",
+            MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECIFIED);
     StreamWriter.ConnectionPoolKey customEndpointKey =
         StreamWriter.ConnectionPoolKey.create(
-            "us", null, "custom.example.com:443", "googleapis.com");
+            "us",
+            null,
+            "custom.example.com:443",
+            "googleapis.com",
+            MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECIFIED);
 
     assertNotEquals(defaultKey, customUniverseKey);
     assertNotEquals(defaultKey, customEndpointKey);
     assertNotEquals(customUniverseKey, customEndpointKey);
+  }
+
+  @Test
+  void testConnectionPoolSplitByDefaultMissingValueInterpretation() throws Exception {
+    ConnectionWorkerPool.setOptions(
+        Settings.builder().setMinConnectionsPerRegion(1).setMaxConnectionsPerRegion(1).build());
+    StreamWriter writerWithDefaultValue =
+        StreamWriter.newBuilder(TEST_STREAM_1, client)
+            .setWriterSchema(createProtoSchema())
+            .setLocation("US")
+            .setEnableConnectionPool(true)
+            .setDefaultMissingValueInterpretation(MissingValueInterpretation.DEFAULT_VALUE)
+            .build();
+    StreamWriter writerWithoutDefaultValue =
+        StreamWriter.newBuilder(TEST_STREAM_2, client)
+            .setWriterSchema(createProtoSchema())
+            .setLocation("US")
+            .setEnableConnectionPool(true)
+            .build();
+    // The default missing value interpretation is sticky on a connection, so the two writers
+    // must not share a connection pool.
+    assertEquals(2, writerWithDefaultValue.getTestOnlyConnectionPoolMap().size());
+    testBigQueryWrite.addResponse(createAppendResponse(0));
+    testBigQueryWrite.addResponse(createAppendResponse(1));
+    writerWithDefaultValue.append(createProtoRows(new String[] {"A"}), 0).get();
+    writerWithoutDefaultValue.append(createProtoRows(new String[] {"B"}), 1).get();
+    assertEquals(
+        MissingValueInterpretation.DEFAULT_VALUE,
+        testBigQueryWrite.getAppendRequests().get(0).getDefaultMissingValueInterpretation());
+    assertEquals(
+        MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECIFIED,
+        testBigQueryWrite.getAppendRequests().get(1).getDefaultMissingValueInterpretation());
+    writerWithDefaultValue.close();
+    writerWithoutDefaultValue.close();
   }
 
   @Test
