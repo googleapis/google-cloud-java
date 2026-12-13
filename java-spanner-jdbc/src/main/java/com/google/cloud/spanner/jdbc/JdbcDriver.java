@@ -25,6 +25,7 @@ import com.google.cloud.spanner.connection.ConnectionOptions;
 import com.google.cloud.spanner.connection.ConnectionOptionsHelper;
 import com.google.cloud.spanner.connection.ConnectionProperty;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
 import com.google.common.base.Strings;
 import com.google.common.base.Suppliers;
 import com.google.rpc.Code;
@@ -298,7 +299,7 @@ public class JdbcDriver implements Driver {
     }
     for (Map.Entry<Object, Object> entry : info.entrySet()) {
       if (entry.getKey() instanceof String
-          && OPEN_TELEMETRY_PROPERTY_KEY.equalsIgnoreCase((String) entry.getKey())
+          && Ascii.equalsIgnoreCase(OPEN_TELEMETRY_PROPERTY_KEY, (String) entry.getKey())
           && entry.getValue() instanceof OpenTelemetry) {
         return (OpenTelemetry) entry.getValue();
       }
@@ -328,8 +329,8 @@ public class JdbcDriver implements Driver {
         }
       }
       for (String stringName : info.stringPropertyNames()) {
-        if (USER_PROPERTY_NAME.equalsIgnoreCase(stringName)
-            || ConnectionOptions.USERNAME_PROPERTY_NAME.equalsIgnoreCase(stringName)) {
+        if (Ascii.equalsIgnoreCase(USER_PROPERTY_NAME, stringName)
+            || Ascii.equalsIgnoreCase(ConnectionOptions.USERNAME_PROPERTY_NAME, stringName)) {
           continue;
         }
         if (!containsKeyIgnoreCase(properties, stringName)) {
@@ -342,7 +343,7 @@ public class JdbcDriver implements Driver {
 
   private static @Nullable String findKeyIgnoreCase(Properties properties, String key) {
     for (String stringName : properties.stringPropertyNames()) {
-      if (stringName.equalsIgnoreCase(key)) {
+      if (Ascii.equalsIgnoreCase(stringName, key)) {
         return stringName;
       }
     }
@@ -360,7 +361,7 @@ public class JdbcDriver implements Driver {
 
   private static boolean containsKeyIgnoreCase(Properties properties, String key) {
     for (Object name : properties.keySet()) {
-      if (name instanceof String && ((String) name).equalsIgnoreCase(key)) {
+      if (name instanceof String && Ascii.equalsIgnoreCase((String) name, key)) {
         return true;
       }
     }
