@@ -3993,7 +3993,7 @@ public class ConnectionOptionsTest {
 
     // Delimiters inside unknown property keys (such as '#' or '&') are treated as malformed.
     for (String delimitedKeySegment :
-        new String[] {"foo#secret-hash-key=bar", "foo&oauthToken=secret-amp-key=bar"}) {
+        new String[] {"foo#secret-hash-key=bar", "foo&other=secret-amp-key=bar"}) {
       IllegalArgumentException delimitedKeyException =
           assertThrows(
               IllegalArgumentException.class,
@@ -4239,12 +4239,12 @@ public class ConnectionOptionsTest {
   }
 
   @Test
-  public void testMisDelimitedTlsPathsFailClosedBeforeClientCreation() {
+  public void testMisDelimitedTlsPathsInUriAreRejected() {
     String baseUri =
         "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
 
-    // TLS file-path properties carrying mis-delimited inline secrets ('&', '#', '?', ';') fail
-    // closed immediately during option construction without leaking secrets or touching the OS
+    // TLS file-path properties in a connection URI carrying mis-delimited inline secrets ('&', '#')
+    // are rejected immediately during URI validation without leaking secrets or touching the OS
     // filesystem.
     List<ThrowingRunnable> misDelimitedTlsBuilders =
         Arrays.asList(
@@ -4277,22 +4277,6 @@ public class ConnectionOptionsTest {
                         baseUri
                             + "?caCertificate=/tmp/nonexistent-ca.crt#password=secret-tls-token")
                     .setCredentials(NoCredentials.getInstance())
-                    .build(),
-            () ->
-                ConnectionOptions.newBuilder()
-                    .setUri(baseUri)
-                    .setConnectionPropertyValue(
-                        ConnectionProperties.CA_CERTIFICATE,
-                        "/tmp/nonexistent-ca.crt?oauthToken=secret-tls-token")
-                    .setCredentials(NoCredentials.getInstance())
-                    .build(),
-            () ->
-                ConnectionOptions.newBuilder()
-                    .setUri(baseUri)
-                    .setConnectionPropertyValue(
-                        ConnectionProperties.CA_CERTIFICATE,
-                        "/tmp/nonexistent-ca.crt;encodedCredentials=secret-tls-token")
-                    .setCredentials(NoCredentials.getInstance())
                     .build());
     for (ThrowingRunnable action : misDelimitedTlsBuilders) {
       SpannerException exception = assertThrows(SpannerException.class, action);
@@ -4318,6 +4302,250 @@ public class ConnectionOptionsTest {
                   SpannerPool.INSTANCE.createSpanner(
                       SpannerPoolKey.of(missingCaOptions), missingCaOptions));
       assertNotNull(missingCaException.getCause());
+    }
+
+    // Programmatically set string properties allow arbitrary literal values (even ones containing
+    // '&password=', '&readonly=', or ';oauthToken='), providing an escape hatch when no URI parsing
+    // occurs.
+    ConnectionOptions programmaticLiteralOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri)
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.USER_AGENT, "my-app&password=123"))
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.DATABASE_ROLE, "role&readonly=true"))
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.CA_CERTIFICATE, "/tmp/ca;oauthToken=1.crt"))
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals("my-app&password=123", programmaticLiteralOptions.getUserAgent());
+    assertEquals("role&readonly=true", programmaticLiteralOptions.getDatabaseRole());
+    assertEquals("/tmp/ca;oauthToken=1.crt", programmaticLiteralOptions.getCaCertificate());
+  }
+
+  @Test
+  public void testMisDelimitedAndMalformedPropertiesInUriAreRejected() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // Shadowed duplicate properties, unknown properties under lenient=true, non-sensitive
+    // properties, and malformed/padded known keys must reject mis-delimited properties without
+    // echoing values, raw whitespace/CRLF, or malformed keys.
+    String[][] rejectedCases =
+        new String[][] {
+          {
+            baseUri + "?autocommit=true;AutoCommit=false&oauthToken=secret-duplicate-oauth",
+            "autocommit",
+            "secret-duplicate-oauth",
+          },
+          {
+            baseUri + "?userAgent=my-app&credentials=/etc/keys/restricted-sa.json",
+            "useragent",
+            "restricted-sa.json",
+          },
+          {
+            baseUri + "?userAgent=my-app&readonly=true", "useragent", "readonly",
+          },
+          {
+            baseUri + "?userAgent=my-app&=oauthToken=secret-amp-equals",
+            "useragent",
+            "secret-amp-equals",
+          },
+          {
+            baseUri + "?lenient=true;unknownProp=val&oauthToken=secret-lenient-unknown",
+            "unknownProp",
+            "secret-lenient-unknown",
+          },
+          {
+            baseUri + "?lenient=true;foo#secret-malformed-key=val&oauthToken=secret-malformed-val",
+            "<malformed property>",
+            "secret-malformed-",
+          },
+          {
+            baseUri + "?password=my-pass&oauthToken=secret-password-oauth",
+            "password",
+            "secret-password-oauth",
+          },
+          {
+            baseUri + "?lenient=true;flag&oauthToken=secret-flag-amp",
+            "<malformed property>",
+            "secret-flag-amp",
+          },
+          {
+            baseUri + "?lenient=true;=oauthToken=secret-leading-equals",
+            "<malformed property>",
+            "secret-leading-equals",
+          },
+          {
+            baseUri + "?lenient=true;\u00A0oauthToken=secret-nbsp-padded-key",
+            "<malformed property>",
+            "secret-nbsp-padded-key",
+          },
+          {
+            baseUri + "?lenient=true;\r\noauthToken=secret-crlf-padded-key",
+            "<malformed property>",
+            "\r\n",
+          },
+          {
+            baseUri + "? readonly=true", "<malformed property>", "readonly",
+          },
+          {
+            baseUri + "?&oauthToken=secret-strict-amp", "<malformed property>", "secret-strict-amp",
+          },
+          {
+            baseUri + "?=readonly=true", "<malformed property>", "readonly",
+          },
+        };
+    for (String[] testCase : rejectedCases) {
+      String uri = testCase[0];
+      String expectedPropertyName = testCase[1];
+      String secretSubstring = testCase[2];
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> ConnectionOptions.newBuilder().setUri(uri));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+      assertTrue(
+          exception.getMessage(),
+          exception
+              .getMessage()
+              .contains("Invalid URI syntax for property " + expectedPropertyName));
+      assertTrue(exception.getMessage(), exception.getMessage().contains("';'"));
+      assertFalse(exception.getMessage(), exception.getMessage().contains(secretSubstring));
+    }
+
+    // Programmatically configured lenient=true also rejects mis-delimited secrets on unknown keys.
+    SpannerException programmaticLenientException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setConnectionPropertyValue(ConnectionProperties.LENIENT, true)
+                    .setUri(baseUri + "?unknownProp=val&oauthToken=secret-prog-lenient"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, programmaticLenientException.getErrorCode());
+    assertTrue(
+        programmaticLenientException.getMessage(),
+        programmaticLenientException.getMessage().contains("unknownProp"));
+    assertFalse(
+        programmaticLenientException.getMessage(),
+        programmaticLenientException.getMessage().contains("secret-prog-lenient"));
+
+    // StartupPropertyPolicy.REJECT also rejects mis-delimited startup properties cleanly.
+    SpannerException rejectPolicyMisDelimited =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setStartupPropertyPolicy(StartupPropertyPolicy.REJECT)
+                    .setUri(baseUri + "?autocommit=true&credentials=/etc/keys/sa.json"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, rejectPolicyMisDelimited.getErrorCode());
+    assertFalse(
+        rejectPolicyMisDelimited.getMessage(),
+        rejectPolicyMisDelimited.getMessage().contains("sa.json"));
+  }
+
+  @Test
+  public void testValidSpecialCharactersInUriAndProgrammaticProperties() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // Passwords with ordinary '&' or '#' characters remain allowed in URIs, and credentials
+    // containing literal '&oauthToken=' or ';password=' remain allowed when set programmatically.
+    String omniUri =
+        "cloudspanner://localhost:9010/projects/p/instances/i/databases/d"
+            + "?usePlainText=true;type=omni;username=test-user";
+    ConnectionOptions passwordWithSpecialCharsOptions =
+        ConnectionOptions.newBuilder().setUri(omniUri + ";password=my&pass#123").build();
+    assertEquals(omniUri + ";password=REDACTED", passwordWithSpecialCharsOptions.getUri());
+    assertEquals(
+        new SpannerOmniCredentials(
+            "test-user",
+            SpannerOmniCredentials.convertToSecretBytes("my&pass#123".toCharArray()),
+            "http://localhost:9010"),
+        passwordWithSpecialCharsOptions.getCredentials());
+
+    ConnectionOptions programmaticPasswordOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(omniUri)
+            .setConnectionPropertyValue(
+                ConnectionProperties.PASSWORD, "secret;password=123&oauthToken=literal")
+            .build();
+    assertEquals(omniUri, programmaticPasswordOptions.getUri());
+    assertEquals(
+        new SpannerOmniCredentials(
+            "test-user",
+            SpannerOmniCredentials.convertToSecretBytes(
+                "secret;password=123&oauthToken=literal".toCharArray()),
+            "http://localhost:9010"),
+        programmaticPasswordOptions.getCredentials());
+
+    ConnectionOptions programmaticOAuthOptions =
+        ConnectionOptions.newBuilder().setUri(baseUri).setOAuthToken("tok&password=123").build();
+    assertEquals(
+        "tok&password=123",
+        ((GoogleCredentials) programmaticOAuthOptions.getCredentials())
+            .getAccessToken()
+            .getTokenValue());
+
+    // Duplicate non-sensitive properties without mis-delimited properties preserve first-occurrence
+    // precedence.
+    ConnectionOptions duplicateNonSecretOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?autocommit=true;autocommit=notabool")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertTrue(duplicateNonSecretOptions.isAutocommit());
+
+    // Values without a '&'/'#' delimiter before a known '<key>=' assignment remain accepted.
+    ConnectionOptions validHashAndEqualsOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?userAgent=app#readonly;databaseRole=readonly=true")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals("app#readonly", validHashAndEqualsOptions.getUserAgent());
+    assertEquals("readonly=true", validHashAndEqualsOptions.getDatabaseRole());
+  }
+
+  @Test
+  public void testMalformedAndNonAsciiUnknownPropertyNames() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // Unicode Kelvin sign (U+212A) does not alias ASCII 'k' for property lookup or authentication.
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> ConnectionOptions.newBuilder().setUri(baseUri + "?oauthTo\u212Aen=secret-kelvin"));
+    ConnectionOptions lenientKelvinOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?lenient=true;oauthTo\u212Aen=secret-kelvin")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertSame(NoCredentials.getInstance(), lenientKelvinOptions.getCredentials());
+
+    // Whitespace-padded unknown non-property keys under lenient=true are still accepted with a
+    // warning rather than rejected.
+    ConnectionOptions lenientPaddedUnknownOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?lenient=true; unknown =val")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertNotNull(lenientPaddedUnknownOptions.getWarnings());
+    assertTrue(
+        lenientPaddedUnknownOptions.getWarnings(),
+        lenientPaddedUnknownOptions.getWarnings().contains("<malformed property>"));
+
+    // Unknown property names with internal whitespace or ISO control characters are masked as
+    // <malformed property>.
+    for (String badUnknownKey : new String[] {"my prop", "bad\u001Bkey", "bad\u0085key"}) {
+      IllegalArgumentException badKeyException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () -> ConnectionOptions.newBuilder().setUri(baseUri + "?" + badUnknownKey + "=val"));
+      assertTrue(
+          badKeyException.getMessage(),
+          badKeyException.getMessage().contains("<malformed property>"));
+      assertFalse(
+          badKeyException.getMessage(), badKeyException.getMessage().contains(badUnknownKey));
     }
   }
 }
