@@ -450,7 +450,14 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all CompositeHealthCheck resources (all regional) available to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Retrieves the list of all CompositeHealthCheck resources (all regional) available to the
    * specified project.
    *
    * <p>To prevent failure, it is recommended that you set the `returnPartialSuccess` parameter to
@@ -502,6 +509,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
   /**
    * Deletes the specified CompositeHealthCheck in the given region
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -525,7 +542,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param compositeHealthCheck Name of the CompositeHealthCheck resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String compositeHealthCheck) {
@@ -541,6 +557,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes the specified CompositeHealthCheck in the given region
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -564,7 +590,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionCompositeHealthCheckRequest request) {
@@ -573,7 +598,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified CompositeHealthCheck in the given region
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified CompositeHealthCheck in the given region
    *
    * <p>Sample code:
    *
@@ -606,7 +640,15 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified CompositeHealthCheck in the given region
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Deletes the specified CompositeHealthCheck in the given region
    *
    * <p>Sample code:
    *
@@ -707,7 +749,13 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified CompositeHealthCheck resource in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Returns the specified CompositeHealthCheck resource in the given region.
    *
    * <p>Sample code:
    *
@@ -809,7 +857,13 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the most recent health check results for this regional CompositeHealthCheck.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHealth(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Gets the most recent health check results for this regional CompositeHealthCheck.
    *
    * <p>Sample code:
    *
@@ -844,6 +898,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * Create a CompositeHealthCheck in the specified project in the given region using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -867,7 +931,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param compositeHealthCheckResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, CompositeHealthCheck compositeHealthCheckResource) {
@@ -884,6 +947,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
   /**
    * Create a CompositeHealthCheck in the specified project in the given region using the parameters
    * that are included in the request.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -907,7 +980,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionCompositeHealthCheckRequest request) {
@@ -916,8 +988,17 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a CompositeHealthCheck in the specified project in the given region using the parameters
-   * that are included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a CompositeHealthCheck in the specified project in the given region using the
+   * parameters that are included in the request.
    *
    * <p>Sample code:
    *
@@ -950,8 +1031,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a CompositeHealthCheck in the specified project in the given region using the parameters
-   * that are included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Create a CompositeHealthCheck in the specified project in the given region using the
+   * parameters that are included in the request.
    *
    * <p>Sample code:
    *
@@ -1093,7 +1182,14 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the CompositeHealthChecks for a project in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Lists the CompositeHealthChecks for a project in the given region.
    *
    * <p>Sample code:
    *
@@ -1141,6 +1237,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1167,7 +1273,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * @param compositeHealthCheck Name of the CompositeHealthCheck to update. The name must be 1-63
    *     characters long, and comply with RFC1035.
    * @param compositeHealthCheckResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1189,6 +1294,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * Updates the specified regional CompositeHealthCheck resource with the data included in the
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1213,7 +1328,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchRegionCompositeHealthCheckRequest request) {
@@ -1222,7 +1336,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified regional CompositeHealthCheck resource with the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified regional CompositeHealthCheck resource with the data included in the
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
@@ -1258,7 +1381,15 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified regional CompositeHealthCheck resource with the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Updates the specified regional CompositeHealthCheck resource with the data included in the
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
@@ -1373,7 +1504,14 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *

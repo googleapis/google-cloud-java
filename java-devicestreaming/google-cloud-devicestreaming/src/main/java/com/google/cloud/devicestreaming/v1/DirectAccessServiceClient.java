@@ -408,7 +408,14 @@ public class DirectAccessServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DeviceSession.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeviceSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DirectAccessServiceSettings}.
+   *
+   * <p>Creates a DeviceSession.
    *
    * <p>Sample code:
    *
@@ -570,7 +577,14 @@ public class DirectAccessServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DeviceSessions owned by the project user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeviceSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DirectAccessServiceSettings}.
+   *
+   * <p>Lists DeviceSessions owned by the project user.
    *
    * <p>Sample code:
    *
@@ -697,7 +711,14 @@ public class DirectAccessServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DeviceSession, which documents the allocation status and whether the device is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeviceSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DirectAccessServiceSettings}.
+   *
+   * <p>Gets a DeviceSession, which documents the allocation status and whether the device is
    * allocated. Clients making requests from this API must poll GetDeviceSession.
    *
    * <p>Sample code:
@@ -756,9 +777,16 @@ public class DirectAccessServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancel a DeviceSession. This RPC changes the DeviceSession to state FINISHED and terminates all
-   * connections. Canceled sessions are not deleted and can be retrieved or listed by the user until
-   * they expire based on the 28 day deletion policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelDeviceSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DirectAccessServiceSettings}.
+   *
+   * <p>Cancel a DeviceSession. This RPC changes the DeviceSession to state FINISHED and terminates
+   * all connections. Canceled sessions are not deleted and can be retrieved or listed by the user
+   * until they expire based on the 28 day deletion policy.
    *
    * <p>Sample code:
    *
@@ -850,7 +878,14 @@ public class DirectAccessServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the current DeviceSession to the fields described by the update_mask.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDeviceSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DirectAccessServiceSettings}.
+   *
+   * <p>Updates the current DeviceSession to the fields described by the update_mask.
    *
    * <p>Sample code:
    *

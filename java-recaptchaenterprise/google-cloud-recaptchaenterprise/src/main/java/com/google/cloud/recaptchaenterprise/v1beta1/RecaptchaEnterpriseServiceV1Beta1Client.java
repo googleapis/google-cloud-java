@@ -327,7 +327,14 @@ public class RecaptchaEnterpriseServiceV1Beta1Client implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Assessment of the likelihood an event is legitimate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAssessment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceV1Beta1Settings}.
+   *
+   * <p>Creates an Assessment of the likelihood an event is legitimate.
    *
    * <p>Sample code:
    *
@@ -468,7 +475,14 @@ public class RecaptchaEnterpriseServiceV1Beta1Client implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Annotates a previously created Assessment to provide additional information on whether the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code annotateAssessment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceV1Beta1Settings}.
+   *
+   * <p>Annotates a previously created Assessment to provide additional information on whether the
    * event turned out to be authentic or fradulent.
    *
    * <p>Sample code:

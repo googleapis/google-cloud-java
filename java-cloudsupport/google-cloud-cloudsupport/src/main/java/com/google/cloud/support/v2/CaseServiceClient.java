@@ -401,7 +401,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCase(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Retrieve a case.
    *
    * <p>Sample code:
    *
@@ -599,7 +605,14 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve all cases under a parent, but not its children.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CaseServiceSettings}.
+   *
+   * <p>Retrieve all cases under a parent, but not its children.
    *
    * <p>For example, listing cases under an organization only returns the cases that are directly
    * parented by that organization. To retrieve cases under an organization and its projects, use
@@ -708,7 +721,14 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search for cases using a query.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CaseServiceSettings}.
+   *
+   * <p>Search for cases using a query.
    *
    * <p>Sample code:
    *
@@ -885,7 +905,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new case and associate it with a parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Create a new case and associate it with a parent.
    *
    * <p>It must have the following fields set: `display_name`, `description`, `classification`, and
    * `priority`. If you're just testing the API and don't want to route your case to an agent, set
@@ -980,7 +1006,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a case. Only some fields can be updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Update a case. Only some fields can be updated.
    *
    * <p>Sample code:
    *
@@ -1041,7 +1073,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Escalate a case, starting the Google Cloud Support escalation management process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code escalateCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Escalate a case, starting the Google Cloud Support escalation management process.
    *
    * <p>This operation is only available for some support services. Go to
    * https://cloud.google.com/support and look for 'Technical support escalations' in the feature
@@ -1101,7 +1139,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Close a case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code closeCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Close a case.
    *
    * <p>Sample code:
    *
@@ -1212,7 +1256,14 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve valid classifications to use when creating a support case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCaseClassifications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CaseServiceSettings}.
+   *
+   * <p>Retrieve valid classifications to use when creating a support case.
    *
    * <p>Classifications are hierarchical. Each classification is a string containing all levels of
    * the hierarchy separated by `" &gt; "`. For example, `"Technical Issue &gt; Compute &gt; Compute

@@ -477,7 +477,13 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a customized report of your Google Analytics event data. Reports contain statistics
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Returns a customized report of your Google Analytics event data. Reports contain statistics
    * derived from data collected by the Google Analytics tracking code. The data returned from the
    * API is as a table with columns for the requested dimensions and metrics. Metrics are individual
    * measurements of user activity on your property, such as active users or event count. Dimensions
@@ -568,10 +574,16 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a customized pivot report of your Google Analytics event data. Pivot reports are more
-   * advanced and expressive formats than regular reports. In a pivot report, dimensions are only
-   * visible if they are included in a pivot. Multiple pivots can be specified to further dissect
-   * your data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runPivotReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Returns a customized pivot report of your Google Analytics event data. Pivot reports are
+   * more advanced and expressive formats than regular reports. In a pivot report, dimensions are
+   * only visible if they are included in a pivot. Multiple pivots can be specified to further
+   * dissect your data.
    *
    * <p>Sample code:
    *
@@ -641,7 +653,13 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns multiple reports in a batch. All reports must be for the same Google Analytics
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchRunReports(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Returns multiple reports in a batch. All reports must be for the same Google Analytics
    * property.
    *
    * <p>Sample code:
@@ -703,7 +721,14 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns multiple pivot reports in a batch. All reports must be for the same Google Analytics
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchRunPivotReports(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Returns multiple pivot reports in a batch. All reports must be for the same Google Analytics
    * property.
    *
    * <p>Sample code:
@@ -846,9 +871,15 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for dimensions and metrics available in reporting methods. Used to explore the
-   * dimensions and metrics. In this method, a Google Analytics property identifier is specified in
-   * the request, and the metadata response includes Custom dimensions and metrics as well as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMetadata(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Returns metadata for dimensions and metrics available in reporting methods. Used to explore
+   * the dimensions and metrics. In this method, a Google Analytics property identifier is specified
+   * in the request, and the metadata response includes Custom dimensions and metrics as well as
    * Universal metadata.
    *
    * <p>For example if a custom metric with parameter name `levels_unlocked` is registered to a
@@ -923,10 +954,17 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a customized report of realtime event data for your property. Events appear in realtime
-   * reports seconds after they have been sent to the Google Analytics. Realtime reports show events
-   * and usage data for the periods of time ranging from the present moment to 30 minutes ago (up to
-   * 60 minutes for Google Analytics 360 properties).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runRealtimeReport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Returns a customized report of realtime event data for your property. Events appear in
+   * realtime reports seconds after they have been sent to the Google Analytics. Realtime reports
+   * show events and usage data for the periods of time ranging from the present moment to 30
+   * minutes ago (up to 60 minutes for Google Analytics 360 properties).
    *
    * <p>For a guide to constructing realtime requests &amp; understanding responses, see [Creating a
    * Realtime
@@ -1010,7 +1048,14 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This compatibility method lists dimensions and metrics that can be added to a report request
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code checkCompatibility(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>This compatibility method lists dimensions and metrics that can be added to a report request
    * and maintain compatibility. This method fails if the request's dimensions and metrics are
    * incompatible.
    *
@@ -1076,6 +1121,16 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
    * your feedback on this API, complete the [Google Analytics Audience Export API
    * Feedback](https://forms.gle/EeA5u5LW6PEggtCEA) form.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1095,7 +1150,6 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
    * @param parent Required. The parent resource where this audience export will be created. Format:
    *     `properties/{property}`
    * @param audienceExport Required. The audience export to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AudienceExport, AudienceExportMetadata> createAudienceExportAsync(
       @Nullable PropertyName parent, AudienceExport audienceExport) {
@@ -1132,6 +1186,16 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
    * your feedback on this API, complete the [Google Analytics Audience Export API
    * Feedback](https://forms.gle/EeA5u5LW6PEggtCEA) form.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1151,7 +1215,6 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
    * @param parent Required. The parent resource where this audience export will be created. Format:
    *     `properties/{property}`
    * @param audienceExport Required. The audience export to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AudienceExport, AudienceExportMetadata> createAudienceExportAsync(
       String parent, AudienceExport audienceExport) {
@@ -1188,6 +1251,16 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
    * your feedback on this API, complete the [Google Analytics Audience Export API
    * Feedback](https://forms.gle/EeA5u5LW6PEggtCEA) form.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1207,7 +1280,6 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AudienceExport, AudienceExportMetadata> createAudienceExportAsync(
       CreateAudienceExportRequest request) {
@@ -1216,7 +1288,16 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an audience export for later retrieval. This method quickly returns the audience
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAudienceExportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BetaAnalyticsDataSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an audience export for later retrieval. This method quickly returns the audience
    * export's resource name and initiates a long running asynchronous request to form an audience
    * export. To export the users in an audience export, first create the audience export through
    * this method and then send the audience resource name to the `QueryAudienceExport` method.
@@ -1268,7 +1349,15 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an audience export for later retrieval. This method quickly returns the audience
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAudienceExportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BetaAnalyticsDataSettings}.
+   *
+   * <p>Creates an audience export for later retrieval. This method quickly returns the audience
    * export's resource name and initiates a long running asynchronous request to form an audience
    * export. To export the users in an audience export, first create the audience export through
    * this method and then send the audience resource name to the `QueryAudienceExport` method.
@@ -1409,7 +1498,14 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an audience export of users. After creating an audience, the users are not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAudienceExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Retrieves an audience export of users. After creating an audience, the users are not
    * immediately available for exporting. First, a request to `CreateAudienceExport` is necessary to
    * create an audience export of users, and then second, this method is used to retrieve the users
    * in the audience export.
@@ -1571,7 +1667,14 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets configuration metadata about a specific audience export. This method can be used to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAudienceExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Gets configuration metadata about a specific audience export. This method can be used to
    * understand an audience export after it has been created.
    *
    * <p>See [Creating an Audience
@@ -1788,7 +1891,14 @@ public class BetaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all audience exports for a property. This method can be used for you to find and reuse
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAudienceExports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BetaAnalyticsDataSettings}.
+   *
+   * <p>Lists all audience exports for a property. This method can be used for you to find and reuse
    * existing audience exports rather than creating unnecessary new audience exports. The same
    * audience can have multiple audience exports that represent the export of users that were in an
    * audience on different days.

@@ -231,7 +231,14 @@ public class ValidationHelperV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns whether the given `Attestation` for the given image URI was signed by the given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * validateAttestationOccurrence(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ValidationHelperV1Settings}.
+   *
+   * <p>Returns whether the given `Attestation` for the given image URI was signed by the given
    * `Attestor`
    *
    * <p>Sample code:

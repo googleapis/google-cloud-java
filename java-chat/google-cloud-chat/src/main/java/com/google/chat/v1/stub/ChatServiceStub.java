@@ -26,13 +26,17 @@ import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
 import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.chat.v1.AppendStreamMessageContentRequest;
 import com.google.chat.v1.Attachment;
 import com.google.chat.v1.Availability;
+import com.google.chat.v1.CommitStreamMessageRequest;
+import com.google.chat.v1.CommitStreamMessageResponse;
 import com.google.chat.v1.CompleteImportSpaceRequest;
 import com.google.chat.v1.CompleteImportSpaceResponse;
 import com.google.chat.v1.CreateCustomEmojiRequest;
@@ -42,6 +46,7 @@ import com.google.chat.v1.CreateMessageRequest;
 import com.google.chat.v1.CreateReactionRequest;
 import com.google.chat.v1.CreateSectionRequest;
 import com.google.chat.v1.CreateSpaceRequest;
+import com.google.chat.v1.CreateStreamMessageRequest;
 import com.google.chat.v1.CustomEmoji;
 import com.google.chat.v1.DeleteCustomEmojiRequest;
 import com.google.chat.v1.DeleteMembershipRequest;
@@ -50,6 +55,7 @@ import com.google.chat.v1.DeleteMessageRequest;
 import com.google.chat.v1.DeleteReactionRequest;
 import com.google.chat.v1.DeleteSectionRequest;
 import com.google.chat.v1.DeleteSpaceRequest;
+import com.google.chat.v1.DeleteStreamMessageRequest;
 import com.google.chat.v1.FindDirectMessageRequest;
 import com.google.chat.v1.FindGroupChatsRequest;
 import com.google.chat.v1.FindGroupChatsResponse;
@@ -63,6 +69,7 @@ import com.google.chat.v1.GetSpaceNotificationSettingRequest;
 import com.google.chat.v1.GetSpaceReadStateRequest;
 import com.google.chat.v1.GetSpaceRequest;
 import com.google.chat.v1.GetThreadReadStateRequest;
+import com.google.chat.v1.GetThreadRequest;
 import com.google.chat.v1.ListCustomEmojisRequest;
 import com.google.chat.v1.ListCustomEmojisResponse;
 import com.google.chat.v1.ListMembershipsRequest;
@@ -81,6 +88,8 @@ import com.google.chat.v1.ListSpaceEventsRequest;
 import com.google.chat.v1.ListSpaceEventsResponse;
 import com.google.chat.v1.ListSpacesRequest;
 import com.google.chat.v1.ListSpacesResponse;
+import com.google.chat.v1.ListThreadsRequest;
+import com.google.chat.v1.ListThreadsResponse;
 import com.google.chat.v1.MarkAsActiveRequest;
 import com.google.chat.v1.MarkAsAwayRequest;
 import com.google.chat.v1.MarkAsDoNotDisturbRequest;
@@ -104,6 +113,8 @@ import com.google.chat.v1.Space;
 import com.google.chat.v1.SpaceEvent;
 import com.google.chat.v1.SpaceNotificationSetting;
 import com.google.chat.v1.SpaceReadState;
+import com.google.chat.v1.StreamMessage;
+import com.google.chat.v1.Thread;
 import com.google.chat.v1.ThreadReadState;
 import com.google.chat.v1.UpdateAvailabilityRequest;
 import com.google.chat.v1.UpdateMembershipRequest;
@@ -112,7 +123,9 @@ import com.google.chat.v1.UpdateSectionRequest;
 import com.google.chat.v1.UpdateSpaceNotificationSettingRequest;
 import com.google.chat.v1.UpdateSpaceReadStateRequest;
 import com.google.chat.v1.UpdateSpaceRequest;
+import com.google.chat.v1.UpdateStreamMessageRequest;
 import com.google.chat.v1.UpdateThreadReadStateRequest;
+import com.google.chat.v1.UpdateThreadRequest;
 import com.google.chat.v1.UploadAttachmentRequest;
 import com.google.chat.v1.UploadAttachmentResponse;
 import com.google.protobuf.Empty;
@@ -173,6 +186,29 @@ public abstract class ChatServiceStub implements BackgroundResource {
 
   public UnaryCallable<SearchMessagesRequest, SearchMessagesResponse> searchMessagesCallable() {
     throw new UnsupportedOperationException("Not implemented: searchMessagesCallable()");
+  }
+
+  public UnaryCallable<CreateStreamMessageRequest, StreamMessage> createStreamMessageCallable() {
+    throw new UnsupportedOperationException("Not implemented: createStreamMessageCallable()");
+  }
+
+  public UnaryCallable<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: appendStreamMessageContentCallable()");
+  }
+
+  public UnaryCallable<UpdateStreamMessageRequest, StreamMessage> updateStreamMessageCallable() {
+    throw new UnsupportedOperationException("Not implemented: updateStreamMessageCallable()");
+  }
+
+  public UnaryCallable<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageCallable() {
+    throw new UnsupportedOperationException("Not implemented: commitStreamMessageCallable()");
+  }
+
+  public UnaryCallable<DeleteStreamMessageRequest, Empty> deleteStreamMessageCallable() {
+    throw new UnsupportedOperationException("Not implemented: deleteStreamMessageCallable()");
   }
 
   public UnaryCallable<GetAttachmentRequest, Attachment> getAttachmentCallable() {
@@ -321,6 +357,22 @@ public abstract class ChatServiceStub implements BackgroundResource {
 
   public UnaryCallable<GetThreadReadStateRequest, ThreadReadState> getThreadReadStateCallable() {
     throw new UnsupportedOperationException("Not implemented: getThreadReadStateCallable()");
+  }
+
+  public UnaryCallable<GetThreadRequest, Thread> getThreadCallable() {
+    throw new UnsupportedOperationException("Not implemented: getThreadCallable()");
+  }
+
+  public UnaryCallable<UpdateThreadRequest, Thread> updateThreadCallable() {
+    throw new UnsupportedOperationException("Not implemented: updateThreadCallable()");
+  }
+
+  public UnaryCallable<ListThreadsRequest, ListThreadsPagedResponse> listThreadsPagedCallable() {
+    throw new UnsupportedOperationException("Not implemented: listThreadsPagedCallable()");
+  }
+
+  public UnaryCallable<ListThreadsRequest, ListThreadsResponse> listThreadsCallable() {
+    throw new UnsupportedOperationException("Not implemented: listThreadsCallable()");
   }
 
   public UnaryCallable<GetAvailabilityRequest, Availability> getAvailabilityCallable() {

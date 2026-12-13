@@ -301,7 +301,14 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve shipping setting information.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getShippingSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ShippingSettingsServiceSettings}.
+   *
+   * <p>Retrieve shipping setting information.
    *
    * <p>Sample code:
    *
@@ -362,7 +369,14 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replace the shipping setting of a business with the request shipping setting. Executing this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertShippingSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ShippingSettingsServiceSettings}.
+   *
+   * <p>Replace the shipping setting of a business with the request shipping setting. Executing this
    * method requires admin access.
    *
    * <p>Sample code:

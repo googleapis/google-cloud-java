@@ -331,7 +331,13 @@ public class ChunkServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [Document][google.cloud.discoveryengine.v1alpha.Document].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChunk(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ChunkServiceSettings}.
+   *
+   * <p>Gets a [Document][google.cloud.discoveryengine.v1alpha.Document].
    *
    * <p>Sample code:
    *
@@ -505,7 +511,14 @@ public class ChunkServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [Chunk][google.cloud.discoveryengine.v1alpha.Chunk]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChunks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChunkServiceSettings}.
+   *
+   * <p>Gets a list of [Chunk][google.cloud.discoveryengine.v1alpha.Chunk]s.
    *
    * <p>Sample code:
    *

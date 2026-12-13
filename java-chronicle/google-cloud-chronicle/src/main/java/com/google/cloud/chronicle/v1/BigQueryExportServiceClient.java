@@ -322,7 +322,14 @@ public class BigQueryExportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the BigQuery export configuration for a Chronicle instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryExportServiceSettings}.
+   *
+   * <p>Get the BigQuery export configuration for a Chronicle instance.
    *
    * <p>Sample code:
    *
@@ -417,7 +424,14 @@ public class BigQueryExportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the BigQuery export configuration for a Chronicle instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryExportServiceSettings}.
+   *
+   * <p>Update the BigQuery export configuration for a Chronicle instance.
    *
    * <p>Sample code:
    *
@@ -543,9 +557,16 @@ public class BigQueryExportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provision the BigQuery export for a Chronicle instance. This will create {{gcp_name}} resources
-   * like {{storage_name}} buckets, BigQuery datasets and set default export settings for each data
-   * source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code provisionBigQueryExport(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryExportServiceSettings}.
+   *
+   * <p>Provision the BigQuery export for a Chronicle instance. This will create {{gcp_name}}
+   * resources like {{storage_name}} buckets, BigQuery datasets and set default export settings for
+   * each data source.
    *
    * <p>Sample code:
    *

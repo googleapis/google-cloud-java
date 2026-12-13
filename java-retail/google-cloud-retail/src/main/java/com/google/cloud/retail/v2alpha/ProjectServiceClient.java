@@ -441,7 +441,13 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProject(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectServiceSettings}.
+   *
+   * <p>Gets the project.
    *
    * <p>Throws `NOT_FOUND` if the project wasn't initialized for the Retail API service.
    *
@@ -558,8 +564,14 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Accepts service terms for this project. By making requests to this API, you agree to the terms
-   * of service linked below. https://cloud.google.com/retail/data-use-terms
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code acceptTerms(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectServiceSettings}.
+   *
+   * <p>Accepts service terms for this project. By making requests to this API, you agree to the
+   * terms of service linked below. https://cloud.google.com/retail/data-use-terms
    *
    * <p>Sample code:
    *
@@ -594,6 +606,16 @@ public class ProjectServiceClient implements BackgroundResource {
    * default when your project enables Retail API, so you don't need to call the enrollSolution
    * method for recommendations.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -613,7 +635,6 @@ public class ProjectServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnrollSolutionResponse, EnrollSolutionMetadata> enrollSolutionAsync(
       EnrollSolutionRequest request) {
@@ -622,7 +643,16 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * The method enrolls a solution of type [Retail
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enrollSolutionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>The method enrolls a solution of type [Retail
    * Search][google.cloud.retail.v2alpha.SolutionType.SOLUTION_TYPE_SEARCH] into a project.
    *
    * <p>The [Recommendations AI solution
@@ -659,7 +689,15 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * The method enrolls a solution of type [Retail
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enrollSolutionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectServiceSettings}.
+   *
+   * <p>The method enrolls a solution of type [Retail
    * Search][google.cloud.retail.v2alpha.SolutionType.SOLUTION_TYPE_SEARCH] into a project.
    *
    * <p>The [Recommendations AI solution
@@ -779,7 +817,14 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the retail API solutions the project has enrolled.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listEnrolledSolutions(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectServiceSettings}.
+   *
+   * <p>Lists all the retail API solutions the project has enrolled.
    *
    * <p>Sample code:
    *
@@ -891,7 +936,15 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [LoggingConfig][google.cloud.retail.v2alpha.LoggingConfig] of the requested project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLoggingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectServiceSettings}.
+   *
+   * <p>Gets the [LoggingConfig][google.cloud.retail.v2alpha.LoggingConfig] of the requested
+   * project.
    *
    * <p>Sample code:
    *
@@ -996,7 +1049,14 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [LoggingConfig][google.cloud.retail.v2alpha.LoggingConfig] of the requested
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLoggingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectServiceSettings}.
+   *
+   * <p>Updates the [LoggingConfig][google.cloud.retail.v2alpha.LoggingConfig] of the requested
    * project.
    *
    * <p>Sample code:
@@ -1110,7 +1170,13 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the [AlertConfig][google.cloud.retail.v2alpha.AlertConfig] of the requested project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAlertConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectServiceSettings}.
+   *
+   * <p>Get the [AlertConfig][google.cloud.retail.v2alpha.AlertConfig] of the requested project.
    *
    * <p>Sample code:
    *
@@ -1207,7 +1273,14 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the alert config of the requested project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAlertConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectServiceSettings}.
+   *
+   * <p>Update the alert config of the requested project.
    *
    * <p>Sample code:
    *

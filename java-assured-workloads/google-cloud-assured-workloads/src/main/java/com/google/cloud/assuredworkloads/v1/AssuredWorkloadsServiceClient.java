@@ -384,6 +384,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
   /**
    * Creates Assured Workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -403,7 +413,6 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the new Workload's parent. Must be of the form
    *     `organizations/{org_id}/locations/{location_id}`.
    * @param workload Required. Assured Workload to create
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workload, CreateWorkloadOperationMetadata> createWorkloadAsync(
       @Nullable LocationName parent, Workload workload) {
@@ -418,6 +427,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates Assured Workload.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -438,7 +457,6 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the new Workload's parent. Must be of the form
    *     `organizations/{org_id}/locations/{location_id}`.
    * @param workload Required. Assured Workload to create
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workload, CreateWorkloadOperationMetadata> createWorkloadAsync(
       String parent, Workload workload) {
@@ -450,6 +468,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates Assured Workload.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -472,7 +500,6 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workload, CreateWorkloadOperationMetadata> createWorkloadAsync(
       CreateWorkloadRequest request) {
@@ -481,7 +508,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates Assured Workload.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkloadAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AssuredWorkloadsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates Assured Workload.
    *
    * <p>Sample code:
    *
@@ -513,7 +549,15 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates Assured Workload.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkloadAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Creates Assured Workload.
    *
    * <p>Sample code:
    *
@@ -610,7 +654,13 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workload. Currently allows updating of workload display_name and labels.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Updates an existing workload. Currently allows updating of workload display_name and labels.
    * For force updates don't set etag field in the Workload. Only one update operation per workload
    * can be in progress.
    *
@@ -674,10 +724,18 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restrict the list of resources allowed in the Workload environment. The current list of allowed
-   * products can be found at https://cloud.google.com/assured-workloads/docs/supported-products In
-   * addition to assuredworkloads.workload.update permission, the user should also have
-   * orgpolicy.policy.set permission on the folder resource to use this functionality.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * restrictAllowedResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Restrict the list of resources allowed in the Workload environment. The current list of
+   * allowed products can be found at
+   * https://cloud.google.com/assured-workloads/docs/supported-products In addition to
+   * assuredworkloads.workload.update permission, the user should also have orgpolicy.policy.set
+   * permission on the folder resource to use this functionality.
    *
    * <p>Sample code:
    *
@@ -795,8 +853,14 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the workload. Make sure that workload's direct children are already in a deleted state,
-   * otherwise the request will fail with a FAILED_PRECONDITION error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Deletes the workload. Make sure that workload's direct children are already in a deleted
+   * state, otherwise the request will fail with a FAILED_PRECONDITION error.
    *
    * <p>Sample code:
    *
@@ -916,7 +980,13 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets Assured Workload associated with a CRM Node
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Gets Assured Workload associated with a CRM Node
    *
    * <p>Sample code:
    *
@@ -1077,7 +1147,14 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Assured Workloads under a CRM Node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkloads(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Lists Assured Workloads under a CRM Node.
    *
    * <p>Sample code:
    *
@@ -1264,9 +1341,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Violations in the AssuredWorkload Environment. Callers may also choose to read across
-   * multiple Workloads as per [AIP-159](https://google.aip.dev/159) by using '-' (the hyphen or
-   * dash character) as a wildcard character instead of workload-id in the parent. Format
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listViolations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Lists the Violations in the AssuredWorkload Environment. Callers may also choose to read
+   * across multiple Workloads as per [AIP-159](https://google.aip.dev/159) by using '-' (the hyphen
+   * or dash character) as a wildcard character instead of workload-id in the parent. Format
    * `organizations/{org_id}/locations/{location}/workloads/-`
    *
    * <p>Sample code:
@@ -1400,7 +1484,13 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves Assured Workload Violation based on ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getViolation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Retrieves Assured Workload Violation based on ID.
    *
    * <p>Sample code:
    *
@@ -1466,7 +1556,14 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Acknowledges an existing violation. By acknowledging a violation, users acknowledge the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code acknowledgeViolation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Acknowledges an existing violation. By acknowledging a violation, users acknowledge the
    * existence of a compliance violation in their workload and decide to ignore it due to a valid
    * business justification. Acknowledgement is a permanent operation and it cannot be reverted.
    *

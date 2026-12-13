@@ -56,14 +56,16 @@ public final class ElementsProto extends com.google.protobuf.GeneratedFile {
       "\n\035google/chat/v1/elements.proto\022\016google."
           + "chat.v1\032\037google/api/field_behavior.proto"
           + "\032\035google/chat/v1/citation.proto\032!google/"
-          + "chat/v1/cited_source.proto\"w\n\010Elements\0228"
-          + "\n\rcited_sources\030\001 \003(\0132\033.google.chat.v1.C"
-          + "itedSourceB\004\342A\001\001\0221\n\tcitations\030\002 \003(\0132\030.go"
-          + "ogle.chat.v1.CitationB\004\342A\001\001B\230\001\n\022com.goog"
-          + "le.chat.v1B\rElementsProtoP\001Z,cloud.googl"
-          + "e.com/go/chat/apiv1/chatpb;chatpb\252\002\023Goog"
-          + "le.Apps.Chat.V1\312\002\023Google\\Apps\\Chat\\V1\352\002\026"
-          + "Google::Apps::Chat::V1b\006proto3"
+          + "chat/v1/cited_source.proto\032\032google/chat/"
+          + "v1/steps.proto\"\243\001\n\010Elements\0228\n\rcited_sou"
+          + "rces\030\001 \003(\0132\033.google.chat.v1.CitedSourceB"
+          + "\004\342A\001\001\0221\n\tcitations\030\002 \003(\0132\030.google.chat.v"
+          + "1.CitationB\004\342A\001\001\022*\n\005steps\030\005 \001(\0132\025.google"
+          + ".chat.v1.StepsB\004\342A\001\001B\230\001\n\022com.google.chat"
+          + ".v1B\rElementsProtoP\001Z,cloud.google.com/g"
+          + "o/chat/apiv1/chatpb;chatpb\252\002\023Google.Apps"
+          + ".Chat.V1\312\002\023Google\\Apps\\Chat\\V1\352\002\026Google:"
+          + ":Apps::Chat::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -72,18 +74,20 @@ public final class ElementsProto extends com.google.protobuf.GeneratedFile {
               com.google.api.FieldBehaviorProto.getDescriptor(),
               com.google.chat.v1.CitationProto.getDescriptor(),
               com.google.chat.v1.CitedSourceProto.getDescriptor(),
+              com.google.chat.v1.StepsProto.getDescriptor(),
             });
     internal_static_google_chat_v1_Elements_descriptor = getDescriptor().getMessageType(0);
     internal_static_google_chat_v1_Elements_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_Elements_descriptor,
             new java.lang.String[] {
-              "CitedSources", "Citations",
+              "CitedSources", "Citations", "Steps",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.FieldBehaviorProto.getDescriptor();
     com.google.chat.v1.CitationProto.getDescriptor();
     com.google.chat.v1.CitedSourceProto.getDescriptor();
+    com.google.chat.v1.StepsProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.FieldBehaviorProto.fieldBehavior);

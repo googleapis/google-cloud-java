@@ -437,8 +437,15 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all HealthAggregationPolicy resources, regional and global, available to
-   * the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Retrieves the list of all HealthAggregationPolicy resources, regional and global, available
+   * to the specified project.
    *
    * <p>To prevent failure, it is recommended that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -491,6 +498,16 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
   /**
    * Deletes the specified HealthAggregationPolicy in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -514,7 +531,6 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param healthAggregationPolicy Name of the HealthAggregationPolicy resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String healthAggregationPolicy) {
@@ -530,6 +546,16 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes the specified HealthAggregationPolicy in the given region.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -553,7 +579,6 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionHealthAggregationPolicyRequest request) {
@@ -562,7 +587,17 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified HealthAggregationPolicy in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionHealthAggregationPoliciesSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes the specified HealthAggregationPolicy in the given region.
    *
    * <p>Sample code:
    *
@@ -595,7 +630,15 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified HealthAggregationPolicy in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Deletes the specified HealthAggregationPolicy in the given region.
    *
    * <p>Sample code:
    *
@@ -697,7 +740,13 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified HealthAggregationPolicy resource in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Returns the specified HealthAggregationPolicy resource in the given region.
    *
    * <p>Sample code:
    *
@@ -732,6 +781,16 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * Create a HealthAggregationPolicy in the specified project in the given region using the
    * parameters that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -756,7 +815,6 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param healthAggregationPolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, HealthAggregationPolicy healthAggregationPolicyResource) {
@@ -773,6 +831,16 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
   /**
    * Create a HealthAggregationPolicy in the specified project in the given region using the
    * parameters that are included in the request.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -796,7 +864,6 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionHealthAggregationPolicyRequest request) {
@@ -805,7 +872,17 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a HealthAggregationPolicy in the specified project in the given region using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionHealthAggregationPoliciesSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Create a HealthAggregationPolicy in the specified project in the given region using the
    * parameters that are included in the request.
    *
    * <p>Sample code:
@@ -839,7 +916,15 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a HealthAggregationPolicy in the specified project in the given region using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Create a HealthAggregationPolicy in the specified project in the given region using the
    * parameters that are included in the request.
    *
    * <p>Sample code:
@@ -983,7 +1068,14 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the HealthAggregationPolicies for a project in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Lists the HealthAggregationPolicies for a project in the given region.
    *
    * <p>Sample code:
    *
@@ -1032,6 +1124,16 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1059,7 +1161,6 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * @param healthAggregationPolicy Name of the HealthAggregationPolicy to update. The name must be
    *     1-63 characters long, and comply with RFC1035.
    * @param healthAggregationPolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1081,6 +1182,16 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * Updates the specified regional HealthAggregationPolicy resource with the data included in the
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1105,7 +1216,6 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchRegionHealthAggregationPolicyRequest request) {
@@ -1114,9 +1224,19 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified regional HealthAggregationPolicy resource with the data included in the
-   * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
-   * rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionHealthAggregationPoliciesSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the specified regional HealthAggregationPolicy resource with the data included in
+   * the request. This method supportsPATCH semantics and uses theJSON merge patch format and
+   * processing rules.
    *
    * <p>Sample code:
    *
@@ -1150,9 +1270,17 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified regional HealthAggregationPolicy resource with the data included in the
-   * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
-   * rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Updates the specified regional HealthAggregationPolicy resource with the data included in
+   * the request. This method supportsPATCH semantics and uses theJSON merge patch format and
+   * processing rules.
    *
    * <p>Sample code:
    *
@@ -1265,7 +1393,14 @@ public class RegionHealthAggregationPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionHealthAggregationPoliciesSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *

@@ -319,7 +319,14 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runAvailabilityForecast(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastServiceSettings}.
+   *
+   * <p>Gets the availability forecast for a
    * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
@@ -447,10 +454,17 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs a delivery simulation forecast for existing or prospective line items. A delivery forecast
-   * reports the number of units that will be delivered to each line item given the line item goals.
-   * The simulation considers contentions from other line items, including the other prospective
-   * line items in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runDeliveryForecast(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastServiceSettings}.
+   *
+   * <p>Runs a delivery simulation forecast for existing or prospective line items. A delivery
+   * forecast reports the number of units that will be delivered to each line item given the line
+   * item goals. The simulation considers contentions from other line items, including the other
+   * prospective line items in the request.
    *
    * <p>Sample code:
    *
@@ -568,7 +582,13 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets forecasted and historical traffic data for the segment of traffic specified by the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runTrafficData(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ForecastServiceSettings}.
+   *
+   * <p>Gets forecasted and historical traffic data for the segment of traffic specified by the
    * provided request.
    *
    * <p>Sample code:

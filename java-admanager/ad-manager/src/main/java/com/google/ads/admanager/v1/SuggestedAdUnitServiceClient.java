@@ -316,7 +316,14 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a `SuggestedAdUnit` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSuggestedAdUnit(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SuggestedAdUnitServiceSettings}.
+   *
+   * <p>Get a `SuggestedAdUnit` object.
    *
    * <p>Sample code:
    *
@@ -488,7 +495,14 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a list of `SuggestedAdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSuggestedAdUnits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SuggestedAdUnitServiceSettings}.
+   *
+   * <p>Retrieve a list of `SuggestedAdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -636,7 +650,14 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk approve `SuggestedAdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchApproveSuggestedAdUnits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SuggestedAdUnitServiceSettings}.
+   *
+   * <p>Bulk approve `SuggestedAdUnit` objects.
    *
    * <p>Sample code:
    *

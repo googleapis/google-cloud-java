@@ -276,7 +276,14 @@ public class CssProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a CssProductInput to your CSS Center account. If an input with the same
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertCssProductInput(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductInputsServiceSettings}.
+   *
+   * <p>Uploads a CssProductInput to your CSS Center account. If an input with the same
    * contentLanguage, identity, feedLabel and feedId already exists, this method replaces that
    * entry.
    *
@@ -394,7 +401,14 @@ public class CssProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the existing Css Product input in your CSS Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCssProductInput(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductInputsServiceSettings}.
+   *
+   * <p>Updates the existing Css Product input in your CSS Center account.
    *
    * <p>After inserting, updating, or deleting a CSS Product input, it may take several minutes
    * before the processed Css Product can be retrieved.
@@ -528,7 +542,14 @@ public class CssProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a CSS Product input from your CSS Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCssProductInput(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductInputsServiceSettings}.
+   *
+   * <p>Deletes a CSS Product input from your CSS Center account.
    *
    * <p>After a delete it may take several minutes until the input is no longer available.
    *
