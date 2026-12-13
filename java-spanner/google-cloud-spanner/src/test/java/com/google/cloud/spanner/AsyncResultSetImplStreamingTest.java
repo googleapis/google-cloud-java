@@ -221,9 +221,13 @@ public class AsyncResultSetImplStreamingTest {
               cursor -> {
                 callbackStartedLatch.countDown();
                 try {
-                  assertTrue(allowConsumeLatch.await(5, TimeUnit.SECONDS));
+                  if (!allowConsumeLatch.await(5, TimeUnit.SECONDS)) {
+                    throw new IllegalStateException("Timeout waiting for allowConsumeLatch");
+                  }
                 } catch (InterruptedException interruptedException) {
                   Thread.currentThread().interrupt();
+                  throw new IllegalStateException(
+                      "Interrupted waiting for allowConsumeLatch", interruptedException);
                 }
                 return drainLongIdsCallback(receivedIds).cursorReady(cursor);
               });
