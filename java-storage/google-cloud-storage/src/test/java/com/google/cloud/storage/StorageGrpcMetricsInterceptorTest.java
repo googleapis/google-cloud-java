@@ -54,7 +54,11 @@ import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.DoubleHistogramBuilder;
+import io.opentelemetry.api.metrics.LongCounter;
+import io.opentelemetry.api.metrics.LongCounterBuilder;
 import io.opentelemetry.api.metrics.LongHistogramBuilder;
+import io.opentelemetry.api.metrics.LongUpDownCounter;
+import io.opentelemetry.api.metrics.LongUpDownCounterBuilder;
 import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.metrics.MeterBuilder;
 import io.opentelemetry.api.metrics.MeterProvider;
@@ -902,18 +906,22 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
-  public void interceptCall_networkIo_tracksWireBytesWhenDebugEnabled() throws Exception {
-    // Debug disabled: must not attach a stream tracer or record network.io.
+  public void interceptCall_networkIo_debugDisabled_doesNotAttachStreamTracer() {
     TestClientCall<Void, Void> standardCall = new TestClientCall<>(Attributes.EMPTY);
     TestChannel standardChannel = new TestChannel(standardCall);
     interceptor
         .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, standardChannel)
         .start(new TestListener<>(), new Metadata());
     standardCall.close(Status.OK, new Metadata());
+
     assertThat(standardChannel.lastCallOptions.getStreamTracerFactories()).isEmpty();
     assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)).isNull();
+    assertThat(findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)).isNotNull();
+  }
 
-    // Debug enabled: accumulates across streams and skips non-positive/zero-byte calls.
+  @Test
+  public void interceptCall_networkIo_debugEnabled_accumulatesWireBytesWithinAndAcrossStreams()
+      throws Exception {
     StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
     Attributes directPathAttrs =
         Attributes.newBuilder()
@@ -934,9 +942,11 @@ public final class StorageGrpcMetricsInterceptorTest {
     ClientStreamTracer stream1 = factories.get(0).newClientStreamTracer(streamInfo, new Metadata());
     stream1.streamCreated(directPathAttrs, new Metadata());
     stream1.outboundWireSize(128L);
+    stream1.outboundWireSize(64L);
     stream1.outboundWireSize(0L);
     stream1.outboundWireSize(-10L);
     stream1.inboundWireSize(512L);
+    stream1.inboundWireSize(256L);
     stream1.inboundWireSize(0L);
     stream1.inboundWireSize(-10L);
     stream1.streamClosed(Status.OK);
@@ -955,10 +965,13 @@ public final class StorageGrpcMetricsInterceptorTest {
         networkIoAttrs(
             StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
             StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE);
-    Map<io.opentelemetry.api.common.Attributes, Long> pointsByAttrs = networkIoPointsByAttributes();
-    assertThat(pointsByAttrs).containsExactly(transmitAttrs, 384L, receiveAttrs, 1536L);
+    assertThat(networkIoPointsByAttributes())
+        .containsExactly(transmitAttrs, 448L, receiveAttrs, 1792L);
+  }
 
-    // Zero-byte stream should not alter existing counts or create new points.
+  @Test
+  public void interceptCall_networkIo_zeroByteStream_skipsRecording() {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
     TestClientCall<Void, Void> zeroCall = new TestClientCall<>(Attributes.EMPTY);
     TestChannel zeroChannel = new TestChannel(zeroCall);
     debugInterceptor
@@ -969,11 +982,73 @@ public final class StorageGrpcMetricsInterceptorTest {
             .lastCallOptions
             .getStreamTracerFactories()
             .get(0)
-            .newClientStreamTracer(streamInfo, new Metadata());
+            .newClientStreamTracer(
+                ClientStreamTracer.StreamInfo.newBuilder().build(), new Metadata());
     zeroStream.streamCreated(Attributes.EMPTY, new Metadata());
     zeroStream.streamClosed(Status.UNAVAILABLE);
     zeroCall.close(Status.UNAVAILABLE, new Metadata());
-    assertThat(networkIoPointsByAttributes()).containsExactlyEntriesIn(pointsByAttrs);
+
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)).isNull();
+    assertThat(findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)).isNotNull();
+  }
+
+  @Test
+  public void interceptCall_networkIo_meterThrowsInStreamClosed_doesNotAbortClose() {
+    LongCounter throwingCounter = Mockito.mock(LongCounter.class);
+    Mockito.doThrow(new RuntimeException("meter failure"))
+        .when(throwingCounter)
+        .add(Mockito.anyLong(), Mockito.any(), Mockito.any());
+    LongCounterBuilder networkIoBuilder =
+        Mockito.mock(LongCounterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(networkIoBuilder.build()).thenReturn(throwingCounter);
+
+    AtomicLong activeCount = new AtomicLong();
+    LongUpDownCounter activeCounter = Mockito.mock(LongUpDownCounter.class);
+    Mockito.doAnswer(inv -> activeCount.addAndGet(inv.getArgument(0)))
+        .when(activeCounter)
+        .add(Mockito.anyLong(), Mockito.any(), Mockito.any());
+    LongUpDownCounterBuilder activeBuilder =
+        Mockito.mock(LongUpDownCounterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(activeBuilder.build()).thenReturn(activeCounter);
+
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(
+            mockMeter.counterBuilder(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO))
+        .thenReturn(networkIoBuilder);
+    Mockito.when(
+            mockMeter.upDownCounterBuilder(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE))
+        .thenReturn(activeBuilder);
+    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
+    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
+
+    StorageGrpcMetricsInterceptor throwingInterceptor =
+        new StorageGrpcMetricsInterceptor(
+            StorageClientMetrics.create(mockMeterProvider, true, true), clock);
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+    TestListener<Void> listener = new TestListener<>();
+    throwingInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel)
+        .start(listener, new Metadata());
+    assertThat(activeCount.get()).isEqualTo(1L);
+
+    ClientStreamTracer tracer =
+        testChannel
+            .lastCallOptions
+            .getStreamTracerFactories()
+            .get(0)
+            .newClientStreamTracer(
+                ClientStreamTracer.StreamInfo.newBuilder().build(), new Metadata());
+    tracer.streamCreated(Attributes.EMPTY, new Metadata());
+    tracer.outboundWireSize(128L);
+    tracer.streamClosed(Status.OK);
+    testCall.close(Status.OK, new Metadata());
+
+    assertThat(listener.closed).isTrue();
+    assertThat(activeCount.get()).isEqualTo(0L);
   }
 
   @Test
@@ -1019,27 +1094,29 @@ public final class StorageGrpcMetricsInterceptorTest {
     lateStream.outboundWireSize(50L);
     lateStream.inboundWireSize(75L);
 
+    io.opentelemetry.api.common.Attributes cloudTransmit =
+        networkIoAttrs(
+            StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+            StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT);
+    io.opentelemetry.api.common.Attributes cloudReceive =
+        networkIoAttrs(
+            StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+            StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE);
+    io.opentelemetry.api.common.Attributes directTransmit =
+        networkIoAttrs(
+            StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+            StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT);
+    io.opentelemetry.api.common.Attributes directReceive =
+        networkIoAttrs(
+            StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+            StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE);
+
     // Bytes are flushed per stream on streamClosed before onClose runs.
     Map<io.opentelemetry.api.common.Attributes, Long> beforeClosePoints =
         networkIoPointsByAttributes();
     assertThat(beforeClosePoints)
         .containsExactly(
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT),
-            100L,
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE),
-            200L,
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT),
-            300L,
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE),
-            400L);
+            cloudTransmit, 100L, cloudReceive, 200L, directTransmit, 300L, directReceive, 400L);
 
     // Closing the call must not flush lateStream prematurely; it flushes on its own streamClosed.
     testCall.close(Status.OK, new Metadata());
@@ -1048,22 +1125,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     lateStream.streamClosed(Status.OK);
     assertThat(networkIoPointsByAttributes())
         .containsExactly(
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT),
-            150L,
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE),
-            275L,
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT),
-            300L,
-            networkIoAttrs(
-                StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
-                StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE),
-            400L);
+            cloudTransmit, 150L, cloudReceive, 275L, directTransmit, 300L, directReceive, 400L);
   }
 
   @Test
@@ -2010,6 +2072,7 @@ public final class StorageGrpcMetricsInterceptorTest {
   private static final class TestListener<RespT> extends ClientCall.Listener<RespT> {
     boolean headersReceived = false;
     boolean messageReceived = false;
+    boolean closed = false;
 
     @Override
     public void onHeaders(Metadata headers) {
@@ -2019,6 +2082,11 @@ public final class StorageGrpcMetricsInterceptorTest {
     @Override
     public void onMessage(RespT message) {
       messageReceived = true;
+    }
+
+    @Override
+    public void onClose(Status status, Metadata trailers) {
+      closed = true;
     }
   }
 

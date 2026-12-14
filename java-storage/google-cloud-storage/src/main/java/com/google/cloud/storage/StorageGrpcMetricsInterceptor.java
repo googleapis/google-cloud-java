@@ -66,6 +66,10 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
  * server-reachability markers (DirectPath: pre-server failures only; client aborts excluded).
+ *
+ * <p>{@code gcp.storage.client.network.io} (debug-only) records per-stream compressed gRPC message
+ * payload bytes once on {@code streamClosed}, so long-lived streams report bytes on close rather
+ * than incrementally.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -389,8 +393,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
         @Override
         public void streamClosed(Status status) {
-          metrics.recordNetworkIo(
-              otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
+          try {
+            metrics.recordNetworkIo(
+                otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
+          } catch (RuntimeException ignored) {
+            // Do not abort gRPC's StatsTraceContext.streamClosed before listener.onClose runs.
+          }
         }
       };
     }
