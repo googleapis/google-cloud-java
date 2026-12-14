@@ -72,6 +72,11 @@ import org.jspecify.annotations.Nullable;
  * <p>{@code gcp.storage.client.network.io} (debug-only) records per-stream compressed gRPC message
  * payload bytes once on {@code streamClosed}, so long-lived streams report bytes on close rather
  * than incrementally.
+ *
+ * <p>Server-streaming calls closed with {@code CANCELLED} because of a GAX {@code Watchdog} timeout
+ * are tagged {@code error.type = TIMEOUT}; when debug metrics are enabled, they also record {@code
+ * gcp.storage.client.stall.duration}, measuring time since the last received response or call start
+ * on a streaming read attempt that was aborted by a client-side stall timeout.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -191,11 +196,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
               @Override
               public void onClose(Status status, Metadata trailers) {
-                long endTimeNanos = clock.nanoTime();
-                String networkPath = detectNetworkPath(getAttributes());
-                if (metricsCtx != null) {
-                  metricsCtx.setNetworkPath(networkPath);
-                }
                 boolean trackWatchdogScope =
                     method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING
                         && status.getCode() == Status.Code.CANCELLED;
@@ -205,8 +205,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                 // and RPC types record metrics and release active count beforehand.
                 if (!trackWatchdogScope) {
                   try {
-                    recordOnCloseMetrics(
-                        /* watchdogTimedOut= */ false, endTimeNanos, networkPath, status, trailers);
+                    recordOnCloseMetrics(/* watchdogTimedOut= */ false, status, trailers);
                   } finally {
                     try {
                       releaseActive();
@@ -220,22 +219,22 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                 RuntimeException[] deferredMetricFailure = {null};
                 Consumer<Boolean> onWatchdogResult =
                     watchdogTimedOut -> {
-                      if (!recordedOnClose[0]) {
-                        recordedOnClose[0] = true;
+                      if (recordedOnClose[0]) {
+                        return;
+                      }
+                      recordedOnClose[0] = true;
+                      try {
+                        recordOnCloseMetrics(watchdogTimedOut, status, trailers);
+                      } catch (RuntimeException e) {
+                        deferredMetricFailure[0] = e;
+                      } finally {
                         try {
-                          recordOnCloseMetrics(
-                              watchdogTimedOut, endTimeNanos, networkPath, status, trailers);
+                          releaseActive();
                         } catch (RuntimeException e) {
-                          deferredMetricFailure[0] = e;
-                        } finally {
-                          try {
-                            releaseActive();
-                          } catch (RuntimeException e) {
-                            if (deferredMetricFailure[0] == null) {
-                              deferredMetricFailure[0] = e;
-                            } else {
-                              deferredMetricFailure[0].addSuppressed(e);
-                            }
+                          if (deferredMetricFailure[0] == null) {
+                            deferredMetricFailure[0] = e;
+                          } else {
+                            deferredMetricFailure[0].addSuppressed(e);
                           }
                         }
                       }
@@ -252,11 +251,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               }
 
               private void recordOnCloseMetrics(
-                  boolean watchdogTimedOut,
-                  long endTimeNanos,
-                  String networkPath,
-                  Status status,
-                  Metadata trailers) {
+                  boolean watchdogTimedOut, Status status, Metadata trailers) {
+                long endTimeNanos = clock.nanoTime();
+                String networkPath = detectNetworkPath(getAttributes());
+                if (metricsCtx != null) {
+                  metricsCtx.setNetworkPath(networkPath);
+                }
                 double durationSeconds =
                     Math.max(0L, endTimeNanos - startTimeNanos) / 1_000_000_000.0;
                 String statusCode = status.getCode().name();

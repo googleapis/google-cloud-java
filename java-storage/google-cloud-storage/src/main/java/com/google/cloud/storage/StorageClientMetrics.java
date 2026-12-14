@@ -342,8 +342,8 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .histogramBuilder(METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)
               .setDescription(
-                  "Time since the last received response on a streaming read attempt that was"
-                      + " aborted by a client-side stall timeout.")
+                  "Time since the last received response (or call start) on a streaming read"
+                      + " attempt that was aborted by a client-side stall timeout.")
               .setUnit("s")
               .setExplicitBucketBoundariesAdvice(
                   OpenTelemetryBootstrappingUtils.latencyHistogramBoundaries())

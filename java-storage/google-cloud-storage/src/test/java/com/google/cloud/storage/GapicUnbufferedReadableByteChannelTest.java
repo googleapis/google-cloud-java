@@ -20,7 +20,6 @@ import static com.google.cloud.storage.TestUtils.xxd;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
 
-import com.google.api.core.ApiClock;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
 import com.google.api.gax.rpc.ApiCallContext;
@@ -55,7 +54,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 import org.junit.Test;
 
 public final class GapicUnbufferedReadableByteChannelTest {
@@ -810,19 +808,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
 
   @Test
   public void read_watchdogTimeout_notifiesWatchdogScopeSynchronously() throws IOException {
-    AtomicLong nanos = new AtomicLong(1_000_000_000L);
-    ApiClock fakeClock =
-        new ApiClock() {
-          @Override
-          public long nanoTime() {
-            return nanos.get();
-          }
-
-          @Override
-          public long millisTime() {
-            return nanos.get() / 1_000_000L;
-          }
-        };
+    TestApiClock fakeClock = TestApiClock.of(1_000_000_000L, ns -> ns);
     ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
     List<Boolean> watchdogResults = new ArrayList<>();
     try (Watchdog watchdog = Watchdog.createDuration(fakeClock, Duration.ofHours(1), scheduler);
@@ -857,7 +843,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                               @Override
                               public void request(int count) {}
                             });
-                        nanos.addAndGet(1_500_000_000L);
+                        fakeClock.advance(Duration.ofMillis(1500));
                         watchdog.run();
                       }
                     },
@@ -903,6 +889,54 @@ public final class GapicUnbufferedReadableByteChannelTest {
       StorageException se =
           assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(16)));
       assertThat(se.getCause()).isInstanceOf(CancellationException.class);
+      assertThat(watchdogResults).containsExactly(false);
+    }
+  }
+
+  @Test
+  public void close_openChannel_notifiesWatchdogScopeWithFalse() throws IOException {
+    ChecksummedTestContent testContent =
+        ChecksummedTestContent.of(DataGenerator.base64Characters().genBytes(10));
+    List<Boolean> watchdogResults = new ArrayList<>();
+    try (GapicUnbufferedReadableByteChannel c =
+        new GapicUnbufferedReadableByteChannel(
+            SettableApiFuture.create(),
+            new ZeroCopyServerStreamingCallable<>(
+                new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+                  @Override
+                  public void call(
+                      ReadObjectRequest request,
+                      ResponseObserver<ReadObjectResponse> respond,
+                      ApiCallContext context) {
+                    respond.onStart(
+                        new StreamController() {
+                          @Override
+                          public void cancel() {
+                            try (Scope ignore =
+                                StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
+                              respond.onError(new CancellationException("User cancelled stream"));
+                            }
+                          }
+
+                          @Override
+                          public void disableAutoInboundFlowControl() {}
+
+                          @Override
+                          public void request(int count) {}
+                        });
+                    respond.onResponse(
+                        ReadObjectResponse.newBuilder()
+                            .setChecksummedData(testContent.asChecksummedData())
+                            .build());
+                  }
+                },
+                ResponseContentLifecycleManager.noop()),
+            ReadObjectRequest.getDefaultInstance(),
+            Hasher.noop(),
+            Retrier.attemptOnce(),
+            Retrying.neverRetry())) {
+      assertThat(c.read(ByteBuffer.allocate(10))).isEqualTo(10);
+      c.close();
       assertThat(watchdogResults).containsExactly(false);
     }
   }
