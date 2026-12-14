@@ -1599,7 +1599,6 @@ public class InlineBeginTransactionTest {
       assertThat(request2.getResumeToken()).isNotEqualTo(ByteString.EMPTY);
     }
 
-    @Ignore("b/587915911")
     @Test
     public void testWaitForTransactionTimeout() {
       DatabaseClient client = spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
@@ -1621,22 +1620,25 @@ public class InlineBeginTransactionTest {
                   } else {
                     impl.waitForTransactionTimeoutMillis = 60_000L;
                   }
-                  ApiFuture<Long> updateCount = transaction.executeUpdateAsync(UPDATE_STATEMENT);
+                  try {
+                    ApiFuture<Long> updateCount = transaction.executeUpdateAsync(UPDATE_STATEMENT);
 
-                  // Try to execute a query. This will timeout during the first attempt while
-                  // waiting
-                  // for the first statement to return a transaction, and then force a retry of the
-                  // transaction.
-                  try (ResultSet rs = transaction.executeQuery(SELECT1)) {
-                    while (rs.next()) {}
-                  } catch (Throwable t) {
+                    // Try to execute a query. This will timeout during the first attempt while
+                    // waiting for the first statement to return a transaction, and then force a
+                    // retry of the transaction.
+                    try (ResultSet rs = transaction.executeQuery(SELECT1)) {
+                      while (rs.next()) {}
+                    } catch (Throwable t) {
+                      mockSpanner.unfreeze();
+                      // Wait until the update actually finishes so it has returned a transaction.
+                      // This ensures that the retry does not issue a BeginTransaction RPC.
+                      SpannerApiFutures.get(updateCount);
+                      throw t;
+                    }
+                    return null;
+                  } finally {
                     mockSpanner.unfreeze();
-                    // Wait until the update actually finishes so it has returned a transaction.
-                    // This ensures that the retry does not issue a BeginTransaction RPC.
-                    SpannerApiFutures.get(updateCount);
-                    throw t;
                   }
-                  return null;
                 }
               });
       assertThat(countRequests(BeginTransactionRequest.class)).isEqualTo(0);
