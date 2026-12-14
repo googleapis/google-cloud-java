@@ -2000,6 +2000,283 @@ public interface DataPointOrBuilder
    *
    *
    * <pre>
+   * Optional. Data for points in the `mindfulness-session` session data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the mindfulnessSession field is set.
+   */
+  boolean hasMindfulnessSession();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `mindfulness-session` session data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The mindfulnessSession.
+   */
+  com.google.devicesandservices.health.v4beta.MindfulnessSession getMindfulnessSession();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `mindfulness-session` session data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.MindfulnessSessionOrBuilder
+      getMindfulnessSessionOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `speed` sample data type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.Speed speed = 62 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the speed field is set.
+   */
+  boolean hasSpeed();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `speed` sample data type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.Speed speed = 62 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The speed.
+   */
+  com.google.devicesandservices.health.v4beta.Speed getSpeed();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `speed` sample data type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.Speed speed = 62 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.SpeedOrBuilder getSpeedOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `step-cadence` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.StepCadence step_cadence = 63 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the stepCadence field is set.
+   */
+  boolean hasStepCadence();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `step-cadence` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.StepCadence step_cadence = 63 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The stepCadence.
+   */
+  com.google.devicesandservices.health.v4beta.StepCadence getStepCadence();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `step-cadence` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.StepCadence step_cadence = 63 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.StepCadenceOrBuilder getStepCadenceOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `stride-length` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.StrideLength stride_length = 64 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the strideLength field is set.
+   */
+  boolean hasStrideLength();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `stride-length` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.StrideLength stride_length = 64 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The strideLength.
+   */
+  com.google.devicesandservices.health.v4beta.StrideLength getStrideLength();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `stride-length` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.StrideLength stride_length = 64 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.StrideLengthOrBuilder getStrideLengthOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `running-vertical-oscillation` sample
+   * data type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the runningVerticalOscillation field is set.
+   */
+  boolean hasRunningVerticalOscillation();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `running-vertical-oscillation` sample
+   * data type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The runningVerticalOscillation.
+   */
+  com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+      getRunningVerticalOscillation();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `running-vertical-oscillation` sample
+   * data type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.RunningVerticalOscillationOrBuilder
+      getRunningVerticalOscillationOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `heart-rate-notification` interval data
+   * type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.HeartRateNotification heart_rate_notification = 68 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the heartRateNotification field is set.
+   */
+  boolean hasHeartRateNotification();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `heart-rate-notification` interval data
+   * type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.HeartRateNotification heart_rate_notification = 68 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The heartRateNotification.
+   */
+  com.google.devicesandservices.health.v4beta.HeartRateNotification getHeartRateNotification();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Data for points in the `heart-rate-notification` interval data
+   * type collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.HeartRateNotification heart_rate_notification = 68 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.HeartRateNotificationOrBuilder
+      getHeartRateNotificationOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * Identifier. Data point name, only supported for the subset of identifiable
    * data types. For the majority of the data types, individual data points do
    * not need to be identified and this field would be empty.
@@ -2024,9 +2301,7 @@ public interface DataPointOrBuilder
    * data][google.devicesandservices.health.v4beta.DataPoint] union
    * field, e.g. `heart-rate` for the `heart_rate` field.
    *
-   * The `{data_point}` ID can be client-provided or system-generated.
-   * If client-provided, it must be a string of 4-63 characters,
-   * containing only lowercase letters, numbers, and hyphens.
+   * The `{data_point}` ID is system-generated.
    * </pre>
    *
    * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -2063,9 +2338,7 @@ public interface DataPointOrBuilder
    * data][google.devicesandservices.health.v4beta.DataPoint] union
    * field, e.g. `heart-rate` for the `heart_rate` field.
    *
-   * The `{data_point}` ID can be client-provided or system-generated.
-   * If client-provided, it must be a string of 4-63 characters,
-   * containing only lowercase letters, numbers, and hyphens.
+   * The `{data_point}` ID is system-generated.
    * </pre>
    *
    * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>

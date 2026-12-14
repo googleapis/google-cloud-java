@@ -19,7 +19,6 @@ package com.google.cloud.batch.v1.samples;
 // [START batch_v1_generated_BatchService_Create_SetEndpoint_sync]
 import com.google.cloud.batch.v1.BatchServiceClient;
 import com.google.cloud.batch.v1.BatchServiceSettings;
-import com.google.cloud.batch.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     BatchServiceSettings batchServiceSettings =
         BatchServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     BatchServiceClient batchServiceClient = BatchServiceClient.create(batchServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    batchServiceClient.close();
   }
 }
 // [END batch_v1_generated_BatchService_Create_SetEndpoint_sync]

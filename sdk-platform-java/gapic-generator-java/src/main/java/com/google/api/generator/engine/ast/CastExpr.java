@@ -65,7 +65,8 @@ public abstract class CastExpr implements Expr {
         boolean isEqualType = castType.equals(exprType);
         Preconditions.checkState(
             isEqualType || isValidReferenceTypeCast,
-            "Boxed type and primitive type are inter-castable, otherwise reference types can only be casted to reference types or null type.");
+            "Boxed type and primitive type are inter-castable, otherwise reference types can only"
+                + " be casted to reference types or null type.");
       }
       return castExpr;
     }

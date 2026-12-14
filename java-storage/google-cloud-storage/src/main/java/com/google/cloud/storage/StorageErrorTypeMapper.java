@@ -274,6 +274,10 @@ final class StorageErrorTypeMapper {
       return mapGrpcStatus(((StatusException) t).getStatus(), depth + 1);
     }
 
+    if (t instanceof SocketTimeoutException && isConnectTimeout((SocketTimeoutException) t)) {
+      return STATUS_CONNECTION_ERROR;
+    }
+
     if (t instanceof WatchdogTimeoutException
         || t instanceof SocketTimeoutException
         || t instanceof TimeoutException) {
@@ -479,6 +483,11 @@ final class StorageErrorTypeMapper {
       }
     }
     return false;
+  }
+
+  private static boolean isConnectTimeout(SocketTimeoutException e) {
+    String message = e.getMessage();
+    return message != null && Ascii.toLowerCase(message).contains("connect timed out");
   }
 
   private StorageErrorTypeMapper() {}

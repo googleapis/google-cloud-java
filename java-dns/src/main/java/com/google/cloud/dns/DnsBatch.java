@@ -81,9 +81,9 @@ public class DnsBatch {
 
   /**
    * Adds a request representing the "create zone" operation to this batch. The {@code options} can
-   * be used to restrict the fields returned in the same way as for {@link Dns#create(ZoneInfo,
-   * Dns.ZoneOption...)}. Calling {@link DnsBatchResult#get()} on the return value yields the
-   * created {@link Zone} if successful and throws a {@link DnsException} otherwise.
+   * be used to restrict the fields returned as for {@link Dns#create(ZoneInfo, Dns.ZoneOption[])}.
+   * Calling {@link DnsBatchResult#get()} on the return value yields the created {@link Zone} if
+   * successful and throws a {@link DnsException} otherwise.
    */
   public DnsBatchResult<Zone> createZone(ZoneInfo zone, Dns.ZoneOption... options) {
     DnsBatchResult<Zone> result = new DnsBatchResult<>();
@@ -108,10 +108,10 @@ public class DnsBatch {
 
   /**
    * Adds a request representing the "get zone" operation to this batch. The {@code options} can be
-   * used to restrict the fields returned in the same way as for {@link Dns#getZone(String,
-   * Dns.ZoneOption...)}. Calling {@link DnsBatchResult#get()} on the return value yields the
-   * requested {@link Zone} if successful, {@code null} if no such zone exists, or throws a {@link
-   * DnsException} if the operation failed.
+   * used to restrict the fields returned as for {@link Dns#getZone(String, Dns.ZoneOption[])}.
+   * Calling {@link DnsBatchResult#get()} on the return value yields the requested {@link Zone} if
+   * successful, {@code null} if no such zone exists, or throws a {@link DnsException} if the
+   * operation failed.
    */
   public DnsBatchResult<Zone> getZone(String zoneName, Dns.ZoneOption... options) {
     DnsBatchResult<Zone> result = new DnsBatchResult<>();
@@ -139,10 +139,10 @@ public class DnsBatch {
   /**
    * Adds a request representing the "list record sets" operation in the zone specified by {@code
    * zoneName} to this batch. The {@code options} can be used to restrict the fields returned or
-   * provide page size limits in the same way as for {@link Dns#listRecordSets(String,
-   * Dns.RecordSetListOption...)}. Calling {@link DnsBatchResult#get()} on the return value yields a
-   * page of record sets if successful and throws a {@link DnsException} if the operation failed or
-   * the zone does not exist.
+   * provide page size limits as in {@link Dns#listRecordSets(String, Dns.RecordSetListOption[])}.
+   * Calling {@link DnsBatchResult#get()} on the return value yields a page of record sets if
+   * successful and throws a {@link DnsException} if the operation failed or the zone does not
+   * exist.
    */
   public DnsBatchResult<Page<RecordSet>> listRecordSets(
       String zoneName, Dns.RecordSetListOption... options) {
@@ -157,10 +157,10 @@ public class DnsBatch {
   /**
    * Adds a request representing the "list change requests" operation in the zone specified by
    * {@code zoneName} to this batch. The {@code options} can be used to restrict the fields returned
-   * or provide page size limits in the same way as for {@link Dns#listChangeRequests(String,
-   * Dns.ChangeRequestListOption...)}. Calling {@link DnsBatchResult#get()} on the return value
-   * yields a page of change requests if successful and throws a {@link DnsException} if the
-   * operation failed or the zone does not exist.
+   * or limit page size as in {@link Dns#listChangeRequests(String, Dns.ChangeRequestListOption[])}.
+   * Calling {@link DnsBatchResult#get()} on the return value yields a page of change requests if
+   * successful and throws a {@link DnsException} if the operation failed or the zone does not
+   * exist.
    */
   public DnsBatchResult<Page<ChangeRequest>> listChangeRequests(
       String zoneName, Dns.ChangeRequestListOption... options) {
@@ -191,11 +191,10 @@ public class DnsBatch {
 
   /**
    * Adds a request representing the "apply change request" operation to the zone specified by
-   * {@code zoneName} to this batch. The {@code options} can be used to restrict the fields returned
-   * in the same way as for {@link Dns#applyChangeRequest(String, ChangeRequestInfo,
-   * Dns.ChangeRequestOption...)}. Calling {@link DnsBatchResult#get()} on the return value yields
-   * the created {@link ChangeRequest} if successful or throws a {@link DnsException} if the
-   * operation failed or the zone does not exist.
+   * {@code zoneName} to this batch. The {@code options} can restrict returned fields as for {@link
+   * Dns#applyChangeRequest(String, ChangeRequestInfo, Dns.ChangeRequestOption[])}. Calling {@link
+   * DnsBatchResult#get()} on the return value yields the created {@link ChangeRequest} if
+   * successful or throws a {@link DnsException} if the operation failed or the zone does not exist.
    */
   public DnsBatchResult<ChangeRequest> applyChangeRequest(
       String zoneName, ChangeRequestInfo changeRequest, Dns.ChangeRequestOption... options) {

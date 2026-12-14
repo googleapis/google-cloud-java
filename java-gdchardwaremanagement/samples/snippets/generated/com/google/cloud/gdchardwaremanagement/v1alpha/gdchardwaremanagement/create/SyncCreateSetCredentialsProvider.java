@@ -18,9 +18,9 @@ package com.google.cloud.gdchardwaremanagement.v1alpha.samples;
 
 // [START gdchardwaremanagement_v1alpha_generated_GDCHardwareManagement_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.gdchardwaremanagement.v1alpha.GDCHardwareManagementClient;
 import com.google.cloud.gdchardwaremanagement.v1alpha.GDCHardwareManagementSettings;
-import com.google.cloud.gdchardwaremanagement.v1alpha.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     GDCHardwareManagementSettings gDCHardwareManagementSettings =
         GDCHardwareManagementSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     GDCHardwareManagementClient gDCHardwareManagementClient =
         GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    gDCHardwareManagementClient.close();
   }
 }
 // [END gdchardwaremanagement_v1alpha_generated_GDCHardwareManagement_Create_SetCredentialsProvider_sync]

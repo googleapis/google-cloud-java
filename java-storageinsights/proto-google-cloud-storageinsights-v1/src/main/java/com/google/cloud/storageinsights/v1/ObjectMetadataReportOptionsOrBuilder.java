@@ -30,10 +30,10 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return A list containing the metadataFields.
    */
@@ -43,10 +43,10 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The count of metadataFields.
    */
@@ -56,10 +56,10 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @param index The index of the element to return.
    * @return The metadataFields at the given index.
@@ -70,10 +70,10 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @param index The index of the value to return.
    * @return The bytes of the metadataFields at the given index.
@@ -84,7 +84,7 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -97,7 +97,7 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -110,7 +110,7 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -121,7 +121,7 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Options to store reports in Cloud Storage.
    * </pre>
    *
    * <code>
@@ -136,7 +136,7 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Options to store reports in Cloud Storage.
    * </pre>
    *
    * <code>
@@ -151,7 +151,7 @@ public interface ObjectMetadataReportOptionsOrBuilder
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Options to store reports in Cloud Storage.
    * </pre>
    *
    * <code>

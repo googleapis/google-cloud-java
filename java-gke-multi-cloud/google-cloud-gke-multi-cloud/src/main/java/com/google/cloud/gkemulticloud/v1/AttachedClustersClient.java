@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
  *   AttachedClusterName name =
  *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]");
@@ -82,7 +82,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAttachedClusterAsync(CreateAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAttachedClusterAsync(LocationName parent, AttachedCluster attachedCluster, String attachedClusterId)
  *           <li><p> createAttachedClusterAsync(String parent, AttachedCluster attachedCluster, String attachedClusterId)
@@ -102,7 +102,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAttachedClusterAsync(UpdateAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAttachedClusterAsync(AttachedCluster attachedCluster, FieldMask updateMask)
  *      </ul>
@@ -123,7 +123,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importAttachedClusterAsync(ImportAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importAttachedClusterAsync(LocationName parent, String fleetMembership)
  *           <li><p> importAttachedClusterAsync(String parent, String fleetMembership)
@@ -183,7 +183,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAttachedClusterAsync(DeleteAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAttachedClusterAsync(AttachedClusterName name)
  *           <li><p> deleteAttachedClusterAsync(String name)
@@ -252,8 +252,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AttachedClustersSettings to
  * create(). For example:
@@ -265,13 +266,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AttachedClustersSettings attachedClustersSettings =
  *     AttachedClustersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AttachedClustersClient attachedClustersClient =
  *     AttachedClustersClient.create(attachedClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * attachedClustersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -281,11 +285,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AttachedClustersSettings attachedClustersSettings =
  *     AttachedClustersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AttachedClustersClient attachedClustersClient =
  *     AttachedClustersClient.create(attachedClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * attachedClustersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -296,11 +303,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AttachedClustersSettings attachedClustersSettings =
  *     AttachedClustersSettings.newHttpJsonBuilder().build();
  * AttachedClustersClient attachedClustersClient =
  *     AttachedClustersClient.create(attachedClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * attachedClustersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -397,7 +406,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AttachedCluster attachedCluster = AttachedCluster.newBuilder().build();
@@ -451,7 +460,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AttachedCluster attachedCluster = AttachedCluster.newBuilder().build();
@@ -505,7 +514,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   CreateAttachedClusterRequest request =
    *       CreateAttachedClusterRequest.newBuilder()
@@ -542,7 +551,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   CreateAttachedClusterRequest request =
    *       CreateAttachedClusterRequest.newBuilder()
@@ -579,7 +588,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   CreateAttachedClusterRequest request =
    *       CreateAttachedClusterRequest.newBuilder()
@@ -611,7 +620,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedCluster attachedCluster = AttachedCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -655,7 +664,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   UpdateAttachedClusterRequest request =
    *       UpdateAttachedClusterRequest.newBuilder()
@@ -686,7 +695,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   UpdateAttachedClusterRequest request =
    *       UpdateAttachedClusterRequest.newBuilder()
@@ -717,7 +726,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   UpdateAttachedClusterRequest request =
    *       UpdateAttachedClusterRequest.newBuilder()
@@ -756,7 +765,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String fleetMembership = "fleetMembership-665479228";
@@ -802,7 +811,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String fleetMembership = "fleetMembership-665479228";
@@ -848,7 +857,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ImportAttachedClusterRequest request =
    *       ImportAttachedClusterRequest.newBuilder()
@@ -890,7 +899,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ImportAttachedClusterRequest request =
    *       ImportAttachedClusterRequest.newBuilder()
@@ -932,7 +941,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ImportAttachedClusterRequest request =
    *       ImportAttachedClusterRequest.newBuilder()
@@ -966,7 +975,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedClusterName name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]");
@@ -1001,7 +1010,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]").toString();
@@ -1034,7 +1043,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedClusterRequest request =
    *       GetAttachedClusterRequest.newBuilder()
@@ -1064,7 +1073,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedClusterRequest request =
    *       GetAttachedClusterRequest.newBuilder()
@@ -1096,7 +1105,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AttachedCluster element :
@@ -1134,7 +1143,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AttachedCluster element :
@@ -1169,7 +1178,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ListAttachedClustersRequest request =
    *       ListAttachedClustersRequest.newBuilder()
@@ -1204,7 +1213,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ListAttachedClustersRequest request =
    *       ListAttachedClustersRequest.newBuilder()
@@ -1238,7 +1247,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ListAttachedClustersRequest request =
    *       ListAttachedClustersRequest.newBuilder()
@@ -1282,7 +1291,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedClusterName name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]");
@@ -1322,7 +1331,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]").toString();
@@ -1359,7 +1368,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   DeleteAttachedClusterRequest request =
    *       DeleteAttachedClusterRequest.newBuilder()
@@ -1398,7 +1407,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   DeleteAttachedClusterRequest request =
    *       DeleteAttachedClusterRequest.newBuilder()
@@ -1437,7 +1446,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   DeleteAttachedClusterRequest request =
    *       DeleteAttachedClusterRequest.newBuilder()
@@ -1472,7 +1481,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedServerConfigName name = AttachedServerConfigName.of("[PROJECT]", "[LOCATION]");
    *   AttachedServerConfig response = attachedClustersClient.getAttachedServerConfig(name);
@@ -1508,7 +1517,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String name = AttachedServerConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AttachedServerConfig response = attachedClustersClient.getAttachedServerConfig(name);
@@ -1541,7 +1550,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedServerConfigRequest request =
    *       GetAttachedServerConfigRequest.newBuilder()
@@ -1570,7 +1579,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedServerConfigRequest request =
    *       GetAttachedServerConfigRequest.newBuilder()
@@ -1599,7 +1608,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String attachedClusterId = "attachedClusterId865943409";
@@ -1647,7 +1656,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String attachedClusterId = "attachedClusterId865943409";
@@ -1694,7 +1703,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterInstallManifestRequest request =
    *       GenerateAttachedClusterInstallManifestRequest.newBuilder()
@@ -1728,7 +1737,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterInstallManifestRequest request =
    *       GenerateAttachedClusterInstallManifestRequest.newBuilder()
@@ -1764,7 +1773,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterAgentTokenRequest request =
    *       GenerateAttachedClusterAgentTokenRequest.newBuilder()
@@ -1804,7 +1813,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterAgentTokenRequest request =
    *       GenerateAttachedClusterAgentTokenRequest.newBuilder()

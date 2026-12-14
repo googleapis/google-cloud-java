@@ -19,7 +19,6 @@ package com.google.cloud.managedidentities.v1.samples;
 // [START managedidentities_v1_generated_ManagedIdentitiesService_Create_SetEndpoint_sync]
 import com.google.cloud.managedidentities.v1.ManagedIdentitiesServiceClient;
 import com.google.cloud.managedidentities.v1.ManagedIdentitiesServiceSettings;
-import com.google.cloud.managedidentities.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ManagedIdentitiesServiceSettings managedIdentitiesServiceSettings =
         ManagedIdentitiesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ManagedIdentitiesServiceClient managedIdentitiesServiceClient =
         ManagedIdentitiesServiceClient.create(managedIdentitiesServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    managedIdentitiesServiceClient.close();
   }
 }
 // [END managedidentities_v1_generated_ManagedIdentitiesService_Create_SetEndpoint_sync]

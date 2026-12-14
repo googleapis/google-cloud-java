@@ -34,30 +34,51 @@ import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.jspecify.annotations.NullMarked;
 
 /**
  * A composite implementation of {@link ApiTracer} that delegates all tracing events to a list of
  * underlying tracers.
  *
+ * <p>Attempt and operation completion callbacks often run on a different thread than the one that
+ * started the attempt, where no span is current. They are dispatched inside {@link #inScope()} so
+ * that sibling tracers (such as logging and metrics) observe the span activated by a tracing child
+ * before that child ends it. Entering and exiting that scope is best-effort: these callbacks are
+ * invoked from GAX's retry and future-completion machinery, where an exception would skip the
+ * remaining callbacks or prevent the RPC future from completing.
+ *
  * <p>For internal use only.
  */
 @NullMarked
 @InternalApi
 class CompositeTracer extends BaseApiTracer {
+  private static final Logger LOGGER = Logger.getLogger(CompositeTracer.class.getName());
+
   private final List<ApiTracer> children;
 
   public CompositeTracer(List<ApiTracer> children) {
     this.children = ImmutableList.copyOf(children);
   }
 
+  /**
+   * Opens a scope on each child tracer in forward order and returns a composite scope that closes
+   * them in reverse (LIFO) order. Null scopes are ignored, preventing against implementations that
+   * break the non-null contract.
+   */
+  @SuppressWarnings("java:S2589")
   @Override
   public Scope inScope() {
     final List<Scope> childScopes = new ArrayList<>(children.size());
 
     try {
       for (ApiTracer child : children) {
-        childScopes.add(child.inScope());
+        Scope childScope = child.inScope();
+        if (childScope != null) {
+          childScopes.add(childScope);
+        }
       }
     } catch (RuntimeException e) {
       for (int i = childScopes.size() - 1; i >= 0; i--) {
@@ -89,25 +110,54 @@ class CompositeTracer extends BaseApiTracer {
     };
   }
 
+  /**
+   * Dispatches a completion callback to all child tracers in reverse order inside a best-effort
+   * {@link #inScope()}.
+   *
+   * <p>Completion callbacks are invoked from {@code BasicRetryingFuture.handleAttempt} and from
+   * future listeners. If entering or closing the scope threw there, the remaining callbacks would
+   * be skipped and, on the attempt path, the RPC future would never complete. Failures are logged
+   * at {@link Level#FINE} and the callbacks are dispatched without the scope instead.
+   */
+  private void dispatchCompletionCallback(Consumer<ApiTracer> callback) {
+    Scope scope = null;
+    try {
+      scope = inScope();
+    } catch (RuntimeException e) {
+      // Log at FINE and continue without a scope so completion callbacks still run.
+      LOGGER.log(Level.FINE, "Failed to enter tracer scope; dispatching callbacks without it", e);
+    }
+
+    try {
+      // Iterate in reverse (LIFO) order to mirror child initialization order.
+      for (int i = children.size() - 1; i >= 0; i--) {
+        callback.accept(children.get(i));
+      }
+    } finally {
+      if (scope != null) {
+        try {
+          scope.close();
+        } catch (RuntimeException e) {
+          // Log at FINE so scope-close errors cannot interrupt callback completion.
+          LOGGER.log(Level.FINE, "Failed to close tracer scope", e);
+        }
+      }
+    }
+  }
+
   @Override
   public void operationSucceeded() {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).operationSucceeded();
-    }
+    dispatchCompletionCallback(ApiTracer::operationSucceeded);
   }
 
   @Override
   public void operationCancelled() {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).operationCancelled();
-    }
+    dispatchCompletionCallback(ApiTracer::operationCancelled);
   }
 
   @Override
   public void operationFailed(Throwable error) {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).operationFailed(error);
-    }
+    dispatchCompletionCallback(child -> child.operationFailed(error));
   }
 
   @Override
@@ -134,44 +184,32 @@ class CompositeTracer extends BaseApiTracer {
 
   @Override
   public void attemptSucceeded() {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).attemptSucceeded();
-    }
+    dispatchCompletionCallback(ApiTracer::attemptSucceeded);
   }
 
   @Override
   public void attemptCancelled() {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).attemptCancelled();
-    }
+    dispatchCompletionCallback(ApiTracer::attemptCancelled);
   }
 
   @Override
   public void attemptFailed(Throwable error, org.threeten.bp.Duration delay) {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).attemptFailed(error, delay);
-    }
+    dispatchCompletionCallback(child -> child.attemptFailed(error, delay));
   }
 
   @Override
   public void attemptFailedDuration(Throwable error, java.time.Duration delay) {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).attemptFailedDuration(error, delay);
-    }
+    dispatchCompletionCallback(child -> child.attemptFailedDuration(error, delay));
   }
 
   @Override
   public void attemptFailedRetriesExhausted(Throwable error) {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).attemptFailedRetriesExhausted(error);
-    }
+    dispatchCompletionCallback(child -> child.attemptFailedRetriesExhausted(error));
   }
 
   @Override
   public void attemptPermanentFailure(Throwable error) {
-    for (int i = children.size() - 1; i >= 0; i--) {
-      children.get(i).attemptPermanentFailure(error);
-    }
+    dispatchCompletionCallback(child -> child.attemptPermanentFailure(error));
   }
 
   @Override

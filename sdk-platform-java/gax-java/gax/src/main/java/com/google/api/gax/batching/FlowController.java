@@ -111,8 +111,8 @@ public class FlowController {
    */
   public enum LimitExceededBehavior {
     /**
-     * Throws {@link MaxOutstandingElementCountReachedException} or {@link
-     * MaxOutstandingRequestBytesReachedException}.
+     * Throws {@link FlowController.MaxOutstandingElementCountReachedException} or {@link
+     * FlowController.MaxOutstandingRequestBytesReachedException}.
      *
      * <p>This might be appropriate in interactive scenarios. For example, a web server might catch
      * these exceptions and report to the user that the system is overloaded and that the user could

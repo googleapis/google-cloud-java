@@ -130,6 +130,16 @@ public final class Hash extends com.google.protobuf.GeneratedMessage
      * <code>SHA512 = 4;</code>
      */
     SHA512(4),
+    /**
+     *
+     *
+     * <pre>
+     * Use a dirsum_sha256 hash.
+     * </pre>
+     *
+     * <code>DIRSUM_SHA256 = 5;</code>
+     */
+    DIRSUM_SHA256(5),
     UNRECOGNIZED(-1),
     ;
 
@@ -198,6 +208,17 @@ public final class Hash extends com.google.protobuf.GeneratedMessage
      */
     public static final int SHA512_VALUE = 4;
 
+    /**
+     *
+     *
+     * <pre>
+     * Use a dirsum_sha256 hash.
+     * </pre>
+     *
+     * <code>DIRSUM_SHA256 = 5;</code>
+     */
+    public static final int DIRSUM_SHA256_VALUE = 5;
+
     public final int getNumber() {
       if (this == UNRECOGNIZED) {
         throw new java.lang.IllegalArgumentException(
@@ -232,6 +253,8 @@ public final class Hash extends com.google.protobuf.GeneratedMessage
           return GO_MODULE_H1;
         case 4:
           return SHA512;
+        case 5:
+          return DIRSUM_SHA256;
         default:
           return null;
       }

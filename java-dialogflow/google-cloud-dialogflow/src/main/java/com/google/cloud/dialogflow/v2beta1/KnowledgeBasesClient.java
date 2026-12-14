@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
  *   KnowledgeBaseName name =
  *       KnowledgeBaseName.ofProjectKnowledgeBaseName("[PROJECT]", "[KNOWLEDGE_BASE]");
@@ -211,8 +211,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of KnowledgeBasesSettings to
  * create(). For example:
@@ -224,12 +225,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * KnowledgeBasesSettings knowledgeBasesSettings =
  *     KnowledgeBasesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create(knowledgeBasesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * knowledgeBasesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -239,10 +243,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * KnowledgeBasesSettings knowledgeBasesSettings =
  *     KnowledgeBasesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create(knowledgeBasesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * knowledgeBasesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -253,10 +260,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * KnowledgeBasesSettings knowledgeBasesSettings =
  *     KnowledgeBasesSettings.newHttpJsonBuilder().build();
  * KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create(knowledgeBasesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * knowledgeBasesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -327,7 +336,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (KnowledgeBase element : knowledgeBasesClient.listKnowledgeBases(parent).iterateAll()) {
@@ -362,7 +371,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (KnowledgeBase element : knowledgeBasesClient.listKnowledgeBases(parent).iterateAll()) {
@@ -397,7 +406,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (KnowledgeBase element : knowledgeBasesClient.listKnowledgeBases(parent).iterateAll()) {
@@ -430,7 +439,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ListKnowledgeBasesRequest request =
    *       ListKnowledgeBasesRequest.newBuilder()
@@ -467,7 +476,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ListKnowledgeBasesRequest request =
    *       ListKnowledgeBasesRequest.newBuilder()
@@ -504,7 +513,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ListKnowledgeBasesRequest request =
    *       ListKnowledgeBasesRequest.newBuilder()
@@ -548,7 +557,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   KnowledgeBaseName name =
    *       KnowledgeBaseName.ofProjectKnowledgeBaseName("[PROJECT]", "[KNOWLEDGE_BASE]");
@@ -580,7 +589,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   String name =
    *       KnowledgeBaseName.ofProjectKnowledgeBaseName("[PROJECT]", "[KNOWLEDGE_BASE]").toString();
@@ -611,7 +620,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   GetKnowledgeBaseRequest request =
    *       GetKnowledgeBaseRequest.newBuilder()
@@ -644,7 +653,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   GetKnowledgeBaseRequest request =
    *       GetKnowledgeBaseRequest.newBuilder()
@@ -677,7 +686,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   KnowledgeBase knowledgeBase = KnowledgeBase.newBuilder().build();
@@ -714,7 +723,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   KnowledgeBase knowledgeBase = KnowledgeBase.newBuilder().build();
@@ -751,7 +760,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   KnowledgeBase knowledgeBase = KnowledgeBase.newBuilder().build();
@@ -787,7 +796,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   CreateKnowledgeBaseRequest request =
    *       CreateKnowledgeBaseRequest.newBuilder()
@@ -819,7 +828,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   CreateKnowledgeBaseRequest request =
    *       CreateKnowledgeBaseRequest.newBuilder()
@@ -852,7 +861,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   KnowledgeBaseName name =
    *       KnowledgeBaseName.ofProjectKnowledgeBaseName("[PROJECT]", "[KNOWLEDGE_BASE]");
@@ -886,7 +895,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   String name =
    *       KnowledgeBaseName.ofProjectKnowledgeBaseName("[PROJECT]", "[KNOWLEDGE_BASE]").toString();
@@ -918,7 +927,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   DeleteKnowledgeBaseRequest request =
    *       DeleteKnowledgeBaseRequest.newBuilder()
@@ -952,7 +961,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   DeleteKnowledgeBaseRequest request =
    *       DeleteKnowledgeBaseRequest.newBuilder()
@@ -986,7 +995,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   KnowledgeBase knowledgeBase = KnowledgeBase.newBuilder().build();
    *   KnowledgeBase response = knowledgeBasesClient.updateKnowledgeBase(knowledgeBase);
@@ -1016,7 +1025,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   KnowledgeBase knowledgeBase = KnowledgeBase.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1053,7 +1062,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   UpdateKnowledgeBaseRequest request =
    *       UpdateKnowledgeBaseRequest.newBuilder()
@@ -1085,7 +1094,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   UpdateKnowledgeBaseRequest request =
    *       UpdateKnowledgeBaseRequest.newBuilder()
@@ -1127,7 +1136,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1172,7 +1181,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1218,7 +1227,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1257,7 +1266,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = knowledgeBasesClient.getLocation(request);
@@ -1282,7 +1291,7 @@ public class KnowledgeBasesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KnowledgeBasesClient knowledgeBasesClient = KnowledgeBasesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = knowledgeBasesClient.getLocationCallable().futureCall(request);

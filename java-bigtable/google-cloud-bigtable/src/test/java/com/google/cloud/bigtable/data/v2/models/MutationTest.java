@@ -215,7 +215,9 @@ public class MutationTest {
     mergeToCellBuilder.setFamilyName("cf1");
     mergeToCellBuilder.getColumnQualifierBuilder().setRawValue(ByteString.copyFromUtf8("q"));
     mergeToCellBuilder.getTimestampBuilder().setRawTimestampMicros(10000);
-    mergeToCellBuilder.getInputBuilder().setRawValue(ByteString.copyFrom(Longs.toByteArray(1234L)));
+    mergeToCellBuilder
+        .getInputBuilder()
+        .setBytesValue(ByteString.copyFrom(Longs.toByteArray(1234L)));
 
     assertThat(actual).containsExactly(builder.build());
   }

@@ -269,7 +269,8 @@ class JavaWriterVisitorTest {
             .build();
     annotation.accept(writerVisitor);
     assertEquals(
-        "@ConditionalOnProperty(value = \"spring.cloud.gcp.language.enabled\", matchIfMissing = false)\n",
+        "@ConditionalOnProperty(value = \"spring.cloud.gcp.language.enabled\", matchIfMissing ="
+            + " false)\n",
         writerVisitor.write());
   }
 
@@ -966,7 +967,8 @@ class JavaWriterVisitorTest {
     JavaDocComment javaDocComment =
         JavaDocComment.builder()
             .addUnescapedComment(
-                "This resource reference needs to be CommentFormatted or it will fail: `bookShelves/*/`")
+                "This resource reference needs to be CommentFormatted or it will fail:"
+                    + " `bookShelves/*/`")
             .build();
 
     FormatException exceptionForIncorrectlyFormattedComment =

@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create()) {
  *   AnnotationName name = AnnotationName.of("[PROJECT]", "[LOCATION]", "[ANNOTATION]");
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCollectorAsync(CreateCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCollectorAsync(LocationName parent, Collector collector, String collectorId)
  *           <li><p> createCollectorAsync(String parent, Collector collector, String collectorId)
@@ -103,7 +103,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAnnotationAsync(CreateAnnotationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAnnotationAsync(LocationName parent, Annotation annotation)
  *           <li><p> createAnnotationAsync(String parent, Annotation annotation)
@@ -181,7 +181,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCollectorAsync(UpdateCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCollectorAsync(Collector collector, FieldMask updateMask)
  *      </ul>
@@ -200,7 +200,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCollectorAsync(DeleteCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCollectorAsync(CollectorName name)
  *           <li><p> deleteCollectorAsync(String name)
@@ -220,7 +220,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resumeCollectorAsync(ResumeCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resumeCollectorAsync(CollectorName name)
  *           <li><p> resumeCollectorAsync(String name)
@@ -240,7 +240,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> registerCollectorAsync(RegisterCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> registerCollectorAsync(CollectorName name)
  *           <li><p> registerCollectorAsync(String name)
@@ -260,7 +260,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> pauseCollectorAsync(PauseCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> pauseCollectorAsync(CollectorName name)
  *           <li><p> pauseCollectorAsync(String name)
@@ -306,8 +306,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RapidMigrationAssessmentSettings to create(). For example:
@@ -319,13 +320,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
  *     RapidMigrationAssessmentSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rapidMigrationAssessmentClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -335,11 +339,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
  *     RapidMigrationAssessmentSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rapidMigrationAssessmentClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -350,11 +357,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
  *     RapidMigrationAssessmentSettings.newHttpJsonBuilder().build();
  * RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rapidMigrationAssessmentClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -449,7 +458,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -488,7 +497,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -527,7 +536,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateCollectorRequest request =
@@ -561,7 +570,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateCollectorRequest request =
@@ -595,7 +604,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateCollectorRequest request =
@@ -627,7 +636,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -662,7 +671,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -694,7 +703,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateAnnotationRequest request =
@@ -726,7 +735,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateAnnotationRequest request =
@@ -758,7 +767,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateAnnotationRequest request =
@@ -789,7 +798,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   AnnotationName name = AnnotationName.of("[PROJECT]", "[LOCATION]", "[ANNOTATION]");
@@ -817,7 +826,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = AnnotationName.of("[PROJECT]", "[LOCATION]", "[ANNOTATION]").toString();
@@ -844,7 +853,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetAnnotationRequest request =
@@ -873,7 +882,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetAnnotationRequest request =
@@ -902,7 +911,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -934,7 +943,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -963,7 +972,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListCollectorsRequest request =
@@ -999,7 +1008,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListCollectorsRequest request =
@@ -1035,7 +1044,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListCollectorsRequest request =
@@ -1078,7 +1087,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1106,7 +1115,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1133,7 +1142,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetCollectorRequest request =
@@ -1162,7 +1171,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetCollectorRequest request =
@@ -1191,7 +1200,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   Collector collector = Collector.newBuilder().build();
@@ -1229,7 +1238,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   UpdateCollectorRequest request =
@@ -1261,7 +1270,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   UpdateCollectorRequest request =
@@ -1293,7 +1302,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   UpdateCollectorRequest request =
@@ -1325,7 +1334,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1355,7 +1364,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1383,7 +1392,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   DeleteCollectorRequest request =
@@ -1415,7 +1424,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   DeleteCollectorRequest request =
@@ -1447,7 +1456,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   DeleteCollectorRequest request =
@@ -1477,7 +1486,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1506,7 +1515,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1533,7 +1542,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ResumeCollectorRequest request =
@@ -1564,7 +1573,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ResumeCollectorRequest request =
@@ -1595,7 +1604,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ResumeCollectorRequest request =
@@ -1625,7 +1634,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1656,7 +1665,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1683,7 +1692,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   RegisterCollectorRequest request =
@@ -1714,7 +1723,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   RegisterCollectorRequest request =
@@ -1745,7 +1754,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   RegisterCollectorRequest request =
@@ -1775,7 +1784,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1804,7 +1813,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1831,7 +1840,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   PauseCollectorRequest request =
@@ -1862,7 +1871,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   PauseCollectorRequest request =
@@ -1893,7 +1902,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   PauseCollectorRequest request =
@@ -1923,7 +1932,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListLocationsRequest request =
@@ -1957,7 +1966,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListLocationsRequest request =
@@ -1992,7 +2001,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListLocationsRequest request =
@@ -2033,7 +2042,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2059,7 +2068,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

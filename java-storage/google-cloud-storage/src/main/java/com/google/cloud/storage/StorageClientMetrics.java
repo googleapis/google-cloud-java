@@ -121,7 +121,8 @@ final class StorageClientMetrics implements AutoCloseable {
           OpenTelemetryBootstrappingUtils.createDefaultClientMeterProvider(
               options.getHost(),
               options.getProjectId(),
-              options.getUniverseDomain(),
+              options.getConfiguredUniverseDomain(),
+              options.getCredentials(),
               options.getMetricInterval(),
               options instanceof GrpcStorageOptions ? "grpc" : "json");
       mp = ownedMeterProvider;
@@ -347,8 +348,8 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .histogramBuilder(METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)
               .setDescription(
-                  "Time since the last received response on a streaming read attempt that was"
-                      + " aborted by a client-side stall timeout.")
+                  "Time since the last received response (or call start) on a streaming read"
+                      + " attempt that was aborted by a client-side stall timeout.")
               .setUnit("s")
               .setExplicitBucketBoundariesAdvice(
                   OpenTelemetryBootstrappingUtils.latencyHistogramBoundaries())
@@ -538,7 +539,7 @@ final class StorageClientMetrics implements AutoCloseable {
   }
 
   void recordServerDuration(
-      Context otelContext, double durationSeconds, String operationName, String networkPath) {
+      Context otelContext, String operationName, double durationSeconds, String networkPath) {
     if (serverDuration == null) {
       return;
     }
