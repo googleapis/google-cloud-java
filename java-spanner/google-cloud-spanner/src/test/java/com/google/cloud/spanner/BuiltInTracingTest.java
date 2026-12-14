@@ -33,6 +33,7 @@ import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
@@ -1386,21 +1387,10 @@ public class BuiltInTracingTest {
     SpannerOptions options =
         createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
 
-    List<String> messages =
-        captureLogs(
-            Level.INFO,
-            () -> {
-              try (Spanner spanner = options.getService()) {
-                assertFalse(options.isEndToEndTracingEnabled());
-                assertThrows(SpannerException.class, () -> executeSelect1(spanner));
-              }
-            });
-
-    assertEquals(
-        Collections.singletonList(
-            "Built-in tracing is enabled, but it is not used with credentials of another universe"
-                + " domain."),
-        messages);
+    assertBuiltInTracingIsNotUsed(options, "credentials of another universe domain");
+    try (Spanner spanner = options.getService()) {
+      assertThrows(SpannerException.class, () -> executeSelect1(spanner));
+    }
     assertEquals(0, exporters.get());
     assertTrue(exportedSpans.isEmpty());
   }
@@ -1418,18 +1408,25 @@ public class BuiltInTracingTest {
     SpannerOptions options =
         createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
 
-    List<String> messages =
-        captureLogs(
-            Level.INFO,
-            () -> assertFalse(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk));
-
-    assertEquals(
-        Collections.singletonList(
-            "Built-in tracing is enabled, but it is not used with credentials of an unknown"
-                + " universe domain."),
-        messages);
+    assertBuiltInTracingIsNotUsed(options, "credentials of an unknown universe domain");
     assertEquals(0, exporters.get());
-    assertFalse(options.isEndToEndTracingEnabled());
+  }
+
+  @Test
+  public void builtInTracingIsNotUsedWhenReadingTheUniverseDomainOfTheCredentialsFails() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        new GoogleCredentials() {
+          @Override
+          public String getUniverseDomain() {
+            throw new IllegalStateException("test");
+          }
+        };
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertBuiltInTracingIsNotUsed(options, "credentials of an unknown universe domain");
+    assertEquals(0, exporters.get());
   }
 
   @Test
@@ -1437,6 +1434,23 @@ public class BuiltInTracingTest {
     AtomicInteger exporters = countCreatedExporters();
     GoogleCredentials credentials =
         ComputeEngineCredentials.newBuilder().setUniverseDomain("example.com").build();
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertTrue(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk);
+    assertEquals(1, exporters.get());
+  }
+
+  @Test
+  public void universeDomainOfImpersonatedComputeEngineCredentialsIsNotChecked() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        ImpersonatedCredentials.create(
+            ComputeEngineCredentials.newBuilder().setUniverseDomain("example.com").build(),
+            "test@test-project.iam.gserviceaccount.com",
+            null,
+            Collections.emptyList(),
+            3600);
     SpannerOptions options =
         createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
 
