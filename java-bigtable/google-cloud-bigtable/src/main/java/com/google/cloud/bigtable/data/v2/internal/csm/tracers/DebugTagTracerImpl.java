@@ -23,12 +23,13 @@ import java.util.Optional;
 
 public class DebugTagTracerImpl extends DebugTagTracer {
 
-  private final MetricRegistry.RecorderRegistry registry;
+  private final MetricRegistry.InternalRecorderRegistry registry;
   private final ClientInfo clientInfo;
 
   private Optional<ClientConfigurationManager> manager = Optional.empty();
 
-  public DebugTagTracerImpl(ClientInfo clientInfo, MetricRegistry.RecorderRegistry registry) {
+  public DebugTagTracerImpl(
+      ClientInfo clientInfo, MetricRegistry.InternalRecorderRegistry registry) {
     this.clientInfo = clientInfo;
     this.registry = registry;
   }

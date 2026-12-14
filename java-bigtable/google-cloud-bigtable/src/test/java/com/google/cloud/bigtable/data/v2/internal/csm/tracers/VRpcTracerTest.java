@@ -38,7 +38,7 @@ import com.google.cloud.bigtable.data.v2.internal.api.UnaryResponseFuture;
 import com.google.cloud.bigtable.data.v2.internal.channels.ChannelPool;
 import com.google.cloud.bigtable.data.v2.internal.channels.SingleChannelPool;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricsImpl;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
@@ -106,7 +106,7 @@ public class VRpcTracerTest {
   private SessionPoolInfo poolInfo;
 
   private MetricRegistry metricRegistry;
-  private RecorderRegistry recorderRegistry;
+  private InternalRecorderRegistry recorderRegistry;
   private InMemoryMetricReader metricReader;
   private MetricsImpl metrics;
   private Session session;

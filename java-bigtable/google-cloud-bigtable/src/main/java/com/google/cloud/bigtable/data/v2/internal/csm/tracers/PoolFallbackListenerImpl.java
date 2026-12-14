@@ -15,14 +15,14 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 
 public class PoolFallbackListenerImpl implements PoolFallbackListener {
-  private final RecorderRegistry registry;
+  private final InternalRecorderRegistry registry;
   private final ClientInfo clientInfo;
 
-  public PoolFallbackListenerImpl(RecorderRegistry registry, ClientInfo clientInfo) {
+  public PoolFallbackListenerImpl(InternalRecorderRegistry registry, ClientInfo clientInfo) {
     this.registry = registry;
     this.clientInfo = clientInfo;
   }
