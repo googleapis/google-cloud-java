@@ -650,11 +650,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
   }
 
   private static boolean isAwaitingInlinedBeginTransaction(ResultSet delegate) {
-    try {
-      return StreamingUtil.isAwaitingInlinedBeginTransaction(delegate);
-    } catch (Throwable throwable) {
-      return false;
-    }
+    return delegate != null && StreamingUtil.isAwaitingInlinedBeginTransaction(delegate);
   }
 
   @GuardedBy("monitor")
