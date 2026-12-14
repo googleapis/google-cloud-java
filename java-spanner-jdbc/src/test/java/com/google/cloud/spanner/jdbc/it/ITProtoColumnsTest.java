@@ -141,8 +141,8 @@ public class ITProtoColumnsTest {
     try (Connection connection = DriverManager.getConnection(url);
         PreparedStatement ps =
             connection.prepareStatement(
-                "INSERT INTO Types"
-                    + " (RowID, ProtoMessage, ProtoEnum, ProtoMessageArray, ProtoEnumArray) VALUES (?, ?, ?, ?, ?)")) {
+                "INSERT INTO Types (RowID, ProtoMessage, ProtoEnum, ProtoMessageArray,"
+                    + " ProtoEnumArray) VALUES (?, ?, ?, ?, ?)")) {
       ps.setInt(1, 1);
       ps.setObject(2, singerInfo, ProtoMessageType.INSTANCE);
       ps.setObject(3, singerGenre, ProtoEnumType.INSTANCE);
@@ -175,8 +175,8 @@ public class ITProtoColumnsTest {
     try (Connection connection = DriverManager.getConnection(url);
         PreparedStatement ps =
             connection.prepareStatement(
-                "INSERT INTO Types"
-                    + " (RowID, ProtoMessage, ProtoEnum, ProtoMessageArray, ProtoEnumArray) VALUES (?, ?, ?, ?, ?)")) {
+                "INSERT INTO Types (RowID, ProtoMessage, ProtoEnum, ProtoMessageArray,"
+                    + " ProtoEnumArray) VALUES (?, ?, ?, ?, ?)")) {
       ps.setInt(1, 2);
       ps.setObject(2, null, ProtoMessageType.INSTANCE);
       ps.setObject(3, null, ProtoEnumType.INSTANCE);

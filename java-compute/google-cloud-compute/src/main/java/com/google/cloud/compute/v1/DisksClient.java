@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DisksClient disksClient = DisksClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -78,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addResourcePoliciesAsync(AddResourcePoliciesDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addResourcePoliciesAsync(String project, String zone, String disk, DisksAddResourcePoliciesRequest disksAddResourcePoliciesRequestResource)
  *      </ul>
@@ -117,7 +117,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkInsertAsync(BulkInsertDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkInsertAsync(String project, String zone, BulkInsertDiskResource bulkInsertDiskResourceResource)
  *      </ul>
@@ -136,7 +136,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkSetLabelsAsync(BulkSetLabelsDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkSetLabelsAsync(String project, String zone, BulkZoneSetLabelsRequest bulkZoneSetLabelsRequestResource)
  *      </ul>
@@ -155,7 +155,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSnapshotAsync(CreateSnapshotDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSnapshotAsync(String project, String zone, String disk, Snapshot snapshotResource)
  *      </ul>
@@ -174,7 +174,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String zone, String disk)
  *      </ul>
@@ -229,7 +229,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String zone, Disk diskResource)
  *      </ul>
@@ -267,7 +267,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeResourcePoliciesAsync(RemoveResourcePoliciesDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeResourcePoliciesAsync(String project, String zone, String disk, DisksRemoveResourcePoliciesRequest disksRemoveResourcePoliciesRequestResource)
  *      </ul>
@@ -286,7 +286,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resizeAsync(ResizeDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resizeAsync(String project, String zone, String disk, DisksResizeRequest disksResizeRequestResource)
  *      </ul>
@@ -323,7 +323,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String zone, String resource, ZoneSetLabelsRequest zoneSetLabelsRequestResource)
  *      </ul>
@@ -342,7 +342,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startAsyncReplicationAsync(StartAsyncReplicationDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startAsyncReplicationAsync(String project, String zone, String disk, DisksStartAsyncReplicationRequest disksStartAsyncReplicationRequestResource)
  *      </ul>
@@ -361,7 +361,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopAsyncReplicationAsync(StopAsyncReplicationDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopAsyncReplicationAsync(String project, String zone, String disk)
  *      </ul>
@@ -380,7 +380,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopGroupAsyncReplicationAsync(StopGroupAsyncReplicationDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopGroupAsyncReplicationAsync(String project, String zone, DisksStopGroupAsyncReplicationResource disksStopGroupAsyncReplicationResourceResource)
  *      </ul>
@@ -417,7 +417,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAsync(UpdateDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String zone, String disk, Disk diskResource)
  *      </ul>
@@ -436,7 +436,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateKmsKeyAsync(UpdateKmsKeyDiskRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateKmsKeyAsync(String project, String zone, String disk, DiskUpdateKmsKeyRequest diskUpdateKmsKeyRequestResource)
  *      </ul>
@@ -452,8 +452,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DisksSettings to create(). For
  * example:
@@ -465,12 +466,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DisksSettings disksSettings =
  *     DisksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DisksClient disksClient = DisksClient.create(disksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * disksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -480,9 +484,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DisksSettings disksSettings = DisksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DisksClient disksClient = DisksClient.create(disksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * disksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -548,7 +555,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -596,7 +603,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   AddResourcePoliciesDiskRequest request =
    *       AddResourcePoliciesDiskRequest.newBuilder()
@@ -631,7 +638,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   AddResourcePoliciesDiskRequest request =
    *       AddResourcePoliciesDiskRequest.newBuilder()
@@ -666,7 +673,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   AddResourcePoliciesDiskRequest request =
    *       AddResourcePoliciesDiskRequest.newBuilder()
@@ -702,7 +709,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, DisksScopedList> element :
@@ -735,7 +742,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   AggregatedListDisksRequest request =
    *       AggregatedListDisksRequest.newBuilder()
@@ -775,7 +782,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   AggregatedListDisksRequest request =
    *       AggregatedListDisksRequest.newBuilder()
@@ -815,7 +822,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   AggregatedListDisksRequest request =
    *       AggregatedListDisksRequest.newBuilder()
@@ -858,7 +865,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -896,7 +903,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   BulkInsertDiskRequest request =
    *       BulkInsertDiskRequest.newBuilder()
@@ -928,7 +935,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   BulkInsertDiskRequest request =
    *       BulkInsertDiskRequest.newBuilder()
@@ -960,7 +967,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   BulkInsertDiskRequest request =
    *       BulkInsertDiskRequest.newBuilder()
@@ -991,7 +998,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1030,7 +1037,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   BulkSetLabelsDiskRequest request =
    *       BulkSetLabelsDiskRequest.newBuilder()
@@ -1064,7 +1071,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   BulkSetLabelsDiskRequest request =
    *       BulkSetLabelsDiskRequest.newBuilder()
@@ -1098,7 +1105,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   BulkSetLabelsDiskRequest request =
    *       BulkSetLabelsDiskRequest.newBuilder()
@@ -1131,7 +1138,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1173,7 +1180,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   CreateSnapshotDiskRequest request =
    *       CreateSnapshotDiskRequest.newBuilder()
@@ -1209,7 +1216,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   CreateSnapshotDiskRequest request =
    *       CreateSnapshotDiskRequest.newBuilder()
@@ -1245,7 +1252,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   CreateSnapshotDiskRequest request =
    *       CreateSnapshotDiskRequest.newBuilder()
@@ -1279,7 +1286,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1313,7 +1320,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   DeleteDiskRequest request =
    *       DeleteDiskRequest.newBuilder()
@@ -1346,7 +1353,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   DeleteDiskRequest request =
    *       DeleteDiskRequest.newBuilder()
@@ -1380,7 +1387,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   DeleteDiskRequest request =
    *       DeleteDiskRequest.newBuilder()
@@ -1410,7 +1417,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1441,7 +1448,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   GetDiskRequest request =
    *       GetDiskRequest.newBuilder()
@@ -1471,7 +1478,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   GetDiskRequest request =
    *       GetDiskRequest.newBuilder()
@@ -1501,7 +1508,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1537,7 +1544,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   GetIamPolicyDiskRequest request =
    *       GetIamPolicyDiskRequest.newBuilder()
@@ -1569,7 +1576,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   GetIamPolicyDiskRequest request =
    *       GetIamPolicyDiskRequest.newBuilder()
@@ -1602,7 +1609,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1641,7 +1648,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   InsertDiskRequest request =
    *       InsertDiskRequest.newBuilder()
@@ -1676,7 +1683,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   InsertDiskRequest request =
    *       InsertDiskRequest.newBuilder()
@@ -1712,7 +1719,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   InsertDiskRequest request =
    *       InsertDiskRequest.newBuilder()
@@ -1743,7 +1750,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1774,7 +1781,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   ListDisksRequest request =
    *       ListDisksRequest.newBuilder()
@@ -1809,7 +1816,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   ListDisksRequest request =
    *       ListDisksRequest.newBuilder()
@@ -1843,7 +1850,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   ListDisksRequest request =
    *       ListDisksRequest.newBuilder()
@@ -1884,7 +1891,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -1932,7 +1939,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   RemoveResourcePoliciesDiskRequest request =
    *       RemoveResourcePoliciesDiskRequest.newBuilder()
@@ -1966,7 +1973,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   RemoveResourcePoliciesDiskRequest request =
    *       RemoveResourcePoliciesDiskRequest.newBuilder()
@@ -2000,7 +2007,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   RemoveResourcePoliciesDiskRequest request =
    *       RemoveResourcePoliciesDiskRequest.newBuilder()
@@ -2034,7 +2041,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2074,7 +2081,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   ResizeDiskRequest request =
    *       ResizeDiskRequest.newBuilder()
@@ -2106,7 +2113,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   ResizeDiskRequest request =
    *       ResizeDiskRequest.newBuilder()
@@ -2139,7 +2146,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   ResizeDiskRequest request =
    *       ResizeDiskRequest.newBuilder()
@@ -2170,7 +2177,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2213,7 +2220,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   SetIamPolicyDiskRequest request =
    *       SetIamPolicyDiskRequest.newBuilder()
@@ -2244,7 +2251,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   SetIamPolicyDiskRequest request =
    *       SetIamPolicyDiskRequest.newBuilder()
@@ -2275,7 +2282,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2319,7 +2326,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   SetLabelsDiskRequest request =
    *       SetLabelsDiskRequest.newBuilder()
@@ -2352,7 +2359,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   SetLabelsDiskRequest request =
    *       SetLabelsDiskRequest.newBuilder()
@@ -2386,7 +2393,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   SetLabelsDiskRequest request =
    *       SetLabelsDiskRequest.newBuilder()
@@ -2417,7 +2424,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2464,7 +2471,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StartAsyncReplicationDiskRequest request =
    *       StartAsyncReplicationDiskRequest.newBuilder()
@@ -2498,7 +2505,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StartAsyncReplicationDiskRequest request =
    *       StartAsyncReplicationDiskRequest.newBuilder()
@@ -2532,7 +2539,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StartAsyncReplicationDiskRequest request =
    *       StartAsyncReplicationDiskRequest.newBuilder()
@@ -2565,7 +2572,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2601,7 +2608,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StopAsyncReplicationDiskRequest request =
    *       StopAsyncReplicationDiskRequest.newBuilder()
@@ -2633,7 +2640,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StopAsyncReplicationDiskRequest request =
    *       StopAsyncReplicationDiskRequest.newBuilder()
@@ -2665,7 +2672,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StopAsyncReplicationDiskRequest request =
    *       StopAsyncReplicationDiskRequest.newBuilder()
@@ -2697,7 +2704,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2743,7 +2750,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StopGroupAsyncReplicationDiskRequest request =
    *       StopGroupAsyncReplicationDiskRequest.newBuilder()
@@ -2777,7 +2784,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StopGroupAsyncReplicationDiskRequest request =
    *       StopGroupAsyncReplicationDiskRequest.newBuilder()
@@ -2811,7 +2818,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   StopGroupAsyncReplicationDiskRequest request =
    *       StopGroupAsyncReplicationDiskRequest.newBuilder()
@@ -2844,7 +2851,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2888,7 +2895,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   TestIamPermissionsDiskRequest request =
    *       TestIamPermissionsDiskRequest.newBuilder()
@@ -2919,7 +2926,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   TestIamPermissionsDiskRequest request =
    *       TestIamPermissionsDiskRequest.newBuilder()
@@ -2952,7 +2959,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -2992,7 +2999,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   UpdateDiskRequest request =
    *       UpdateDiskRequest.newBuilder()
@@ -3027,7 +3034,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   UpdateDiskRequest request =
    *       UpdateDiskRequest.newBuilder()
@@ -3063,7 +3070,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   UpdateDiskRequest request =
    *       UpdateDiskRequest.newBuilder()
@@ -3097,7 +3104,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -3142,7 +3149,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   UpdateKmsKeyDiskRequest request =
    *       UpdateKmsKeyDiskRequest.newBuilder()
@@ -3176,7 +3183,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   UpdateKmsKeyDiskRequest request =
    *       UpdateKmsKeyDiskRequest.newBuilder()
@@ -3210,7 +3217,7 @@ public class DisksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DisksClient disksClient = DisksClient.create()) {
    *   UpdateKmsKeyDiskRequest request =
    *       UpdateKmsKeyDiskRequest.newBuilder()

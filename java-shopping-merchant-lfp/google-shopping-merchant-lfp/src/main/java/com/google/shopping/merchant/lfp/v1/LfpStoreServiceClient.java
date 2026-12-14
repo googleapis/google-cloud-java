@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
  *   LfpStoreName name = LfpStoreName.of("[ACCOUNT]", "[TARGET_MERCHANT]", "[STORE_CODE]");
  *   LfpStore response = lfpStoreServiceClient.getLfpStore(name);
@@ -149,8 +149,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LfpStoreServiceSettings to
  * create(). For example:
@@ -162,13 +163,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LfpStoreServiceSettings lfpStoreServiceSettings =
  *     LfpStoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LfpStoreServiceClient lfpStoreServiceClient =
  *     LfpStoreServiceClient.create(lfpStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lfpStoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -178,11 +182,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LfpStoreServiceSettings lfpStoreServiceSettings =
  *     LfpStoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LfpStoreServiceClient lfpStoreServiceClient =
  *     LfpStoreServiceClient.create(lfpStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lfpStoreServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -193,11 +200,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LfpStoreServiceSettings lfpStoreServiceSettings =
  *     LfpStoreServiceSettings.newHttpJsonBuilder().build();
  * LfpStoreServiceClient lfpStoreServiceClient =
  *     LfpStoreServiceClient.create(lfpStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lfpStoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -264,7 +273,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   LfpStoreName name = LfpStoreName.of("[ACCOUNT]", "[TARGET_MERCHANT]", "[STORE_CODE]");
    *   LfpStore response = lfpStoreServiceClient.getLfpStore(name);
@@ -292,7 +301,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   String name = LfpStoreName.of("[ACCOUNT]", "[TARGET_MERCHANT]", "[STORE_CODE]").toString();
    *   LfpStore response = lfpStoreServiceClient.getLfpStore(name);
@@ -319,7 +328,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   GetLfpStoreRequest request =
    *       GetLfpStoreRequest.newBuilder()
@@ -347,7 +356,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   GetLfpStoreRequest request =
    *       GetLfpStoreRequest.newBuilder()
@@ -375,7 +384,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   LfpStore lfpStore = LfpStore.newBuilder().build();
@@ -408,7 +417,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   LfpStore lfpStore = LfpStore.newBuilder().build();
@@ -438,7 +447,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   InsertLfpStoreRequest request =
    *       InsertLfpStoreRequest.newBuilder()
@@ -468,7 +477,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   InsertLfpStoreRequest request =
    *       InsertLfpStoreRequest.newBuilder()
@@ -497,7 +506,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   LfpStoreName name = LfpStoreName.of("[ACCOUNT]", "[TARGET_MERCHANT]", "[STORE_CODE]");
    *   lfpStoreServiceClient.deleteLfpStore(name);
@@ -525,7 +534,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   String name = LfpStoreName.of("[ACCOUNT]", "[TARGET_MERCHANT]", "[STORE_CODE]").toString();
    *   lfpStoreServiceClient.deleteLfpStore(name);
@@ -552,7 +561,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   DeleteLfpStoreRequest request =
    *       DeleteLfpStoreRequest.newBuilder()
@@ -580,7 +589,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   DeleteLfpStoreRequest request =
    *       DeleteLfpStoreRequest.newBuilder()
@@ -607,7 +616,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (LfpStore element : lfpStoreServiceClient.listLfpStores(parent).iterateAll()) {
@@ -638,7 +647,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (LfpStore element : lfpStoreServiceClient.listLfpStores(parent).iterateAll()) {
@@ -666,7 +675,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   ListLfpStoresRequest request =
    *       ListLfpStoresRequest.newBuilder()
@@ -699,7 +708,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   ListLfpStoresRequest request =
    *       ListLfpStoresRequest.newBuilder()
@@ -733,7 +742,7 @@ public class LfpStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpStoreServiceClient lfpStoreServiceClient = LfpStoreServiceClient.create()) {
    *   ListLfpStoresRequest request =
    *       ListLfpStoresRequest.newBuilder()

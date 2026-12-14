@@ -18,9 +18,9 @@ package com.google.cloud.support.v2beta.samples;
 
 // [START cloudsupport_v2beta_generated_CaseAttachmentService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.support.v2beta.CaseAttachmentServiceClient;
 import com.google.cloud.support.v2beta.CaseAttachmentServiceSettings;
-import com.google.cloud.support.v2beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     CaseAttachmentServiceSettings caseAttachmentServiceSettings =
         CaseAttachmentServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     CaseAttachmentServiceClient caseAttachmentServiceClient =
         CaseAttachmentServiceClient.create(caseAttachmentServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    caseAttachmentServiceClient.close();
   }
 }
 // [END cloudsupport_v2beta_generated_CaseAttachmentService_Create_SetCredentialsProvider_sync]

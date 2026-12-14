@@ -18,6 +18,9 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import com.google.common.collect.ImmutableList;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -417,6 +420,18 @@ public final class StorageClientMetricsTest {
   public void createContext_nullMetrics_returnsNull() {
     assertThat(StorageClientMetrics.createContext(null, "GetObject")).isNull();
     assertThat(StorageClientMetrics.createMultiStepContext(null, "WriteObject")).isNull();
+  }
+
+  @Test
+  public void monotonicClock_currentMillisClock_fallsBackToNanoClock() {
+    assertThat(StorageClientMetrics.monotonicClock(CurrentMillisClock.getDefaultClock()))
+        .isSameInstanceAs(NanoClock.getDefaultClock());
+  }
+
+  @Test
+  public void monotonicClock_nonMillisClock_returnsSameInstance() {
+    ApiClock clock = TestApiClock.of();
+    assertThat(StorageClientMetrics.monotonicClock(clock)).isSameInstanceAs(clock);
   }
 
   static final class TestMetricReader implements MetricReader {

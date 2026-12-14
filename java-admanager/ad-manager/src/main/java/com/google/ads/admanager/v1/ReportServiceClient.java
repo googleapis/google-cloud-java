@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
  *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
  *   Report response = reportServiceClient.getReport(name);
@@ -152,7 +152,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runReportAsync(RunReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runReportAsync(ReportName name)
  *           <li><p> runReportAsync(String name)
@@ -188,8 +188,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ReportServiceSettings to
  * create(). For example:
@@ -201,12 +202,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReportServiceSettings reportServiceSettings =
  *     ReportServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReportServiceClient reportServiceClient = ReportServiceClient.create(reportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reportServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -216,10 +220,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReportServiceSettings reportServiceSettings =
  *     ReportServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReportServiceClient reportServiceClient = ReportServiceClient.create(reportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reportServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -297,7 +304,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
    *   Report response = reportServiceClient.getReport(name);
@@ -325,7 +332,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String name = ReportName.of("[NETWORK_CODE]", "[REPORT]").toString();
    *   Report response = reportServiceClient.getReport(name);
@@ -352,7 +359,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -380,7 +387,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -407,7 +414,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Report element : reportServiceClient.listReports(parent).iterateAll()) {
@@ -439,7 +446,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Report element : reportServiceClient.listReports(parent).iterateAll()) {
@@ -468,7 +475,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -503,7 +510,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -538,7 +545,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -579,7 +586,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Report report = Report.newBuilder().build();
@@ -612,7 +619,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Report report = Report.newBuilder().build();
@@ -642,7 +649,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -671,7 +678,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -699,7 +706,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   Report report = Report.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -728,7 +735,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   UpdateReportRequest request =
    *       UpdateReportRequest.newBuilder()
@@ -757,7 +764,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   UpdateReportRequest request =
    *       UpdateReportRequest.newBuilder()
@@ -789,7 +796,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
    *   RunReportResponse response = reportServiceClient.runReportAsync(name).get();
@@ -821,7 +828,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String name = ReportName.of("[NETWORK_CODE]", "[REPORT]").toString();
    *   RunReportResponse response = reportServiceClient.runReportAsync(name).get();
@@ -851,7 +858,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   RunReportRequest request =
    *       RunReportRequest.newBuilder()
@@ -884,7 +891,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   RunReportRequest request =
    *       RunReportRequest.newBuilder()
@@ -917,7 +924,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   RunReportRequest request =
    *       RunReportRequest.newBuilder()
@@ -946,7 +953,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String name = "name3373707";
    *   for (ReportDataTable.Row element :
@@ -979,7 +986,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   FetchReportResultRowsRequest request =
    *       FetchReportResultRowsRequest.newBuilder()
@@ -1015,7 +1022,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   FetchReportResultRowsRequest request =
    *       FetchReportResultRowsRequest.newBuilder()
@@ -1050,7 +1057,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   FetchReportResultRowsRequest request =
    *       FetchReportResultRowsRequest.newBuilder()

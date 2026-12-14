@@ -60,42 +60,6 @@ public interface CompanyOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: [Company][google.ads.admanager.v1.Company] ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 company_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Company.company_id is deprecated. See
-   *     google/ads/admanager/v1/company_messages.proto;l=47
-   * @return Whether the companyId field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasCompanyId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: [Company][google.ads.admanager.v1.Company] ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 company_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Company.company_id is deprecated. See
-   *     google/ads/admanager/v1/company_messages.proto;l=47
-   * @return The companyId.
-   */
-  @java.lang.Deprecated
-  long getCompanyId();
-
-  /**
-   *
-   *
-   * <pre>
    * Required. The display name of the
    * [Company][google.ads.admanager.v1.Company].
    *

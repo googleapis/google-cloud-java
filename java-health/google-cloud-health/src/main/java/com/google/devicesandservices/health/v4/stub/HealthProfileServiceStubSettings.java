@@ -85,8 +85,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getProfile:
  *
  * <pre>{@code
@@ -94,7 +94,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HealthProfileServiceStubSettings.Builder healthProfileServiceSettingsBuilder =
  *     HealthProfileServiceStubSettings.newBuilder();
  * healthProfileServiceSettingsBuilder
@@ -117,9 +117,8 @@ import org.jspecify.annotations.Nullable;
  *     healthProfileServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -130,18 +129,27 @@ public class HealthProfileServiceStubSettings
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
       ImmutableList.<String>builder()
           .add("https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly")
+          .add("https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.ecg.readonly")
           .add(
               "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly")
+          .add(
+              "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.irn.readonly")
+          .add("https://www.googleapis.com/auth/googlehealth.location.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly")
+          .add("https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.mindfulness.readonly")
+          .add("https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly")
+          .add("https://www.googleapis.com/auth/googlehealth.nutrition.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.profile.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.profile.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly")
+          .add("https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.settings.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.settings.writeonly")
           .add("https://www.googleapis.com/auth/googlehealth.sleep.readonly")
+          .add("https://www.googleapis.com/auth/googlehealth.sleep.writeonly")
           .build();
 
   private final UnaryCallSettings<GetProfileRequest, Profile> getProfileSettings;

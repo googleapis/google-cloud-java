@@ -22,7 +22,7 @@ import com.google.common.collect.ImmutableMap;
  * The type of a Datastore property.
  *
  * @see <a
- *     href="http://cloud.google.com/datastore/docs/concepts/entities#Datastore_Properties_and_value_types">Google
+ *     href="https://docs.cloud.google.com/datastore/docs/concepts/entities#properties_and_value_types">Google
  *     Cloud Datastore types</a>
  */
 public enum ValueType {
@@ -36,7 +36,7 @@ public enum ValueType {
   /** Represents an entity value. */
   ENTITY(EntityValue.MARSHALLER),
 
-  /** Represents a {@code list} of {@link Value}s. */
+  /** Represents a {@code list} of {@link com.google.cloud.datastore.Value Value}s. */
   LIST(ListValue.MARSHALLER),
 
   /** Represents a {@code key} as a value. */

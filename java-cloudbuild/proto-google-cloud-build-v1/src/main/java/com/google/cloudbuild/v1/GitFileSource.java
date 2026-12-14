@@ -136,6 +136,16 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
      * <code>GITLAB = 4;</code>
      */
     GITLAB(4),
+    /**
+     *
+     *
+     * <pre>
+     * A Bitbucket Cloud-hosted repo.
+     * </pre>
+     *
+     * <code>BITBUCKET_CLOUD = 5;</code>
+     */
+    BITBUCKET_CLOUD(5),
     UNRECOGNIZED(-1),
     ;
 
@@ -206,6 +216,17 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
      */
     public static final int GITLAB_VALUE = 4;
 
+    /**
+     *
+     *
+     * <pre>
+     * A Bitbucket Cloud-hosted repo.
+     * </pre>
+     *
+     * <code>BITBUCKET_CLOUD = 5;</code>
+     */
+    public static final int BITBUCKET_CLOUD_VALUE = 5;
+
     public final int getNumber() {
       if (this == UNRECOGNIZED) {
         throw new java.lang.IllegalArgumentException(
@@ -240,6 +261,8 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
           return BITBUCKET_SERVER;
         case 4:
           return GITLAB;
+        case 5:
+          return BITBUCKET_CLOUD;
         default:
           return null;
       }
@@ -350,6 +373,7 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.Internal.EnumLite,
           com.google.protobuf.AbstractMessage.InternalOneOfEnum {
     GITHUB_ENTERPRISE_CONFIG(5),
+    BITBUCKET_SERVER_CONFIG(6),
     ENTERPRISECONFIG_NOT_SET(0);
     private final int value;
 
@@ -371,6 +395,8 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
       switch (value) {
         case 5:
           return GITHUB_ENTERPRISE_CONFIG;
+        case 6:
+          return BITBUCKET_SERVER_CONFIG;
         case 0:
           return ENTERPRISECONFIG_NOT_SET;
         default:
@@ -763,6 +789,85 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int BITBUCKET_SERVER_CONFIG_FIELD_NUMBER = 6;
+
+  /**
+   *
+   *
+   * <pre>
+   * The full resource name of the bitbucket server config.
+   * Format:
+   * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+   * </pre>
+   *
+   * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+   *
+   * @return Whether the bitbucketServerConfig field is set.
+   */
+  public boolean hasBitbucketServerConfig() {
+    return enterpriseConfigCase_ == 6;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The full resource name of the bitbucket server config.
+   * Format:
+   * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+   * </pre>
+   *
+   * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+   *
+   * @return The bitbucketServerConfig.
+   */
+  public java.lang.String getBitbucketServerConfig() {
+    java.lang.Object ref = "";
+    if (enterpriseConfigCase_ == 6) {
+      ref = enterpriseConfig_;
+    }
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      if (enterpriseConfigCase_ == 6) {
+        enterpriseConfig_ = s;
+      }
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The full resource name of the bitbucket server config.
+   * Format:
+   * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+   * </pre>
+   *
+   * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+   *
+   * @return The bytes for bitbucketServerConfig.
+   */
+  public com.google.protobuf.ByteString getBitbucketServerConfigBytes() {
+    java.lang.Object ref = "";
+    if (enterpriseConfigCase_ == 6) {
+      ref = enterpriseConfig_;
+    }
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      if (enterpriseConfigCase_ == 6) {
+        enterpriseConfig_ = b;
+      }
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -792,6 +897,9 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
     if (enterpriseConfigCase_ == 5) {
       com.google.protobuf.GeneratedMessage.writeString(output, 5, enterpriseConfig_);
     }
+    if (enterpriseConfigCase_ == 6) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 6, enterpriseConfig_);
+    }
     if (sourceCase_ == 7) {
       com.google.protobuf.GeneratedMessage.writeString(output, 7, source_);
     }
@@ -818,6 +926,9 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
     }
     if (enterpriseConfigCase_ == 5) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(5, enterpriseConfig_);
+    }
+    if (enterpriseConfigCase_ == 6) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(6, enterpriseConfig_);
     }
     if (sourceCase_ == 7) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(7, source_);
@@ -854,6 +965,9 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
       case 5:
         if (!getGithubEnterpriseConfig().equals(other.getGithubEnterpriseConfig())) return false;
         break;
+      case 6:
+        if (!getBitbucketServerConfig().equals(other.getBitbucketServerConfig())) return false;
+        break;
       case 0:
       default:
     }
@@ -888,6 +1002,10 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
       case 5:
         hash = (37 * hash) + GITHUB_ENTERPRISE_CONFIG_FIELD_NUMBER;
         hash = (53 * hash) + getGithubEnterpriseConfig().hashCode();
+        break;
+      case 6:
+        hash = (37 * hash) + BITBUCKET_SERVER_CONFIG_FIELD_NUMBER;
+        hash = (53 * hash) + getBitbucketServerConfig().hashCode();
         break;
       case 0:
       default:
@@ -1149,6 +1267,13 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
             onChanged();
             break;
           }
+        case BITBUCKET_SERVER_CONFIG:
+          {
+            enterpriseConfigCase_ = 6;
+            enterpriseConfig_ = other.enterpriseConfig_;
+            onChanged();
+            break;
+          }
         case ENTERPRISECONFIG_NOT_SET:
           {
             break;
@@ -1211,6 +1336,13 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
                 enterpriseConfig_ = s;
                 break;
               } // case 42
+            case 50:
+              {
+                java.lang.String s = input.readStringRequireUtf8();
+                enterpriseConfigCase_ = 6;
+                enterpriseConfig_ = s;
+                break;
+              } // case 50
             case 58:
               {
                 java.lang.String s = input.readStringRequireUtf8();
@@ -2042,6 +2174,157 @@ public final class GitFileSource extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       enterpriseConfigCase_ = 5;
+      enterpriseConfig_ = value;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The full resource name of the bitbucket server config.
+     * Format:
+     * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+     * </pre>
+     *
+     * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+     *
+     * @return Whether the bitbucketServerConfig field is set.
+     */
+    @java.lang.Override
+    public boolean hasBitbucketServerConfig() {
+      return enterpriseConfigCase_ == 6;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The full resource name of the bitbucket server config.
+     * Format:
+     * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+     * </pre>
+     *
+     * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+     *
+     * @return The bitbucketServerConfig.
+     */
+    @java.lang.Override
+    public java.lang.String getBitbucketServerConfig() {
+      java.lang.Object ref = "";
+      if (enterpriseConfigCase_ == 6) {
+        ref = enterpriseConfig_;
+      }
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (enterpriseConfigCase_ == 6) {
+          enterpriseConfig_ = s;
+        }
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The full resource name of the bitbucket server config.
+     * Format:
+     * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+     * </pre>
+     *
+     * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+     *
+     * @return The bytes for bitbucketServerConfig.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getBitbucketServerConfigBytes() {
+      java.lang.Object ref = "";
+      if (enterpriseConfigCase_ == 6) {
+        ref = enterpriseConfig_;
+      }
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        if (enterpriseConfigCase_ == 6) {
+          enterpriseConfig_ = b;
+        }
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The full resource name of the bitbucket server config.
+     * Format:
+     * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+     * </pre>
+     *
+     * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+     *
+     * @param value The bitbucketServerConfig to set.
+     * @return This builder for chaining.
+     */
+    public Builder setBitbucketServerConfig(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      enterpriseConfigCase_ = 6;
+      enterpriseConfig_ = value;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The full resource name of the bitbucket server config.
+     * Format:
+     * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+     * </pre>
+     *
+     * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearBitbucketServerConfig() {
+      if (enterpriseConfigCase_ == 6) {
+        enterpriseConfigCase_ = 0;
+        enterpriseConfig_ = null;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The full resource name of the bitbucket server config.
+     * Format:
+     * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+     * </pre>
+     *
+     * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+     *
+     * @param value The bytes for bitbucketServerConfig to set.
+     * @return This builder for chaining.
+     */
+    public Builder setBitbucketServerConfigBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      enterpriseConfigCase_ = 6;
       enterpriseConfig_ = value;
       onChanged();
       return this;

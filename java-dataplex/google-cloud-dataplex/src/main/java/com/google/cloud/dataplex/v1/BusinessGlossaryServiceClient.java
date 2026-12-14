@@ -64,7 +64,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
  *     BusinessGlossaryServiceClient.create()) {
  *   GlossaryName name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -91,7 +91,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGlossaryAsync(CreateGlossaryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGlossaryAsync(LocationName parent, Glossary glossary, String glossaryId)
  *           <li><p> createGlossaryAsync(String parent, Glossary glossary, String glossaryId)
@@ -111,7 +111,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGlossaryAsync(UpdateGlossaryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGlossaryAsync(Glossary glossary, FieldMask updateMask)
  *      </ul>
@@ -130,7 +130,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGlossaryAsync(DeleteGlossaryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGlossaryAsync(GlossaryName name)
  *           <li><p> deleteGlossaryAsync(String name)
@@ -451,8 +451,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * BusinessGlossaryServiceSettings to create(). For example:
@@ -464,13 +465,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BusinessGlossaryServiceSettings businessGlossaryServiceSettings =
  *     BusinessGlossaryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BusinessGlossaryServiceClient businessGlossaryServiceClient =
  *     BusinessGlossaryServiceClient.create(businessGlossaryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessGlossaryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -480,11 +484,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BusinessGlossaryServiceSettings businessGlossaryServiceSettings =
  *     BusinessGlossaryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BusinessGlossaryServiceClient businessGlossaryServiceClient =
  *     BusinessGlossaryServiceClient.create(businessGlossaryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessGlossaryServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -495,11 +502,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BusinessGlossaryServiceSettings businessGlossaryServiceSettings =
  *     BusinessGlossaryServiceSettings.newHttpJsonBuilder().build();
  * BusinessGlossaryServiceClient businessGlossaryServiceClient =
  *     BusinessGlossaryServiceClient.create(businessGlossaryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessGlossaryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -592,7 +601,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -632,7 +641,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -672,7 +681,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryRequest request =
@@ -705,7 +714,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryRequest request =
@@ -738,7 +747,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryRequest request =
@@ -770,7 +779,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   Glossary glossary = Glossary.newBuilder().build();
@@ -804,7 +813,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryRequest request =
@@ -836,7 +845,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryRequest request =
@@ -868,7 +877,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryRequest request =
@@ -900,7 +909,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryName name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -931,7 +940,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
@@ -960,7 +969,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryRequest request =
@@ -992,7 +1001,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryRequest request =
@@ -1024,7 +1033,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryRequest request =
@@ -1054,7 +1063,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryName name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -1083,7 +1092,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
@@ -1111,7 +1120,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetGlossaryRequest request =
@@ -1140,7 +1149,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetGlossaryRequest request =
@@ -1169,7 +1178,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1203,7 +1212,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1234,7 +1243,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossariesRequest request =
@@ -1269,7 +1278,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossariesRequest request =
@@ -1305,7 +1314,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossariesRequest request =
@@ -1348,7 +1357,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryName parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -1388,7 +1397,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
@@ -1428,7 +1437,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryCategoryRequest request =
@@ -1459,7 +1468,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryCategoryRequest request =
@@ -1491,7 +1500,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryCategory category = GlossaryCategory.newBuilder().build();
@@ -1528,7 +1537,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryCategoryRequest request =
@@ -1558,7 +1567,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryCategoryRequest request =
@@ -1591,7 +1600,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryCategoryName name =
@@ -1625,7 +1634,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String name =
@@ -1658,7 +1667,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryCategoryRequest request =
@@ -1692,7 +1701,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryCategoryRequest request =
@@ -1725,7 +1734,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryCategoryName name =
@@ -1757,7 +1766,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String name =
@@ -1788,7 +1797,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetGlossaryCategoryRequest request =
@@ -1820,7 +1829,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetGlossaryCategoryRequest request =
@@ -1853,7 +1862,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryName parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -1889,7 +1898,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
@@ -1922,7 +1931,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossaryCategoriesRequest request =
@@ -1959,7 +1968,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossaryCategoriesRequest request =
@@ -1995,7 +2004,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossaryCategoriesRequest request =
@@ -2038,7 +2047,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryName parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -2078,7 +2087,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
@@ -2117,7 +2126,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryTermRequest request =
@@ -2148,7 +2157,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   CreateGlossaryTermRequest request =
@@ -2179,7 +2188,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryTerm term = GlossaryTerm.newBuilder().build();
@@ -2211,7 +2220,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryTermRequest request =
@@ -2241,7 +2250,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   UpdateGlossaryTermRequest request =
@@ -2271,7 +2280,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryTermName name =
@@ -2303,7 +2312,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String name =
@@ -2334,7 +2343,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryTermRequest request =
@@ -2365,7 +2374,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   DeleteGlossaryTermRequest request =
@@ -2396,7 +2405,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryTermName name =
@@ -2426,7 +2435,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String name =
@@ -2456,7 +2465,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetGlossaryTermRequest request =
@@ -2487,7 +2496,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetGlossaryTermRequest request =
@@ -2518,7 +2527,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GlossaryName parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
@@ -2553,7 +2562,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   String parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
@@ -2586,7 +2595,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossaryTermsRequest request =
@@ -2622,7 +2631,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossaryTermsRequest request =
@@ -2658,7 +2667,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListGlossaryTermsRequest request =
@@ -2713,7 +2722,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2759,7 +2768,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2806,7 +2815,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2847,7 +2856,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2873,7 +2882,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2901,7 +2910,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2934,7 +2943,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2966,7 +2975,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2997,7 +3006,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3032,7 +3041,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -3068,7 +3077,7 @@ public class BusinessGlossaryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessGlossaryServiceClient businessGlossaryServiceClient =
    *     BusinessGlossaryServiceClient.create()) {
    *   TestIamPermissionsRequest request =

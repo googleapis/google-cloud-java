@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
  *   Engine engine = Engine.newBuilder().build();
  *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -80,7 +80,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createEngineAsync(CreateEngineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEngineAsync(CollectionName parent, Engine engine, String engineId)
  *           <li><p> createEngineAsync(String parent, Engine engine, String engineId)
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteEngineAsync(DeleteEngineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEngineAsync(EngineName name)
  *           <li><p> deleteEngineAsync(String name)
@@ -215,7 +215,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> tuneEngineAsync(TuneEngineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> tuneEngineAsync(EngineName name)
  *           <li><p> tuneEngineAsync(String name)
@@ -232,8 +232,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EngineServiceSettings to
  * create(). For example:
@@ -245,12 +246,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EngineServiceSettings engineServiceSettings =
  *     EngineServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EngineServiceClient engineServiceClient = EngineServiceClient.create(engineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * engineServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -260,10 +264,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EngineServiceSettings engineServiceSettings =
  *     EngineServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EngineServiceClient engineServiceClient = EngineServiceClient.create(engineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * engineServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -274,10 +281,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EngineServiceSettings engineServiceSettings =
  *     EngineServiceSettings.newHttpJsonBuilder().build();
  * EngineServiceClient engineServiceClient = EngineServiceClient.create(engineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * engineServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -370,7 +379,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   Engine engine = Engine.newBuilder().build();
@@ -411,7 +420,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   Engine engine = Engine.newBuilder().build();
@@ -452,7 +461,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CreateEngineRequest request =
    *       CreateEngineRequest.newBuilder()
@@ -483,7 +492,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CreateEngineRequest request =
    *       CreateEngineRequest.newBuilder()
@@ -514,7 +523,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CreateEngineRequest request =
    *       CreateEngineRequest.newBuilder()
@@ -543,7 +552,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   engineServiceClient.deleteEngineAsync(name).get();
@@ -578,7 +587,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   engineServiceClient.deleteEngineAsync(name).get();
@@ -611,7 +620,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   DeleteEngineRequest request =
    *       DeleteEngineRequest.newBuilder()
@@ -641,7 +650,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   DeleteEngineRequest request =
    *       DeleteEngineRequest.newBuilder()
@@ -671,7 +680,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   DeleteEngineRequest request =
    *       DeleteEngineRequest.newBuilder()
@@ -699,7 +708,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   Engine engine = Engine.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -735,7 +744,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   UpdateEngineRequest request =
    *       UpdateEngineRequest.newBuilder()
@@ -764,7 +773,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   UpdateEngineRequest request =
    *       UpdateEngineRequest.newBuilder()
@@ -792,7 +801,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Engine response = engineServiceClient.getEngine(name);
@@ -821,7 +830,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   Engine response = engineServiceClient.getEngine(name);
@@ -849,7 +858,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   GetEngineRequest request =
    *       GetEngineRequest.newBuilder()
@@ -878,7 +887,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   GetEngineRequest request =
    *       GetEngineRequest.newBuilder()
@@ -907,7 +916,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   for (Engine element : engineServiceClient.listEngines(parent).iterateAll()) {
@@ -940,7 +949,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   for (Engine element : engineServiceClient.listEngines(parent).iterateAll()) {
@@ -970,7 +979,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ListEnginesRequest request =
    *       ListEnginesRequest.newBuilder()
@@ -1004,7 +1013,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ListEnginesRequest request =
    *       ListEnginesRequest.newBuilder()
@@ -1038,7 +1047,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ListEnginesRequest request =
    *       ListEnginesRequest.newBuilder()
@@ -1079,7 +1088,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Engine response = engineServiceClient.pauseEngine(name);
@@ -1109,7 +1118,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   Engine response = engineServiceClient.pauseEngine(name);
@@ -1138,7 +1147,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   PauseEngineRequest request =
    *       PauseEngineRequest.newBuilder()
@@ -1169,7 +1178,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   PauseEngineRequest request =
    *       PauseEngineRequest.newBuilder()
@@ -1199,7 +1208,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Engine response = engineServiceClient.resumeEngine(name);
@@ -1229,7 +1238,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   Engine response = engineServiceClient.resumeEngine(name);
@@ -1258,7 +1267,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ResumeEngineRequest request =
    *       ResumeEngineRequest.newBuilder()
@@ -1289,7 +1298,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ResumeEngineRequest request =
    *       ResumeEngineRequest.newBuilder()
@@ -1319,7 +1328,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   TuneEngineResponse response = engineServiceClient.tuneEngineAsync(name).get();
@@ -1350,7 +1359,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   TuneEngineResponse response = engineServiceClient.tuneEngineAsync(name).get();
@@ -1380,7 +1389,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   TuneEngineRequest request =
    *       TuneEngineRequest.newBuilder()
@@ -1412,7 +1421,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   TuneEngineRequest request =
    *       TuneEngineRequest.newBuilder()
@@ -1444,7 +1453,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   TuneEngineRequest request =
    *       TuneEngineRequest.newBuilder()

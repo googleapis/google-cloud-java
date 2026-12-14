@@ -29,8 +29,6 @@
  */
 package com.google.api.gax.batching;
 
-import static com.google.api.gax.batching.FlowController.LimitExceededBehavior;
-
 import com.google.api.core.InternalApi;
 import com.google.api.gax.batching.FlowController.FlowControlException;
 import com.google.common.annotations.VisibleForTesting;
@@ -79,9 +77,9 @@ public class FlowControlEventStats {
   }
 
   /**
-   * A flow control event. Record throttled time if {@link LimitExceededBehavior} is {@link
-   * LimitExceededBehavior#Block}, or the exception if the behavior is {@link
-   * LimitExceededBehavior#ThrowException}.
+   * A flow control event. Record throttled time if {@link FlowController.LimitExceededBehavior} is
+   * {@link FlowController.LimitExceededBehavior#Block}, or the exception if the behavior is {@link
+   * FlowController.LimitExceededBehavior#ThrowException}.
    */
   public static class FlowControlEvent implements Comparable<FlowControlEvent> {
     static FlowControlEvent createReserveDelayed(long throttledTimeInMs) {

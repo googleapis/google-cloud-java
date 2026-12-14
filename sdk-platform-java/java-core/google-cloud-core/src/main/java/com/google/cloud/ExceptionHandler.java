@@ -58,9 +58,10 @@ public final class ExceptionHandler implements ResultRetryAlgorithm<Object>, Ser
      * This method is called before exception evaluation and could short-circuit the process.
      *
      * @param exception the exception that is being evaluated
-     * @return {@link RetryResult} to indicate if the exception should be ignored ( {@link
-     *     RetryResult#RETRY}), propagated ({@link RetryResult#NO_RETRY}), or evaluation should
-     *     proceed ({@link RetryResult#CONTINUE_EVALUATION}).
+     * @return {@link ExceptionHandler.Interceptor.RetryResult} to indicate if the exception should
+     *     be ignored ({@link ExceptionHandler.Interceptor.RetryResult#RETRY}), propagated ({@link
+     *     ExceptionHandler.Interceptor.RetryResult#NO_RETRY}), or evaluation should proceed ({@link
+     *     ExceptionHandler.Interceptor.RetryResult#CONTINUE_EVALUATION}).
      */
     RetryResult beforeEval(Exception exception);
 
@@ -69,9 +70,10 @@ public final class ExceptionHandler implements ResultRetryAlgorithm<Object>, Ser
      *
      * @param exception the exception that is being evaluated
      * @param retryResult the result of the evaluation so far
-     * @return {@link RetryResult} to indicate if the exception should be ignored ( {@link
-     *     RetryResult#RETRY}), propagated ({@link RetryResult#NO_RETRY}), or evaluation should
-     *     proceed ({@link RetryResult#CONTINUE_EVALUATION}).
+     * @return {@link ExceptionHandler.Interceptor.RetryResult} to indicate if the exception should
+     *     be ignored ({@link ExceptionHandler.Interceptor.RetryResult#RETRY}), propagated ({@link
+     *     ExceptionHandler.Interceptor.RetryResult#NO_RETRY}), or evaluation should proceed ({@link
+     *     ExceptionHandler.Interceptor.RetryResult#CONTINUE_EVALUATION}).
      */
     RetryResult afterEval(Exception exception, RetryResult retryResult);
   }

@@ -64,6 +64,7 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
     status_ = 0;
     allowExitCodes_ = emptyIntList();
     script_ = "";
+    results_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -1202,6 +1203,82 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
     return automapSubstitutions_;
   }
 
+  public static final int RESULTS_FIELD_NUMBER = 21;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloudbuild.v1.StepResult> results_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloudbuild.v1.StepResult> getResultsList() {
+    return results_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloudbuild.v1.StepResultOrBuilder>
+      getResultsOrBuilderList() {
+    return results_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  @java.lang.Override
+  public int getResultsCount() {
+    return results_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.StepResult getResults(int index) {
+    return results_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.StepResultOrBuilder getResultsOrBuilder(int index) {
+    return results_.get(index);
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -1274,6 +1351,9 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
     }
     if (((bitField0_ & 0x00000008) != 0)) {
       output.writeBool(20, automapSubstitutions_);
+    }
+    for (int i = 0; i < results_.size(); i++) {
+      output.writeMessage(21, results_.get(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -1368,6 +1448,9 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(20, automapSubstitutions_);
     }
+    for (int i = 0; i < results_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(21, results_.get(i));
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -1413,6 +1496,7 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
     if (hasAutomapSubstitutions()) {
       if (getAutomapSubstitutions() != other.getAutomapSubstitutions()) return false;
     }
+    if (!getResultsList().equals(other.getResultsList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -1479,6 +1563,10 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
     if (hasAutomapSubstitutions()) {
       hash = (37 * hash) + AUTOMAP_SUBSTITUTIONS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getAutomapSubstitutions());
+    }
+    if (getResultsCount() > 0) {
+      hash = (37 * hash) + RESULTS_FIELD_NUMBER;
+      hash = (53 * hash) + getResultsList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -1624,6 +1712,7 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
         internalGetTimingFieldBuilder();
         internalGetPullTimingFieldBuilder();
         internalGetTimeoutFieldBuilder();
+        internalGetResultsFieldBuilder();
       }
     }
 
@@ -1667,6 +1756,13 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
       allowExitCodes_ = emptyIntList();
       script_ = "";
       automapSubstitutions_ = false;
+      if (resultsBuilder_ == null) {
+        results_ = java.util.Collections.emptyList();
+      } else {
+        results_ = null;
+        resultsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00040000);
       return this;
     }
 
@@ -1710,6 +1806,15 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
         result.volumes_ = volumes_;
       } else {
         result.volumes_ = volumesBuilder_.build();
+      }
+      if (resultsBuilder_ == null) {
+        if (((bitField0_ & 0x00040000) != 0)) {
+          results_ = java.util.Collections.unmodifiableList(results_);
+          bitField0_ = (bitField0_ & ~0x00040000);
+        }
+        result.results_ = results_;
+      } else {
+        result.results_ = resultsBuilder_.build();
       }
     }
 
@@ -1915,6 +2020,33 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
       if (other.hasAutomapSubstitutions()) {
         setAutomapSubstitutions(other.getAutomapSubstitutions());
       }
+      if (resultsBuilder_ == null) {
+        if (!other.results_.isEmpty()) {
+          if (results_.isEmpty()) {
+            results_ = other.results_;
+            bitField0_ = (bitField0_ & ~0x00040000);
+          } else {
+            ensureResultsIsMutable();
+            results_.addAll(other.results_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.results_.isEmpty()) {
+          if (resultsBuilder_.isEmpty()) {
+            resultsBuilder_.dispose();
+            resultsBuilder_ = null;
+            results_ = other.results_;
+            bitField0_ = (bitField0_ & ~0x00040000);
+            resultsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetResultsFieldBuilder()
+                    : null;
+          } else {
+            resultsBuilder_.addAllMessages(other.results_);
+          }
+        }
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -2072,6 +2204,19 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00020000;
                 break;
               } // case 160
+            case 170:
+              {
+                com.google.cloudbuild.v1.StepResult m =
+                    input.readMessage(
+                        com.google.cloudbuild.v1.StepResult.parser(), extensionRegistry);
+                if (resultsBuilder_ == null) {
+                  ensureResultsIsMutable();
+                  results_.add(m);
+                } else {
+                  resultsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 170
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -5243,6 +5388,371 @@ public final class BuildStep extends com.google.protobuf.GeneratedMessage
       automapSubstitutions_ = false;
       onChanged();
       return this;
+    }
+
+    private java.util.List<com.google.cloudbuild.v1.StepResult> results_ =
+        java.util.Collections.emptyList();
+
+    private void ensureResultsIsMutable() {
+      if (!((bitField0_ & 0x00040000) != 0)) {
+        results_ = new java.util.ArrayList<com.google.cloudbuild.v1.StepResult>(results_);
+        bitField0_ |= 0x00040000;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.StepResult,
+            com.google.cloudbuild.v1.StepResult.Builder,
+            com.google.cloudbuild.v1.StepResultOrBuilder>
+        resultsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.StepResult> getResultsList() {
+      if (resultsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(results_);
+      } else {
+        return resultsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public int getResultsCount() {
+      if (resultsBuilder_ == null) {
+        return results_.size();
+      } else {
+        return resultsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public com.google.cloudbuild.v1.StepResult getResults(int index) {
+      if (resultsBuilder_ == null) {
+        return results_.get(index);
+      } else {
+        return resultsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder setResults(int index, com.google.cloudbuild.v1.StepResult value) {
+      if (resultsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureResultsIsMutable();
+        results_.set(index, value);
+        onChanged();
+      } else {
+        resultsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder setResults(
+        int index, com.google.cloudbuild.v1.StepResult.Builder builderForValue) {
+      if (resultsBuilder_ == null) {
+        ensureResultsIsMutable();
+        results_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        resultsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder addResults(com.google.cloudbuild.v1.StepResult value) {
+      if (resultsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureResultsIsMutable();
+        results_.add(value);
+        onChanged();
+      } else {
+        resultsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder addResults(int index, com.google.cloudbuild.v1.StepResult value) {
+      if (resultsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureResultsIsMutable();
+        results_.add(index, value);
+        onChanged();
+      } else {
+        resultsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder addResults(com.google.cloudbuild.v1.StepResult.Builder builderForValue) {
+      if (resultsBuilder_ == null) {
+        ensureResultsIsMutable();
+        results_.add(builderForValue.build());
+        onChanged();
+      } else {
+        resultsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder addResults(
+        int index, com.google.cloudbuild.v1.StepResult.Builder builderForValue) {
+      if (resultsBuilder_ == null) {
+        ensureResultsIsMutable();
+        results_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        resultsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder addAllResults(
+        java.lang.Iterable<? extends com.google.cloudbuild.v1.StepResult> values) {
+      if (resultsBuilder_ == null) {
+        ensureResultsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, results_);
+        onChanged();
+      } else {
+        resultsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder clearResults() {
+      if (resultsBuilder_ == null) {
+        results_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00040000);
+        onChanged();
+      } else {
+        resultsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public Builder removeResults(int index) {
+      if (resultsBuilder_ == null) {
+        ensureResultsIsMutable();
+        results_.remove(index);
+        onChanged();
+      } else {
+        resultsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public com.google.cloudbuild.v1.StepResult.Builder getResultsBuilder(int index) {
+      return internalGetResultsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public com.google.cloudbuild.v1.StepResultOrBuilder getResultsOrBuilder(int index) {
+      if (resultsBuilder_ == null) {
+        return results_.get(index);
+      } else {
+        return resultsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public java.util.List<? extends com.google.cloudbuild.v1.StepResultOrBuilder>
+        getResultsOrBuilderList() {
+      if (resultsBuilder_ != null) {
+        return resultsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(results_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public com.google.cloudbuild.v1.StepResult.Builder addResultsBuilder() {
+      return internalGetResultsFieldBuilder()
+          .addBuilder(com.google.cloudbuild.v1.StepResult.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public com.google.cloudbuild.v1.StepResult.Builder addResultsBuilder(int index) {
+      return internalGetResultsFieldBuilder()
+          .addBuilder(index, com.google.cloudbuild.v1.StepResult.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Declaration of results for this build step.
+     * </pre>
+     *
+     * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.StepResult.Builder> getResultsBuilderList() {
+      return internalGetResultsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.StepResult,
+            com.google.cloudbuild.v1.StepResult.Builder,
+            com.google.cloudbuild.v1.StepResultOrBuilder>
+        internalGetResultsFieldBuilder() {
+      if (resultsBuilder_ == null) {
+        resultsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloudbuild.v1.StepResult,
+                com.google.cloudbuild.v1.StepResult.Builder,
+                com.google.cloudbuild.v1.StepResultOrBuilder>(
+                results_, ((bitField0_ & 0x00040000) != 0), getParentForChildren(), isClean());
+        results_ = null;
+      }
+      return resultsBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.BuildStep)

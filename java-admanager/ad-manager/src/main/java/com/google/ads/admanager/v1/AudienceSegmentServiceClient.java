@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
  *     AudienceSegmentServiceClient.create()) {
  *   AudienceSegmentName name = AudienceSegmentName.of("[NETWORK_CODE]", "[AUDIENCE_SEGMENT]");
@@ -274,8 +274,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AudienceSegmentServiceSettings
  * to create(). For example:
@@ -287,13 +288,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AudienceSegmentServiceSettings audienceSegmentServiceSettings =
  *     AudienceSegmentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AudienceSegmentServiceClient audienceSegmentServiceClient =
  *     AudienceSegmentServiceClient.create(audienceSegmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * audienceSegmentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -303,11 +307,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AudienceSegmentServiceSettings audienceSegmentServiceSettings =
  *     AudienceSegmentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AudienceSegmentServiceClient audienceSegmentServiceClient =
  *     AudienceSegmentServiceClient.create(audienceSegmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * audienceSegmentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -375,7 +382,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   AudienceSegmentName name = AudienceSegmentName.of("[NETWORK_CODE]", "[AUDIENCE_SEGMENT]");
@@ -406,7 +413,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String name = AudienceSegmentName.of("[NETWORK_CODE]", "[AUDIENCE_SEGMENT]").toString();
@@ -435,7 +442,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   GetAudienceSegmentRequest request =
@@ -464,7 +471,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   GetAudienceSegmentRequest request =
@@ -494,7 +501,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -529,7 +536,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -561,7 +568,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   ListAudienceSegmentsRequest request =
@@ -599,7 +606,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   ListAudienceSegmentsRequest request =
@@ -636,7 +643,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   ListAudienceSegmentsRequest request =
@@ -680,7 +687,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -717,7 +724,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -754,7 +761,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   CreateAudienceSegmentRequest request =
@@ -784,7 +791,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   CreateAudienceSegmentRequest request =
@@ -815,7 +822,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -853,7 +860,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -891,7 +898,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchCreateAudienceSegmentsRequest request =
@@ -923,7 +930,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchCreateAudienceSegmentsRequest request =
@@ -955,7 +962,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   AudienceSegment audienceSegment = AudienceSegment.newBuilder().build();
@@ -990,7 +997,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   UpdateAudienceSegmentRequest request =
@@ -1020,7 +1027,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   UpdateAudienceSegmentRequest request =
@@ -1051,7 +1058,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1089,7 +1096,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1127,7 +1134,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchUpdateAudienceSegmentsRequest request =
@@ -1159,7 +1166,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchUpdateAudienceSegmentsRequest request =
@@ -1191,7 +1198,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1227,7 +1234,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1263,7 +1270,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchActivateAudienceSegmentsRequest request =
@@ -1295,7 +1302,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchActivateAudienceSegmentsRequest request =
@@ -1327,7 +1334,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1363,7 +1370,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1399,7 +1406,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchDeactivateAudienceSegmentsRequest request =
@@ -1431,7 +1438,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchDeactivateAudienceSegmentsRequest request =
@@ -1465,7 +1472,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1501,7 +1508,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1537,7 +1544,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchApproveAudienceSegmentsRequest request =
@@ -1569,7 +1576,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchApproveAudienceSegmentsRequest request =
@@ -1601,7 +1608,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1637,7 +1644,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1673,7 +1680,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchRejectAudienceSegmentsRequest request =
@@ -1705,7 +1712,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchRejectAudienceSegmentsRequest request =
@@ -1737,7 +1744,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1773,7 +1780,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1809,7 +1816,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchPopulateAudienceSegmentsRequest request =
@@ -1841,7 +1848,7 @@ public class AudienceSegmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
    *     AudienceSegmentServiceClient.create()) {
    *   BatchPopulateAudienceSegmentsRequest request =

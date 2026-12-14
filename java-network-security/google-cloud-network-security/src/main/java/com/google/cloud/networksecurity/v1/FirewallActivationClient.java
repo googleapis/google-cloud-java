@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
  *   FirewallEndpointName name =
  *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -169,7 +169,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFirewallEndpointAsync(CreateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFirewallEndpointAsync(LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
  *           <li><p> createFirewallEndpointAsync(OrganizationLocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
@@ -190,7 +190,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createProjectFirewallEndpointAsync(CreateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createProjectFirewallEndpointAsync(LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
  *           <li><p> createProjectFirewallEndpointAsync(OrganizationLocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
@@ -211,7 +211,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFirewallEndpointAsync(DeleteFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFirewallEndpointAsync(FirewallEndpointName name)
  *           <li><p> deleteFirewallEndpointAsync(String name)
@@ -231,7 +231,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteProjectFirewallEndpointAsync(DeleteFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProjectFirewallEndpointAsync(FirewallEndpointName name)
  *           <li><p> deleteProjectFirewallEndpointAsync(String name)
@@ -251,7 +251,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFirewallEndpointAsync(UpdateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFirewallEndpointAsync(FirewallEndpoint firewallEndpoint, FieldMask updateMask)
  *      </ul>
@@ -270,7 +270,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateProjectFirewallEndpointAsync(UpdateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateProjectFirewallEndpointAsync(FirewallEndpoint firewallEndpoint, FieldMask updateMask)
  *      </ul>
@@ -328,7 +328,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFirewallEndpointAssociationAsync(CreateFirewallEndpointAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFirewallEndpointAssociationAsync(LocationName parent, FirewallEndpointAssociation firewallEndpointAssociation, String firewallEndpointAssociationId)
  *           <li><p> createFirewallEndpointAssociationAsync(String parent, FirewallEndpointAssociation firewallEndpointAssociation, String firewallEndpointAssociationId)
@@ -348,7 +348,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFirewallEndpointAssociationAsync(DeleteFirewallEndpointAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFirewallEndpointAssociationAsync(FirewallEndpointAssociationName name)
  *           <li><p> deleteFirewallEndpointAssociationAsync(String name)
@@ -368,7 +368,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFirewallEndpointAssociationAsync(UpdateFirewallEndpointAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFirewallEndpointAssociationAsync(FirewallEndpointAssociation firewallEndpointAssociation, FieldMask updateMask)
  *      </ul>
@@ -459,8 +459,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FirewallActivationSettings to
  * create(). For example:
@@ -472,13 +473,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FirewallActivationSettings firewallActivationSettings =
  *     FirewallActivationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FirewallActivationClient firewallActivationClient =
  *     FirewallActivationClient.create(firewallActivationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firewallActivationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -488,11 +492,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FirewallActivationSettings firewallActivationSettings =
  *     FirewallActivationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FirewallActivationClient firewallActivationClient =
  *     FirewallActivationClient.create(firewallActivationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firewallActivationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -570,7 +577,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -603,7 +610,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -636,7 +643,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (FirewallEndpoint element :
@@ -666,7 +673,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -702,7 +709,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -737,7 +744,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -779,7 +786,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -812,7 +819,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -845,7 +852,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (FirewallEndpoint element :
@@ -876,7 +883,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -912,7 +919,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -948,7 +955,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -990,7 +997,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1021,7 +1028,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1051,7 +1058,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1082,7 +1089,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1114,7 +1121,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofProjectLocationFirewallEndpointName(
@@ -1145,7 +1152,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1175,7 +1182,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1206,7 +1213,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1238,7 +1245,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1279,7 +1286,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1322,7 +1329,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1363,7 +1370,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1396,7 +1403,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1428,7 +1435,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1460,7 +1467,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1504,7 +1511,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1548,7 +1555,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1590,7 +1597,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1623,7 +1630,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1657,7 +1664,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1689,7 +1696,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1721,7 +1728,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1751,7 +1758,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1784,7 +1791,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1817,7 +1824,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1850,7 +1857,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofProjectLocationFirewallEndpointName(
@@ -1882,7 +1889,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1913,7 +1920,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1946,7 +1953,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1981,7 +1988,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -2014,7 +2021,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2051,7 +2058,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2083,7 +2090,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2114,7 +2121,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2145,7 +2152,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2184,7 +2191,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2216,7 +2223,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2249,7 +2256,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2280,7 +2287,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FirewallEndpointAssociation element :
@@ -2313,7 +2320,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FirewallEndpointAssociation element :
@@ -2344,7 +2351,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointAssociationsRequest request =
    *       ListFirewallEndpointAssociationsRequest.newBuilder()
@@ -2380,7 +2387,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointAssociationsRequest request =
    *       ListFirewallEndpointAssociationsRequest.newBuilder()
@@ -2418,7 +2425,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointAssociationsRequest request =
    *       ListFirewallEndpointAssociationsRequest.newBuilder()
@@ -2461,7 +2468,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointAssociationName name =
    *       FirewallEndpointAssociationName.of(
@@ -2494,7 +2501,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointAssociationName.of(
@@ -2525,7 +2532,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointAssociationRequest request =
    *       GetFirewallEndpointAssociationRequest.newBuilder()
@@ -2558,7 +2565,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointAssociationRequest request =
    *       GetFirewallEndpointAssociationRequest.newBuilder()
@@ -2590,7 +2597,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FirewallEndpointAssociation firewallEndpointAssociation =
@@ -2636,7 +2643,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   FirewallEndpointAssociation firewallEndpointAssociation =
@@ -2682,7 +2689,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointAssociationRequest request =
    *       CreateFirewallEndpointAssociationRequest.newBuilder()
@@ -2715,7 +2722,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointAssociationRequest request =
    *       CreateFirewallEndpointAssociationRequest.newBuilder()
@@ -2750,7 +2757,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointAssociationRequest request =
    *       CreateFirewallEndpointAssociationRequest.newBuilder()
@@ -2782,7 +2789,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointAssociationName name =
    *       FirewallEndpointAssociationName.of(
@@ -2814,7 +2821,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointAssociationName.of(
@@ -2845,7 +2852,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointAssociationRequest request =
    *       DeleteFirewallEndpointAssociationRequest.newBuilder()
@@ -2878,7 +2885,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointAssociationRequest request =
    *       DeleteFirewallEndpointAssociationRequest.newBuilder()
@@ -2913,7 +2920,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointAssociationRequest request =
    *       DeleteFirewallEndpointAssociationRequest.newBuilder()
@@ -2946,7 +2953,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointAssociation firewallEndpointAssociation =
    *       FirewallEndpointAssociation.newBuilder().build();
@@ -2987,7 +2994,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointAssociationRequest request =
    *       UpdateFirewallEndpointAssociationRequest.newBuilder()
@@ -3019,7 +3026,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointAssociationRequest request =
    *       UpdateFirewallEndpointAssociationRequest.newBuilder()
@@ -3053,7 +3060,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointAssociationRequest request =
    *       UpdateFirewallEndpointAssociationRequest.newBuilder()
@@ -3096,7 +3103,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3141,7 +3148,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3187,7 +3194,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3227,7 +3234,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = firewallActivationClient.getLocation(request);
@@ -3252,7 +3259,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -3279,7 +3286,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3314,7 +3321,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3348,7 +3355,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3381,7 +3388,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3418,7 +3425,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3455,7 +3462,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

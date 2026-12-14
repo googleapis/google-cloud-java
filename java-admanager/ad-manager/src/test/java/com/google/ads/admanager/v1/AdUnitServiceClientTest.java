@@ -85,7 +85,6 @@ public class AdUnitServiceClientTest {
     AdUnit expectedResponse =
         AdUnit.newBuilder()
             .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-            .setAdUnitId(-167061094)
             .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
             .addAllParentPath(new ArrayList<AdUnitParent>())
             .setDisplayName("displayName1714148973")
@@ -105,6 +104,7 @@ public class AdUnitServiceClientTest {
             .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
             .setAppliedAdsenseEnabled(true)
             .setEffectiveAdsenseEnabled(true)
+            .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -149,7 +149,6 @@ public class AdUnitServiceClientTest {
     AdUnit expectedResponse =
         AdUnit.newBuilder()
             .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-            .setAdUnitId(-167061094)
             .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
             .addAllParentPath(new ArrayList<AdUnitParent>())
             .setDisplayName("displayName1714148973")
@@ -169,6 +168,7 @@ public class AdUnitServiceClientTest {
             .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
             .setAppliedAdsenseEnabled(true)
             .setEffectiveAdsenseEnabled(true)
+            .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -413,7 +413,6 @@ public class AdUnitServiceClientTest {
     AdUnit expectedResponse =
         AdUnit.newBuilder()
             .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-            .setAdUnitId(-167061094)
             .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
             .addAllParentPath(new ArrayList<AdUnitParent>())
             .setDisplayName("displayName1714148973")
@@ -433,6 +432,7 @@ public class AdUnitServiceClientTest {
             .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
             .setAppliedAdsenseEnabled(true)
             .setEffectiveAdsenseEnabled(true)
+            .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -479,7 +479,6 @@ public class AdUnitServiceClientTest {
     AdUnit expectedResponse =
         AdUnit.newBuilder()
             .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-            .setAdUnitId(-167061094)
             .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
             .addAllParentPath(new ArrayList<AdUnitParent>())
             .setDisplayName("displayName1714148973")
@@ -499,6 +498,7 @@ public class AdUnitServiceClientTest {
             .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
             .setAppliedAdsenseEnabled(true)
             .setEffectiveAdsenseEnabled(true)
+            .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -545,7 +545,6 @@ public class AdUnitServiceClientTest {
     AdUnit expectedResponse =
         AdUnit.newBuilder()
             .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-            .setAdUnitId(-167061094)
             .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
             .addAllParentPath(new ArrayList<AdUnitParent>())
             .setDisplayName("displayName1714148973")
@@ -565,13 +564,13 @@ public class AdUnitServiceClientTest {
             .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
             .setAppliedAdsenseEnabled(true)
             .setEffectiveAdsenseEnabled(true)
+            .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
             .build();
     mockService.addResponse(expectedResponse);
 
     AdUnit adUnit =
         AdUnit.newBuilder()
             .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-            .setAdUnitId(-167061094)
             .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
             .addAllParentPath(new ArrayList<AdUnitParent>())
             .setDisplayName("displayName1714148973")
@@ -591,6 +590,7 @@ public class AdUnitServiceClientTest {
             .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
             .setAppliedAdsenseEnabled(true)
             .setEffectiveAdsenseEnabled(true)
+            .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -623,7 +623,6 @@ public class AdUnitServiceClientTest {
       AdUnit adUnit =
           AdUnit.newBuilder()
               .setName(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
-              .setAdUnitId(-167061094)
               .setParentAdUnit(AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString())
               .addAllParentPath(new ArrayList<AdUnitParent>())
               .setDisplayName("displayName1714148973")
@@ -643,6 +642,7 @@ public class AdUnitServiceClientTest {
               .addAllEffectiveLabelFrequencyCaps(new ArrayList<LabelFrequencyCap>())
               .setAppliedAdsenseEnabled(true)
               .setEffectiveAdsenseEnabled(true)
+              .setCtvApplication(ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateAdUnit(adUnit, updateMask);

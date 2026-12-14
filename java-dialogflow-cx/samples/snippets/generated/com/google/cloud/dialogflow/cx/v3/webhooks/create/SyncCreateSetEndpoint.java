@@ -19,7 +19,6 @@ package com.google.cloud.dialogflow.cx.v3.samples;
 // [START dialogflow_v3_generated_Webhooks_Create_SetEndpoint_sync]
 import com.google.cloud.dialogflow.cx.v3.WebhooksClient;
 import com.google.cloud.dialogflow.cx.v3.WebhooksSettings;
-import com.google.cloud.dialogflow.cx.v3.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     WebhooksSettings webhooksSettings =
         WebhooksSettings.newBuilder().setEndpoint(myEndpoint).build();
     WebhooksClient webhooksClient = WebhooksClient.create(webhooksSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    webhooksClient.close();
   }
 }
 // [END dialogflow_v3_generated_Webhooks_Create_SetEndpoint_sync]

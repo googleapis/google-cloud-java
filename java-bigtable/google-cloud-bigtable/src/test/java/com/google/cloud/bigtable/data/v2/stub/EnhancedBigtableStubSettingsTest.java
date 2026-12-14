@@ -979,6 +979,25 @@ public class EnhancedBigtableStubSettingsTest {
     assertThat(builder.isRefreshingChannel()).isTrue();
   }
 
+  @Test
+  public void jwtAudienceDefaultsToUniverseDomainTest() {
+    EnhancedBigtableStubSettings defaultSettings =
+        EnhancedBigtableStubSettings.newBuilder()
+            .setProjectId("my-project")
+            .setInstanceId("my-instance")
+            .build();
+    assertThat(defaultSettings.getJwtAudience()).isEqualTo("https://bigtable.googleapis.com/");
+
+    EnhancedBigtableStubSettings customUniverseSettings =
+        defaultSettings.toBuilder().setUniverseDomain("example.com").build();
+    assertThat(customUniverseSettings.getJwtAudience()).isEqualTo("https://bigtable.example.com/");
+
+    EnhancedBigtableStubSettings overriddenAudienceSettings =
+        customUniverseSettings.toBuilder().setJwtAudience("https://override.example.com/").build();
+    assertThat(overriddenAudienceSettings.getJwtAudience())
+        .isEqualTo("https://override.example.com/");
+  }
+
   private static class FakeCredentials extends Credentials {
     @Override
     public String getAuthenticationType() {

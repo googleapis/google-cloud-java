@@ -47,9 +47,11 @@ import com.google.auth.oauth2.DownscopedCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.OAuth2CredentialsWithRefresh;
 import com.google.auth.oauth2.OAuth2Utils;
+import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.auth.oauth2.StsRequestHandler;
 import com.google.auth.oauth2.StsTokenExchangeRequest;
 import com.google.auth.oauth2.StsTokenExchangeResponse;
+import com.google.auth.oauth2.UserCredentials;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
 import com.google.common.util.concurrent.AbstractFuture;
@@ -97,11 +99,16 @@ import org.jspecify.annotations.Nullable;
  * the upper bound of permissions that the credential can access. You must also provide a source
  * credential which will be used to acquire the downscoped credential.
  *
- * <p>The factory can be configured with options such as the {@code refreshMargin} and {@code
- * minimumTokenLifetime}. The {@code refreshMargin} controls how far in advance of the underlying
- * credentials' expiry a refresh is attempted. The {@code minimumTokenLifetime} ensures that
- * generated tokens have a minimum usable lifespan. See the {@link Builder} class for more details
- * on these options.
+ * <p>On the first call to {@link #generateToken(CredentialAccessBoundary)}, and whenever the cached
+ * intermediate access token approaches expiry, this factory refreshes the source credential and
+ * exchanges it with the Security Token Service (STS) for an intermediate access token and an access
+ * boundary session key. Each {@link #generateToken(CredentialAccessBoundary)} call then locally
+ * serializes and encrypts the {@link CredentialAccessBoundary} rules with that session key and
+ * appends them to the intermediate token, returning an {@link AccessToken} whose expiration matches
+ * the intermediate token. The {@code refreshMargin} and {@code minimumTokenLifetime} options
+ * control when the cached intermediate token is refreshed asynchronously or synchronously. See the
+ * {@link ClientSideCredentialAccessBoundaryFactory.Builder} class for more details on these
+ * options.
  *
  * <p>Usage:
  *
@@ -134,9 +141,18 @@ import org.jspecify.annotations.Nullable;
  * System.out.printf("Blob %s retrieved.", blob.getBlobId());
  * </code></pre>
  *
- * Note that {@link OAuth2CredentialsWithRefresh} can instead be used to consume the downscoped
- * token, allowing for automatic token refreshes by providing a {@link
- * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}.
+ * <p>For automatic token refreshes, consume the downscoped token with {@link
+ * OAuth2CredentialsWithRefresh} and an {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}
+ * that obtains a fresh token from {@link #generateToken(CredentialAccessBoundary)} (typically via a
+ * token broker, or directly in-process by wrapping checked exceptions in {@link IOException}). When
+ * operating in a non-default universe domain, this factory inherits the universe domain from the
+ * source credential by default (or validates it against {@link
+ * ClientSideCredentialAccessBoundaryFactory.Builder#setUniverseDomain} when explicitly set). On the
+ * consumer side, configure {@link OAuth2CredentialsWithRefresh.Builder#setUniverseDomain} for
+ * automatic refreshes, or wrap a single token with {@link
+ * GoogleCredentials#create(String,AccessToken)} (which does not auto-refresh and throws {@link
+ * IllegalStateException} from {@code refreshAccessToken()}, so callers must obtain a new token and
+ * create a new credential before expiry).
  */
 @NullMarked
 public class ClientSideCredentialAccessBoundaryFactory {
@@ -180,6 +196,16 @@ public class ClientSideCredentialAccessBoundaryFactory {
 
   /**
    * Generates a downscoped access token given the {@link CredentialAccessBoundary}.
+   *
+   * <p>If no intermediate access token is cached, or if its remaining lifetime is within {@code
+   * minimumTokenLifetime}, this method synchronously refreshes the source credential and exchanges
+   * it at the STS endpoint ({@code https://sts.{universeDomain}/v1/token}) for a new intermediate
+   * access token and session key before generating the token. If the remaining lifetime is between
+   * {@code minimumTokenLifetime} and {@code refreshMargin}, it starts an asynchronous background
+   * refresh and uses the currently cached intermediate token and session key for this call. It then
+   * locally serializes and encrypts {@code accessBoundary} with the active session key and appends
+   * it to the intermediate token. The returned {@link AccessToken} shares the expiration time of
+   * that intermediate token.
    *
    * @param accessBoundary The credential access boundary that defines the restrictions for the
    *     generated CAB token.
@@ -605,7 +631,7 @@ public class ClientSideCredentialAccessBoundaryFactory {
   public static class Builder {
     private GoogleCredentials sourceCredential;
     private HttpTransportFactory transportFactory;
-    private String universeDomain;
+    private @Nullable String universeDomain;
     private String tokenExchangeEndpoint;
     private Duration minimumTokenLifetime;
     private Duration refreshMargin;
@@ -615,6 +641,21 @@ public class ClientSideCredentialAccessBoundaryFactory {
 
     /**
      * Sets the required source credential.
+     *
+     * <p>{@link UserCredentials} are not supported for client-side Credential Access Boundaries in
+     * any universe domain. In non-default universe domains, {@link ServiceAccountCredentials} also
+     * cannot be used directly because Credential Access Boundaries require an OAuth 2.0 access
+     * token (see <a
+     * href="https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin">Create
+     * a downscoped short-lived credential</a>) and service account OAuth2 token refresh is only
+     * supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap a service account in {@link
+     * com.google.auth.oauth2.ImpersonatedCredentials ImpersonatedCredentials}, or use credentials
+     * such as {@link com.google.auth.oauth2.ComputeEngineCredentials ComputeEngineCredentials} or
+     * {@link com.google.auth.oauth2.ExternalAccountCredentials ExternalAccountCredentials} (for
+     * Workforce Identity Federation, service account impersonation must be configured). Interactive
+     * {@link com.google.auth.oauth2.ExternalAccountAuthorizedUserCredentials
+     * ExternalAccountAuthorizedUserCredentials} must also be wrapped in {@link
+     * com.google.auth.oauth2.ImpersonatedCredentials ImpersonatedCredentials}.
      *
      * @param sourceCredential the {@code GoogleCredentials} to set. This is a
      *     <strong>required</strong> parameter.
@@ -637,7 +678,8 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * credentials are refreshed before generating a new downscoped token. This guarantees that the
      * generated token will be valid for at least {@code minimumTokenLifetime}. A reasonable value
      * should be chosen based on the expected duration of operations using the downscoped token. If
-     * not set, the default value is defined by {@link #DEFAULT_MINIMUM_TOKEN_LIFETIME}.
+     * not set, the default value is defined by {@link #DEFAULT_MINIMUM_TOKEN_LIFETIME
+     * DEFAULT_MINIMUM_TOKEN_LIFETIME}.
      *
      * @param minimumTokenLifetime The minimum acceptable lifetime for a generated downscoped access
      *     token. Must be greater than zero.
@@ -660,7 +702,7 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * <p>This duration specifies how far in advance of the credentials' expiration time an
      * asynchronous refresh should be initiated. This refresh happens in the background, without
      * blocking the main thread. If not provided, it will default to the value defined by {@link
-     * #DEFAULT_REFRESH_MARGIN}.
+     * #DEFAULT_REFRESH_MARGIN DEFAULT_REFRESH_MARGIN}.
      *
      * <p>Note: The {@code refreshMargin} must be at least one minute longer than the {@code
      * minimumTokenLifetime}.
@@ -692,13 +734,18 @@ public class ClientSideCredentialAccessBoundaryFactory {
     }
 
     /**
-     * Sets the optional universe domain.
+     * Sets an optional expected universe domain.
      *
-     * @param universeDomain the universe domain to set
+     * <p>When omitted, {@code null}, or blank, the universe domain is inherited from the source
+     * credential. When explicitly set, {@link #build()} validates that it matches the source
+     * credential's universe domain.
+     *
+     * @param universeDomain the expected universe domain, or {@code null} to inherit from the
+     *     source credential
      * @return this {@code Builder} object
      */
     @CanIgnoreReturnValue
-    public Builder setUniverseDomain(String universeDomain) {
+    public Builder setUniverseDomain(@Nullable String universeDomain) {
       this.universeDomain = universeDomain;
       return this;
     }
@@ -719,10 +766,14 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * builder configuration.
      *
      * @return A new {@code ClientSideCredentialAccessBoundaryFactory} instance.
-     * @throws IllegalStateException if the builder is not properly configured (e.g., if the source
-     *     credential is not set).
-     * @throws IllegalArgumentException if the refresh margin is not at least one minute longer than
-     *     the minimum token lifetime.
+     * @throws NullPointerException if {@code sourceCredential} is not set.
+     * @throws IllegalStateException if the source credential's universe domain cannot be retrieved
+     *     or Tink AEAD registration fails.
+     * @throws IllegalArgumentException if the source credential's universe domain is {@code null}
+     *     or blank, if an explicitly configured universe domain does not match the source
+     *     credential, if a {@link UserCredentials} is used as the source credential, if a {@link
+     *     ServiceAccountCredentials} is used directly in a non-default universe domain, or if the
+     *     refresh margin is not at least one minute longer than the minimum token lifetime.
      */
     public ClientSideCredentialAccessBoundaryFactory build() {
       checkNotNull(sourceCredential, "Source credential must not be null.");
@@ -733,22 +784,55 @@ public class ClientSideCredentialAccessBoundaryFactory {
             getFromServiceLoader(HttpTransportFactory.class, OAuth2Utils.HTTP_TRANSPORT_FACTORY);
       }
 
-      // Default to GDU when not supplied.
-      if (Strings.isNullOrEmpty(universeDomain)) {
-        this.universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
-      }
-
-      // Ensure source credential's universe domain matches.
+      String sourceUniverseDomain;
       try {
-        if (!universeDomain.equals(sourceCredential.getUniverseDomain())) {
-          throw new IllegalArgumentException(
-              "The client side access boundary credential's universe domain must be the same as the source "
-                  + "credential.");
-        }
+        sourceUniverseDomain = sourceCredential.getUniverseDomain();
       } catch (IOException e) {
         // Throwing an IOException would be a breaking change, so wrap it here.
         throw new IllegalStateException(
             "Error occurred when attempting to retrieve source credential universe domain.", e);
+      }
+
+      if (sourceUniverseDomain == null || sourceUniverseDomain.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+            "The source credential's universe domain must not be null or empty.");
+      }
+
+      if (universeDomain != null
+          && !universeDomain.trim().isEmpty()
+          && !universeDomain.equals(sourceUniverseDomain)) {
+        throw new IllegalArgumentException(
+            "The client side access boundary credential's universe domain must be the same as the"
+                + " source credential.");
+      }
+
+      if (sourceCredential instanceof UserCredentials) {
+        throw new IllegalArgumentException(
+            "UserCredentials cannot be used as a source credential for"
+                + " ClientSideCredentialAccessBoundaryFactory because client-side Credential"
+                + " Access Boundaries do not support user account credentials. Use credentials"
+                + " such as ServiceAccountCredentials (in "
+                + Credentials.GOOGLE_DEFAULT_UNIVERSE
+                + "), ImpersonatedCredentials, ComputeEngineCredentials, or"
+                + " ExternalAccountCredentials (for Workforce Identity Federation, service account"
+                + " impersonation must be configured) instead.");
+      }
+
+      if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(sourceUniverseDomain)
+          && sourceCredential instanceof ServiceAccountCredentials) {
+        // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
+        // self-signed JWT
+        // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
+        throw new IllegalArgumentException(
+            String.format(
+                "ServiceAccountCredentials cannot be used directly as a source credential for"
+                    + " ClientSideCredentialAccessBoundaryFactory in universe domain %s because"
+                    + " OAuth2 access token refresh is only supported in %s. Wrap the service"
+                    + " account in ImpersonatedCredentials, or use credentials such as"
+                    + " ComputeEngineCredentials or ExternalAccountCredentials (for Workforce"
+                    + " Identity Federation, service account impersonation must be configured)"
+                    + " instead.",
+                sourceUniverseDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
       }
 
       // Use default values for refreshMargin if not provided.
@@ -768,7 +852,7 @@ public class ClientSideCredentialAccessBoundaryFactory {
             "Refresh margin must be at least one minute longer than the minimum token lifetime.");
       }
 
-      this.tokenExchangeEndpoint = String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain);
+      this.tokenExchangeEndpoint = String.format(TOKEN_EXCHANGE_URL_FORMAT, sourceUniverseDomain);
       return new ClientSideCredentialAccessBoundaryFactory(this);
     }
   }
