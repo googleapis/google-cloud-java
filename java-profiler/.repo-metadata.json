@@ -11,5 +11,6 @@
   "repo_short": "java-profiler",
   "distribution_name": "com.google.cloud:google-cloud-profiler",
   "api_id": "cloudprofiler.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1227997\u0026template=1161103"
 }

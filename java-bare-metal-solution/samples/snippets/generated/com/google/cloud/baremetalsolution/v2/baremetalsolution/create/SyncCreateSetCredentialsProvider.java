@@ -18,9 +18,9 @@ package com.google.cloud.baremetalsolution.v2.samples;
 
 // [START baremetalsolution_v2_generated_BareMetalSolution_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.baremetalsolution.v2.BareMetalSolutionClient;
 import com.google.cloud.baremetalsolution.v2.BareMetalSolutionSettings;
-import com.google.cloud.baremetalsolution.v2.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     BareMetalSolutionSettings bareMetalSolutionSettings =
         BareMetalSolutionSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     BareMetalSolutionClient bareMetalSolutionClient =
         BareMetalSolutionClient.create(bareMetalSolutionSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    bareMetalSolutionClient.close();
   }
 }
 // [END baremetalsolution_v2_generated_BareMetalSolution_Create_SetCredentialsProvider_sync]

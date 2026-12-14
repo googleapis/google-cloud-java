@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-alloydb-connectors",
   "api_id": "connectors.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1194526\u0026template=1689942",
   "rest_documentation": "https://cloud.google.com/alloydb/docs/reference/rest"
 }

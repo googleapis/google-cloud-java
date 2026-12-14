@@ -29,7 +29,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Class representing options for query execution in Google Cloud Datastore. Combines {@link
- * ExplainOptions}, {@link RequestOptions}, and {@link ReadOption}s.
+ * com.google.cloud.datastore.models.ExplainOptions ExplainOptions}, {@link RequestOptions}, and
+ * {@link ReadOption}s.
  */
 @BetaApi
 @NullMarked

@@ -12,6 +12,7 @@
   "distribution_name": "com.google.maps:google-maps-routeoptimization",
   "api_id": "routeoptimization.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1546507",
   "rest_documentation": "https://developers.google.com/maps/documentation/route-optimization/reference/rest/",
   "rpc_documentation": "https://developers.google.com/maps/documentation/route-optimization/reference/rpc"
 }

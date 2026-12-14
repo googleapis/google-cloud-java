@@ -19,7 +19,6 @@ package com.google.cloud.commerce.consumer.procurement.v1alpha1.samples;
 // [START cloudcommerceconsumerprocurement_v1alpha1_generated_ConsumerProcurementService_Create_SetEndpoint_sync]
 import com.google.cloud.commerce.consumer.procurement.v1alpha1.ConsumerProcurementServiceClient;
 import com.google.cloud.commerce.consumer.procurement.v1alpha1.ConsumerProcurementServiceSettings;
-import com.google.cloud.commerce.consumer.procurement.v1alpha1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ConsumerProcurementServiceSettings consumerProcurementServiceSettings =
         ConsumerProcurementServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ConsumerProcurementServiceClient consumerProcurementServiceClient =
         ConsumerProcurementServiceClient.create(consumerProcurementServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    consumerProcurementServiceClient.close();
   }
 }
 // [END cloudcommerceconsumerprocurement_v1alpha1_generated_ConsumerProcurementService_Create_SetEndpoint_sync]

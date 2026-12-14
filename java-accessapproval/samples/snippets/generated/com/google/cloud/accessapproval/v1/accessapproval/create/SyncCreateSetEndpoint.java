@@ -19,7 +19,6 @@ package com.google.cloud.accessapproval.v1.samples;
 // [START accessapproval_v1_generated_AccessApproval_Create_SetEndpoint_sync]
 import com.google.cloud.accessapproval.v1.AccessApprovalAdminClient;
 import com.google.cloud.accessapproval.v1.AccessApprovalAdminSettings;
-import com.google.cloud.accessapproval.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AccessApprovalAdminSettings accessApprovalAdminSettings =
         AccessApprovalAdminSettings.newBuilder().setEndpoint(myEndpoint).build();
     AccessApprovalAdminClient accessApprovalAdminClient =
         AccessApprovalAdminClient.create(accessApprovalAdminSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    accessApprovalAdminClient.close();
   }
 }
 // [END accessapproval_v1_generated_AccessApproval_Create_SetEndpoint_sync]

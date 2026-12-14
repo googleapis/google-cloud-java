@@ -53,24 +53,37 @@ public final class AdCategoryMessagesProto extends com.google.protobuf.Generated
 
   static {
     java.lang.String[] descriptorData = {
-      "\n2google/ads/admanager/v1/ad_category_me"
-          + "ssages.proto\022\027google.ads.admanager.v1\032\037g"
-          + "oogle/api/field_behavior.proto\032\031google/a"
-          + "pi/resource.proto\"\230\001\n\nAdCategory\022\022\n\004name"
-          + "\030\001 \001(\tB\004\342A\001\010:v\352As\n#admanager.googleapis."
-          + "com/AdCategory\0222networks/{network_code}/"
-          + "adCategories/{ad_category}*\014adCategories"
-          + "2\nadCategoryB\313\001\n\033com.google.ads.admanage"
-          + "r.v1B\027AdCategoryMessagesProtoP\001Z@google."
-          + "golang.org/genproto/googleapis/ads/adman"
-          + "ager/v1;admanager\252\002\027Google.Ads.AdManager"
-          + ".V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Google::"
-          + "Ads::AdManager::V1b\006proto3"
+      "\n"
+          + "2google/ads/admanager/v1/ad_category_me"
+          + "ssages.proto\022\027google.ads.admanager.v1\032/g"
+          + "oogle/ads/admanager/v1/ad_category_enums"
+          + ".proto\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\"\266\003\n\n"
+          + "AdCategory\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
+          + "\014display_name\030\003 \001(\tB\004\342A\001\003H\000\210\001\001\022A\n"
+          + "\006parent\030\005 \001(\tB,\342A\001\003\372A%\n"
+          + "#admanager.googleapis.com/AdCategoryH\001\210\001\001\022>\n"
+          + "\010children\030\006 \003(\tB,\342A\001\003\372A%\n"
+          + "#admanager.googleapis.com/AdCategory\022S\n"
+          + "\004type\030\007 \001(\0162"
+          + ":.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryTypeB\004\342A\001\003H\002\210\001\001:v\352As\n"
+          + "#admanager.googleapis.com/AdCategory\0222networ"
+          + "ks/{network_code}/adCategories/{ad_category}*\014adCategories2\n"
+          + "adCategoryB\017\n\r"
+          + "_display_nameB\t\n"
+          + "\007_parentB\007\n"
+          + "\005_typeB\313\001\n"
+          + "\033com.google.ads.admanager.v1B\027AdCategoryMessagesP"
+          + "rotoP\001Z@google.golang.org/genproto/googl"
+          + "eapis/ads/admanager/v1;admanager\252\002\027Googl"
+          + "e.Ads.AdManager.V1\312\002\027Google\\Ads\\AdManage"
+          + "r\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
             descriptorData,
             new com.google.protobuf.Descriptors.FileDescriptor[] {
+              com.google.ads.admanager.v1.AdCategoryEnumsProto.getDescriptor(),
               com.google.api.FieldBehaviorProto.getDescriptor(),
               com.google.api.ResourceProto.getDescriptor(),
             });
@@ -80,15 +93,17 @@ public final class AdCategoryMessagesProto extends com.google.protobuf.Generated
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_AdCategory_descriptor,
             new java.lang.String[] {
-              "Name",
+              "Name", "DisplayName", "Parent", "Children", "Type",
             });
     descriptor.resolveAllFeaturesImmutable();
+    com.google.ads.admanager.v1.AdCategoryEnumsProto.getDescriptor();
     com.google.api.FieldBehaviorProto.getDescriptor();
     com.google.api.ResourceProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.FieldBehaviorProto.fieldBehavior);
     registry.add(com.google.api.ResourceProto.resource);
+    registry.add(com.google.api.ResourceProto.resourceReference);
     com.google.protobuf.Descriptors.FileDescriptor.internalUpdateFileDescriptor(
         descriptor, registry);
   }

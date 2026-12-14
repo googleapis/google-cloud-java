@@ -29,6 +29,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.any;
@@ -73,6 +74,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.LockSupport;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -890,6 +895,62 @@ public class ReadWriteTransactionTest {
 
     get(transaction.commitAsync(CallType.SYNC, NoopEndTransactionCallback.INSTANCE));
     assertFalse(ReadWriteTransaction.getKeepAliveService().getQueue().contains(future));
+  }
+
+  @Test
+  public void testKeepAliveServiceConfigurationIdleTimeoutAndValidation() throws Exception {
+    ScheduledThreadPoolExecutor service = ReadWriteTransaction.getKeepAliveService();
+    assertEquals(1, service.getCorePoolSize());
+    assertTrue(service.getRemoveOnCancelPolicy());
+    assertTrue(service.allowsCoreThreadTimeOut());
+    assertEquals(60L, service.getKeepAliveTime(TimeUnit.SECONDS));
+    assertFalse(service.isShutdown());
+    assertFalse(service.isTerminated());
+
+    IllegalArgumentException zeroException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ReadWriteTransaction.createKeepAliveService(0L, TimeUnit.SECONDS));
+    assertTrue(zeroException.getMessage().contains("keepAliveTime must be > 0"));
+    IllegalArgumentException negativeException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ReadWriteTransaction.createKeepAliveService(-1L, TimeUnit.SECONDS));
+    assertTrue(negativeException.getMessage().contains("keepAliveTime must be > 0"));
+    NullPointerException nullUnitException =
+        assertThrows(
+            NullPointerException.class,
+            () -> ReadWriteTransaction.createKeepAliveService(60L, null));
+    assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
+
+    ScheduledThreadPoolExecutor executor =
+        ReadWriteTransaction.createKeepAliveService(1L, TimeUnit.NANOSECONDS);
+    try {
+      ScheduledFuture<?> future = executor.schedule(() -> {}, 10L, TimeUnit.MINUTES);
+      assertEquals(1, executor.getPoolSize());
+      assertTrue(executor.getQueue().contains(future));
+
+      future.cancel(false);
+      assertFalse(executor.getQueue().contains(future));
+
+      long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5L);
+      while (executor.getPoolSize() > 0 && System.nanoTime() < deadlineNanos) {
+        LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
+      }
+      assertEquals(0, executor.getPoolSize());
+
+      CountDownLatch ran = new CountDownLatch(1);
+      AtomicInteger poolSizeDuringTask = new AtomicInteger();
+      executor.submit(
+          () -> {
+            poolSizeDuringTask.set(executor.getPoolSize());
+            ran.countDown();
+          });
+      assertTrue(ran.await(5L, TimeUnit.SECONDS));
+      assertEquals(1, poolSizeDuringTask.get());
+    } finally {
+      executor.shutdownNow();
+    }
   }
 
   @Test
