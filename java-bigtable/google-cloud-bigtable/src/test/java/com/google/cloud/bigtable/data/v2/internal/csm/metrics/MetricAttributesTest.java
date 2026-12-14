@@ -15,16 +15,13 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
-import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.CLIENT;
 import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.CLUSTER;
-import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.METHOD;
-import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.SESSION_POOL;
 import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.SESSION_TRANSPORT;
 import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.STATUS;
 import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.STREAMING;
-import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.TABLE;
 import static com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.TRANSPORT;
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.PeerInfo;
@@ -65,43 +62,41 @@ class MetricAttributesTest {
   private final SessionPoolInfo poolInfo =
       SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, "orders");
 
-  private MetricAttributes clusterNode(MetricAttributes root) {
-    return root.with(CLIENT, clientInfo)
-        .with(METHOD, readRow)
-        .with(TABLE, "orders")
-        .with(CLUSTER, cluster);
-  }
-
   @Test
   void reusesNodesAtEveryLayer() {
     MetricAttributes root = new MetricAttributes();
     TransportInfo transport = TransportInfo.from(peer);
 
     MetricAttributes tableLeaf =
-        clusterNode(root)
+        root.forTable(clientInfo, readRow, "orders")
+            .with(CLUSTER, cluster)
             .with(STATUS, Status.Code.OK)
             .with(STREAMING, false)
             .with(TRANSPORT, transport);
     assertThat(
-            clusterNode(root)
+            root.forTable(clientInfo, readRow, "orders")
+                .with(CLUSTER, cluster)
                 .with(STATUS, Status.Code.OK)
                 .with(STREAMING, false)
                 .with(TRANSPORT, transport))
         .isSameInstanceAs(tableLeaf);
 
     MetricAttributes sessionLeaf =
-        root.with(SESSION_POOL, poolInfo).with(METHOD, readRow).with(SESSION_TRANSPORT, transport);
-    assertThat(
-            root.with(SESSION_POOL, poolInfo)
-                .with(METHOD, readRow)
-                .with(SESSION_TRANSPORT, transport))
+        root.forSession(poolInfo, readRow).with(SESSION_TRANSPORT, transport);
+    assertThat(root.forSession(poolInfo, readRow).with(SESSION_TRANSPORT, transport))
         .isSameInstanceAs(sessionLeaf);
   }
 
   @Test
+  void rejectsBaseLookupsOnChildNodes() {
+    MetricAttributes table = new MetricAttributes().forTable(clientInfo, readRow, "orders");
+    assertThrows(IllegalStateException.class, () -> table.forTable(clientInfo, readRow, "orders"));
+    assertThrows(IllegalStateException.class, () -> table.forSession(poolInfo, readRow));
+  }
+
+  @Test
   void normalizesClusterDefaultsAndExcludesAfeId() {
-    MetricAttributes table =
-        new MetricAttributes().with(CLIENT, clientInfo).with(METHOD, readRow).with(TABLE, "orders");
+    MetricAttributes table = new MetricAttributes().forTable(clientInfo, readRow, "orders");
     MetricAttributes unknown = table.with(CLUSTER, null);
     assertThat(table.with(CLUSTER, ClusterInformation.getDefaultInstance()))
         .isSameInstanceAs(unknown);
@@ -126,30 +121,28 @@ class MetricAttributesTest {
     MetricAttributes root = new MetricAttributes();
     ClientInfo otherClient = clientInfo.toBuilder().setAppProfileId("batch").build();
 
-    assertThat(root.with(CLIENT, clientInfo).with(METHOD, readRow).get())
-        .isNotEqualTo(root.with(CLIENT, otherClient).with(METHOD, readRow).get());
+    assertThat(root.forTable(clientInfo, readRow, "orders").get())
+        .isNotEqualTo(root.forTable(otherClient, readRow, "orders").get());
   }
 
   @Test
   void keepsLabelsWithTheSameKeyTypeApart() {
-    MetricAttributes method =
-        new MetricAttributes().with(SESSION_POOL, poolInfo).with(METHOD, readRow);
+    MetricAttributes session = new MetricAttributes().forSession(poolInfo, readRow);
     TransportInfo transport = TransportInfo.from(peer);
 
-    Attributes sessionTransport = method.with(SESSION_TRANSPORT, transport).get();
-    Attributes tableTransport = method.with(TRANSPORT, transport).get();
+    Attributes sessionTransport = session.with(SESSION_TRANSPORT, transport).get();
+    Attributes tableTransport = session.with(TRANSPORT, transport).get();
 
     assertThat(sessionTransport).isNotEqualTo(tableTransport);
-    assertThat(method.with(SESSION_TRANSPORT, transport).get()).isEqualTo(sessionTransport);
-    assertThat(method.with(TRANSPORT, transport).get()).isEqualTo(tableTransport);
+    assertThat(session.with(SESSION_TRANSPORT, transport).get()).isEqualTo(sessionTransport);
+    assertThat(session.with(TRANSPORT, transport).get()).isEqualTo(tableTransport);
   }
 
   @Test
   void sharesOneBudgetAndReturnsUncachedNodesPastIt() {
-    // Client, method and table use up the whole budget.
-    MetricAttributes root = new MetricAttributes(3);
-    MetricAttributes table =
-        root.with(CLIENT, clientInfo).with(METHOD, readRow).with(TABLE, "orders");
+    // One slot covers the table base entry directly without intermediate client/method nodes.
+    MetricAttributes root = new MetricAttributes(1);
+    MetricAttributes table = root.forTable(clientInfo, readRow, "orders");
 
     MetricAttributes overflowA = table.with(CLUSTER, cluster);
     MetricAttributes overflowB = table.with(CLUSTER, cluster);
@@ -158,19 +151,16 @@ class MetricAttributesTest {
     assertThat(overflowA.with(STATUS, Status.Code.OK).get())
         .isEqualTo(
             new MetricAttributes()
-                .with(CLIENT, clientInfo)
-                .with(METHOD, readRow)
-                .with(TABLE, "orders")
+                .forTable(clientInfo, readRow, "orders")
                 .with(CLUSTER, cluster)
                 .with(STATUS, Status.Code.OK)
                 .get());
 
     // Entries cached before the budget ran out are still served from the cache.
-    assertThat(root.with(CLIENT, clientInfo).with(METHOD, readRow).with(TABLE, "orders"))
-        .isSameInstanceAs(table);
+    assertThat(root.forTable(clientInfo, readRow, "orders")).isSameInstanceAs(table);
     // The budget is shared by the whole tree, so an unrelated branch is uncached too.
-    assertThat(root.with(SESSION_POOL, poolInfo))
-        .isNotSameInstanceAs(root.with(SESSION_POOL, poolInfo));
+    assertThat(root.forSession(poolInfo, readRow))
+        .isNotSameInstanceAs(root.forSession(poolInfo, readRow));
   }
 
   @Test
@@ -180,7 +170,8 @@ class MetricAttributesTest {
         SdkMeterProvider.builder().registerMetricReader(reader).build()) {
       Meter meter = provider.get("test");
       MetricAttributes root = new MetricAttributes();
-      MetricAttributes clusterAttrs = clusterNode(root);
+      MetricAttributes clusterAttrs =
+          root.forTable(clientInfo, readRow, "orders").with(CLUSTER, cluster);
       MetricAttributes statusAttrs = clusterAttrs.with(STATUS, Status.Code.OK);
       MetricAttributes statusStreamingAttrs = statusAttrs.with(STREAMING, readRow.getStreaming());
       TransportInfo transport = TransportInfo.from(peer);
@@ -210,11 +201,7 @@ class MetricAttributesTest {
           .isEqualTo(attributesByMetric(reader, TableAttemptLatency.NAME));
       assertThat(statusStreamingAttrs.with(TRANSPORT, transport).get())
           .isEqualTo(attributesByMetric(reader, TableAttemptLatency2.NAME));
-      assertThat(
-              root.with(SESSION_POOL, poolInfo)
-                  .with(METHOD, readRow)
-                  .with(SESSION_TRANSPORT, transport)
-                  .get())
+      assertThat(root.forSession(poolInfo, readRow).with(SESSION_TRANSPORT, transport).get())
           .isEqualTo(attributesByMetric(reader, ClientTransportLatency.NAME));
     }
   }

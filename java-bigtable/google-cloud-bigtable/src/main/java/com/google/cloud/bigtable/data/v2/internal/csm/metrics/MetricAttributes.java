@@ -35,9 +35,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.Nullable;
 
 /**
- * A tree of cached, immutable OpenTelemetry {@link Attributes}. Each node holds its parent's
- * attributes plus the labels of one {@link Label}, so callers can keep an outer node (for example
- * the table) and only look up the inner layers per RPC.
+ * A tree of cached, immutable OpenTelemetry {@link Attributes}. Fixed per-RPC labels (client,
+ * method, table or session pool) are looked up once via {@link #forTable} or {@link #forSession},
+ * and per-attempt dimensions (cluster, status, streaming, transport) are added via {@link #with}.
  *
  * <p>The whole tree shares one entry budget. Once it is used up, lookups that miss return an
  * uncached node without locking, so datapoints are never dropped.
@@ -48,37 +48,25 @@ public final class MetricAttributes {
   static final ClusterInformation UNKNOWN_CLUSTER =
       ClusterInformation.newBuilder().setClusterId("<unspecified>").setZoneId("global").build();
 
-  public static final Label<ClientInfo> CLIENT =
-      new Label<ClientInfo>() {
+  private static final Label<TableKey> TABLE_BASE =
+      new Label<TableKey>() {
         @Override
-        void addAttributes(AttributesBuilder builder, ClientInfo client) {
-          builder.putAll(ClientSchema.INSTANCE.createResourceAttrs(client).build());
+        void addAttributes(AttributesBuilder builder, TableKey key) {
+          builder.putAll(ClientSchema.INSTANCE.createResourceAttrs(key.clientInfo()).build());
+          builder.put(MetricLabels.METHOD_KEY, key.methodInfo().getName());
+          builder.put(TableSchema.TABLE_ID_KEY, key.tableId());
         }
       };
 
-  public static final Label<SessionPoolInfo> SESSION_POOL =
-      new Label<SessionPoolInfo>() {
+  private static final Label<SessionKey> SESSION_BASE =
+      new Label<SessionKey>() {
         @Override
-        void addAttributes(AttributesBuilder builder, SessionPoolInfo pool) {
-          builder.putAll(ClientSchema.INSTANCE.createResourceAttrs(pool.getClientInfo()).build());
-          builder.put(MetricLabels.SESSION_TYPE_KEY, pool.getTypeLabel());
-          builder.put(MetricLabels.SESSION_NAME, pool.getName());
-        }
-      };
-
-  public static final Label<MethodInfo> METHOD =
-      new Label<MethodInfo>() {
-        @Override
-        void addAttributes(AttributesBuilder builder, MethodInfo method) {
-          builder.put(MetricLabels.METHOD_KEY, method.getName());
-        }
-      };
-
-  public static final Label<String> TABLE =
-      new Label<String>() {
-        @Override
-        void addAttributes(AttributesBuilder builder, String tableId) {
-          builder.put(TableSchema.TABLE_ID_KEY, tableId);
+        void addAttributes(AttributesBuilder builder, SessionKey key) {
+          builder.putAll(
+              ClientSchema.INSTANCE.createResourceAttrs(key.poolInfo().getClientInfo()).build());
+          builder.put(MetricLabels.SESSION_TYPE_KEY, key.poolInfo().getTypeLabel());
+          builder.put(MetricLabels.SESSION_NAME, key.poolInfo().getName());
+          builder.put(MetricLabels.METHOD_KEY, key.methodInfo().getName());
         }
       };
 
@@ -161,6 +149,19 @@ public final class MetricAttributes {
     return attributes;
   }
 
+  /** Returns the base node for table metrics with fixed client, method, and table labels. */
+  public MetricAttributes forTable(ClientInfo clientInfo, MethodInfo methodInfo, String tableId) {
+    Preconditions.checkState(label == null, "forTable must be called on a root MetricAttributes");
+    return with(
+        TABLE_BASE, new AutoValue_MetricAttributes_TableKey(clientInfo, methodInfo, tableId));
+  }
+
+  /** Returns the base node for session metrics with fixed session pool and method labels. */
+  public MetricAttributes forSession(SessionPoolInfo poolInfo, MethodInfo methodInfo) {
+    Preconditions.checkState(label == null, "forSession must be called on a root MetricAttributes");
+    return with(SESSION_BASE, new AutoValue_MetricAttributes_SessionKey(poolInfo, methodInfo));
+  }
+
   /** Returns the child node that adds {@code label}'s attributes for {@code key}. */
   public <K> MetricAttributes with(Label<K> label, K key) {
     K normalized = label.normalize(key);
@@ -183,7 +184,7 @@ public final class MetricAttributes {
     return raced.label == label ? raced : built;
   }
 
-  /** One layer of the tree: which attributes to add for a key. */
+  /** One mutable layer of the tree: which attributes to add for a key. */
   public abstract static class Label<K> {
     private Label() {}
 
@@ -194,6 +195,22 @@ public final class MetricAttributes {
     K normalize(K key) {
       return key;
     }
+  }
+
+  @AutoValue
+  abstract static class TableKey {
+    abstract ClientInfo clientInfo();
+
+    abstract MethodInfo methodInfo();
+
+    abstract String tableId();
+  }
+
+  @AutoValue
+  abstract static class SessionKey {
+    abstract SessionPoolInfo poolInfo();
+
+    abstract MethodInfo methodInfo();
   }
 
   /** Transport topology from {@link PeerInfo} without the high-cardinality {@code afe_id}. */
