@@ -19,7 +19,6 @@ package com.google.cloud.storage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.core.ApiClock;
-import com.google.common.annotations.VisibleForTesting;
 import io.grpc.Attributes;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
@@ -56,11 +55,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
   }
 
-  @VisibleForTesting
-  ApiClock getClock() {
-    return clock;
-  }
-
   @Override
   public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
@@ -90,8 +84,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               @Override
               public void onClose(Status status, Metadata trailers) {
                 try {
-                  double durationSeconds =
-                      Math.max(0L, clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
+                  double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   if (metricsCtx != null) {
                     metricsCtx.setNetworkPath(networkPath);

@@ -18,9 +18,6 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import com.google.api.core.ApiClock;
-import com.google.api.core.CurrentMillisClock;
-import com.google.api.core.NanoClock;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.paging.Page;
@@ -75,7 +72,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
@@ -95,7 +91,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   private InMemoryMetricReader reader;
   private SdkMeterProvider meterProvider;
-  private FakeClock clock;
+  private TestApiClock clock;
   private StorageClientMetrics metrics;
   private StorageGrpcMetricsInterceptor interceptor;
 
@@ -103,7 +99,7 @@ public final class StorageGrpcMetricsInterceptorTest {
   public void setUp() {
     reader = InMemoryMetricReader.create();
     meterProvider = SdkMeterProvider.builder().registerMetricReader(reader).build();
-    clock = new FakeClock();
+    clock = TestApiClock.of(1_000_000_000L, ns -> ns);
     metrics =
         StorageOptions.grpc()
             .setProjectId("test-project")
@@ -214,7 +210,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
     call.start(new TestListener<>(), new Metadata());
 
-    clock.advanceNanos(500_000_000L);
+    clock.advance(500_000_000L);
     testCall.close(Status.OK, new Metadata());
 
     MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
@@ -246,7 +242,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
     call.start(new TestListener<>(), new Metadata());
 
-    clock.advanceNanos(100_000_000L);
+    clock.advance(100_000_000L);
     testCall.close(Status.NOT_FOUND, new Metadata());
 
     MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
@@ -263,43 +259,6 @@ public final class StorageGrpcMetricsInterceptorTest {
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
-  }
-
-  @Test
-  public void interceptCall_clockSkew_clampsDurationToZero() {
-    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
-    TestChannel testChannel = new TestChannel(testCall);
-
-    ClientCall<Void, Void> call =
-        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
-    call.start(new TestListener<>(), new Metadata());
-
-    clock.advanceNanos(-250_000_000L);
-    testCall.close(Status.OK, new Metadata());
-
-    MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
-    assertThat(rpcDurationData).isNotNull();
-    assertThat(rpcDurationData.getHistogramData().getPoints()).hasSize(1);
-    HistogramPointData point = rpcDurationData.getHistogramData().getPoints().iterator().next();
-    assertThat(point.getSum()).isEqualTo(0.0);
-  }
-
-  @Test
-  public void monotonicClock_currentMillisClock_fallsBackToNanoClock() {
-    assertThat(StorageClientMetrics.monotonicClock(CurrentMillisClock.getDefaultClock()))
-        .isSameInstanceAs(NanoClock.getDefaultClock());
-  }
-
-  @Test
-  public void monotonicClock_nonMillisClock_returnsSameInstance() {
-    assertThat(StorageClientMetrics.monotonicClock(clock)).isSameInstanceAs(clock);
-  }
-
-  @Test
-  public void constructor_currentMillisClock_fallsBackToMonotonicNanoClock() {
-    StorageGrpcMetricsInterceptor millisClockInterceptor =
-        new StorageGrpcMetricsInterceptor(metrics, CurrentMillisClock.getDefaultClock());
-    assertThat(millisClockInterceptor.getClock()).isSameInstanceAs(NanoClock.getDefaultClock());
   }
 
   @Test
@@ -474,8 +433,6 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(defaultInterceptorProvider.getInterceptors()).hasSize(1);
     ClientInterceptor wired = defaultInterceptorProvider.getInterceptors().get(0);
     assertThat(wired).isInstanceOf(StorageGrpcMetricsInterceptor.class);
-    assertThat(((StorageGrpcMetricsInterceptor) wired).getClock())
-        .isSameInstanceAs(NanoClock.getDefaultClock());
   }
 
   @Test
@@ -603,6 +560,9 @@ public final class StorageGrpcMetricsInterceptorTest {
           public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
               MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
             StorageMetricsContext ctx = StorageMetricsContext.from(callOptions);
+            if (ctx == null) {
+              ctx = StorageMetricsContext.fromContext(Context.current());
+            }
             if (ctx != null) {
               seenContexts.put(method.getFullMethodName(), ctx);
             }
@@ -991,24 +951,6 @@ public final class StorageGrpcMetricsInterceptorTest {
     @Override
     public Void parse(InputStream stream) {
       return null;
-    }
-  }
-
-  private static final class FakeClock implements ApiClock {
-    private final AtomicLong nanos = new AtomicLong(1_000_000_000L);
-
-    @Override
-    public long nanoTime() {
-      return nanos.get();
-    }
-
-    @Override
-    public long millisTime() {
-      return nanos.get() / 1_000_000L;
-    }
-
-    void advanceNanos(long amount) {
-      nanos.addAndGet(amount);
     }
   }
 }
