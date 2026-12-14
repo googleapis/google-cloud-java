@@ -53,7 +53,14 @@ import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionSelector;
 import io.opentelemetry.api.common.Attributes;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Function;
 import java.util.logging.Logger;
 import javax.annotation.concurrent.GuardedBy;
 import org.jspecify.annotations.Nullable;
@@ -501,6 +508,24 @@ abstract class AbstractReadContext
             request.getRetryableCodes(this.rpc),
             this.session.getRequestIdCreator()) {
           private volatile boolean closed;
+          private boolean initialTransactionSelectorResolved;
+
+          @Override
+          @Nullable ApiFuture<TransactionSelector> prepareTransactionSelectorAsync(
+              ScheduledExecutorService scheduler) {
+            if (initialTransactionSelectorResolved || request.hasTransaction()) {
+              return null;
+            }
+            return getTransactionSelectorAsync(scheduler);
+          }
+
+          @Override
+          void applyPreparedTransactionSelector(@Nullable TransactionSelector selector) {
+            initialTransactionSelectorResolved = true;
+            if (selector != null) {
+              request.setTransaction(selector);
+            }
+          }
 
           @Override
           CloseableIterator<PartialResultSet> startStream(
@@ -524,9 +549,12 @@ abstract class AbstractReadContext
             //    resumeToken means the first response chunk (and its Transaction metadata) has
             //    already been processed, so we replace the BeginTransaction selector with the
             //    transaction ID selector for the resumed stream.
-            if ((resumeToken == null && !request.hasTransaction())
+            if ((resumeToken == null
+                    && !initialTransactionSelectorResolved
+                    && !request.hasTransaction())
                 || (resumeToken != null && request.isWithBeginTransaction())) {
               TransactionSelector selector = getTransactionSelector();
+              initialTransactionSelectorResolved = true;
               if (selector != null) {
                 request.setTransaction(selector);
               }
@@ -701,6 +729,80 @@ abstract class AbstractReadContext
    */
   @Nullable
   abstract TransactionSelector getTransactionSelector();
+
+  /**
+   * Returns a future resolving to the {@link TransactionSelector} for a statement on this context
+   * without blocking the calling thread when another statement's inlined {@code BeginTransaction}
+   * is still in flight.
+   */
+  ApiFuture<TransactionSelector> getTransactionSelectorAsync(ScheduledExecutorService scheduler) {
+    return ApiFutures.immediateFuture(getTransactionSelector());
+  }
+
+  /**
+   * Awaits {@code transactionIdFuture} non-blockingly with a timeout scheduled on {@code
+   * scheduler}, cancelling the timeout task as soon as {@code transactionIdFuture} finishes or the
+   * returned future is cancelled.
+   */
+  static ApiFuture<TransactionSelector> awaitTransactionSelectorAsync(
+      ApiFuture<ByteString> transactionIdFuture,
+      long timeoutMillis,
+      ScheduledExecutorService scheduler,
+      Function<Throwable, SpannerException> errorTranslator,
+      Function<TimeoutException, SpannerException> timeoutTranslator) {
+    if (transactionIdFuture.isDone()) {
+      try {
+        return ApiFutures.immediateFuture(
+            TransactionSelector.newBuilder().setId(transactionIdFuture.get()).build());
+      } catch (ExecutionException e) {
+        Throwable cause = e.getCause() != null ? e.getCause() : e;
+        return ApiFutures.immediateFailedFuture(errorTranslator.apply(cause));
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return ApiFutures.immediateFailedFuture(
+            SpannerExceptionFactory.newSpannerExceptionForCancellation(null, e));
+      } catch (CancellationException e) {
+        return ApiFutures.immediateFailedFuture(
+            SpannerExceptionFactory.newSpannerExceptionForCancellation(null, e));
+      }
+    }
+    SettableApiFuture<TransactionSelector> selectorFuture = SettableApiFuture.create();
+    ScheduledFuture<?> timeoutTask =
+        scheduler.schedule(
+            () -> {
+              if (!selectorFuture.isDone()) {
+                selectorFuture.setException(timeoutTranslator.apply(new TimeoutException()));
+              }
+            },
+            timeoutMillis,
+            TimeUnit.MILLISECONDS);
+    selectorFuture.addListener(
+        () -> {
+          if (timeoutTask != null) {
+            timeoutTask.cancel(false);
+          }
+        },
+        MoreExecutors.directExecutor());
+    ApiFutures.addCallback(
+        transactionIdFuture,
+        new ApiFutureCallback<ByteString>() {
+          @Override
+          public void onSuccess(ByteString transactionId) {
+            if (!selectorFuture.isDone()) {
+              selectorFuture.set(TransactionSelector.newBuilder().setId(transactionId).build());
+            }
+          }
+
+          @Override
+          public void onFailure(Throwable throwable) {
+            if (!selectorFuture.isDone()) {
+              selectorFuture.setException(errorTranslator.apply(throwable));
+            }
+          }
+        },
+        MoreExecutors.directExecutor());
+    return selectorFuture;
+  }
 
   /**
    * Channel hint to be used for a transaction. This enables soft-stickiness per transaction by

@@ -20,7 +20,10 @@ import static com.google.cloud.spanner.SpannerExceptionFactory.newSpannerExcepti
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.api.core.InternalApi;
+import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.StatusCode.Code;
@@ -29,15 +32,19 @@ import com.google.cloud.spanner.AsyncResultSet.StreamMessageListener;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.AbstractIterator;
+import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
 import com.google.spanner.v1.PartialResultSet;
+import com.google.spanner.v1.TransactionSelector;
 import io.grpc.Context;
 import io.opentelemetry.api.common.Attributes;
 import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -115,6 +122,8 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
   @Nullable private CloseableIterator<PartialResultSet> inFlightStream;
   @Nullable private volatile Throwable startFailure;
   private boolean startingStream;
+  @Nullable private ApiFuture<@Nullable TransactionSelector> pendingSelectorFuture;
+  @Nullable private SettableApiFuture<Boolean> pendingInitiationFuture;
 
   /**
    * The number of consecutive failed attempts without any progress on the stream. Reset to zero
@@ -241,6 +250,22 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       XGoogSpannerRequestId requestId);
 
   /**
+   * Optional hook for subclasses that may need to resolve an initial {@link TransactionSelector}
+   * asynchronously before invoking {@link #startStream}. Returns {@code null} when no asynchronous
+   * preparation is needed.
+   */
+  @Nullable ApiFuture<@Nullable TransactionSelector> prepareTransactionSelectorAsync(
+      ScheduledExecutorService scheduler) {
+    return null;
+  }
+
+  /**
+   * Applies a {@link TransactionSelector} resolved by {@link #prepareTransactionSelectorAsync} on
+   * the async executor thread immediately before {@link #startStream} runs.
+   */
+  void applyPreparedTransactionSelector(@Nullable TransactionSelector selector) {}
+
+  /**
    * Prepares the iterator for a retry on a different gRPC channel. Returns true if that is
    * possible, and false otherwise. A retry should only be attempted if the method returns true.
    */
@@ -254,6 +279,8 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
     // (via its closed checks) instead of surfacing the CANCELLED error reported by the cancelled
     // underlying stream.
     CloseableIterator<PartialResultSet> streamToClose = null;
+    ApiFuture<@Nullable TransactionSelector> selectorToCancel = null;
+    SettableApiFuture<Boolean> initiationToComplete = null;
     synchronized (streamLock) {
       if (!closed) {
         closed = true;
@@ -263,17 +290,30 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
         // setStream(streamIterator) check sees inFlightStream == streamToRegister and does not
         // close streamIterator a second time.
         this.stream = null;
+        if (this.pendingSelectorFuture != null) {
+          selectorToCancel = this.pendingSelectorFuture;
+          this.pendingSelectorFuture = null;
+          initiationToComplete = this.pendingInitiationFuture;
+          this.pendingInitiationFuture = null;
+          this.startingStream = false;
+        }
         streamLock.notifyAll();
       }
     }
     synchronized (buffer) {
       buffer.clear();
     }
+    if (selectorToCancel != null) {
+      selectorToCancel.cancel(false);
+    }
     // Perform stream teardown outside the lock to prevent deadlocks with external callbacks.
     if (streamToClose != null) {
       streamToClose.close(message);
     }
     endSpanOnce();
+    if (initiationToComplete != null) {
+      initiationToComplete.set(Boolean.FALSE);
+    }
   }
 
   @VisibleForTesting
@@ -313,6 +353,83 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
     }
     startGrpcStreaming();
     return true;
+  }
+
+  /**
+   * Initiates streaming without holding {@code scheduler}'s thread when waiting on an inlined
+   * {@code BeginTransaction} selector future. When no pending selector lookup is required, this
+   * runs synchronously on the calling thread and returns an already-completed future.
+   */
+  ApiFuture<Boolean> initiateStreamingAsync(
+      StreamMessageListener streamMessageListener, ScheduledExecutorService scheduler) {
+    boolean claimedStart = false;
+    synchronized (streamLock) {
+      if (closed) {
+        return ApiFutures.immediateFuture(Boolean.FALSE);
+      }
+      this.streamMessageListener = streamMessageListener;
+      if (stream == null && !startingStream && startFailure == null) {
+        startingStream = true;
+        claimedStart = true;
+      }
+    }
+    if (!claimedStart) {
+      startGrpcStreaming();
+      return ApiFutures.immediateFuture(!closed);
+    }
+    ApiFuture<@Nullable TransactionSelector> selectorFuture;
+    try {
+      selectorFuture = prepareTransactionSelectorAsync(scheduler);
+      if (selectorFuture == null || selectorFuture.isDone()) {
+        if (selectorFuture != null) {
+          applyPreparedTransactionSelector(getCompletedSelector(selectorFuture));
+        }
+        // Fast path: start and publish the stream synchronously outside this catch block so
+        // startAndPublishClaimedStream() records any startStream() failure exactly once.
+        selectorFuture = null;
+      }
+    } catch (RuntimeException | Error throwable) {
+      resetStreamOnFailure(throwable);
+      recordFailure(throwable);
+      throw throwable;
+    }
+    if (selectorFuture == null) {
+      startAndPublishClaimedStream();
+      return ApiFutures.immediateFuture(!closed);
+    }
+
+    SettableApiFuture<Boolean> initiationFuture = SettableApiFuture.create();
+    boolean alreadyClosed;
+    synchronized (streamLock) {
+      alreadyClosed = this.closed;
+      if (alreadyClosed) {
+        this.startingStream = false;
+        streamLock.notifyAll();
+      } else {
+        this.pendingSelectorFuture = selectorFuture;
+        this.pendingInitiationFuture = initiationFuture;
+      }
+    }
+    if (alreadyClosed) {
+      selectorFuture.cancel(false);
+      return ApiFutures.immediateFuture(Boolean.FALSE);
+    }
+
+    final ApiFuture<@Nullable TransactionSelector> pendingSelector = selectorFuture;
+    pendingSelector.addListener(
+        () -> {
+          if (closed) {
+            return;
+          }
+          try {
+            scheduler.execute(
+                () -> finishAsyncStartGrpcStreaming(pendingSelector, initiationFuture));
+          } catch (Throwable rejected) {
+            failPendingAsyncStart(initiationFuture, rejected);
+          }
+        },
+        MoreExecutors.directExecutor());
+    return initiationFuture;
   }
 
   @Override
@@ -496,6 +613,10 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       }
       startingStream = true;
     }
+    startAndPublishClaimedStream();
+  }
+
+  private void startAndPublishClaimedStream() {
     CloseableIterator<PartialResultSet> streamIterator;
     try {
       span.addAnnotation(
@@ -516,6 +637,70 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       throw throwable;
     }
     publishStartedStream(streamIterator);
+  }
+
+  private void finishAsyncStartGrpcStreaming(
+      ApiFuture<@Nullable TransactionSelector> selectorFuture,
+      SettableApiFuture<Boolean> initiationFuture) {
+    synchronized (streamLock) {
+      if (this.closed || this.pendingInitiationFuture != initiationFuture) {
+        return;
+      }
+      this.pendingSelectorFuture = null;
+      this.pendingInitiationFuture = null;
+    }
+    try {
+      applyPreparedTransactionSelector(getCompletedSelector(selectorFuture));
+    } catch (RuntimeException | Error throwable) {
+      resetStreamOnFailure(throwable);
+      recordFailure(throwable);
+      initiationFuture.setException(throwable);
+      return;
+    }
+    try {
+      startAndPublishClaimedStream();
+      initiationFuture.set(!closed);
+    } catch (RuntimeException | Error throwable) {
+      initiationFuture.setException(throwable);
+    }
+  }
+
+  private void failPendingAsyncStart(
+      SettableApiFuture<Boolean> initiationFuture, Throwable throwable) {
+    synchronized (streamLock) {
+      if (this.closed || this.pendingInitiationFuture != initiationFuture) {
+        return;
+      }
+      this.pendingSelectorFuture = null;
+      this.pendingInitiationFuture = null;
+    }
+    Throwable failure =
+        throwable instanceof RuntimeException || throwable instanceof Error
+            ? throwable
+            : SpannerExceptionFactory.asSpannerException(throwable);
+    resetStreamOnFailure(failure);
+    recordFailure(failure);
+    initiationFuture.setException(failure);
+  }
+
+  @Nullable
+  private static TransactionSelector getCompletedSelector(
+      ApiFuture<@Nullable TransactionSelector> selectorFuture) {
+    try {
+      return selectorFuture.get();
+    } catch (ExecutionException e) {
+      Throwable cause = e.getCause() != null ? e.getCause() : e;
+      if (cause instanceof Error) {
+        throw (Error) cause;
+      }
+      if (cause instanceof RuntimeException) {
+        throw (RuntimeException) cause;
+      }
+      throw SpannerExceptionFactory.asSpannerException(cause);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw newSpannerExceptionForCancellation(Context.current(), e);
+    }
   }
 
   boolean isRetryable(SpannerException spannerException) {

@@ -17,6 +17,7 @@
 package com.google.cloud.spanner;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
@@ -570,7 +571,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
         }
         ResultSet delegate = getOrInitializeDelegate();
         while (true) {
-          if (!isAwaitingInlinedBeginTransaction(delegate) && !isDataAvailable(delegate)) {
+          if (!isDataAvailable(delegate)) {
             synchronized (monitor) {
               if (producerWakeupRequested && !shouldStopProducer()) {
                 producerWakeupRequested = false;
@@ -647,10 +648,6 @@ class AsyncResultSetImpl extends ForwardingStructReader
       // recorded in executionException, and propagated to the caller.
       return true;
     }
-  }
-
-  private static boolean isAwaitingInlinedBeginTransaction(ResultSet delegate) {
-    return delegate != null && StreamingUtil.isAwaitingInlinedBeginTransaction(delegate);
   }
 
   @GuardedBy("monitor")
@@ -819,16 +816,17 @@ class AsyncResultSetImpl extends ForwardingStructReader
 
   /**
    * Initializes the delegate {@link ResultSet} and starts streaming if supported. Note that
-   * obtaining the delegate or starting the stream may still block synchronously on future-backed
-   * {@link ResultSet} suppliers (such as {@link ResultSets#toAsyncResultSet(ApiFuture,
-   * ExecutorProvider, Options.ReadQueryUpdateTransactionOption...)}) or when waiting for an
-   * inlined-begin transaction ID on concurrent queries sharing a transaction.
+   * obtaining the delegate may still block synchronously on future-backed {@link ResultSet}
+   * suppliers (such as {@link ResultSets#toAsyncResultSet(ApiFuture, ExecutorProvider,
+   * Options.ReadQueryUpdateTransactionOption...)}). When waiting for another statement's inlined
+   * {@code BeginTransaction} ID, stream initiation suspends without holding an async pool thread
+   * and resumes on {@link #service} once the selector resolves or this result set is cancelled.
    */
   private class InitiateStreamingRunnable implements Runnable {
 
     @Override
     public void run() {
-      boolean produceInline = false;
+      boolean suspended = false;
       try {
         boolean shouldStop;
         synchronized (monitor) {
@@ -845,59 +843,108 @@ class AsyncResultSetImpl extends ForwardingStructReader
         // initiateStreaming() finishes. If the delegate is non-streaming or already has data or
         // closure ready immediately after initiateStreaming() (for example, if the delegate was
         // closed concurrently before starting an RPC), start producing rows immediately.
-        boolean isStreaming = initiateStreaming(AsyncResultSetImpl.this);
-        boolean startImmediately = !isStreaming;
-        if (!startImmediately) {
-          boolean alreadyInitiated;
-          synchronized (monitor) {
-            shouldStop = state.shouldStop;
-            alreadyInitiated = produceRowsInitiated || shouldStop;
-          }
-          if (!shouldStop) {
-            ResultSet delegate = delegateResultSet.get();
-            // Keep the inlined-begin claimant on this thread until the transaction ID is published
-            // or failed so sibling queries waiting on it cannot starve the bounded executor.
-            produceInline = isAwaitingInlinedBeginTransaction(delegate);
-            startImmediately = !alreadyInitiated && (produceInline || isDataAvailable(delegate));
-          }
+        ApiFuture<Boolean> initiationFuture =
+            initiateStreamingAsync(AsyncResultSetImpl.this, service);
+        if (initiationFuture.isDone()) {
+          finishInitiation(getInitiationResult(initiationFuture));
+          return;
         }
-        synchronized (monitor) {
-          streamingSupported = isStreaming;
-          if (startImmediately) {
-            produceRowsInitiated = true;
-            if (state == State.STREAMING_INITIALIZED) {
-              state = State.RUNNING;
-            }
-          }
-        }
+        suspended = true;
+        ApiFutures.addCallback(
+            initiationFuture,
+            new ApiFutureCallback<Boolean>() {
+              @Override
+              public void onSuccess(@Nullable Boolean isStreaming) {
+                try {
+                  finishInitiation(Boolean.TRUE.equals(isStreaming));
+                } catch (Throwable exception) {
+                  failInitiation(exception);
+                } finally {
+                  completeInitiation();
+                }
+              }
+
+              @Override
+              public void onFailure(Throwable exception) {
+                try {
+                  failInitiation(exception);
+                } finally {
+                  completeInitiation();
+                }
+              }
+            },
+            MoreExecutors.directExecutor());
       } catch (Throwable exception) {
-        GrpcResultSet grpcDelegate = unwrapGrpcResultSet();
-        if (grpcDelegate != null) {
-          exception = translateGrpcInitiateStreamingException(grpcDelegate, exception);
-        }
-        closeDelegateResultSet();
-        synchronized (monitor) {
-          if (state == State.STREAMING_INITIALIZED) {
-            state = State.RUNNING;
-          }
-          setExecutionExceptionLocked(exception);
-        }
+        failInitiation(exception);
       } finally {
-        boolean shouldExecuteProducer;
-        synchronized (monitor) {
-          initiatingStreaming = false;
-          shouldExecuteProducer = prepareScheduleProducerLocked();
+        if (!suspended) {
+          completeInitiation();
         }
-        if (shouldExecuteProducer) {
-          if (produceInline) {
-            produceRowsRunnable.run();
-          } else {
-            executeProducer();
-          }
-        }
-        scheduleCallbackIfNecessary();
-        checkCompletion();
       }
+    }
+  }
+
+  private void finishInitiation(boolean isStreaming) {
+    boolean startImmediately = !isStreaming;
+    if (!startImmediately) {
+      boolean shouldStop;
+      boolean alreadyInitiated;
+      synchronized (monitor) {
+        shouldStop = state.shouldStop;
+        alreadyInitiated = produceRowsInitiated || shouldStop;
+      }
+      if (!shouldStop && !alreadyInitiated) {
+        startImmediately = isDataAvailable(delegateResultSet.get());
+      }
+    }
+    synchronized (monitor) {
+      streamingSupported = isStreaming;
+      if (startImmediately && !state.shouldStop) {
+        produceRowsInitiated = true;
+        if (state == State.STREAMING_INITIALIZED) {
+          state = State.RUNNING;
+        }
+      }
+    }
+  }
+
+  private void failInitiation(Throwable exception) {
+    GrpcResultSet grpcDelegate = unwrapGrpcResultSet();
+    if (grpcDelegate != null) {
+      exception = translateGrpcInitiateStreamingException(grpcDelegate, exception);
+    }
+    closeDelegateResultSet();
+    synchronized (monitor) {
+      if (state == State.STREAMING_INITIALIZED) {
+        state = State.RUNNING;
+      }
+      setExecutionExceptionLocked(exception);
+    }
+  }
+
+  private void completeInitiation() {
+    boolean shouldExecuteProducer;
+    synchronized (monitor) {
+      initiatingStreaming = false;
+      shouldExecuteProducer = prepareScheduleProducerLocked();
+    }
+    if (shouldExecuteProducer) {
+      executeProducer();
+    }
+    scheduleCallbackIfNecessary();
+    checkCompletion();
+  }
+
+  private static boolean getInitiationResult(ApiFuture<Boolean> future) {
+    try {
+      return Boolean.TRUE.equals(future.get());
+    } catch (ExecutionException e) {
+      Throwable cause = e.getCause() != null ? e.getCause() : e;
+      Throwables.throwIfUnchecked(cause);
+      throw SpannerExceptionFactory.asSpannerException(cause);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw SpannerExceptionFactory.propagateInterrupt(e);
     }
   }
 
@@ -909,11 +956,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
       }
     }
     try {
-      ResultSet current = delegateResultSet.get();
-      while (current instanceof ForwardingResultSet) {
-        current = ((ForwardingResultSet) current).getDelegate();
-      }
-      return current instanceof GrpcResultSet ? (GrpcResultSet) current : null;
+      return StreamingUtil.unwrapGrpcResultSet(delegateResultSet.get());
     } catch (Throwable ignored) {
       return null;
     }
@@ -1121,6 +1164,12 @@ class AsyncResultSetImpl extends ForwardingStructReader
   @VisibleForTesting
   boolean initiateStreaming(StreamMessageListener streamMessageListener) {
     return StreamingUtil.initiateStreaming(getOrInitializeDelegate(), streamMessageListener);
+  }
+
+  private ApiFuture<Boolean> initiateStreamingAsync(
+      StreamMessageListener streamMessageListener, ScheduledExecutorService scheduler) {
+    return StreamingUtil.initiateStreamingAsync(
+        getOrInitializeDelegate(), streamMessageListener, scheduler);
   }
 
   private StructReader getSchemaReader() {

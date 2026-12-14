@@ -16,11 +16,24 @@
 
 package com.google.cloud.spanner;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.common.base.Preconditions;
+import java.util.concurrent.ScheduledExecutorService;
+import org.jspecify.annotations.Nullable;
 
 final class StreamingUtil {
 
   private StreamingUtil() {}
+
+  @Nullable
+  static GrpcResultSet unwrapGrpcResultSet(@Nullable ResultSet resultSet) {
+    ResultSet current = resultSet;
+    while (current instanceof ForwardingResultSet) {
+      current = ((ForwardingResultSet) current).getDelegate();
+    }
+    return current instanceof GrpcResultSet ? (GrpcResultSet) current : null;
+  }
 
   static boolean initiateStreaming(
       ResultSet resultSet, AsyncResultSet.StreamMessageListener streamMessageListener) {
@@ -30,17 +43,22 @@ final class StreamingUtil {
     return false;
   }
 
+  static ApiFuture<Boolean> initiateStreamingAsync(
+      ResultSet resultSet,
+      AsyncResultSet.StreamMessageListener streamMessageListener,
+      ScheduledExecutorService scheduler) {
+    GrpcResultSet grpcResultSet = unwrapGrpcResultSet(resultSet);
+    if (grpcResultSet != null) {
+      return grpcResultSet.initiateStreamingAsync(streamMessageListener, scheduler);
+    }
+    return ApiFutures.immediateFuture(initiateStreaming(resultSet, streamMessageListener));
+  }
+
   static boolean isDataAvailable(ResultSet resultSet) {
     Preconditions.checkNotNull(resultSet);
     if (resultSet instanceof StreamingResultSet) {
       return ((StreamingResultSet) resultSet).isDataAvailable();
     }
     return true;
-  }
-
-  static boolean isAwaitingInlinedBeginTransaction(ResultSet resultSet) {
-    Preconditions.checkNotNull(resultSet);
-    return resultSet instanceof StreamingResultSet
-        && ((StreamingResultSet) resultSet).isAwaitingInlinedBeginTransaction();
   }
 }

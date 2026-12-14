@@ -21,11 +21,13 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.Options.QueryOption;
 import com.google.cloud.spanner.Options.ReadOption;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Supplier;
 import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.ByteString;
@@ -35,6 +37,7 @@ import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -137,6 +140,7 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
   private final AtomicInteger pendingStarts = new AtomicInteger(0);
 
   private static final long WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS = 60_000L;
+  @VisibleForTesting long waitForInlineBeginTimeoutMillis = WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS;
 
   private final Map<SpannerRpc.Option, ?> channelHint;
   private final Options.BeginTransactionOption beginTransactionOption;
@@ -193,6 +197,31 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
     }
   }
 
+  private static SpannerException createWaitForInlineBeginTimeoutException(TimeoutException e) {
+    return SpannerExceptionFactory.newSpannerException(
+        ErrorCode.DEADLINE_EXCEEDED,
+        "Timeout while waiting for an inlined read-only transaction to be returned by another"
+            + " statement.",
+        e);
+  }
+
+  @Nullable
+  private ApiFuture<ByteString> claimOrGetPendingTransactionIdFuture() {
+    txnLock.lock();
+    try {
+      if (transactionId != null) {
+        return ApiFutures.immediateFuture(transactionId);
+      }
+      if (transactionIdFuture == null) {
+        transactionIdFuture = SettableApiFuture.create();
+        return null;
+      }
+      return transactionIdFuture;
+    } finally {
+      txnLock.unlock();
+    }
+  }
+
   @Override
   @Nullable
   TransactionSelector getTransactionSelector() {
@@ -205,39 +234,41 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
       return selector;
     }
 
-    ApiFuture<ByteString> futureToWaitFor = null;
-    txnLock.lock();
-    try {
-      if (transactionId != null) {
-        return TransactionSelector.newBuilder().setId(transactionId).build();
-      }
-      if (transactionIdFuture == null) {
-        transactionIdFuture = SettableApiFuture.create();
-        return TransactionSelector.newBuilder()
-            .setBegin(createReadOnlyTransactionOptions())
-            .build();
-      }
-      futureToWaitFor = transactionIdFuture;
-    } finally {
-      txnLock.unlock();
+    ApiFuture<ByteString> futureToWaitFor = claimOrGetPendingTransactionIdFuture();
+    if (futureToWaitFor == null) {
+      return TransactionSelector.newBuilder().setBegin(createReadOnlyTransactionOptions()).build();
     }
-
     try {
       return TransactionSelector.newBuilder()
-          .setId(futureToWaitFor.get(WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS))
+          .setId(futureToWaitFor.get(waitForInlineBeginTimeoutMillis, TimeUnit.MILLISECONDS))
           .build();
     } catch (ExecutionException e) {
       throw SpannerExceptionFactory.asSpannerException(e.getCause());
     } catch (TimeoutException e) {
-      throw SpannerExceptionFactory.newSpannerException(
-          ErrorCode.DEADLINE_EXCEEDED,
-          "Timeout while waiting for an inlined read-only transaction to be returned by another"
-              + " statement.",
-          e);
+      throw createWaitForInlineBeginTimeoutException(e);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       throw SpannerExceptionFactory.newSpannerExceptionForCancellation(null, e);
     }
+  }
+
+  @Override
+  ApiFuture<TransactionSelector> getTransactionSelectorAsync(ScheduledExecutorService scheduler) {
+    if (!shouldUseInlinedBegin()) {
+      return ApiFutures.immediateFuture(getTransactionSelector());
+    }
+
+    ApiFuture<ByteString> futureToWaitFor = claimOrGetPendingTransactionIdFuture();
+    if (futureToWaitFor == null) {
+      return ApiFutures.immediateFuture(
+          TransactionSelector.newBuilder().setBegin(createReadOnlyTransactionOptions()).build());
+    }
+    return awaitTransactionSelectorAsync(
+        futureToWaitFor,
+        waitForInlineBeginTimeoutMillis,
+        scheduler,
+        SpannerExceptionFactory::asSpannerException,
+        MultiUseReadOnlyTransaction::createWaitForInlineBeginTimeoutException);
   }
 
   @GuardedBy("txnLock")

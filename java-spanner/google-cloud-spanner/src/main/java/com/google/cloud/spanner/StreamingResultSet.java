@@ -46,13 +46,4 @@ interface StreamingResultSet extends ResultSet {
   default boolean isDataAvailable() {
     return true;
   }
-
-  /**
-   * Returns {@code true} if this result set started a stream with an inlined {@code
-   * BeginTransaction} and has not yet consumed the response that carries the transaction ID.
-   */
-  @InternalApi
-  default boolean isAwaitingInlinedBeginTransaction() {
-    return false;
-  }
 }

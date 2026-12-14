@@ -20,7 +20,6 @@ import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.NO_OP_RESULT_S
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.drainLongIdsCallback;
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.singleInt64MetadataChunk;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -36,6 +35,7 @@ import static org.mockito.Mockito.when;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.SettableApiFuture;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.AsyncResultSet.CallbackResponse;
 import com.google.cloud.spanner.AsyncResultSet.CursorState;
@@ -44,13 +44,21 @@ import com.google.cloud.spanner.AsyncResultSetImplTestUtil.ControllableStreaming
 import com.google.cloud.spanner.AsyncResultSetImplTestUtil.GrpcStreamingTestHarness;
 import com.google.cloud.spanner.AsyncResultSetImplTestUtil.NoOpResultSetListener;
 import com.google.cloud.spanner.AsyncResultSetImplTestUtil.QueuedExecutorProvider;
+import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
+import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
+import com.google.cloud.spanner.spi.v1.SpannerRpc;
+import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
 import com.google.common.base.Supplier;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Value;
 import com.google.spanner.v1.PartialResultSet;
 import com.google.spanner.v1.ResultSetMetadata;
+import com.google.spanner.v1.TransactionSelector;
 import io.grpc.Status;
+import io.opencensus.trace.Tracing;
+import io.opentelemetry.api.OpenTelemetry;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -64,6 +72,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -1368,44 +1378,226 @@ public class AsyncResultSetImplStreamingTest {
     }
   }
 
+  private ResumableStreamIterator newPendingSelectorIterator(
+      SettableApiFuture<TransactionSelector> selectorFuture,
+      AtomicReference<TransactionSelector> appliedSelector,
+      AtomicReference<Thread> startStreamThread,
+      AtomicInteger startStreamCalls,
+      AtomicReference<GrpcStreamIterator> grpcStreamRef) {
+    TraceWrapper tracer =
+        new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false);
+    RetrySettings retrySettings =
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(Duration.ofMillis(10))
+            .setMaxRetryDelayDuration(Duration.ofMillis(100))
+            .build();
+    SpannerRpc.StreamingCall streamingCall = mock(SpannerRpc.StreamingCall.class);
+    return new ResumableStreamIterator(
+        16,
+        "query",
+        tracer.spanBuilder("test"),
+        tracer,
+        DefaultErrorHandler.INSTANCE,
+        retrySettings,
+        SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetryableCodes(),
+        NoopRequestIdCreator.INSTANCE) {
+      @Override
+      ApiFuture<TransactionSelector> prepareTransactionSelectorAsync(
+          ScheduledExecutorService scheduler) {
+        return selectorFuture;
+      }
+
+      @Override
+      void applyPreparedTransactionSelector(TransactionSelector selector) {
+        appliedSelector.set(selector);
+      }
+
+      @Override
+      CloseableIterator<PartialResultSet> startStream(
+          ByteString resumeToken,
+          AsyncResultSet.StreamMessageListener streamMessageListener,
+          XGoogSpannerRequestId requestId) {
+        startStreamCalls.incrementAndGet();
+        startStreamThread.set(Thread.currentThread());
+        GrpcStreamIterator grpcStream = new GrpcStreamIterator(false, 4, false);
+        if (streamMessageListener != null) {
+          grpcStream.registerListener(streamMessageListener);
+        }
+        grpcStream.setCall(streamingCall);
+        grpcStreamRef.set(grpcStream);
+        return grpcStream;
+      }
+    };
+  }
+
   @Test(timeout = 10_000)
-  public void testInlinedBeginProducesInlineWhenMessageArrivesDuringInitiation() throws Exception {
-    QueuedExecutorProvider queued = new QueuedExecutorProvider(false);
-    StreamingResultSet delegate = mock(StreamingResultSet.class);
-    AtomicBoolean awaiting = new AtomicBoolean(true);
-    AtomicInteger rows = new AtomicInteger();
-    when(delegate.initiateStreaming(any()))
-        .thenAnswer(
-            inv -> {
-              ((AsyncResultSet.StreamMessageListener) inv.getArgument(0))
-                  .onStreamMessage(PartialResultSet.getDefaultInstance(), false);
-              return true;
-            });
-    when(delegate.isAwaitingInlinedBeginTransaction()).thenAnswer(i -> awaiting.get());
-    when(delegate.isDataAvailable()).thenAnswer(i -> rows.get() < 1);
-    when(delegate.next())
-        .thenAnswer(
-            i -> {
-              awaiting.set(false);
-              return rows.incrementAndGet() <= 1;
-            });
-    when(delegate.getCurrentRowAsStruct())
-        .thenAnswer(i -> Struct.newBuilder().set("id").to((long) rows.get()).build());
-    List<Long> received = new ArrayList<>();
-    try (AsyncResultSetImpl rs = new AsyncResultSetImpl(queued, delegate, 4)) {
-      ApiFuture<Void> f =
-          rs.setCallback(MoreExecutors.directExecutor(), drainLongIdsCallback(received));
-      assertEquals(1, queued.tasks.size());
-      queued.runNext();
-      assertTrue(queued.tasks.isEmpty());
-      assertEquals(Collections.singletonList(1L), received);
-      assertFalse(awaiting.get());
-      assertFalse(f.isDone());
-      when(delegate.isDataAvailable()).thenReturn(true);
-      rs.onStreamMessage(GrpcStreamIterator.END_OF_STREAM, false);
-      assertEquals(1, queued.tasks.size());
-      queued.runNext();
-      assertNull(f.get(5, TimeUnit.SECONDS));
+  public void testSuspendedInitiationYieldsExecutorAndResumesOnAsyncExecutor() throws Exception {
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    SettableApiFuture<TransactionSelector> selectorFuture = SettableApiFuture.create();
+    AtomicReference<TransactionSelector> appliedSelector = new AtomicReference<>();
+    AtomicReference<Thread> startStreamThread = new AtomicReference<>();
+    AtomicInteger startStreamCalls = new AtomicInteger();
+    AtomicReference<GrpcStreamIterator> grpcStreamRef = new AtomicReference<>();
+    ResumableStreamIterator iterator =
+        newPendingSelectorIterator(
+            selectorFuture, appliedSelector, startStreamThread, startStreamCalls, grpcStreamRef);
+
+    List<Long> received = Collections.synchronizedList(new ArrayList<>());
+    try (ForwardingResultSet forwarded =
+            new ForwardingResultSet(new GrpcResultSet(iterator, NO_OP_RESULT_SET_LISTENER));
+        AsyncResultSetImpl resultSet = new AsyncResultSetImpl(simpleProvider, forwarded, 4)) {
+      ApiFuture<Void> future =
+          resultSet.setCallback(callbackExecutor, drainLongIdsCallback(received));
+
+      // Single-thread async executor is freed immediately while waiting on selectorFuture.
+      Thread asyncPoolThread =
+          simpleProvider.getExecutor().submit(Thread::currentThread).get(5, TimeUnit.SECONDS);
+      assertEquals(0, startStreamCalls.get());
+
+      TransactionSelector resolved =
+          TransactionSelector.newBuilder().setId(ByteString.copyFromUtf8("tx-1")).build();
+      selectorFuture.set(resolved);
+      // Wait for resumed initiation to complete on the async executor.
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+
+      assertEquals(1, startStreamCalls.get());
+      assertSame(asyncPoolThread, startStreamThread.get());
+      assertEquals(resolved, appliedSelector.get());
+
+      GrpcStreamIterator grpcStream = grpcStreamRef.get();
+      assertNotNull(grpcStream);
+      grpcStream
+          .consumer()
+          .onPartialResultSet(
+              PartialResultSet.newBuilder()
+                  .setMetadata(singleInt64MetadataChunk().getMetadata())
+                  .addValues(Value.newBuilder().setStringValue("7"))
+                  .setResumeToken(ByteString.copyFromUtf8("r1"))
+                  .build());
+      grpcStream.consumer().onCompleted();
+
+      assertNull(future.get(5, TimeUnit.SECONDS));
+      assertEquals(Collections.singletonList(7L), received);
+    } finally {
+      callbackExecutor.shutdownNow();
     }
+  }
+
+  @Test(timeout = 10_000)
+  public void testCancelWhileSuspendedOnPendingSelectorCancelsFutureWithoutStartingStream()
+      throws Exception {
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    SettableApiFuture<TransactionSelector> selectorFuture = SettableApiFuture.create();
+    AtomicInteger startStreamCalls = new AtomicInteger();
+    ResumableStreamIterator iterator =
+        newPendingSelectorIterator(
+            selectorFuture,
+            new AtomicReference<>(),
+            new AtomicReference<>(),
+            startStreamCalls,
+            new AtomicReference<>());
+
+    try (GrpcResultSet grpcResultSet = new GrpcResultSet(iterator, NO_OP_RESULT_SET_LISTENER);
+        AsyncResultSetImpl resultSet = new AsyncResultSetImpl(simpleProvider, grpcResultSet, 4)) {
+      ApiFuture<Void> future =
+          resultSet.setCallback(callbackExecutor, drainLongIdsCallback(new ArrayList<>()));
+
+      // Confirm InitiateStreamingRunnable suspended and released the single-thread executor.
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+      assertEquals(0, startStreamCalls.get());
+
+      resultSet.cancel();
+      ExecutionException cancelled =
+          assertThrows(ExecutionException.class, () -> future.get(5, TimeUnit.SECONDS));
+      assertEquals(ErrorCode.CANCELLED, ((SpannerException) cancelled.getCause()).getErrorCode());
+      assertTrue(selectorFuture.isCancelled());
+      assertEquals(0, startStreamCalls.get());
+    } finally {
+      callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testSuspendedInitiationSelectorFailureTranslatesViaListener() throws Exception {
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    SettableApiFuture<TransactionSelector> selectorFuture = SettableApiFuture.create();
+    AtomicInteger startStreamCalls = new AtomicInteger();
+    AtomicBoolean listenerOnErrorCalled = new AtomicBoolean();
+    AbstractResultSet.Listener translatingListener =
+        new NoOpResultSetListener() {
+          @Override
+          public SpannerException onError(
+              SpannerException exception, boolean withBeginTransaction, boolean lastStatement) {
+            listenerOnErrorCalled.set(true);
+            return SpannerExceptionFactory.newSpannerException(
+                ErrorCode.ABORTED, "translated selector failure", exception);
+          }
+        };
+    ResumableStreamIterator iterator =
+        newPendingSelectorIterator(
+            selectorFuture,
+            new AtomicReference<>(),
+            new AtomicReference<>(),
+            startStreamCalls,
+            new AtomicReference<>());
+
+    try (GrpcResultSet grpcResultSet = new GrpcResultSet(iterator, translatingListener);
+        AsyncResultSetImpl resultSet = new AsyncResultSetImpl(simpleProvider, grpcResultSet, 4)) {
+      ApiFuture<Void> future =
+          resultSet.setCallback(callbackExecutor, drainLongIdsCallback(new ArrayList<>()));
+
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+      selectorFuture.setException(
+          SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "timed out"));
+
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> future.get(5, TimeUnit.SECONDS));
+      assertEquals(
+          ErrorCode.ABORTED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertTrue(listenerOnErrorCalled.get());
+      assertEquals(0, startStreamCalls.get());
+    } finally {
+      callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testAwaitTransactionSelectorAsyncCancelsTimeoutOnCompletionAndCancel()
+      throws Exception {
+    ScheduledExecutorService scheduler = mock(ScheduledExecutorService.class);
+    @SuppressWarnings("unchecked")
+    ScheduledFuture<Object> timeoutOnResolve = mock(ScheduledFuture.class);
+    @SuppressWarnings("unchecked")
+    ScheduledFuture<Object> timeoutOnCancel = mock(ScheduledFuture.class);
+    doAnswer(invocation -> timeoutOnResolve)
+        .doAnswer(invocation -> timeoutOnCancel)
+        .when(scheduler)
+        .schedule(any(Runnable.class), any(Long.class), any(TimeUnit.class));
+
+    SettableApiFuture<ByteString> resolvedTxId = SettableApiFuture.create();
+    ApiFuture<TransactionSelector> selectorOnResolve =
+        AbstractReadContext.awaitTransactionSelectorAsync(
+            resolvedTxId,
+            60_000L,
+            scheduler,
+            SpannerExceptionFactory::asSpannerException,
+            timeout ->
+                SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "t"));
+    resolvedTxId.set(ByteString.copyFromUtf8("tx-1"));
+    assertEquals(
+        ByteString.copyFromUtf8("tx-1"), selectorOnResolve.get(5, TimeUnit.SECONDS).getId());
+    verify(timeoutOnResolve).cancel(false);
+
+    SettableApiFuture<ByteString> pendingTxId = SettableApiFuture.create();
+    ApiFuture<TransactionSelector> selectorOnCancel =
+        AbstractReadContext.awaitTransactionSelectorAsync(
+            pendingTxId,
+            60_000L,
+            scheduler,
+            SpannerExceptionFactory::asSpannerException,
+            timeout ->
+                SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "t"));
+    assertTrue(selectorOnCancel.cancel(false));
+    verify(timeoutOnCancel).cancel(false);
   }
 }

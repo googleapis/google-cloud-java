@@ -19,6 +19,7 @@ package com.google.cloud.spanner;
 import static com.google.cloud.spanner.SpannerExceptionFactory.asSpannerException;
 import static com.google.common.base.Preconditions.checkState;
 
+import com.google.api.core.ApiFuture;
 import com.google.api.core.InternalApi;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.protobuf.Value;
@@ -28,6 +29,7 @@ import com.google.spanner.v1.ResultSetStats;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ScheduledExecutorService;
 import org.jspecify.annotations.Nullable;
 
 @VisibleForTesting
@@ -36,7 +38,7 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
   private final GrpcValueIterator iterator;
   private final Listener listener;
   private final DecodeMode decodeMode;
-  private volatile ResultSetMetadata metadata;
+  private ResultSetMetadata metadata;
   private GrpcStruct currRow;
   private List<Object> rowData;
   private volatile SpannerException error;
@@ -133,6 +135,12 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
     return iterator.initiateStreaming(streamMessageListener);
   }
 
+  ApiFuture<Boolean> initiateStreamingAsync(
+      AsyncResultSet.StreamMessageListener streamMessageListener,
+      ScheduledExecutorService scheduler) {
+    return iterator.initiateStreamingAsync(streamMessageListener, scheduler);
+  }
+
   @Override
   @InternalApi
   public boolean isDataAvailable() {
@@ -140,12 +148,6 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
     // consumers or event loops) do not block or wait indefinitely expecting future data,
     // and instead proceed immediately to observe EOF or fast-fail.
     return closed || iterator.isDataAvailable();
-  }
-
-  @Override
-  @InternalApi
-  public boolean isAwaitingInlinedBeginTransaction() {
-    return !closed && metadata == null && iterator.isWithBeginTransaction();
   }
 
   @Override
