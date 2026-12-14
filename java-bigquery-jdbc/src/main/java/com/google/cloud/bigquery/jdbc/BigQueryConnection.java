@@ -430,7 +430,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               this.reqGoogleDriveScope,
               httpTransportFactory,
               this.connectionClassName);
-      BigQueryJdbcDiagnosticTelemetry.initializeOrDisable(ds, this.credentials);
+      BigQueryJdbcDiagnosticTelemetry.disableIfSuppressedOrOptedOut(ds, this.credentials);
       this.defaultDataset = BigQueryJdbcUrlUtility.parseDefaultDataset(ds.getDefaultDataset());
       this.location = ds.getLocation();
       this.enableHighThroughputAPI = ds.getEnableHighThroughputAPI();
@@ -497,6 +497,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               String.format("BQ-Metadata-%s", connectionId), this.metadataFetchThreadCount);
       this.metadataExecutor = createdMetadataExecutor;
       BigQueryJdbcRootLogger.trackConnectionLifecycle(this, this.connectionId);
+      BigQueryJdbcDiagnosticTelemetry.initializeOrDisable(
+          ds, this.proxyProperties, this.credentials);
       initialized = true;
     } finally {
       if (!initialized) {
