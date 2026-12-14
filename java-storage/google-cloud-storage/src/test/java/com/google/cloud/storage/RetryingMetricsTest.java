@@ -179,27 +179,23 @@ public final class RetryingMetricsTest {
 
   @Test
   public void metricsDisabled_recordsNoMetrics() {
-    StorageClientMetrics disabledMetrics = StorageClientMetrics.create(provider, false, false);
-    RetrierWithAlg retrier =
-        new DefaultRetrier(UnaryOperator.identity(), deps, disabledMetrics)
-            .withAlg(Retrying.alwaysRetry());
-
-    assertThat(retrier.run(() -> "no-op metrics", Decoder.identity())).isEqualTo("no-op metrics");
-    assertThat(collect()).isEmpty();
+    assertRetriedCallRecordsNoMetrics(
+        new DefaultRetrier(
+                UnaryOperator.identity(), deps, StorageClientMetrics.create(provider, false, false))
+            .withAlg(Retrying.alwaysRetry()),
+        "no-op metrics");
   }
 
   @Test
   public void nullMetrics_executesWithoutRecording() {
-    RetrierWithAlg retrier =
-        new DefaultRetrier(UnaryOperator.identity(), deps, null).withAlg(Retrying.alwaysRetry());
-
-    assertThat(retrier.run(() -> "null-metrics", Decoder.identity())).isEqualTo("null-metrics");
+    assertRetriedCallRecordsNoMetrics(
+        new DefaultRetrier(UnaryOperator.identity(), deps, null).withAlg(Retrying.alwaysRetry()),
+        "null-metrics");
   }
 
   @Test
   public void callingRunWithoutMetricsContext_whenMetricsEnabled_recordsNoMetrics() {
-    assertThat(alwaysRetrier.run(() -> "no-context", Decoder.identity())).isEqualTo("no-context");
-    assertThat(collect()).isEmpty();
+    assertRetriedCallRecordsNoMetrics(alwaysRetrier, "no-context");
   }
 
   @Test
@@ -607,6 +603,22 @@ public final class RetryingMetricsTest {
     Retrier retrier = options.createRetrier();
     assertThat(retrier.run(Retrying.neverRetry(), () -> "options-disabled", Decoder.identity()))
         .isEqualTo("options-disabled");
+    assertThat(collect()).isEmpty();
+  }
+
+  private void assertRetriedCallRecordsNoMetrics(RetrierWithAlg retrier, String expectedResult) {
+    AtomicInteger attempts = new AtomicInteger(0);
+    String result =
+        retrier.run(
+            () -> {
+              if (attempts.incrementAndGet() == 1) {
+                throw new StorageException(503, "Unavailable");
+              }
+              return expectedResult;
+            },
+            Decoder.identity());
+    assertThat(result).isEqualTo(expectedResult);
+    assertThat(attempts.get()).isEqualTo(2);
     assertThat(collect()).isEmpty();
   }
 
