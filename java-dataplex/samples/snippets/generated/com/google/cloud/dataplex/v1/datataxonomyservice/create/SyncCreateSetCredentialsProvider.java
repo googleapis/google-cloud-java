@@ -18,9 +18,9 @@ package com.google.cloud.dataplex.v1.samples;
 
 // [START dataplex_v1_generated_DataTaxonomyService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.dataplex.v1.DataTaxonomyServiceClient;
 import com.google.cloud.dataplex.v1.DataTaxonomyServiceSettings;
-import com.google.cloud.dataplex.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DataTaxonomyServiceSettings dataTaxonomyServiceSettings =
         DataTaxonomyServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DataTaxonomyServiceClient dataTaxonomyServiceClient =
         DataTaxonomyServiceClient.create(dataTaxonomyServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataTaxonomyServiceClient.close();
   }
 }
 // [END dataplex_v1_generated_DataTaxonomyService_Create_SetCredentialsProvider_sync]

@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
  *   String name = "name3373707";
  *   ConversationModel response = conversationModelsClient.getConversationModel(name);
@@ -84,7 +84,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createConversationModelAsync(CreateConversationModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createConversationModelAsync(String parent, ConversationModel conversationModel)
  *      </ul>
@@ -142,7 +142,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteConversationModelAsync(DeleteConversationModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteConversationModelAsync(String name)
  *      </ul>
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createConversationModelEvaluationAsync(CreateConversationModelEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createConversationModelEvaluationAsync(ConversationModelName parent, ConversationModelEvaluation conversationModelEvaluation)
  *           <li><p> createConversationModelEvaluationAsync(String parent, ConversationModelEvaluation conversationModelEvaluation)
@@ -280,8 +280,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ConversationModelsSettings to
  * create(). For example:
@@ -293,13 +294,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConversationModelsSettings conversationModelsSettings =
  *     ConversationModelsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConversationModelsClient conversationModelsClient =
  *     ConversationModelsClient.create(conversationModelsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationModelsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -309,11 +313,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConversationModelsSettings conversationModelsSettings =
  *     ConversationModelsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConversationModelsClient conversationModelsClient =
  *     ConversationModelsClient.create(conversationModelsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationModelsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -324,11 +331,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConversationModelsSettings conversationModelsSettings =
  *     ConversationModelsSettings.newHttpJsonBuilder().build();
  * ConversationModelsClient conversationModelsClient =
  *     ConversationModelsClient.create(conversationModelsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationModelsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -428,7 +437,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String parent = "parent-995424086";
    *   ConversationModel conversationModel = ConversationModel.newBuilder().build();
@@ -471,7 +480,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   CreateConversationModelRequest request =
    *       CreateConversationModelRequest.newBuilder()
@@ -510,7 +519,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   CreateConversationModelRequest request =
    *       CreateConversationModelRequest.newBuilder()
@@ -551,7 +560,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   CreateConversationModelRequest request =
    *       CreateConversationModelRequest.newBuilder()
@@ -581,7 +590,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String name = "name3373707";
    *   ConversationModel response = conversationModelsClient.getConversationModel(name);
@@ -609,7 +618,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   GetConversationModelRequest request =
    *       GetConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -635,7 +644,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   GetConversationModelRequest request =
    *       GetConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -662,7 +671,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String parent = "parent-995424086";
    *   for (ConversationModel element :
@@ -693,7 +702,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListConversationModelsRequest request =
    *       ListConversationModelsRequest.newBuilder()
@@ -727,7 +736,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListConversationModelsRequest request =
    *       ListConversationModelsRequest.newBuilder()
@@ -760,7 +769,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListConversationModelsRequest request =
    *       ListConversationModelsRequest.newBuilder()
@@ -809,7 +818,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String name = "name3373707";
    *   conversationModelsClient.deleteConversationModelAsync(name).get();
@@ -847,7 +856,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   DeleteConversationModelRequest request =
    *       DeleteConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -883,7 +892,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   DeleteConversationModelRequest request =
    *       DeleteConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -920,7 +929,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   DeleteConversationModelRequest request =
    *       DeleteConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -958,7 +967,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   DeployConversationModelRequest request =
    *       DeployConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -996,7 +1005,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   DeployConversationModelRequest request =
    *       DeployConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -1035,7 +1044,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   DeployConversationModelRequest request =
    *       DeployConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -1073,7 +1082,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   UndeployConversationModelRequest request =
    *       UndeployConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -1111,7 +1120,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   UndeployConversationModelRequest request =
    *       UndeployConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -1150,7 +1159,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   UndeployConversationModelRequest request =
    *       UndeployConversationModelRequest.newBuilder().setName("name3373707").build();
@@ -1177,7 +1186,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String name = "name3373707";
    *   ConversationModelEvaluation response =
@@ -1207,7 +1216,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   GetConversationModelEvaluationRequest request =
    *       GetConversationModelEvaluationRequest.newBuilder().setName("name3373707").build();
@@ -1235,7 +1244,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   GetConversationModelEvaluationRequest request =
    *       GetConversationModelEvaluationRequest.newBuilder().setName("name3373707").build();
@@ -1262,7 +1271,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String parent = "parent-995424086";
    *   for (ConversationModelEvaluation element :
@@ -1294,7 +1303,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListConversationModelEvaluationsRequest request =
    *       ListConversationModelEvaluationsRequest.newBuilder()
@@ -1328,7 +1337,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListConversationModelEvaluationsRequest request =
    *       ListConversationModelEvaluationsRequest.newBuilder()
@@ -1364,7 +1373,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListConversationModelEvaluationsRequest request =
    *       ListConversationModelEvaluationsRequest.newBuilder()
@@ -1405,7 +1414,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ConversationModelName parent =
    *       ConversationModelName.ofProjectLocationConversationModelName(
@@ -1448,7 +1457,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   String parent =
    *       ConversationModelName.ofProjectLocationConversationModelName(
@@ -1491,7 +1500,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   CreateConversationModelEvaluationRequest request =
    *       CreateConversationModelEvaluationRequest.newBuilder()
@@ -1526,7 +1535,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   CreateConversationModelEvaluationRequest request =
    *       CreateConversationModelEvaluationRequest.newBuilder()
@@ -1566,7 +1575,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   CreateConversationModelEvaluationRequest request =
    *       CreateConversationModelEvaluationRequest.newBuilder()
@@ -1611,7 +1620,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1656,7 +1665,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1702,7 +1711,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1742,7 +1751,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = conversationModelsClient.getLocation(request);
@@ -1767,7 +1776,7 @@ public class ConversationModelsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationModelsClient conversationModelsClient = ConversationModelsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =

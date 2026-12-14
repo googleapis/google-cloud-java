@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -78,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String healthCheck)
  *      </ul>
@@ -115,7 +115,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, HealthCheck healthCheckResource)
  *      </ul>
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String healthCheck, HealthCheck healthCheckResource)
  *      </ul>
@@ -190,7 +190,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAsync(UpdateRegionHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String region, String healthCheck, HealthCheck healthCheckResource)
  *      </ul>
@@ -206,8 +206,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionHealthChecksSettings to
  * create(). For example:
@@ -219,13 +220,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionHealthChecksSettings regionHealthChecksSettings =
  *     RegionHealthChecksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionHealthChecksClient regionHealthChecksClient =
  *     RegionHealthChecksClient.create(regionHealthChecksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionHealthChecksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -235,11 +239,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionHealthChecksSettings regionHealthChecksSettings =
  *     RegionHealthChecksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionHealthChecksClient regionHealthChecksClient =
  *     RegionHealthChecksClient.create(regionHealthChecksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionHealthChecksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -306,7 +313,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -342,7 +349,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   DeleteRegionHealthCheckRequest request =
    *       DeleteRegionHealthCheckRequest.newBuilder()
@@ -374,7 +381,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   DeleteRegionHealthCheckRequest request =
    *       DeleteRegionHealthCheckRequest.newBuilder()
@@ -406,7 +413,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   DeleteRegionHealthCheckRequest request =
    *       DeleteRegionHealthCheckRequest.newBuilder()
@@ -436,7 +443,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -471,7 +478,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   GetRegionHealthCheckRequest request =
    *       GetRegionHealthCheckRequest.newBuilder()
@@ -501,7 +508,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   GetRegionHealthCheckRequest request =
    *       GetRegionHealthCheckRequest.newBuilder()
@@ -530,7 +537,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -567,7 +574,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   InsertRegionHealthCheckRequest request =
    *       InsertRegionHealthCheckRequest.newBuilder()
@@ -599,7 +606,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   InsertRegionHealthCheckRequest request =
    *       InsertRegionHealthCheckRequest.newBuilder()
@@ -631,7 +638,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   InsertRegionHealthCheckRequest request =
    *       InsertRegionHealthCheckRequest.newBuilder()
@@ -661,7 +668,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -692,7 +699,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   ListRegionHealthChecksRequest request =
    *       ListRegionHealthChecksRequest.newBuilder()
@@ -727,7 +734,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   ListRegionHealthChecksRequest request =
    *       ListRegionHealthChecksRequest.newBuilder()
@@ -762,7 +769,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   ListRegionHealthChecksRequest request =
    *       ListRegionHealthChecksRequest.newBuilder()
@@ -804,7 +811,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -847,7 +854,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   PatchRegionHealthCheckRequest request =
    *       PatchRegionHealthCheckRequest.newBuilder()
@@ -881,7 +888,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   PatchRegionHealthCheckRequest request =
    *       PatchRegionHealthCheckRequest.newBuilder()
@@ -915,7 +922,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   PatchRegionHealthCheckRequest request =
    *       PatchRegionHealthCheckRequest.newBuilder()
@@ -946,7 +953,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -991,7 +998,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   TestIamPermissionsRegionHealthCheckRequest request =
    *       TestIamPermissionsRegionHealthCheckRequest.newBuilder()
@@ -1023,7 +1030,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   TestIamPermissionsRegionHealthCheckRequest request =
    *       TestIamPermissionsRegionHealthCheckRequest.newBuilder()
@@ -1055,7 +1062,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1097,7 +1104,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   UpdateRegionHealthCheckRequest request =
    *       UpdateRegionHealthCheckRequest.newBuilder()
@@ -1130,7 +1137,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   UpdateRegionHealthCheckRequest request =
    *       UpdateRegionHealthCheckRequest.newBuilder()
@@ -1163,7 +1170,7 @@ public class RegionHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionHealthChecksClient regionHealthChecksClient = RegionHealthChecksClient.create()) {
    *   UpdateRegionHealthCheckRequest request =
    *       UpdateRegionHealthCheckRequest.newBuilder()

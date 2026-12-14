@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (StorageTransferServiceClient storageTransferServiceClient =
  *     StorageTransferServiceClient.create()) {
  *   TransferProto.GetGoogleServiceAccountRequest request =
@@ -302,8 +302,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of StorageTransferServiceSettings
  * to create(). For example:
@@ -315,13 +316,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * StorageTransferServiceSettings storageTransferServiceSettings =
  *     StorageTransferServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * StorageTransferServiceClient storageTransferServiceClient =
  *     StorageTransferServiceClient.create(storageTransferServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageTransferServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -331,11 +335,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * StorageTransferServiceSettings storageTransferServiceSettings =
  *     StorageTransferServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * StorageTransferServiceClient storageTransferServiceClient =
  *     StorageTransferServiceClient.create(storageTransferServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageTransferServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -346,11 +353,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * StorageTransferServiceSettings storageTransferServiceSettings =
  *     StorageTransferServiceSettings.newHttpJsonBuilder().build();
  * StorageTransferServiceClient storageTransferServiceClient =
  *     StorageTransferServiceClient.create(storageTransferServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageTransferServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -447,7 +456,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.GetGoogleServiceAccountRequest request =
@@ -482,7 +491,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.GetGoogleServiceAccountRequest request =
@@ -513,7 +522,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.CreateTransferJobRequest request =
@@ -543,7 +552,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.CreateTransferJobRequest request =
@@ -580,7 +589,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.UpdateTransferJobRequest request =
@@ -620,7 +629,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.UpdateTransferJobRequest request =
@@ -653,7 +662,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.GetTransferJobRequest request =
@@ -684,7 +693,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.GetTransferJobRequest request =
@@ -715,7 +724,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ListTransferJobsRequest request =
@@ -750,7 +759,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ListTransferJobsRequest request =
@@ -784,7 +793,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ListTransferJobsRequest request =
@@ -826,7 +835,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.PauseTransferOperationRequest request =
@@ -853,7 +862,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.PauseTransferOperationRequest request =
@@ -881,7 +890,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ResumeTransferOperationRequest request =
@@ -908,7 +917,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ResumeTransferOperationRequest request =
@@ -938,7 +947,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.RunTransferJobRequest request =
@@ -971,7 +980,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.RunTransferJobRequest request =
@@ -1005,7 +1014,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.RunTransferJobRequest request =
@@ -1037,7 +1046,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.DeleteTransferJobRequest request =
@@ -1068,7 +1077,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.DeleteTransferJobRequest request =
@@ -1099,7 +1108,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   String projectId = "projectId-894832108";
@@ -1146,7 +1155,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.CreateAgentPoolRequest request =
@@ -1178,7 +1187,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.CreateAgentPoolRequest request =
@@ -1210,7 +1219,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferTypes.AgentPool agentPool = TransferTypes.AgentPool.newBuilder().build();
@@ -1268,7 +1277,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.UpdateAgentPoolRequest request =
@@ -1299,7 +1308,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.UpdateAgentPoolRequest request =
@@ -1330,7 +1339,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   String name = "name3373707";
@@ -1358,7 +1367,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.GetAgentPoolRequest request =
@@ -1385,7 +1394,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.GetAgentPoolRequest request =
@@ -1413,7 +1422,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   String projectId = "projectId-894832108";
@@ -1444,7 +1453,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ListAgentPoolsRequest request =
@@ -1480,7 +1489,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ListAgentPoolsRequest request =
@@ -1515,7 +1524,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.ListAgentPoolsRequest request =
@@ -1558,7 +1567,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   String name = "name3373707";
@@ -1586,7 +1595,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.DeleteAgentPoolRequest request =
@@ -1613,7 +1622,7 @@ public class StorageTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageTransferServiceClient storageTransferServiceClient =
    *     StorageTransferServiceClient.create()) {
    *   TransferProto.DeleteAgentPoolRequest request =

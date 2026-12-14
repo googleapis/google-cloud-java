@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
  *     CloudControlsPartnerCoreClient.create()) {
  *   WorkloadName name =
@@ -284,8 +284,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CloudControlsPartnerCoreSettings to create(). For example:
@@ -297,13 +298,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudControlsPartnerCoreSettings cloudControlsPartnerCoreSettings =
  *     CloudControlsPartnerCoreSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
  *     CloudControlsPartnerCoreClient.create(cloudControlsPartnerCoreSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudControlsPartnerCoreClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -313,11 +317,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudControlsPartnerCoreSettings cloudControlsPartnerCoreSettings =
  *     CloudControlsPartnerCoreSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
  *     CloudControlsPartnerCoreClient.create(cloudControlsPartnerCoreSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudControlsPartnerCoreClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -328,11 +335,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudControlsPartnerCoreSettings cloudControlsPartnerCoreSettings =
  *     CloudControlsPartnerCoreSettings.newHttpJsonBuilder().build();
  * CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
  *     CloudControlsPartnerCoreClient.create(cloudControlsPartnerCoreSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudControlsPartnerCoreClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -401,7 +410,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   WorkloadName name =
@@ -431,7 +440,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String name =
@@ -460,7 +469,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetWorkloadRequest request =
@@ -491,7 +500,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetWorkloadRequest request =
@@ -522,7 +531,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   CustomerName parent = CustomerName.of("[ORGANIZATION]", "[LOCATION]", "[CUSTOMER]");
@@ -555,7 +564,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String parent = CustomerName.of("[ORGANIZATION]", "[LOCATION]", "[CUSTOMER]").toString();
@@ -585,7 +594,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListWorkloadsRequest request =
@@ -620,7 +629,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListWorkloadsRequest request =
@@ -656,7 +665,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListWorkloadsRequest request =
@@ -698,7 +707,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   CustomerName name = CustomerName.of("[ORGANIZATION]", "[LOCATION]", "[CUSTOMER]");
@@ -727,7 +736,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String name = CustomerName.of("[ORGANIZATION]", "[LOCATION]", "[CUSTOMER]").toString();
@@ -755,7 +764,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetCustomerRequest request =
@@ -784,7 +793,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetCustomerRequest request =
@@ -813,7 +822,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -846,7 +855,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -876,7 +885,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListCustomersRequest request =
@@ -911,7 +920,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListCustomersRequest request =
@@ -947,7 +956,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListCustomersRequest request =
@@ -989,7 +998,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   EkmConnectionsName name =
@@ -1021,7 +1030,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String name =
@@ -1051,7 +1060,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetEkmConnectionsRequest request =
@@ -1082,7 +1091,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetEkmConnectionsRequest request =
@@ -1113,7 +1122,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   PartnerPermissionsName name =
@@ -1145,7 +1154,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String name =
@@ -1176,7 +1185,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetPartnerPermissionsRequest request =
@@ -1208,7 +1217,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetPartnerPermissionsRequest request =
@@ -1242,7 +1251,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   WorkloadName parent =
@@ -1281,7 +1290,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String parent =
@@ -1317,7 +1326,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListAccessApprovalRequestsRequest request =
@@ -1359,7 +1368,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListAccessApprovalRequestsRequest request =
@@ -1404,7 +1413,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   ListAccessApprovalRequestsRequest request =
@@ -1452,7 +1461,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   PartnerName name = PartnerName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1480,7 +1489,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String name = PartnerName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1507,7 +1516,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetPartnerRequest request =
@@ -1536,7 +1545,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   GetPartnerRequest request =
@@ -1565,7 +1574,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1606,7 +1615,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1646,7 +1655,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   CreateCustomerRequest request =
@@ -1677,7 +1686,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   CreateCustomerRequest request =
@@ -1708,7 +1717,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   Customer customer = Customer.newBuilder().build();
@@ -1739,7 +1748,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   UpdateCustomerRequest request =
@@ -1769,7 +1778,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   UpdateCustomerRequest request =
@@ -1799,7 +1808,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   CustomerName name = CustomerName.of("[ORGANIZATION]", "[LOCATION]", "[CUSTOMER]");
@@ -1828,7 +1837,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   String name = CustomerName.of("[ORGANIZATION]", "[LOCATION]", "[CUSTOMER]").toString();
@@ -1856,7 +1865,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   DeleteCustomerRequest request =
@@ -1885,7 +1894,7 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudControlsPartnerCoreClient cloudControlsPartnerCoreClient =
    *     CloudControlsPartnerCoreClient.create()) {
    *   DeleteCustomerRequest request =

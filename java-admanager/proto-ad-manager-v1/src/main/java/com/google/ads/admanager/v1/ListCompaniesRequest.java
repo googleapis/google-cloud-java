@@ -243,7 +243,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
    *
    * * `address`
    * * `comment`
-   * * `companyId`
    * * `creditStatus`
    * * `displayName`
    * * `email`
@@ -293,7 +292,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
    *
    * * `address`
    * * `comment`
-   * * `companyId`
    * * `creditStatus`
    * * `displayName`
    * * `email`
@@ -1177,7 +1175,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
      *
      * * `address`
      * * `comment`
-     * * `companyId`
      * * `creditStatus`
      * * `displayName`
      * * `email`
@@ -1226,7 +1223,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
      *
      * * `address`
      * * `comment`
-     * * `companyId`
      * * `creditStatus`
      * * `displayName`
      * * `email`
@@ -1275,7 +1271,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
      *
      * * `address`
      * * `comment`
-     * * `companyId`
      * * `creditStatus`
      * * `displayName`
      * * `email`
@@ -1323,7 +1318,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
      *
      * * `address`
      * * `comment`
-     * * `companyId`
      * * `creditStatus`
      * * `displayName`
      * * `email`
@@ -1367,7 +1361,6 @@ public final class ListCompaniesRequest extends com.google.protobuf.GeneratedMes
      *
      * * `address`
      * * `comment`
-     * * `companyId`
      * * `creditStatus`
      * * `displayName`
      * * `email`

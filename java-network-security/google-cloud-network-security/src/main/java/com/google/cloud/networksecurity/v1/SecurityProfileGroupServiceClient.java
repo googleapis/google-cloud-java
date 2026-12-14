@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
  *     SecurityProfileGroupServiceClient.create()) {
  *   SecurityProfileGroupName name =
@@ -132,7 +132,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSecurityProfileGroupAsync(CreateSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSecurityProfileGroupAsync(LocationName parent, SecurityProfileGroup securityProfileGroup, String securityProfileGroupId)
  *           <li><p> createSecurityProfileGroupAsync(OrganizationLocationName parent, SecurityProfileGroup securityProfileGroup, String securityProfileGroupId)
@@ -153,7 +153,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSecurityProfileGroupAsync(UpdateSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSecurityProfileGroupAsync(SecurityProfileGroup securityProfileGroup, FieldMask updateMask)
  *      </ul>
@@ -172,7 +172,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSecurityProfileGroupAsync(DeleteSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSecurityProfileGroupAsync(SecurityProfileGroupName name)
  *           <li><p> deleteSecurityProfileGroupAsync(String name)
@@ -232,7 +232,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSecurityProfileAsync(CreateSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSecurityProfileAsync(LocationName parent, SecurityProfile securityProfile, String securityProfileId)
  *           <li><p> createSecurityProfileAsync(OrganizationLocationName parent, SecurityProfile securityProfile, String securityProfileId)
@@ -253,7 +253,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSecurityProfileAsync(UpdateSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSecurityProfileAsync(SecurityProfile securityProfile, FieldMask updateMask)
  *      </ul>
@@ -272,7 +272,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSecurityProfileAsync(DeleteSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSecurityProfileAsync(SecurityProfileName name)
  *           <li><p> deleteSecurityProfileAsync(String name)
@@ -364,8 +364,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SecurityProfileGroupServiceSettings to create(). For example:
@@ -377,13 +378,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecurityProfileGroupServiceSettings securityProfileGroupServiceSettings =
  *     SecurityProfileGroupServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
  *     SecurityProfileGroupServiceClient.create(securityProfileGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityProfileGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -393,11 +397,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecurityProfileGroupServiceSettings securityProfileGroupServiceSettings =
  *     SecurityProfileGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
  *     SecurityProfileGroupServiceClient.create(securityProfileGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityProfileGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -478,7 +485,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -514,7 +521,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -550,7 +557,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -583,7 +590,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListSecurityProfileGroupsRequest request =
@@ -618,7 +625,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListSecurityProfileGroupsRequest request =
@@ -655,7 +662,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListSecurityProfileGroupsRequest request =
@@ -696,7 +703,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SecurityProfileGroupName name =
@@ -731,7 +738,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String name =
@@ -764,7 +771,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetSecurityProfileGroupRequest request =
@@ -798,7 +805,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetSecurityProfileGroupRequest request =
@@ -831,7 +838,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -878,7 +885,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -925,7 +932,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -970,7 +977,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   CreateSecurityProfileGroupRequest request =
@@ -1003,7 +1010,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   CreateSecurityProfileGroupRequest request =
@@ -1038,7 +1045,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   CreateSecurityProfileGroupRequest request =
@@ -1072,7 +1079,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SecurityProfileGroup securityProfileGroup = SecurityProfileGroup.newBuilder().build();
@@ -1113,7 +1120,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   UpdateSecurityProfileGroupRequest request =
@@ -1145,7 +1152,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   UpdateSecurityProfileGroupRequest request =
@@ -1179,7 +1186,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   UpdateSecurityProfileGroupRequest request =
@@ -1212,7 +1219,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SecurityProfileGroupName name =
@@ -1246,7 +1253,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String name =
@@ -1279,7 +1286,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   DeleteSecurityProfileGroupRequest request =
@@ -1313,7 +1320,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   DeleteSecurityProfileGroupRequest request =
@@ -1349,7 +1356,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   DeleteSecurityProfileGroupRequest request =
@@ -1385,7 +1392,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1421,7 +1428,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1457,7 +1464,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1490,7 +1497,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListSecurityProfilesRequest request =
@@ -1525,7 +1532,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListSecurityProfilesRequest request =
@@ -1559,7 +1566,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListSecurityProfilesRequest request =
@@ -1600,7 +1607,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SecurityProfileName name =
@@ -1633,7 +1640,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String name =
@@ -1665,7 +1672,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetSecurityProfileRequest request =
@@ -1697,7 +1704,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetSecurityProfileRequest request =
@@ -1730,7 +1737,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1773,7 +1780,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1818,7 +1825,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1861,7 +1868,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   CreateSecurityProfileRequest request =
@@ -1894,7 +1901,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   CreateSecurityProfileRequest request =
@@ -1928,7 +1935,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   CreateSecurityProfileRequest request =
@@ -1960,7 +1967,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SecurityProfile securityProfile = SecurityProfile.newBuilder().build();
@@ -2000,7 +2007,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   UpdateSecurityProfileRequest request =
@@ -2032,7 +2039,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   UpdateSecurityProfileRequest request =
@@ -2065,7 +2072,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   UpdateSecurityProfileRequest request =
@@ -2096,7 +2103,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SecurityProfileName name =
@@ -2130,7 +2137,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   String name =
@@ -2162,7 +2169,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   DeleteSecurityProfileRequest request =
@@ -2196,7 +2203,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   DeleteSecurityProfileRequest request =
@@ -2232,7 +2239,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   DeleteSecurityProfileRequest request =
@@ -2278,7 +2285,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2325,7 +2332,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2372,7 +2379,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2413,7 +2420,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2439,7 +2446,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2467,7 +2474,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2503,7 +2510,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2538,7 +2545,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2572,7 +2579,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2610,7 +2617,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -2649,7 +2656,7 @@ public class SecurityProfileGroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
    *     SecurityProfileGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =

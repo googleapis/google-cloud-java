@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
  *   ParameterName name = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]");
  *   Parameter response = parameterManagerClient.getParameter(name);
@@ -524,8 +524,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ParameterManagerSettings to
  * create(). For example:
@@ -537,13 +538,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ParameterManagerSettings parameterManagerSettings =
  *     ParameterManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ParameterManagerClient parameterManagerClient =
  *     ParameterManagerClient.create(parameterManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * parameterManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -553,11 +557,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ParameterManagerSettings parameterManagerSettings =
  *     ParameterManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ParameterManagerClient parameterManagerClient =
  *     ParameterManagerClient.create(parameterManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * parameterManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -568,11 +575,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ParameterManagerSettings parameterManagerSettings =
  *     ParameterManagerSettings.newHttpJsonBuilder().build();
  * ParameterManagerClient parameterManagerClient =
  *     ParameterManagerClient.create(parameterManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * parameterManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -639,7 +648,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Parameter element : parameterManagerClient.listParameters(parent).iterateAll()) {
@@ -671,7 +680,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Parameter element : parameterManagerClient.listParameters(parent).iterateAll()) {
@@ -700,7 +709,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListParametersRequest request =
    *       ListParametersRequest.newBuilder()
@@ -734,7 +743,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListParametersRequest request =
    *       ListParametersRequest.newBuilder()
@@ -769,7 +778,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListParametersRequest request =
    *       ListParametersRequest.newBuilder()
@@ -811,7 +820,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterName name = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]");
    *   Parameter response = parameterManagerClient.getParameter(name);
@@ -839,7 +848,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]").toString();
    *   Parameter response = parameterManagerClient.getParameter(name);
@@ -866,7 +875,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetParameterRequest request =
    *       GetParameterRequest.newBuilder()
@@ -894,7 +903,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetParameterRequest request =
    *       GetParameterRequest.newBuilder()
@@ -922,7 +931,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Parameter parameter = Parameter.newBuilder().build();
@@ -958,7 +967,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Parameter parameter = Parameter.newBuilder().build();
@@ -993,7 +1002,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateParameterRequest request =
    *       CreateParameterRequest.newBuilder()
@@ -1024,7 +1033,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateParameterRequest request =
    *       CreateParameterRequest.newBuilder()
@@ -1055,7 +1064,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   Parameter parameter = Parameter.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1091,7 +1100,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateParameterRequest request =
    *       UpdateParameterRequest.newBuilder()
@@ -1121,7 +1130,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateParameterRequest request =
    *       UpdateParameterRequest.newBuilder()
@@ -1151,7 +1160,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterName name = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]");
    *   parameterManagerClient.deleteParameter(name);
@@ -1179,7 +1188,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]").toString();
    *   parameterManagerClient.deleteParameter(name);
@@ -1206,7 +1215,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteParameterRequest request =
    *       DeleteParameterRequest.newBuilder()
@@ -1235,7 +1244,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteParameterRequest request =
    *       DeleteParameterRequest.newBuilder()
@@ -1264,7 +1273,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterName parent = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]");
    *   for (ParameterVersion element :
@@ -1298,7 +1307,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]").toString();
    *   for (ParameterVersion element :
@@ -1329,7 +1338,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListParameterVersionsRequest request =
    *       ListParameterVersionsRequest.newBuilder()
@@ -1365,7 +1374,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListParameterVersionsRequest request =
    *       ListParameterVersionsRequest.newBuilder()
@@ -1400,7 +1409,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListParameterVersionsRequest request =
    *       ListParameterVersionsRequest.newBuilder()
@@ -1442,7 +1451,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterVersionName name =
    *       ParameterVersionName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]", "[PARAMETER_VERSION]");
@@ -1473,7 +1482,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name =
    *       ParameterVersionName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]", "[PARAMETER_VERSION]")
@@ -1503,7 +1512,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetParameterVersionRequest request =
    *       GetParameterVersionRequest.newBuilder()
@@ -1535,7 +1544,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetParameterVersionRequest request =
    *       GetParameterVersionRequest.newBuilder()
@@ -1568,7 +1577,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterVersionName name =
    *       ParameterVersionName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]", "[PARAMETER_VERSION]");
@@ -1599,7 +1608,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name =
    *       ParameterVersionName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]", "[PARAMETER_VERSION]")
@@ -1628,7 +1637,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   RenderParameterVersionRequest request =
    *       RenderParameterVersionRequest.newBuilder()
@@ -1661,7 +1670,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   RenderParameterVersionRequest request =
    *       RenderParameterVersionRequest.newBuilder()
@@ -1693,7 +1702,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterName parent = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]");
    *   ParameterVersion parameterVersion = ParameterVersion.newBuilder().build();
@@ -1734,7 +1743,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = ParameterName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]").toString();
    *   ParameterVersion parameterVersion = ParameterVersion.newBuilder().build();
@@ -1773,7 +1782,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateParameterVersionRequest request =
    *       CreateParameterVersionRequest.newBuilder()
@@ -1804,7 +1813,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateParameterVersionRequest request =
    *       CreateParameterVersionRequest.newBuilder()
@@ -1836,7 +1845,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterVersion parameterVersion = ParameterVersion.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1874,7 +1883,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateParameterVersionRequest request =
    *       UpdateParameterVersionRequest.newBuilder()
@@ -1904,7 +1913,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateParameterVersionRequest request =
    *       UpdateParameterVersionRequest.newBuilder()
@@ -1935,7 +1944,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ParameterVersionName name =
    *       ParameterVersionName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]", "[PARAMETER_VERSION]");
@@ -1966,7 +1975,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name =
    *       ParameterVersionName.of("[PROJECT]", "[LOCATION]", "[PARAMETER]", "[PARAMETER_VERSION]")
@@ -1996,7 +2005,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteParameterVersionRequest request =
    *       DeleteParameterVersionRequest.newBuilder()
@@ -2028,7 +2037,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteParameterVersionRequest request =
    *       DeleteParameterVersionRequest.newBuilder()
@@ -2061,7 +2070,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Template element : parameterManagerClient.listTemplates(parent).iterateAll()) {
@@ -2093,7 +2102,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Template element : parameterManagerClient.listTemplates(parent).iterateAll()) {
@@ -2122,7 +2131,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListTemplatesRequest request =
    *       ListTemplatesRequest.newBuilder()
@@ -2156,7 +2165,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListTemplatesRequest request =
    *       ListTemplatesRequest.newBuilder()
@@ -2191,7 +2200,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListTemplatesRequest request =
    *       ListTemplatesRequest.newBuilder()
@@ -2232,7 +2241,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateName name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
    *   Template response = parameterManagerClient.getTemplate(name);
@@ -2260,7 +2269,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
    *   Template response = parameterManagerClient.getTemplate(name);
@@ -2287,7 +2296,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetTemplateRequest request =
    *       GetTemplateRequest.newBuilder()
@@ -2315,7 +2324,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetTemplateRequest request =
    *       GetTemplateRequest.newBuilder()
@@ -2342,7 +2351,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Template template = Template.newBuilder().build();
@@ -2378,7 +2387,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Template template = Template.newBuilder().build();
@@ -2413,7 +2422,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateTemplateRequest request =
    *       CreateTemplateRequest.newBuilder()
@@ -2444,7 +2453,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateTemplateRequest request =
    *       CreateTemplateRequest.newBuilder()
@@ -2475,7 +2484,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   Template template = Template.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2508,7 +2517,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateTemplateRequest request =
    *       UpdateTemplateRequest.newBuilder()
@@ -2538,7 +2547,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateTemplateRequest request =
    *       UpdateTemplateRequest.newBuilder()
@@ -2568,7 +2577,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateName name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
    *   parameterManagerClient.deleteTemplate(name);
@@ -2596,7 +2605,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
    *   parameterManagerClient.deleteTemplate(name);
@@ -2623,7 +2632,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteTemplateRequest request =
    *       DeleteTemplateRequest.newBuilder()
@@ -2652,7 +2661,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteTemplateRequest request =
    *       DeleteTemplateRequest.newBuilder()
@@ -2680,7 +2689,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateName parent = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
    *   for (TemplateVersion element :
@@ -2714,7 +2723,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
    *   for (TemplateVersion element :
@@ -2745,7 +2754,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListTemplateVersionsRequest request =
    *       ListTemplateVersionsRequest.newBuilder()
@@ -2781,7 +2790,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListTemplateVersionsRequest request =
    *       ListTemplateVersionsRequest.newBuilder()
@@ -2816,7 +2825,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListTemplateVersionsRequest request =
    *       ListTemplateVersionsRequest.newBuilder()
@@ -2858,7 +2867,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateVersionName name =
    *       TemplateVersionName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]", "[TEMPLATE_VERSION]");
@@ -2889,7 +2898,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name =
    *       TemplateVersionName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]", "[TEMPLATE_VERSION]")
@@ -2919,7 +2928,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetTemplateVersionRequest request =
    *       GetTemplateVersionRequest.newBuilder()
@@ -2951,7 +2960,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetTemplateVersionRequest request =
    *       GetTemplateVersionRequest.newBuilder()
@@ -2984,7 +2993,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateName parent = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
    *   TemplateVersion templateVersion = TemplateVersion.newBuilder().build();
@@ -3022,7 +3031,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String parent = TemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
    *   TemplateVersion templateVersion = TemplateVersion.newBuilder().build();
@@ -3060,7 +3069,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateTemplateVersionRequest request =
    *       CreateTemplateVersionRequest.newBuilder()
@@ -3091,7 +3100,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   CreateTemplateVersionRequest request =
    *       CreateTemplateVersionRequest.newBuilder()
@@ -3123,7 +3132,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateVersion templateVersion = TemplateVersion.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3161,7 +3170,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateTemplateVersionRequest request =
    *       UpdateTemplateVersionRequest.newBuilder()
@@ -3191,7 +3200,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   UpdateTemplateVersionRequest request =
    *       UpdateTemplateVersionRequest.newBuilder()
@@ -3222,7 +3231,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateVersionName name =
    *       TemplateVersionName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]", "[TEMPLATE_VERSION]");
@@ -3253,7 +3262,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name =
    *       TemplateVersionName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]", "[TEMPLATE_VERSION]")
@@ -3283,7 +3292,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteTemplateVersionRequest request =
    *       DeleteTemplateVersionRequest.newBuilder()
@@ -3315,7 +3324,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   DeleteTemplateVersionRequest request =
    *       DeleteTemplateVersionRequest.newBuilder()
@@ -3347,7 +3356,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   TemplateVersionName name =
    *       TemplateVersionName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]", "[TEMPLATE_VERSION]");
@@ -3378,7 +3387,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   String name =
    *       TemplateVersionName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]", "[TEMPLATE_VERSION]")
@@ -3407,7 +3416,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   RenderTemplateVersionRequest request =
    *       RenderTemplateVersionRequest.newBuilder()
@@ -3444,7 +3453,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   RenderTemplateVersionRequest request =
    *       RenderTemplateVersionRequest.newBuilder()
@@ -3492,7 +3501,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3537,7 +3546,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3583,7 +3592,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3623,7 +3632,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = parameterManagerClient.getLocation(request);
@@ -3648,7 +3657,7 @@ public class ParameterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParameterManagerClient parameterManagerClient = ParameterManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = parameterManagerClient.getLocationCallable().futureCall(request);

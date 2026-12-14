@@ -155,7 +155,7 @@ public abstract class BaseWriteChannel<
     }
   }
 
-  /** Creates a {@link BaseState.Builder} for the current write channel. */
+  /** Creates a {@link BaseWriteChannel.BaseState.Builder} for the current write channel. */
   protected abstract BaseState.Builder<ServiceOptionsT, EntityT> stateBuilder();
 
   @Override

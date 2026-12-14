@@ -19,7 +19,6 @@ package com.google.cloud.dataproc.v1.samples;
 // [START dataproc_v1_generated_SessionController_Create_SetEndpoint_sync]
 import com.google.cloud.dataproc.v1.SessionControllerClient;
 import com.google.cloud.dataproc.v1.SessionControllerSettings;
-import com.google.cloud.dataproc.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SessionControllerSettings sessionControllerSettings =
         SessionControllerSettings.newBuilder().setEndpoint(myEndpoint).build();
     SessionControllerClient sessionControllerClient =
         SessionControllerClient.create(sessionControllerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    sessionControllerClient.close();
   }
 }
 // [END dataproc_v1_generated_SessionController_Create_SetEndpoint_sync]

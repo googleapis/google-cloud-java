@@ -33,7 +33,9 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Settings class to configure an instance of {@link BigQueryReadClient}.
+ * Settings class to configure an instance of {@link BigQueryReadClient}. For new applications,
+ * prefer the stable {@link com.google.cloud.bigquery.storage.v1.BigQueryReadSettings} in {@code
+ * v1}.
  *
  * <p>The default instance has everything set to sensible defaults:
  *
@@ -47,17 +49,27 @@ import java.util.List;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the total timeout of createReadSession to 30 seconds:
+ * <p>For example, to set a 30-second total timeout (with 10-second per-attempt RPC timeouts) for
+ * {@code createReadSession} (note that the default is 10 minutes because preparing a read session
+ * for large tables or views can take several minutes):
  *
- * <pre>
- * <code>
- * BigQueryReadSettings.Builder BigQueryReadSettingsBuilder =
- *     BigQueryReadSettings.newBuilder();
- * BigQueryReadSettingsBuilder.createReadSessionSettings().getRetrySettings().toBuilder()
- *     .setTotalTimeout(Duration.ofSeconds(30));
- * BigQueryReadSettings BigQueryReadSettings = BigQueryReadSettingsBuilder.build();
- * </code>
- * </pre>
+ * <pre>{@code
+ * BigQueryReadSettings.Builder settingsBuilder = BigQueryReadSettings.newBuilder();
+ * RetrySettings retrySettings =
+ *     settingsBuilder
+ *         .createReadSessionSettings()
+ *         .getRetrySettings()
+ *         .toBuilder()
+ *         .setInitialRpcTimeoutDuration(java.time.Duration.ofSeconds(10))
+ *         .setMaxRpcTimeoutDuration(java.time.Duration.ofSeconds(10))
+ *         .setTotalTimeoutDuration(java.time.Duration.ofSeconds(30))
+ *         .build();
+ * settingsBuilder.createReadSessionSettings().setRetrySettings(retrySettings);
+ * BigQueryReadSettings settings = settingsBuilder.build();
+ * try (BigQueryReadClient client = BigQueryReadClient.create(settings)) {
+ *   // Use client to create read sessions and read rows.
+ * }
+ * }</pre>
  */
 @BetaApi
 public class BigQueryReadSettings extends ClientSettings<BigQueryReadSettings> {

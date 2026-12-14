@@ -18,14 +18,17 @@ package com.google.cloud.bigtable.data.v2.stub;
 import com.google.api.core.ApiFunction;
 import com.google.api.core.InternalApi;
 import com.google.api.gax.core.BackgroundResource;
-import com.google.api.gax.core.CredentialsProvider;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.FixedExecutorProvider;
+import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.ClientContext;
+import com.google.api.gax.rpc.EndpointContext;
 import com.google.auth.Credentials;
+import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.ServiceAccountJwtAccessCredentials;
+import com.google.cloud.bigtable.data.v2.BigtableDataSettings;
 import com.google.cloud.bigtable.data.v2.internal.JwtCredentialsWithAudience;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
 import com.google.cloud.bigtable.data.v2.internal.compat.DisabledShim;
@@ -35,6 +38,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.Metrics;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricsImpl;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableCloudMonitoringExporter;
 import com.google.cloud.bigtable.data.v2.internal.dp.AlwaysEnabledDirectAccessChecker;
 import com.google.cloud.bigtable.data.v2.internal.dp.ClassicDirectAccessChecker;
 import com.google.cloud.bigtable.data.v2.internal.dp.DirectAccessChecker;
@@ -42,6 +46,9 @@ import com.google.cloud.bigtable.data.v2.internal.dp.NoopDirectAccessChecker;
 import com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider;
 import com.google.cloud.bigtable.gaxx.grpc.BigtableTransportChannelProvider;
 import com.google.cloud.bigtable.gaxx.grpc.ChannelPrimer;
+import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
+import com.google.common.net.InternetDomainName;
 import io.grpc.ManagedChannelBuilder;
 import io.opencensus.stats.Stats;
 import io.opencensus.stats.StatsRecorder;
@@ -52,9 +59,12 @@ import io.opentelemetry.sdk.OpenTelemetrySdk;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 
 /**
@@ -75,13 +85,45 @@ public class BigtableClientContext {
   private final ExecutorProvider backgroundExecutorProvider;
   private final Shim sessionShim;
 
-  public static BigtableClientContext create(EnhancedBigtableStubSettings settings)
-      throws IOException {
-    return create(settings, Tags.getTagger(), Stats.getStatsRecorder());
+  @InternalApi("Visible for testing")
+  @VisibleForTesting
+  @FunctionalInterface
+  public interface BuiltinOtelFactory {
+    @Nullable
+    OpenTelemetrySdk create(
+        MetricRegistry metricRegistry,
+        ClientInfo clientInfo,
+        @Nullable Credentials defaultCredentials,
+        @Nullable String metricsEndpoint,
+        String universeDomain,
+        ScheduledExecutorService executor)
+        throws IOException;
   }
 
+  public static BigtableClientContext create(EnhancedBigtableStubSettings settings)
+      throws IOException {
+    return create(
+        settings, Tags.getTagger(), Stats.getStatsRecorder(), MetricsImpl::createBuiltinOtel);
+  }
+
+  /**
+   * @deprecated This method was only intended for internal testing and was accidentally exposed.
+   *     Use {@link #create(EnhancedBigtableStubSettings)} instead.
+   */
+  @Deprecated
   public static BigtableClientContext create(
       EnhancedBigtableStubSettings settings, Tagger ocTagger, StatsRecorder ocRecorder)
+      throws IOException {
+    return create(settings, ocTagger, ocRecorder, MetricsImpl::createBuiltinOtel);
+  }
+
+  @InternalApi("Visible for testing")
+  @VisibleForTesting
+  public static BigtableClientContext create(
+      EnhancedBigtableStubSettings settings,
+      Tagger ocTagger,
+      StatsRecorder ocRecorder,
+      BuiltinOtelFactory builtinOtelFactory)
       throws IOException {
     ClientInfo clientInfo =
         ClientInfo.builder()
@@ -91,17 +133,17 @@ public class BigtableClientContext {
 
     EnhancedBigtableStubSettings.Builder builder = settings.toBuilder();
 
-    // Set up credentials
-    patchCredentials(builder);
-
     // Fix the credentials so that they can be shared
     @Nullable Credentials credentials = null;
     if (builder.getCredentialsProvider() != null) {
       credentials = builder.getCredentialsProvider().getCredentials();
     }
-    builder.setCredentialsProvider(FixedCredentialsProvider.create(credentials));
+    @Nullable
+    Credentials dataCredentials = patchCredentials(settings.getJwtAudience(), credentials);
+    builder.setCredentialsProvider(FixedCredentialsProvider.create(dataCredentials));
 
     String universeDomain = settings.getUniverseDomain();
+    validateUniverseDomain(universeDomain, dataCredentials);
 
     boolean shouldAutoClose = settings.getBackgroundExecutorProvider().shouldAutoClose();
     ScheduledExecutorService backgroundExecutor =
@@ -120,9 +162,9 @@ public class BigtableClientContext {
 
     @Nullable OpenTelemetrySdk builtinOtel = null;
     try {
-      if (settings.areInternalMetricsEnabled()) {
+      if (shouldEnableBuiltinMetrics(settings, credentials)) {
         builtinOtel =
-            MetricsImpl.createBuiltinOtel(
+            builtinOtelFactory.create(
                 metricRegistry,
                 clientInfo,
                 credentials,
@@ -165,7 +207,7 @@ public class BigtableClientContext {
                 builder.getProjectId(),
                 builder.getInstanceId(),
                 builder.getAppProfileId(),
-                credentials,
+                dataCredentials,
                 builder.getHeaderProvider().getHeaders());
       }
 
@@ -202,7 +244,7 @@ public class BigtableClientContext {
 
     Shim shim =
         settings.isSessionsEnabled()
-            ? ShimImpl.create(clientInfo, credentials, metrics, backgroundExecutor, settings)
+            ? ShimImpl.create(clientInfo, dataCredentials, metrics, backgroundExecutor, settings)
             : new DisabledShim();
 
     try {
@@ -212,6 +254,128 @@ public class BigtableClientContext {
       metrics.close();
       throw t;
     }
+  }
+
+  @VisibleForTesting
+  static boolean shouldEnableBuiltinMetrics(
+      EnhancedBigtableStubSettings settings, @Nullable Credentials credentials) {
+    if (!settings.areInternalMetricsEnabled()) {
+      return false;
+    }
+
+    Optional<String> effectiveMetricsEndpoint =
+        Stream.of(
+                settings.getMetricsEndpoint(),
+                BigtableCloudMonitoringExporter.getMonitoringEndpointOverride())
+            .filter(s -> !isBlank(s))
+            .findFirst();
+    if (effectiveMetricsEndpoint.isPresent()) {
+      return true;
+    }
+
+    Optional<Credentials> effectiveMetricsCredentials =
+        Stream.of(BigtableDataSettings.getMetricsCredentials(), credentials)
+            .filter(Objects::nonNull)
+            .findFirst();
+    if (!effectiveMetricsCredentials.isPresent()) {
+      logger.log(
+          Level.FINE,
+          "Disabling built-in Cloud Monitoring metrics because no credentials are configured.");
+      return false;
+    }
+
+    // settings.getEndpoint() reflects explicit endpoints on InstantiatingGrpcChannelProvider, but
+    // opaque providers (e.g. FixedTransportChannelProvider / prebuilt channels) hide the real
+    // target, so built-in metrics remain enabled in that case.
+    String endpoint = settings.getEndpoint();
+    String universeDomain = settings.getUniverseDomain();
+    switch (classifyEndpoint(endpoint, universeDomain)) {
+      case SUPPORTED:
+        return true;
+      case UNSUPPORTED_IN_UNIVERSE:
+        logger.log(
+            Level.WARNING,
+            String.format(
+                "Disabling built-in Cloud Monitoring metrics because default Cloud Monitoring"
+                    + " export is not supported for endpoint '%s' (regional, named PSC, or"
+                    + " private/restricted VIP). To enable built-in metrics, explicitly set a"
+                    + " Cloud Monitoring endpoint via setMetricsEndpoint().",
+                endpoint));
+        return false;
+      case OUTSIDE_UNIVERSE:
+      default:
+        logger.log(
+            Level.WARNING,
+            String.format(
+                "Disabling built-in Cloud Monitoring metrics because endpoint '%s' is not in"
+                    + " universe domain '%s'. To enable built-in metrics, configure the universe"
+                    + " domain via setUniverseDomain() or GOOGLE_CLOUD_UNIVERSE_DOMAIN, or"
+                    + " explicitly set a Cloud Monitoring endpoint via setMetricsEndpoint().",
+                endpoint, universeDomain));
+        return false;
+    }
+  }
+
+  @VisibleForTesting
+  enum EndpointStatus {
+    // Valid port-443 subdomain of the configured universe; default Cloud Monitoring export is safe.
+    SUPPORTED,
+    // Different universe, custom proxy/emulator, non-443 port, or malformed endpoint.
+    OUTSIDE_UNIVERSE,
+    // Same universe, but REP (*.rep.*), named PSC (*.p.*), or private/restricted VIP with no
+    // derived monitoring endpoint.
+    UNSUPPORTED_IN_UNIVERSE
+  }
+
+  @VisibleForTesting
+  static EndpointStatus classifyEndpoint(
+      @Nullable String endpoint, @Nullable String universeDomain) {
+    if (isBlank(endpoint) || isBlank(universeDomain)) {
+      return EndpointStatus.OUTSIDE_UNIVERSE;
+    }
+
+    // Deliberately do not trim endpoint (unlike metricsEndpoint): surrounding whitespace on the
+    // data endpoint is treated as malformed rather than normalized away.
+    String normalizedEndpoint = Ascii.toLowerCase(endpoint);
+    if (normalizedEndpoint.endsWith(":443")) {
+      normalizedEndpoint = normalizedEndpoint.substring(0, normalizedEndpoint.length() - 4);
+    }
+    if (!InternetDomainName.isValid(normalizedEndpoint)) {
+      return EndpointStatus.OUTSIDE_UNIVERSE;
+    }
+
+    String universeSuffix = "." + Ascii.toLowerCase(universeDomain);
+    if (!normalizedEndpoint.endsWith(universeSuffix)) {
+      return EndpointStatus.OUTSIDE_UNIVERSE;
+    }
+
+    // Strip the universe suffix and optional ".mtls" segment so mTLS variants (e.g.
+    // *.rep.mtls.<universe>, *.p.mtls.<universe>, private.mtls.<universe>) are classified the same
+    // as their non-mTLS counterparts.
+    String hostPrefix =
+        normalizedEndpoint.substring(0, normalizedEndpoint.length() - universeSuffix.length());
+    if (hostPrefix.equals("mtls")) {
+      return EndpointStatus.OUTSIDE_UNIVERSE;
+    }
+    if (hostPrefix.endsWith(".mtls")) {
+      hostPrefix = hostPrefix.substring(0, hostPrefix.length() - ".mtls".length());
+    }
+
+    // Built-in Cloud Monitoring has no endpoint derivation for REP, named PSC, or
+    // Private/Restricted Google Access VIPs within the universe and would otherwise silently
+    // dial global monitoring.<universeDomain>:443.
+    if (hostPrefix.equals("private")
+        || hostPrefix.equals("restricted")
+        || hostPrefix.endsWith(".rep")
+        || hostPrefix.endsWith(".p")) {
+      return EndpointStatus.UNSUPPORTED_IN_UNIVERSE;
+    }
+
+    return EndpointStatus.SUPPORTED;
+  }
+
+  private static boolean isBlank(@Nullable String value) {
+    return value == null || value.trim().isEmpty();
   }
 
   @SuppressWarnings("deprecation")
@@ -307,34 +471,21 @@ public class BigtableClientContext {
     }
   }
 
-  private static void patchCredentials(EnhancedBigtableStubSettings.Builder settings)
-      throws IOException {
-    String audience = settings.getJwtAudience();
-
-    URI audienceUri = null;
+  @Nullable
+  private static Credentials patchCredentials(String audience, @Nullable Credentials credentials) {
+    URI audienceUri;
     try {
       audienceUri = new URI(audience);
     } catch (URISyntaxException e) {
       throw new IllegalStateException("invalid JWT audience", e);
     }
 
-    CredentialsProvider credentialsProvider = settings.getCredentialsProvider();
-    if (credentialsProvider == null) {
-      return;
-    }
-
-    Credentials credentials = credentialsProvider.getCredentials();
-    if (credentials == null) {
-      return;
-    }
-
     if (!(credentials instanceof ServiceAccountJwtAccessCredentials)) {
-      return;
+      return credentials;
     }
 
     ServiceAccountJwtAccessCredentials jwtCreds = (ServiceAccountJwtAccessCredentials) credentials;
-    JwtCredentialsWithAudience patchedCreds = new JwtCredentialsWithAudience(jwtCreds, audienceUri);
-    settings.setCredentialsProvider(FixedCredentialsProvider.create(patchedCreds));
+    return new JwtCredentialsWithAudience(jwtCreds, audienceUri);
   }
 
   private static void setupCookieHolder(
@@ -350,6 +501,31 @@ public class BigtableClientContext {
           }
           return managedChannelBuilder;
         });
+  }
+
+  // Validate up front so startup RPCs that bypass GrpcClientCalls (channel priming, DirectAccess
+  // checks, and ShimImpl) cannot send credentials to a mismatched universe.
+  @VisibleForTesting
+  static void validateUniverseDomain(
+      String configuredUniverseDomain, @Nullable Credentials credentials) throws IOException {
+    // GDC-H has no universe domain; GAX skips validation for it.
+    if (credentials instanceof GdchCredentials) {
+      return;
+    }
+    // StubSettings.getEndpointContext() is package-private in GAX, and ClientContext's default call
+    // context is only available after ClientContext.create() has already primed channels.
+    EndpointContext endpointContext =
+        EndpointContext.newBuilder()
+            .setServiceName("bigtable")
+            .setUniverseDomain(configuredUniverseDomain)
+            .build();
+    GrpcCallContext callContext =
+        GrpcCallContext.createDefault().withEndpointContext(endpointContext);
+    // withCredentials() rejects null; leaving it unset tells GAX to treat credentials as GDU.
+    if (credentials != null) {
+      callContext = callContext.withCredentials(credentials);
+    }
+    callContext.validateUniverseDomain();
   }
 
   public Shim getSessionShim() {

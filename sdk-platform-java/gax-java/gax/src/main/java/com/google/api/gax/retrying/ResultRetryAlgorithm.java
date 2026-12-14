@@ -40,11 +40,13 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface ResultRetryAlgorithm<ResponseT> {
   /**
-   * Same as {@link ResultRetryAlgorithmWithContext#createNextAttempt(RetryingContext, Throwable,
-   * Object, TimedAttemptSettings)}, but without a {@link RetryingContext}.
+   * Same as {@link
+   * ResultRetryAlgorithmWithContext#createNextAttempt(RetryingContext,Throwable,Object,TimedAttemptSettings)
+   * ResultRetryAlgorithmWithContext#createNextAttempt}, but without a {@link RetryingContext}.
    *
-   * <p>Use {@link ResultRetryAlgorithmWithContext#createNextAttempt(RetryingContext, Throwable,
-   * Object, TimedAttemptSettings)} instead of this method when possible.
+   * <p>Use {@link
+   * ResultRetryAlgorithmWithContext#createNextAttempt(RetryingContext,Throwable,Object,TimedAttemptSettings)
+   * ResultRetryAlgorithmWithContext#createNextAttempt} instead of this method when possible.
    */
   TimedAttemptSettings createNextAttempt(
       Throwable prevThrowable, ResponseT prevResponse, TimedAttemptSettings prevSettings);

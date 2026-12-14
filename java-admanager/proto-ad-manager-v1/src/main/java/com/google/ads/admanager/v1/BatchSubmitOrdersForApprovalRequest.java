@@ -231,6 +231,28 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
     return skipInventoryCheck_;
   }
 
+  public static final int ALLOW_OVERBOOK_FIELD_NUMBER = 4;
+  private boolean allowOverbook_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Indicates whether to allow overbooking when performing this
+   * action. Cannot be set to true if
+   * [skipInventoryCheck][google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest.skip_inventory_check]
+   * is also true.
+   * </pre>
+   *
+   * <code>bool allow_overbook = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The allowOverbook.
+   */
+  @java.lang.Override
+  public boolean getAllowOverbook() {
+    return allowOverbook_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -253,6 +275,9 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
     }
     if (skipInventoryCheck_ != false) {
       output.writeBool(3, skipInventoryCheck_);
+    }
+    if (allowOverbook_ != false) {
+      output.writeBool(4, allowOverbook_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -277,6 +302,9 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
     if (skipInventoryCheck_ != false) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(3, skipInventoryCheck_);
     }
+    if (allowOverbook_ != false) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(4, allowOverbook_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -296,6 +324,7 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
     if (!getParent().equals(other.getParent())) return false;
     if (!getNamesList().equals(other.getNamesList())) return false;
     if (getSkipInventoryCheck() != other.getSkipInventoryCheck()) return false;
+    if (getAllowOverbook() != other.getAllowOverbook()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -315,6 +344,8 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
     }
     hash = (37 * hash) + SKIP_INVENTORY_CHECK_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getSkipInventoryCheck());
+    hash = (37 * hash) + ALLOW_OVERBOOK_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getAllowOverbook());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -459,6 +490,7 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
       parent_ = "";
       names_ = com.google.protobuf.LazyStringArrayList.emptyList();
       skipInventoryCheck_ = false;
+      allowOverbook_ = false;
       return this;
     }
 
@@ -507,6 +539,9 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
       if (((from_bitField0_ & 0x00000004) != 0)) {
         result.skipInventoryCheck_ = skipInventoryCheck_;
       }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.allowOverbook_ = allowOverbook_;
+      }
     }
 
     @java.lang.Override
@@ -541,6 +576,9 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
       }
       if (other.getSkipInventoryCheck() != false) {
         setSkipInventoryCheck(other.getSkipInventoryCheck());
+      }
+      if (other.getAllowOverbook() != false) {
+        setAllowOverbook(other.getAllowOverbook());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -587,6 +625,12 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
                 bitField0_ |= 0x00000004;
                 break;
               } // case 24
+            case 32:
+              {
+                allowOverbook_ = input.readBool();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -997,6 +1041,71 @@ public final class BatchSubmitOrdersForApprovalRequest extends com.google.protob
     public Builder clearSkipInventoryCheck() {
       bitField0_ = (bitField0_ & ~0x00000004);
       skipInventoryCheck_ = false;
+      onChanged();
+      return this;
+    }
+
+    private boolean allowOverbook_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether to allow overbooking when performing this
+     * action. Cannot be set to true if
+     * [skipInventoryCheck][google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest.skip_inventory_check]
+     * is also true.
+     * </pre>
+     *
+     * <code>bool allow_overbook = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The allowOverbook.
+     */
+    @java.lang.Override
+    public boolean getAllowOverbook() {
+      return allowOverbook_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether to allow overbooking when performing this
+     * action. Cannot be set to true if
+     * [skipInventoryCheck][google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest.skip_inventory_check]
+     * is also true.
+     * </pre>
+     *
+     * <code>bool allow_overbook = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The allowOverbook to set.
+     * @return This builder for chaining.
+     */
+    public Builder setAllowOverbook(boolean value) {
+
+      allowOverbook_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether to allow overbooking when performing this
+     * action. Cannot be set to true if
+     * [skipInventoryCheck][google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest.skip_inventory_check]
+     * is also true.
+     * </pre>
+     *
+     * <code>bool allow_overbook = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearAllowOverbook() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      allowOverbook_ = false;
       onChanged();
       return this;
     }

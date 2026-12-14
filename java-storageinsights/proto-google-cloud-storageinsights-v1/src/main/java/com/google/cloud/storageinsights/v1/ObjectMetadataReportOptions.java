@@ -24,8 +24,7 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Report specification for exporting object metadata.
- * Next ID: 4
+ * Options for including metadata in an inventory report.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.ObjectMetadataReportOptions}
@@ -175,10 +174,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return A list containing the metadataFields.
    */
@@ -190,10 +189,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The count of metadataFields.
    */
@@ -205,10 +204,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @param index The index of the element to return.
    * @return The metadataFields at the given index.
@@ -221,10 +220,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Metadata fields to be included in the report.
+   * Optional. The metadata fields included in an inventory report.
    * </pre>
    *
-   * <code>repeated string metadata_fields = 1;</code>
+   * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @param index The index of the value to return.
    * @return The bytes of the metadataFields at the given index.
@@ -239,7 +238,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -255,7 +254,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -274,7 +273,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -294,7 +293,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Options to store reports in Cloud Storage.
    * </pre>
    *
    * <code>
@@ -312,7 +311,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Options to store reports in Cloud Storage.
    * </pre>
    *
    * <code>
@@ -335,7 +334,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Cloud Storage as the storage system.
+   * Options to store reports in Cloud Storage.
    * </pre>
    *
    * <code>
@@ -577,8 +576,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
    *
    *
    * <pre>
-   * Report specification for exporting object metadata.
-   * Next ID: 4
+   * Options for including metadata in an inventory report.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.ObjectMetadataReportOptions}
@@ -839,10 +837,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return A list containing the metadataFields.
      */
@@ -855,10 +853,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The count of metadataFields.
      */
@@ -870,10 +868,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the element to return.
      * @return The metadataFields at the given index.
@@ -886,10 +884,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the value to return.
      * @return The bytes of the metadataFields at the given index.
@@ -902,10 +900,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index to set the value at.
      * @param value The metadataFields to set.
@@ -926,10 +924,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The metadataFields to add.
      * @return This builder for chaining.
@@ -949,10 +947,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param values The metadataFields to add.
      * @return This builder for chaining.
@@ -969,10 +967,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -988,10 +986,10 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Metadata fields to be included in the report.
+     * Optional. The metadata fields included in an inventory report.
      * </pre>
      *
-     * <code>repeated string metadata_fields = 1;</code>
+     * <code>repeated string metadata_fields = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes of the metadataFields to add.
      * @return This builder for chaining.
@@ -1018,7 +1016,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1034,7 +1032,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1060,7 +1058,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1084,7 +1082,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1105,7 +1103,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1140,7 +1138,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1166,7 +1164,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1180,7 +1178,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1202,7 +1200,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Filters buckets to generate inventory reports for Cloud Storage.
      * </pre>
      *
      * <code>.google.cloud.storageinsights.v1.CloudStorageFilters storage_filters = 2;</code>
@@ -1241,7 +1239,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1259,7 +1257,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1291,7 +1289,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1317,7 +1315,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1341,7 +1339,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1380,7 +1378,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1408,7 +1406,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1424,7 +1422,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>
@@ -1450,7 +1448,7 @@ public final class ObjectMetadataReportOptions extends com.google.protobuf.Gener
      *
      *
      * <pre>
-     * Cloud Storage as the storage system.
+     * Options to store reports in Cloud Storage.
      * </pre>
      *
      * <code>

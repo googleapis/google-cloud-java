@@ -18,9 +18,9 @@ package com.google.cloud.apihub.v1.samples;
 
 // [START apihub_v1_generated_RuntimeProjectAttachmentService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.apihub.v1.RuntimeProjectAttachmentServiceClient;
 import com.google.cloud.apihub.v1.RuntimeProjectAttachmentServiceSettings;
-import com.google.cloud.apihub.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     RuntimeProjectAttachmentServiceSettings runtimeProjectAttachmentServiceSettings =
         RuntimeProjectAttachmentServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
         RuntimeProjectAttachmentServiceClient.create(runtimeProjectAttachmentServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    runtimeProjectAttachmentServiceClient.close();
   }
 }
 // [END apihub_v1_generated_RuntimeProjectAttachmentService_Create_SetCredentialsProvider_sync]
