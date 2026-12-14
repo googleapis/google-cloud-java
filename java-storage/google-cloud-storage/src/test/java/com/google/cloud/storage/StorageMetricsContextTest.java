@@ -1522,7 +1522,7 @@ public final class StorageMetricsContextTest {
     return metrics.stream().filter(m -> m.getName().equals(metricName)).findFirst().orElse(null);
   }
 
-  private static LongPointData getSinglePoint(Collection<MetricData> metrics, String metricName) {
+  static LongPointData getSinglePoint(Collection<MetricData> metrics, String metricName) {
     MetricData metric = findMetric(metrics, metricName);
     assertThat(metric).isNotNull();
     assertThat(metric.getLongSumData().getPoints()).hasSize(1);

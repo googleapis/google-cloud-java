@@ -67,6 +67,7 @@ import org.jspecify.annotations.Nullable;
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
+  private static final int NO_PENDING_RETRY = -1;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
       ImmutableSet.of("acl", "compose", "restore");
 
@@ -122,9 +123,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           .put("GET /storage/v1/projects/{project}/serviceAccount", "GetServiceAccount")
           .build();
 
-  private static final int NO_PENDING_RETRY = -1;
-  private static final int NO_RESPONSE = 0;
-
   @Nullable private final HttpRequestInitializer delegate;
   private final StorageClientMetrics metrics;
   private final ApiClock clock;
@@ -152,8 +150,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     AtomicLong ttfbStartNanos = new AtomicLong();
     AtomicBoolean bodyWritePending = new AtomicBoolean(false);
     AtomicBoolean recorded = new AtomicBoolean(true);
-    // HTTP status of a failed attempt that google-http-client is about to retry (NO_RESPONSE for
-    // an IOException), recorded once the next attempt starts.
+    // HTTP status of a failed attempt that google-http-client is about to retry
+    // (STATUS_CODE_NO_RESPONSE for an IOException), recorded once the next attempt starts.
     AtomicInteger pendingRetryStatusCode = new AtomicInteger(NO_PENDING_RETRY);
 
     request.setInterceptor(
@@ -263,7 +261,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           boolean handled =
               existingIoHandler != null && existingIoHandler.handleIOException(req, supportsRetry);
           if (handled && supportsRetry) {
-            pendingRetryStatusCode.set(NO_RESPONSE);
+            pendingRetryStatusCode.set((int) STATUS_CODE_NO_RESPONSE);
           }
           return handled;
         });
@@ -271,7 +269,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private void recordInternalRetry(HttpRequest request, int priorStatusCode) {
     String errorType =
-        priorStatusCode == NO_RESPONSE
+        priorStatusCode == (int) STATUS_CODE_NO_RESPONSE
             ? StorageErrorTypeMapper.STATUS_CONNECTION_ERROR
             : StorageErrorTypeMapper.mapHttpResponseCode(priorStatusCode);
     StorageMetricsContext ctx = StorageMetricsContext.current();

@@ -722,6 +722,39 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void initialize_internalRetryWithoutMetricsContext_recordsRouteBasedRetryOnly()
+      throws IOException {
+    AtomicBoolean firstAttempt = new AtomicBoolean(true);
+    HttpRequestInitializer refreshDelegate =
+        request ->
+            request.setUnsuccessfulResponseHandler(
+                (req, response, supportsRetry) -> response.getStatusCode() == 401);
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(refreshDelegate, metrics, clock);
+    HttpTransport transport =
+        createTransport(
+            (method, url) ->
+                new MockLowLevelHttpResponse()
+                    .setStatusCode(firstAttempt.compareAndSet(true, false) ? 401 : 200));
+
+    HttpRequest req =
+        transport
+            .createRequestFactory(interceptor)
+            .buildGetRequest(
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
+    req.execute();
+
+    List<LongPointData> retries = retriesPoints();
+    assertThat(retries).hasSize(1);
+    assertThat(retries.get(0).getValue()).isEqualTo(1L);
+    assertThat(retries.get(0).getAttributes())
+        .isEqualTo(expectedRetryAttributes("ReadObject", "UNAUTHENTICATED"));
+    assertThat(longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS)).isEmpty();
+    assertThat(longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS)).isEmpty();
+  }
+
+  @Test
   public void initialize_handled3xxThenRetry_doesNotRecordRetry() throws IOException {
     AtomicBoolean firstAttempt = new AtomicBoolean(true);
     HttpRequestInitializer delegate =
@@ -729,18 +762,10 @@ public final class StorageHttpMetricsInterceptorTest {
     StorageHttpMetricsInterceptor interceptor =
         new StorageHttpMetricsInterceptor(delegate, metrics, clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                return new MockLowLevelHttpResponse()
-                    .setStatusCode(firstAttempt.compareAndSet(true, false) ? 308 : 200);
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) ->
+                new MockLowLevelHttpResponse()
+                    .setStatusCode(firstAttempt.compareAndSet(true, false) ? 308 : 200));
     HttpRequest req =
         transport
             .createRequestFactory(interceptor)
@@ -787,18 +812,11 @@ public final class StorageHttpMetricsInterceptorTest {
         new StorageHttpMetricsInterceptor(delegate, metrics, clock);
 
     HttpTransport ioTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                clock.advanceNanos(50_000_000L);
-                throw new IOException("connection reset");
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              clock.advance(50_000_000L);
+              throw new IOException("connection reset");
+            });
     HttpRequest reqIo =
         ioTransport
             .createRequestFactory(interceptor)
@@ -816,25 +834,21 @@ public final class StorageHttpMetricsInterceptorTest {
   @Test
   public void initialize_unhandledIoException_doesNotRecordRetry() throws IOException {
     HttpTransport ioTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                clock.advanceNanos(50_000_000L);
-                throw new IOException("connection reset");
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              clock.advance(50_000_000L);
+              throw new IOException("connection reset");
+            });
     HttpRequest reqUnhandled =
         ioTransport
             .createRequestFactory(new StorageHttpMetricsInterceptor(null, metrics, clock))
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
     assertThrows(IOException.class, reqUnhandled::execute);
+    // Re-executing verifies handled == false did not queue a pending retry.
+    assertThrows(IOException.class, reqUnhandled::execute);
 
     assertThat(durationPoints()).hasSize(1);
+    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
     assertThat(retriesPoints()).isEmpty();
   }
 

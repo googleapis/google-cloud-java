@@ -310,19 +310,17 @@ final class StorageMetricsContext {
     }
   }
 
-  void recordError(Throwable e) {
-    if (metrics == null || metrics.getErrors() == null) {
+  /** Records a mid-stream read failure ({@code errors}, plus {@code retries} when retried). */
+  void recordMidStreamFailure(Throwable error, boolean retried) {
+    if (metrics == null) {
       return;
     }
-    recordErrorCounter(
-        metrics,
-        buildAttemptBaseAttributes(metrics),
-        StorageErrorTypeMapper.mapThrowable(e),
-        resolveNetworkPath());
-  }
-
-  void recordRetry(Throwable priorError) {
-    recordRetry(this.metrics, priorError);
+    String errorType = StorageErrorTypeMapper.mapThrowable(StorageException.coalesce(error));
+    String networkPath = resolveNetworkPath();
+    recordErrorCounter(metrics, buildAttemptBaseAttributes(metrics), errorType, networkPath);
+    if (retried) {
+      metrics.recordRetry(otelContext, operationName, networkPath, errorType);
+    }
   }
 
   void recordRetry(@Nullable StorageClientMetrics metrics, Throwable priorError) {
