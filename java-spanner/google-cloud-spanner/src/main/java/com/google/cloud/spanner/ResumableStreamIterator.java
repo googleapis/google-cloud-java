@@ -275,6 +275,18 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
 
   @Override
   public void close(@Nullable String message) {
+    Runnable initiationCompletion = closeDeferringInitiationCompletion(message);
+    if (initiationCompletion != null) {
+      initiationCompletion.run();
+    }
+  }
+
+  /**
+   * Closes this iterator and cancels any pending selector future/timeout immediately, returning a
+   * runnable to complete any suspended initiation future after caller teardown (such as {@link
+   * AbstractResultSet.Listener#onDone(boolean)}) has finished.
+   */
+  @Nullable Runnable closeDeferringInitiationCompletion(@Nullable String message) {
     // Closing while another thread is blocked in next() makes computeNext() return end-of-data
     // (via its closed checks) instead of surfacing the CANCELLED error reported by the cancelled
     // underlying stream.
@@ -312,8 +324,10 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
     }
     endSpanOnce();
     if (initiationToComplete != null) {
-      initiationToComplete.set(Boolean.FALSE);
+      SettableApiFuture<Boolean> futureToComplete = initiationToComplete;
+      return () -> futureToComplete.set(Boolean.FALSE);
     }
+    return null;
   }
 
   @VisibleForTesting

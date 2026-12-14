@@ -433,12 +433,23 @@ class GrpcValueIterator extends AbstractIterator<com.google.protobuf.Value> {
   }
 
   void close(@Nullable String message) {
+    Runnable initiationCompletion = closeDeferringInitiationCompletion(message);
+    if (initiationCompletion != null) {
+      initiationCompletion.run();
+    }
+  }
+
+  @Nullable Runnable closeDeferringInitiationCompletion(@Nullable String message) {
     synchronized (this) {
       closed = true;
       bufferedChunks.clear();
       streamFinished = true;
     }
+    if (stream instanceof ResumableStreamIterator) {
+      return ((ResumableStreamIterator) stream).closeDeferringInitiationCompletion(message);
+    }
     stream.close(message);
+    return null;
   }
 
   boolean isWithBeginTransaction() {

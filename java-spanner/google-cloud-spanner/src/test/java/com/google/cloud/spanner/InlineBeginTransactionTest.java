@@ -19,6 +19,7 @@ package com.google.cloud.spanner;
 import static com.google.cloud.spanner.SpannerApiFutures.get;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
@@ -71,6 +72,7 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -2220,118 +2222,149 @@ public class InlineBeginTransactionTest {
     }
 
     private Spanner smallPoolSpanner(int poolSize) {
+      return spannerWithExecutorProvider(
+          SpannerOptions.createAsyncExecutorProvider(poolSize, 60L, TimeUnit.SECONDS));
+    }
+
+    private Spanner spannerWithExecutorProvider(
+        SpannerOptions.CloseableExecutorProvider executorProvider) {
       return spanner.getOptions().toBuilder()
-          .setAsyncExecutorProvider(
-              SpannerOptions.createAsyncExecutorProvider(poolSize, 60L, TimeUnit.SECONDS))
+          .setAsyncExecutorProvider(executorProvider)
           .build()
           .getService();
     }
 
-    private static ApiFuture<Long> sumAsyncSelect1(ReadContext txn, int count, Executor exec) {
-      List<ApiFuture<List<Long>>> futures = new ArrayList<>(count);
-      for (int i = 0; i < count; i++) {
-        try (AsyncResultSet rs = txn.executeQueryAsync(SELECT1)) {
-          futures.add(rs.toListAsync(r -> r.getLong(0), exec));
+    private static ApiFuture<Long> sumAsyncSelect1(
+        ReadContext transaction, int queryCount, Executor executor) {
+      List<ApiFuture<List<Long>>> futures = new ArrayList<>(queryCount);
+      for (int i = 0; i < queryCount; i++) {
+        try (AsyncResultSet resultSet = transaction.executeQueryAsync(SELECT1)) {
+          futures.add(resultSet.toListAsync(row -> row.getLong(0), executor));
         }
       }
       return ApiFutures.transform(
           ApiFutures.allAsList(futures),
-          ls -> ls.stream().flatMap(List::stream).mapToLong(Long::longValue).sum(),
+          results -> results.stream().flatMap(List::stream).mapToLong(Long::longValue).sum(),
           MoreExecutors.directExecutor());
     }
 
     @Test
     public void testInlinedBeginAsyncTxParallelQueriesSmallPools() throws Exception {
-      ExecutorService exec = track(Executors.newFixedThreadPool(4));
-      DatabaseId db = DatabaseId.of("p", "i", "d");
-      for (int[] cfg : new int[][] {{1, 10}, {2, 100}}) {
+      ExecutorService executor = track(Executors.newFixedThreadPool(4));
+      DatabaseId databaseId = DatabaseId.of("p", "i", "d");
+      for (int[] poolAndQueryCount : new int[][] {{1, 10}, {2, 100}}) {
+        int poolSize = poolAndQueryCount[0];
+        int queryCount = poolAndQueryCount[1];
         mockSpanner.reset();
         mockSpanner.clearRequests();
-        try (Spanner sp = smallPoolSpanner(cfg[0])) {
+        try (Spanner smallPool = smallPoolSpanner(poolSize)) {
           ApiFuture<Long> sum =
-              sp.getDatabaseClient(db)
+              smallPool
+                  .getDatabaseClient(databaseId)
                   .runAsync()
-                  .runAsync(txn -> sumAsyncSelect1(txn, cfg[1], exec), exec);
-          assertThat(sum.get(10, TimeUnit.SECONDS)).isEqualTo((long) cfg[1]);
-          assertThat(countRequests(BeginTransactionRequest.class)).isEqualTo(0);
-          assertThat(countTransactionsStarted()).isEqualTo(1);
+                  .runAsync(
+                      transaction -> sumAsyncSelect1(transaction, queryCount, executor), executor);
+          assertEquals(Long.valueOf(queryCount), sum.get(10, TimeUnit.SECONDS));
+          assertEquals(0, countRequests(BeginTransactionRequest.class));
+          assertEquals(1, countTransactionsStarted());
         }
       }
       mockSpanner.reset();
       mockSpanner.clearRequests();
-      try (Spanner sp = smallPoolSpanner(1);
-          ReadOnlyTransaction txn =
-              sp.getDatabaseClient(db)
+      try (Spanner smallPool = smallPoolSpanner(1);
+          ReadOnlyTransaction transaction =
+              smallPool
+                  .getDatabaseClient(databaseId)
                   .readOnlyTransaction(
                       TimestampBound.strong(),
                       Options.beginTransactionOption(Options.BeginTransactionOption.INLINE))) {
-        assertThat(sumAsyncSelect1(txn, 10, exec).get(10, TimeUnit.SECONDS)).isEqualTo(10L);
-        assertThat(countRequests(BeginTransactionRequest.class)).isEqualTo(0);
-        assertThat(countTransactionsStarted()).isEqualTo(1);
+        assertEquals(
+            Long.valueOf(10L),
+            sumAsyncSelect1(transaction, 10, executor).get(10, TimeUnit.SECONDS));
+        assertEquals(0, countRequests(BeginTransactionRequest.class));
+        assertEquals(1, countTransactionsStarted());
       }
     }
 
     @Test
     public void testInlinedBeginAsyncTxClaimantFailureSmallPool() throws Exception {
-      ExecutorService exec = track(Executors.newFixedThreadPool(4));
-      Executor direct = MoreExecutors.directExecutor();
+      ExecutorService executor = track(Executors.newFixedThreadPool(4));
+      Executor directExecutor = MoreExecutors.directExecutor();
       AtomicInteger attempts = new AtomicInteger();
-      try (Spanner sp = smallPoolSpanner(1)) {
-        DatabaseClient client = sp.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      try (Spanner smallPool = smallPoolSpanner(1)) {
+        DatabaseClient client = smallPool.getDatabaseClient(DatabaseId.of("p", "i", "d"));
         ApiFuture<Long> sum =
             client
                 .runAsync()
                 .runAsync(
-                    txn -> {
+                    transaction -> {
                       attempts.incrementAndGet();
-                      ApiFuture<List<Long>> bad;
-                      try (AsyncResultSet rs = txn.executeQueryAsync(INVALID_SELECT)) {
-                        bad = rs.toListAsync(r -> r.getLong(0), exec);
+                      ApiFuture<List<Long>> invalidQueryFuture;
+                      try (AsyncResultSet resultSet =
+                          transaction.executeQueryAsync(INVALID_SELECT)) {
+                        invalidQueryFuture = resultSet.toListAsync(row -> row.getLong(0), executor);
                       }
-                      ApiFuture<Long> siblings = sumAsyncSelect1(txn, 5, exec);
-                      ApiFuture<List<Long>> ok =
-                          ApiFutures.catching(bad, SpannerException.class, e -> null, direct);
-                      return ApiFutures.transformAsync(ok, ignored -> siblings, direct);
+                      ApiFuture<Long> siblings = sumAsyncSelect1(transaction, 5, executor);
+                      ApiFuture<List<Long>> caughtInvalid =
+                          ApiFutures.catching(
+                              invalidQueryFuture,
+                              SpannerException.class,
+                              ignored -> null,
+                              directExecutor);
+                      return ApiFutures.transformAsync(
+                          caughtInvalid, ignored -> siblings, directExecutor);
                     },
-                    exec);
-        assertThat(sum.get(10, TimeUnit.SECONDS)).isEqualTo(5L);
-        assertThat(attempts.get()).isEqualTo(2);
-        assertThat(countRequests(BeginTransactionRequest.class)).isEqualTo(1);
-        assertThat(countRequests(CommitRequest.class)).isEqualTo(1);
-        assertThat(countTransactionsStarted()).isEqualTo(2);
+                    executor);
+        assertEquals(Long.valueOf(5L), sum.get(10, TimeUnit.SECONDS));
+        assertEquals(2, attempts.get());
+        assertEquals(1, countRequests(BeginTransactionRequest.class));
+        assertEquals(1, countRequests(CommitRequest.class));
+        assertEquals(2, countTransactionsStarted());
       }
     }
 
     @Test
     public void testInlinedBeginAsyncClaimantCancelSmallPool() {
-      ExecutorService exec = track(Executors.newFixedThreadPool(2));
-      try (Spanner sp = smallPoolSpanner(1)) {
-        DatabaseClient client = sp.getDatabaseClient(DatabaseId.of("p", "i", "d"));
-        SpannerException txEx =
+      ExecutorService executor = track(Executors.newFixedThreadPool(2));
+      try (Spanner smallPool = smallPoolSpanner(1)) {
+        DatabaseClient client = smallPool.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+        SpannerException transactionException =
             assertThrows(
                 SpannerException.class,
-                () -> client.readWriteTransaction().run(txn -> runCancel(txn, exec)));
-        assertEquals(ErrorCode.FAILED_PRECONDITION, txEx.getErrorCode());
-        assertThat(txEx.getMessage())
-            .contains(AbstractReadContext.RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE);
+                () ->
+                    client
+                        .readWriteTransaction()
+                        .run(transaction -> runClaimantCancel(transaction, executor)));
+        assertEquals(ErrorCode.FAILED_PRECONDITION, transactionException.getErrorCode());
+        assertTrue(
+            transactionException
+                .getMessage()
+                .contains(AbstractReadContext.RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE));
       }
     }
 
-    private Void runCancel(TransactionContext txn, Executor exec) throws Exception {
+    private Void runClaimantCancel(TransactionContext transaction, Executor executor)
+        throws Exception {
       mockSpanner.freeze();
-      try (AsyncResultSet c = txn.executeQueryAsync(SELECT1);
-          AsyncResultSet s = txn.executeQueryAsync(SELECT1)) {
+      try (AsyncResultSet claimant = transaction.executeQueryAsync(SELECT1);
+          AsyncResultSet sibling = transaction.executeQueryAsync(SELECT1)) {
         try {
-          ApiFuture<List<Long>> cf = c.toListAsync(r -> r.getLong(0), exec);
+          ApiFuture<List<Long>> claimantFuture =
+              claimant.toListAsync(row -> row.getLong(0), executor);
           waitForTransactionStarted();
-          ApiFuture<List<Long>> sf = s.toListAsync(r -> r.getLong(0), exec);
-          c.cancel();
+          ApiFuture<List<Long>> siblingFuture =
+              sibling.toListAsync(row -> row.getLong(0), executor);
+          claimant.cancel();
           mockSpanner.unfreeze();
-          ExecutionException ce =
-              assertThrows(ExecutionException.class, () -> cf.get(10, TimeUnit.SECONDS));
-          assertEquals(ErrorCode.CANCELLED, ((SpannerException) ce.getCause()).getErrorCode());
+          ExecutionException cancelledException =
+              assertThrows(
+                  ExecutionException.class, () -> claimantFuture.get(10, TimeUnit.SECONDS));
+          assertEquals(
+              ErrorCode.CANCELLED,
+              ((SpannerException) cancelledException.getCause()).getErrorCode());
           throw (SpannerException)
-              assertThrows(ExecutionException.class, () -> sf.get(10, TimeUnit.SECONDS)).getCause();
+              assertThrows(ExecutionException.class, () -> siblingFuture.get(10, TimeUnit.SECONDS))
+                  .getCause();
         } finally {
           mockSpanner.unfreeze();
         }
@@ -2343,14 +2376,14 @@ public class InlineBeginTransactionTest {
       ExecutorService executor = track(Executors.newFixedThreadPool(4));
       // Delay only ExecuteStreamingSql so StreamingRead (readAsync) remains immediate.
       mockSpanner.setExecuteStreamingSqlExecutionTime(
-          SimulatedExecutionTime.ofMinimumAndRandomTime(5_000, 0));
+          SimulatedExecutionTime.ofMinimumAndRandomTime(1_500, 0));
 
       try (Spanner smallPool = smallPoolSpanner(1)) {
         DatabaseClient client = smallPool.getDatabaseClient(DatabaseId.of("p", "i", "d"));
         try (TransactionManager manager = client.transactionManager()) {
           TransactionContext transaction = manager.begin();
 
-          // Single read-write query claims the inlined BeginTransaction and waits 5s on the server.
+          // Single read-write query claims the inlined BeginTransaction and stays delayed.
           ApiFuture<List<Long>> slowQueryFuture;
           try (AsyncResultSet slowQuery = transaction.executeQueryAsync(SELECT1)) {
             slowQueryFuture = slowQuery.toListAsync(row -> row.getLong(0), executor);
@@ -2365,7 +2398,7 @@ public class InlineBeginTransactionTest {
                     .toListAsync(row -> row.getLong(0), executor)
                     .get(1, TimeUnit.SECONDS));
           }
-
+          assertFalse(slowQueryFuture.isDone());
           assertEquals(Collections.singletonList(1L), slowQueryFuture.get(10, TimeUnit.SECONDS));
         }
       }
@@ -2377,14 +2410,14 @@ public class InlineBeginTransactionTest {
       // Delay only unary ExecuteSql (used by executeUpdateAsync); ExecuteStreamingSql remains
       // immediate.
       mockSpanner.setExecuteSqlExecutionTime(
-          SimulatedExecutionTime.ofMinimumAndRandomTime(5_000, 0));
+          SimulatedExecutionTime.ofMinimumAndRandomTime(1_500, 0));
 
       try (Spanner smallPool = smallPoolSpanner(1)) {
         DatabaseClient client = smallPool.getDatabaseClient(DatabaseId.of("p", "i", "d"));
         try (TransactionManager manager = client.transactionManager()) {
           TransactionContext transaction = manager.begin();
 
-          // Async DML claims the inlined BeginTransaction and stays in flight for 5s.
+          // Async DML claims the inlined BeginTransaction and stays in flight.
           ApiFuture<Long> updateFuture = transaction.executeUpdateAsync(UPDATE_STATEMENT);
 
           // Sibling async query suspends waiting on transactionIdFuture without blocking the pool.
@@ -2398,50 +2431,61 @@ public class InlineBeginTransactionTest {
                 Collections.singletonList(1L),
                 unrelated.toListAsync(row -> row.getLong(0), executor).get(1, TimeUnit.SECONDS));
           }
-
+          assertFalse(updateFuture.isDone());
           assertEquals(Long.valueOf(UPDATE_COUNT), updateFuture.get(10, TimeUnit.SECONDS));
           assertEquals(Collections.singletonList(1L), siblingFuture.get(10, TimeUnit.SECONDS));
         }
       }
     }
 
+    private static void warmUpMultiplexedSession(DatabaseClient client) {
+      try (ResultSet resultSet = client.singleUse().executeQuery(SELECT1)) {
+        assertTrue(resultSet.next());
+      }
+      mockSpanner.clearRequests();
+    }
+
     @Test
     public void testCancelSiblingWaitingForInlinedBeginCompletesImmediately() throws Exception {
       ExecutorService executor = track(Executors.newFixedThreadPool(4));
-      mockSpanner.setExecuteSqlExecutionTime(
-          SimulatedExecutionTime.ofMinimumAndRandomTime(5_000, 0));
+      SpannerOptions.CloseableExecutorProvider asyncPool =
+          SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
 
-      try (Spanner smallPool = smallPoolSpanner(1)) {
+      try (Spanner smallPool = spannerWithExecutorProvider(asyncPool)) {
         DatabaseClient client = smallPool.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+        warmUpMultiplexedSession(client);
+        mockSpanner.freeze();
         try (TransactionManager manager = client.transactionManager()) {
           TransactionContext transaction = manager.begin();
 
-          ApiFuture<Long> updateFuture = transaction.executeUpdateAsync(UPDATE_STATEMENT);
+          ApiFuture<List<Long>> claimantFuture;
+          try (AsyncResultSet claimant = transaction.executeQueryAsync(SELECT1)) {
+            claimantFuture = claimant.toListAsync(row -> row.getLong(0), executor);
+          }
+          waitForTransactionStarted();
+
           try (AsyncResultSet sibling = transaction.executeQueryAsync(SELECT1)) {
             ApiFuture<List<Long>> siblingFuture =
                 sibling.toListAsync(row -> row.getLong(0), executor);
 
-            // An unrelated query queued behind the sibling on the 1-thread pool finishes only after
-            // the sibling has entered its suspended selector-wait state and released the thread.
-            try (AsyncResultSet unrelated =
-                client
-                    .singleUse()
-                    .readAsync("FOO", KeySet.all(), Collections.singletonList("ID"))) {
-              assertEquals(
-                  Collections.singletonList(1L),
-                  unrelated.toListAsync(row -> row.getLong(0), executor).get(1, TimeUnit.SECONDS));
-            }
+            // A probe task queued behind the sibling on the 1-thread pool runs only after the
+            // sibling has suspended waiting on transactionIdFuture and released the thread.
+            assertTrue(asyncPool.getExecutor().submit(() -> true).get(1, TimeUnit.SECONDS));
 
             sibling.cancel();
-            ExecutionException cancelled =
+            ExecutionException cancelledException =
                 assertThrows(
                     ExecutionException.class, () -> siblingFuture.get(1, TimeUnit.SECONDS));
             assertEquals(
-                ErrorCode.CANCELLED, ((SpannerException) cancelled.getCause()).getErrorCode());
+                ErrorCode.CANCELLED,
+                ((SpannerException) cancelledException.getCause()).getErrorCode());
           }
 
-          assertEquals(Long.valueOf(UPDATE_COUNT), updateFuture.get(10, TimeUnit.SECONDS));
+          mockSpanner.unfreeze();
+          assertEquals(Collections.singletonList(1L), claimantFuture.get(5, TimeUnit.SECONDS));
           assertEquals(1, countRequests(ExecuteSqlRequest.class));
+        } finally {
+          mockSpanner.unfreeze();
         }
       }
     }
@@ -2449,40 +2493,57 @@ public class InlineBeginTransactionTest {
     @Test
     public void testAsyncSiblingTimeoutNonBlockingForRwAndInlineRo() throws Exception {
       ExecutorService executor = track(Executors.newFixedThreadPool(4));
-      mockSpanner.setExecuteSqlExecutionTime(
-          SimulatedExecutionTime.ofMinimumAndRandomTime(5_000, 0));
+      SpannerOptions.CloseableExecutorProvider asyncPool =
+          SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
 
-      try (Spanner smallPool = smallPoolSpanner(1)) {
+      try (Spanner smallPool = spannerWithExecutorProvider(asyncPool)) {
         DatabaseClient client = smallPool.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+        warmUpMultiplexedSession(client);
+        mockSpanner.freeze();
         try (TransactionManager manager = client.transactionManager()) {
           TransactionContext transaction = manager.begin();
-          ((TransactionContextImpl) transaction).waitForTransactionTimeoutMillis = 100L;
+          TransactionContextImpl transactionImpl = (TransactionContextImpl) transaction;
+          transactionImpl.waitForTransactionTimeoutMillis = 200L;
 
-          ApiFuture<Long> updateFuture = transaction.executeUpdateAsync(UPDATE_STATEMENT);
+          ApiFuture<List<Long>> claimantFuture;
+          try (AsyncResultSet claimant = transaction.executeQueryAsync(SELECT1)) {
+            claimantFuture = claimant.toListAsync(row -> row.getLong(0), executor);
+          }
+          waitForTransactionStarted();
+
           ApiFuture<List<Long>> siblingFuture;
           try (AsyncResultSet sibling = transaction.executeQueryAsync(SELECT1)) {
             siblingFuture = sibling.toListAsync(row -> row.getLong(0), executor);
           }
 
-          ExecutionException timeout =
+          // The 1-thread async pool remains unblocked while the sibling waits for timeout.
+          assertTrue(asyncPool.getExecutor().submit(() -> true).get(1, TimeUnit.SECONDS));
+
+          ExecutionException timeoutException =
               assertThrows(ExecutionException.class, () -> siblingFuture.get(5, TimeUnit.SECONDS));
-          SpannerException spannerException = (SpannerException) timeout.getCause();
+          SpannerException spannerException = (SpannerException) timeoutException.getCause();
           assertEquals(ErrorCode.ABORTED, spannerException.getErrorCode());
-          assertThat(spannerException.getMessage())
-              .contains("Timeout while waiting for a transaction to be returned");
+          assertTrue(
+              spannerException
+                  .getMessage()
+                  .contains("Timeout while waiting for a transaction to be returned"));
           assertEquals(1, spannerException.getSuppressed().length);
-          assertEquals(Long.valueOf(UPDATE_COUNT), updateFuture.get(10, TimeUnit.SECONDS));
+          assertTrue(transactionImpl.isAborted());
+
+          mockSpanner.unfreeze();
+          assertEquals(Collections.singletonList(1L), claimantFuture.get(5, TimeUnit.SECONDS));
+        } finally {
+          mockSpanner.unfreeze();
         }
 
         mockSpanner.reset();
-        mockSpanner.removeAllExecutionTimes();
-        mockSpanner.setExecuteStreamingSqlExecutionTime(
-            SimulatedExecutionTime.ofMinimumAndRandomTime(5_000, 0));
+        mockSpanner.clearRequests();
+        mockSpanner.freeze();
         try (ReadOnlyTransaction readOnly =
             client.readOnlyTransaction(
                 TimestampBound.strong(),
                 Options.beginTransactionOption(Options.BeginTransactionOption.INLINE))) {
-          ((MultiUseReadOnlyTransaction) readOnly).waitForInlineBeginTimeoutMillis = 100L;
+          ((MultiUseReadOnlyTransaction) readOnly).waitForInlineBeginTimeoutMillis = 200L;
 
           ApiFuture<List<Long>> claimantFuture;
           try (AsyncResultSet claimant = readOnly.executeQueryAsync(SELECT1)) {
@@ -2495,13 +2556,112 @@ public class InlineBeginTransactionTest {
             siblingFuture = sibling.toListAsync(row -> row.getLong(0), executor);
           }
 
-          ExecutionException timeout =
+          // The 1-thread async pool remains unblocked while the inline RO sibling waits.
+          assertTrue(asyncPool.getExecutor().submit(() -> true).get(1, TimeUnit.SECONDS));
+
+          ExecutionException timeoutException =
               assertThrows(ExecutionException.class, () -> siblingFuture.get(5, TimeUnit.SECONDS));
-          SpannerException spannerException = (SpannerException) timeout.getCause();
+          SpannerException spannerException = (SpannerException) timeoutException.getCause();
           assertEquals(ErrorCode.DEADLINE_EXCEEDED, spannerException.getErrorCode());
-          assertThat(spannerException.getMessage())
-              .contains("Timeout while waiting for an inlined read-only transaction");
-          assertEquals(Collections.singletonList(1L), claimantFuture.get(10, TimeUnit.SECONDS));
+          assertTrue(
+              spannerException
+                  .getMessage()
+                  .contains("Timeout while waiting for an inlined read-only transaction"));
+
+          mockSpanner.unfreeze();
+          assertEquals(Collections.singletonList(1L), claimantFuture.get(5, TimeUnit.SECONDS));
+        } finally {
+          mockSpanner.unfreeze();
+        }
+      }
+    }
+
+    @Test
+    public void testInlineReadOnlyTransactionCompletesTransactionIdFutureOutsideTxnLock()
+        throws Exception {
+      ExecutorService callbackExecutor = track(Executors.newFixedThreadPool(2));
+      ExecutorService lockProbeExecutor = track(Executors.newSingleThreadExecutor());
+      AtomicReference<ReadOnlyTransaction> readOnlyRef = new AtomicReference<>();
+      AtomicReference<Thread> asyncPoolThreadRef = new AtomicReference<>();
+      AtomicBoolean probeAttempted = new AtomicBoolean();
+      AtomicReference<Throwable> probeFailure = new AtomicReference<>();
+      SpannerOptions.CloseableExecutorProvider delegateProvider =
+          SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+      ScheduledThreadPoolExecutor probingScheduler =
+          new ScheduledThreadPoolExecutor(1) {
+            @Override
+            public void execute(Runnable command) {
+              ReadOnlyTransaction readOnly = readOnlyRef.get();
+              if (readOnly != null
+                  && Thread.currentThread() == asyncPoolThreadRef.get()
+                  && probeAttempted.compareAndSet(false, true)) {
+                try {
+                  // Runs synchronously from the transactionIdFuture directExecutor listener on the
+                  // claimant's ProduceRowsRunnable thread; acquiring txnLock from another thread
+                  // would deadlock if txnLock were still held during transactionIdFuture.set().
+                  assertNotNull(
+                      lockProbeExecutor
+                          .submit(readOnly::getReadTimestamp)
+                          .get(2, TimeUnit.SECONDS));
+                } catch (Throwable throwable) {
+                  probeFailure.set(throwable);
+                }
+              }
+              delegateProvider.getExecutor().execute(command);
+            }
+          };
+      probingScheduler.setRemoveOnCancelPolicy(true);
+      SpannerOptions.CloseableExecutorProvider probingProvider =
+          new SpannerOptions.CloseableExecutorProvider() {
+            @Override
+            public void close() {
+              probingScheduler.shutdownNow();
+              delegateProvider.close();
+            }
+
+            @Override
+            public boolean shouldAutoClose() {
+              return true;
+            }
+
+            @Override
+            public ScheduledExecutorService getExecutor() {
+              return probingScheduler;
+            }
+          };
+
+      try (Spanner probingSpanner = spannerWithExecutorProvider(probingProvider)) {
+        DatabaseClient client = probingSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+        warmUpMultiplexedSession(client);
+        mockSpanner.freeze();
+        try (ReadOnlyTransaction readOnly =
+            client.readOnlyTransaction(
+                TimestampBound.strong(),
+                Options.beginTransactionOption(Options.BeginTransactionOption.INLINE))) {
+          ApiFuture<List<Long>> claimantFuture;
+          try (AsyncResultSet claimant = readOnly.executeQueryAsync(SELECT1)) {
+            claimantFuture = claimant.toListAsync(row -> row.getLong(0), callbackExecutor);
+          }
+          waitForTransactionStarted();
+
+          ApiFuture<List<Long>> siblingFuture;
+          try (AsyncResultSet sibling = readOnly.executeQueryAsync(SELECT1)) {
+            siblingFuture = sibling.toListAsync(row -> row.getLong(0), callbackExecutor);
+          }
+          Thread asyncPoolThread =
+              delegateProvider.getExecutor().submit(Thread::currentThread).get(1, TimeUnit.SECONDS);
+
+          // Arm the lock probe only once both queries are initiated and the sibling is suspended.
+          asyncPoolThreadRef.set(asyncPoolThread);
+          readOnlyRef.set(readOnly);
+          mockSpanner.unfreeze();
+
+          assertEquals(Collections.singletonList(1L), claimantFuture.get(5, TimeUnit.SECONDS));
+          assertEquals(Collections.singletonList(1L), siblingFuture.get(5, TimeUnit.SECONDS));
+          assertTrue(probeAttempted.get());
+          assertNull(probeFailure.get());
+        } finally {
+          mockSpanner.unfreeze();
         }
       }
     }

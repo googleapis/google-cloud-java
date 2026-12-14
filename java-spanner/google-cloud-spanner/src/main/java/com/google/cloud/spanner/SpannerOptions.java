@@ -1031,6 +1031,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(poolSize, threadFactory);
     executor.setKeepAliveTime(keepAliveTime, unit);
     executor.allowCoreThreadTimeOut(true);
+    executor.setRemoveOnCancelPolicy(true);
     return FixedCloseableExecutorProvider.create(executor);
   }
 

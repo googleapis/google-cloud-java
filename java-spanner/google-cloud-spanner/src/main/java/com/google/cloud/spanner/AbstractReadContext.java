@@ -606,12 +606,12 @@ abstract class AbstractReadContext
           }
 
           @Override
-          public void close(@Nullable String message) {
-            // Mark closed before super.close() cancels the underlying gRPC call so that a consumer
-            // thread woken by the cancellation never reports an inlined-begin failure for a closed
-            // result set.
+          @Nullable Runnable closeDeferringInitiationCompletion(@Nullable String message) {
+            // Mark closed before super closes and cancels the underlying gRPC call so that a
+            // consumer thread woken by the cancellation never reports an inlined-begin failure for
+            // a closed result set.
             this.closed = true;
-            super.close(message);
+            return super.closeDeferringInitiationCompletion(message);
           }
 
           @Override
@@ -739,10 +739,50 @@ abstract class AbstractReadContext
     return ApiFutures.immediateFuture(getTransactionSelector());
   }
 
+  private static SpannerException translateSelectorFailure(
+      Throwable throwable, Function<Throwable, SpannerException> errorTranslator) {
+    if (throwable instanceof CancellationException) {
+      return SpannerExceptionFactory.newSpannerExceptionForCancellation(null, throwable);
+    }
+    return errorTranslator.apply(throwable);
+  }
+
+  /**
+   * Timeout task for {@link #awaitTransactionSelectorAsync} that clears its references once the
+   * selector future resolves or is cancelled, so even custom schedulers without {@code
+   * setRemoveOnCancelPolicy(true)} do not retain the transaction context until the timeout expires.
+   */
+  private static final class SelectorTimeoutTask implements Runnable {
+    @Nullable private volatile SettableApiFuture<TransactionSelector> selectorFuture;
+    @Nullable private volatile Function<TimeoutException, SpannerException> timeoutTranslator;
+
+    SelectorTimeoutTask(
+        SettableApiFuture<TransactionSelector> selectorFuture,
+        Function<TimeoutException, SpannerException> timeoutTranslator) {
+      this.selectorFuture = selectorFuture;
+      this.timeoutTranslator = timeoutTranslator;
+    }
+
+    @Override
+    public void run() {
+      SettableApiFuture<TransactionSelector> future = this.selectorFuture;
+      Function<TimeoutException, SpannerException> translator = this.timeoutTranslator;
+      clear();
+      if (future != null && translator != null && !future.isDone()) {
+        future.setException(translator.apply(new TimeoutException()));
+      }
+    }
+
+    void clear() {
+      this.selectorFuture = null;
+      this.timeoutTranslator = null;
+    }
+  }
+
   /**
    * Awaits {@code transactionIdFuture} non-blockingly with a timeout scheduled on {@code
-   * scheduler}, cancelling the timeout task as soon as {@code transactionIdFuture} finishes or the
-   * returned future is cancelled.
+   * scheduler}, cancelling the timeout task and clearing its references as soon as {@code
+   * transactionIdFuture} finishes or the returned future is cancelled.
    */
   static ApiFuture<TransactionSelector> awaitTransactionSelectorAsync(
       ApiFuture<ByteString> transactionIdFuture,
@@ -756,7 +796,7 @@ abstract class AbstractReadContext
             TransactionSelector.newBuilder().setId(transactionIdFuture.get()).build());
       } catch (ExecutionException e) {
         Throwable cause = e.getCause() != null ? e.getCause() : e;
-        return ApiFutures.immediateFailedFuture(errorTranslator.apply(cause));
+        return ApiFutures.immediateFailedFuture(translateSelectorFailure(cause, errorTranslator));
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
         return ApiFutures.immediateFailedFuture(
@@ -767,17 +807,13 @@ abstract class AbstractReadContext
       }
     }
     SettableApiFuture<TransactionSelector> selectorFuture = SettableApiFuture.create();
+    SelectorTimeoutTask timeoutRunnable =
+        new SelectorTimeoutTask(selectorFuture, timeoutTranslator);
     ScheduledFuture<?> timeoutTask =
-        scheduler.schedule(
-            () -> {
-              if (!selectorFuture.isDone()) {
-                selectorFuture.setException(timeoutTranslator.apply(new TimeoutException()));
-              }
-            },
-            timeoutMillis,
-            TimeUnit.MILLISECONDS);
+        scheduler.schedule(timeoutRunnable, timeoutMillis, TimeUnit.MILLISECONDS);
     selectorFuture.addListener(
         () -> {
+          timeoutRunnable.clear();
           if (timeoutTask != null) {
             timeoutTask.cancel(false);
           }
@@ -796,7 +832,7 @@ abstract class AbstractReadContext
           @Override
           public void onFailure(Throwable throwable) {
             if (!selectorFuture.isDone()) {
-              selectorFuture.setException(errorTranslator.apply(throwable));
+              selectorFuture.setException(translateSelectorFailure(throwable, errorTranslator));
             }
           }
         },

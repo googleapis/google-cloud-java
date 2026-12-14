@@ -166,6 +166,14 @@ class AsyncResultSetImpl extends ForwardingStructReader
   @GuardedBy("monitor")
   private boolean initiatingStreaming;
 
+  /**
+   * Number of {@link #cancel()} calls currently closing the delegate result set. While non-zero,
+   * {@link #completeInitiation()} updates {@link #initiatingStreaming} but defers callback
+   * scheduling and completion until {@link #cancel()} finishes {@link #closeDelegateResultSet()}.
+   */
+  @GuardedBy("monitor")
+  private int activeCancelCloseCount;
+
   /** Indicates whether the delegate dynamically supports non-blocking streaming notifications. */
   @GuardedBy("monitor")
   private boolean streamingSupported;
@@ -887,13 +895,11 @@ class AsyncResultSetImpl extends ForwardingStructReader
   private void finishInitiation(boolean isStreaming) {
     boolean startImmediately = !isStreaming;
     if (!startImmediately) {
-      boolean shouldStop;
-      boolean alreadyInitiated;
+      boolean shouldCheckDataAvailable;
       synchronized (monitor) {
-        shouldStop = state.shouldStop;
-        alreadyInitiated = produceRowsInitiated || shouldStop;
+        shouldCheckDataAvailable = !produceRowsInitiated && !state.shouldStop;
       }
-      if (!shouldStop && !alreadyInitiated) {
+      if (shouldCheckDataAvailable) {
         startImmediately = isDataAvailable(delegateResultSet.get());
       }
     }
@@ -924,9 +930,14 @@ class AsyncResultSetImpl extends ForwardingStructReader
 
   private void completeInitiation() {
     boolean shouldExecuteProducer;
+    boolean deferToCancel;
     synchronized (monitor) {
       initiatingStreaming = false;
-      shouldExecuteProducer = prepareScheduleProducerLocked();
+      deferToCancel = activeCancelCloseCount > 0;
+      shouldExecuteProducer = !deferToCancel && prepareScheduleProducerLocked();
+    }
+    if (deferToCancel) {
+      return;
     }
     if (shouldExecuteProducer) {
       executeProducer();
@@ -1042,8 +1053,15 @@ class AsyncResultSetImpl extends ForwardingStructReader
       }
       executionException = null;
       state = State.CANCELLED;
+      activeCancelCloseCount++;
     }
-    closeDelegateResultSet();
+    try {
+      closeDelegateResultSet();
+    } finally {
+      synchronized (monitor) {
+        activeCancelCloseCount--;
+      }
+    }
     scheduleCallbackIfNecessary();
     checkCompletion();
   }

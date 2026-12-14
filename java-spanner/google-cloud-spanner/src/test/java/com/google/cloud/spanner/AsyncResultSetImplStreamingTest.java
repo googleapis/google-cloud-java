@@ -73,7 +73,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -1562,42 +1562,118 @@ public class AsyncResultSetImplStreamingTest {
   }
 
   @Test(timeout = 10_000)
-  public void testAwaitTransactionSelectorAsyncCancelsTimeoutOnCompletionAndCancel()
+  public void testCancelWhileSuspendedWithDirectExecutorRunsListenerOnDoneBeforeCallback()
       throws Exception {
-    ScheduledExecutorService scheduler = mock(ScheduledExecutorService.class);
-    @SuppressWarnings("unchecked")
-    ScheduledFuture<Object> timeoutOnResolve = mock(ScheduledFuture.class);
-    @SuppressWarnings("unchecked")
-    ScheduledFuture<Object> timeoutOnCancel = mock(ScheduledFuture.class);
-    doAnswer(invocation -> timeoutOnResolve)
-        .doAnswer(invocation -> timeoutOnCancel)
-        .when(scheduler)
-        .schedule(any(Runnable.class), any(Long.class), any(TimeUnit.class));
+    SettableApiFuture<TransactionSelector> selectorFuture = SettableApiFuture.create();
+    AtomicInteger startStreamCalls = new AtomicInteger();
+    List<String> events = Collections.synchronizedList(new ArrayList<>());
+    AbstractResultSet.Listener recordingListener =
+        new NoOpResultSetListener() {
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            events.add("onDone");
+          }
+        };
+    ResumableStreamIterator iterator =
+        newPendingSelectorIterator(
+            selectorFuture,
+            new AtomicReference<>(),
+            new AtomicReference<>(),
+            startStreamCalls,
+            new AtomicReference<>());
+
+    try (GrpcResultSet grpcResultSet = new GrpcResultSet(iterator, recordingListener);
+        AsyncResultSetImpl resultSet = new AsyncResultSetImpl(simpleProvider, grpcResultSet, 4)) {
+      resultSet.addListener(() -> events.add("resultSetListener"));
+      ApiFuture<Void> future =
+          resultSet.setCallback(
+              MoreExecutors.directExecutor(),
+              cursor -> {
+                events.add("callback");
+                cursor.tryNext();
+                return CallbackResponse.DONE;
+              });
+      future.addListener(() -> events.add("futureDone"), MoreExecutors.directExecutor());
+
+      // Confirm InitiateStreamingRunnable suspended and released the single-thread executor.
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+      assertEquals(0, startStreamCalls.get());
+
+      resultSet.cancel();
+      ExecutionException cancelled =
+          assertThrows(ExecutionException.class, () -> future.get(5, TimeUnit.SECONDS));
+      assertEquals(ErrorCode.CANCELLED, ((SpannerException) cancelled.getCause()).getErrorCode());
+      assertTrue(selectorFuture.isCancelled());
+      assertEquals(0, startStreamCalls.get());
+      assertEquals(Arrays.asList("onDone", "callback", "resultSetListener", "futureDone"), events);
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testAwaitTransactionSelectorAsyncRemovesCancelledTimersAndTranslatesCancellation()
+      throws Exception {
+    ScheduledThreadPoolExecutor executor =
+        (ScheduledThreadPoolExecutor) simpleProvider.getExecutor();
+    assertTrue(executor.getRemoveOnCancelPolicy());
 
     SettableApiFuture<ByteString> resolvedTxId = SettableApiFuture.create();
     ApiFuture<TransactionSelector> selectorOnResolve =
         AbstractReadContext.awaitTransactionSelectorAsync(
             resolvedTxId,
             60_000L,
-            scheduler,
+            executor,
             SpannerExceptionFactory::asSpannerException,
             timeout ->
                 SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "t"));
+    assertEquals(1, executor.getQueue().size());
     resolvedTxId.set(ByteString.copyFromUtf8("tx-1"));
     assertEquals(
         ByteString.copyFromUtf8("tx-1"), selectorOnResolve.get(5, TimeUnit.SECONDS).getId());
-    verify(timeoutOnResolve).cancel(false);
+    assertTrue(executor.getQueue().isEmpty());
 
     SettableApiFuture<ByteString> pendingTxId = SettableApiFuture.create();
     ApiFuture<TransactionSelector> selectorOnCancel =
         AbstractReadContext.awaitTransactionSelectorAsync(
             pendingTxId,
             60_000L,
-            scheduler,
+            executor,
             SpannerExceptionFactory::asSpannerException,
             timeout ->
                 SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "t"));
+    assertEquals(1, executor.getQueue().size());
     assertTrue(selectorOnCancel.cancel(false));
-    verify(timeoutOnCancel).cancel(false);
+    assertTrue(executor.getQueue().isEmpty());
+
+    // CancellationException on transactionIdFuture must translate to CANCELLED on both paths.
+    SettableApiFuture<ByteString> alreadyCancelledTxId = SettableApiFuture.create();
+    alreadyCancelledTxId.cancel(false);
+    ApiFuture<TransactionSelector> selectorOnDoneCancel =
+        AbstractReadContext.awaitTransactionSelectorAsync(
+            alreadyCancelledTxId,
+            60_000L,
+            executor,
+            SpannerExceptionFactory::asSpannerException,
+            timeout ->
+                SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "t"));
+    ExecutionException doneCancelled =
+        assertThrows(ExecutionException.class, () -> selectorOnDoneCancel.get(5, TimeUnit.SECONDS));
+    assertEquals(ErrorCode.CANCELLED, ((SpannerException) doneCancelled.getCause()).getErrorCode());
+
+    SettableApiFuture<ByteString> laterCancelledTxId = SettableApiFuture.create();
+    ApiFuture<TransactionSelector> selectorOnAsyncCancel =
+        AbstractReadContext.awaitTransactionSelectorAsync(
+            laterCancelledTxId,
+            60_000L,
+            executor,
+            SpannerExceptionFactory::asSpannerException,
+            timeout ->
+                SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "t"));
+    laterCancelledTxId.cancel(false);
+    ExecutionException asyncCancelled =
+        assertThrows(
+            ExecutionException.class, () -> selectorOnAsyncCancel.get(5, TimeUnit.SECONDS));
+    assertEquals(
+        ErrorCode.CANCELLED, ((SpannerException) asyncCancelled.getCause()).getErrorCode());
+    assertTrue(executor.getQueue().isEmpty());
   }
 }

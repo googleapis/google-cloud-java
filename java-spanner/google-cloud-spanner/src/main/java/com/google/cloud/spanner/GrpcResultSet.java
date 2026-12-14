@@ -164,11 +164,18 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
       shouldNotifyDone = !yieldingError;
     }
     boolean withBeginTransaction = iterator.isWithBeginTransaction();
+    Runnable completePendingInitiation = null;
     try {
-      iterator.close("ResultSet closed");
+      completePendingInitiation = iterator.closeDeferringInitiationCompletion("ResultSet closed");
     } finally {
-      if (shouldNotifyDone) {
-        listener.onDone(withBeginTransaction || iterator.isWithBeginTransaction());
+      try {
+        if (shouldNotifyDone) {
+          listener.onDone(withBeginTransaction || iterator.isWithBeginTransaction());
+        }
+      } finally {
+        if (completePendingInitiation != null) {
+          completePendingInitiation.run();
+        }
       }
     }
   }
@@ -204,10 +211,18 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
       // onError(). We ensure the underlying iterator is closed before invoking listener.onDone().
       // Otherwise, if close() was not called yet, proceed with normal closure.
       if (alreadyClosed) {
+        Runnable completePendingInitiation = null;
         try {
-          iterator.close("ResultSet closed");
+          completePendingInitiation =
+              iterator.closeDeferringInitiationCompletion("ResultSet closed");
         } finally {
-          listener.onDone(beginTransaction || iterator.isWithBeginTransaction());
+          try {
+            listener.onDone(beginTransaction || iterator.isWithBeginTransaction());
+          } finally {
+            if (completePendingInitiation != null) {
+              completePendingInitiation.run();
+            }
+          }
         }
       } else {
         close();

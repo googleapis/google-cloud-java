@@ -97,8 +97,10 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
   @GuardedBy("txnLock")
   private Timestamp timestamp;
 
-  @GuardedBy("txnLock")
-  private ByteString transactionId;
+  /**
+   * Written at most once under {@link #txnLock}; {@code volatile} for lock-free fast-path reads.
+   */
+  private volatile ByteString transactionId;
 
   /**
    * Future used to synchronize concurrent operations during transaction initialization:
@@ -207,38 +209,32 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
         e);
   }
 
-  @Nullable
-  private ApiFuture<ByteString> claimOrGetPendingTransactionIdFuture() {
-    txnLock.lock();
-    try {
-      if (transactionId != null) {
-        return ApiFutures.immediateFuture(transactionId);
-      }
-      if (transactionIdFuture == null) {
-        transactionIdFuture = SettableApiFuture.create();
-        return null;
-      }
-      return transactionIdFuture;
-    } finally {
-      txnLock.unlock();
-    }
-  }
-
   @Override
   @Nullable
   TransactionSelector getTransactionSelector() {
+    ByteString existingId = transactionId;
+    if (existingId != null) {
+      return TransactionSelector.newBuilder().setId(existingId).build();
+    }
     if (!shouldUseInlinedBegin()) {
-      // No need for synchronization: super.readInternal() is always preceded by a check of
-      // "transactionId" that provides a happens-before from initialization, and the value is
-      // never changed afterwards.
-      @SuppressWarnings("GuardedByChecker")
-      TransactionSelector selector = TransactionSelector.newBuilder().setId(transactionId).build();
-      return selector;
+      return TransactionSelector.newBuilder().setId(transactionId).build();
     }
 
-    ApiFuture<ByteString> futureToWaitFor = claimOrGetPendingTransactionIdFuture();
-    if (futureToWaitFor == null) {
-      return TransactionSelector.newBuilder().setBegin(createReadOnlyTransactionOptions()).build();
+    ApiFuture<ByteString> futureToWaitFor;
+    txnLock.lock();
+    try {
+      if (transactionId != null) {
+        return TransactionSelector.newBuilder().setId(transactionId).build();
+      }
+      if (transactionIdFuture == null) {
+        transactionIdFuture = SettableApiFuture.create();
+        return TransactionSelector.newBuilder()
+            .setBegin(createReadOnlyTransactionOptions())
+            .build();
+      }
+      futureToWaitFor = transactionIdFuture;
+    } finally {
+      txnLock.unlock();
     }
     try {
       return TransactionSelector.newBuilder()
@@ -256,14 +252,29 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
 
   @Override
   ApiFuture<TransactionSelector> getTransactionSelectorAsync(ScheduledExecutorService scheduler) {
+    ByteString existingId = transactionId;
+    if (existingId != null) {
+      return ApiFutures.immediateFuture(TransactionSelector.newBuilder().setId(existingId).build());
+    }
     if (!shouldUseInlinedBegin()) {
       return ApiFutures.immediateFuture(getTransactionSelector());
     }
 
-    ApiFuture<ByteString> futureToWaitFor = claimOrGetPendingTransactionIdFuture();
-    if (futureToWaitFor == null) {
-      return ApiFutures.immediateFuture(
-          TransactionSelector.newBuilder().setBegin(createReadOnlyTransactionOptions()).build());
+    ApiFuture<ByteString> futureToWaitFor;
+    txnLock.lock();
+    try {
+      if (transactionId != null) {
+        return ApiFutures.immediateFuture(
+            TransactionSelector.newBuilder().setId(transactionId).build());
+      }
+      if (transactionIdFuture == null) {
+        transactionIdFuture = SettableApiFuture.create();
+        return ApiFutures.immediateFuture(
+            TransactionSelector.newBuilder().setBegin(createReadOnlyTransactionOptions()).build());
+      }
+      futureToWaitFor = transactionIdFuture;
+    } finally {
+      txnLock.unlock();
     }
     return awaitTransactionSelectorAsync(
         futureToWaitFor,
@@ -445,6 +456,8 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.FAILED_PRECONDITION, NO_TRANSACTION_RETURNED_MSG);
     }
+    SettableApiFuture<ByteString> futureToComplete = null;
+    ByteString resolvedTransactionId = null;
     txnLock.lock();
     try {
       if (timestamp == null) {
@@ -455,13 +468,17 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
         timestamp = readTimestamp;
       }
       if (shouldIncludeId && transactionId == null) {
-        transactionId = transaction.getId();
+        resolvedTransactionId = transaction.getId();
+        transactionId = resolvedTransactionId;
         if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-          transactionIdFuture.set(transactionId);
+          futureToComplete = transactionIdFuture;
         }
       }
     } finally {
       txnLock.unlock();
+    }
+    if (futureToComplete != null) {
+      futureToComplete.set(resolvedTransactionId);
     }
     checkAndClose();
   }
@@ -506,13 +523,17 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
   }
 
   private void failTransactionIdFuture(Throwable throwable) {
+    SettableApiFuture<ByteString> futureToFail = null;
     txnLock.lock();
     try {
-      if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-        transactionIdFuture.setException(throwable);
+      if (transactionId == null && transactionIdFuture != null && !transactionIdFuture.isDone()) {
+        futureToFail = transactionIdFuture;
       }
     } finally {
       txnLock.unlock();
+    }
+    if (futureToFail != null) {
+      futureToFail.setException(throwable);
     }
     checkAndClose();
   }
@@ -681,33 +702,30 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
             "Bad value in transaction.read_timestamp metadata field",
             illegalArgumentException);
       }
+      SettableApiFuture<ByteString> futureToComplete = null;
+      ByteString resolvedTransactionId = transaction.getId();
       txnLock.lock();
       try {
         timestamp = readTimestamp;
-        transactionId = transaction.getId();
+        transactionId = resolvedTransactionId;
         if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-          transactionIdFuture.set(transactionId);
+          futureToComplete = transactionIdFuture;
         }
       } finally {
         txnLock.unlock();
+      }
+      if (futureToComplete != null) {
+        futureToComplete.set(resolvedTransactionId);
       }
       checkAndClose();
       span.addAnnotation(
           "Transaction Creation Done",
           ImmutableMap.of(
-              "Id", transaction.getId().toStringUtf8(), "Timestamp", readTimestamp.toString()));
+              "Id", resolvedTransactionId.toStringUtf8(), "Timestamp", readTimestamp.toString()));
     } catch (Throwable throwable) {
       SpannerException spannerException = SpannerExceptionFactory.asSpannerException(throwable);
       span.addAnnotation("Transaction Creation Failed", spannerException);
-      txnLock.lock();
-      try {
-        if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-          transactionIdFuture.setException(spannerException);
-        }
-      } finally {
-        txnLock.unlock();
-      }
-      checkAndClose();
+      failTransactionIdFuture(spannerException);
       throw spannerException;
     }
   }
