@@ -69,6 +69,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.ConsoleHandler;
@@ -1935,5 +1936,215 @@ public class SpannerPoolTest {
       assertSame(realCreds, spanner.getOptions().getCredentials());
       assertSame(provider, spanner.getOptions().getCallCredentialsProvider());
     }
+  }
+
+  @Test
+  public void testRemoveConnectionLogsRedactSecrets() {
+    attachLogCapturer();
+    try {
+      SpannerPool pool = createSubjectAndMocks();
+      String keyPath =
+          Objects.requireNonNull(ConnectionOptionsTest.class.getResource("test-key.json"))
+              .getFile();
+
+      ConnectionOptions oauthOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(URI + "?oauthToken=pool-secret-oauth-token;clientKey=/etc/certs/pool.key")
+              .build();
+      pool.removeConnection(oauthOptions, connection1);
+
+      ConnectionOptions omniOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(
+                  "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+                      + "?usePlainText=true;type=omni;username=pool-user"
+                      + ";password=pool-secret-omni-password")
+              .build();
+      pool.removeConnection(omniOptions, connection2);
+
+      ConnectionOptions credentialsOptions =
+          ConnectionOptions.newBuilder().setUri(URI + "?credentials=" + keyPath).build();
+      pool.removeConnection(credentialsOptions, connection3);
+
+      String capturedLog = getTestCapturedLog();
+      assertTrue(capturedLog, capturedLog.contains("oauthToken=REDACTED"));
+      assertTrue(capturedLog, capturedLog.contains("clientKey=/etc/certs/pool.key"));
+      assertTrue(capturedLog, capturedLog.contains("username=pool-user;password=REDACTED"));
+      assertTrue(capturedLog, capturedLog.contains("credentials=" + keyPath));
+      assertFalse(capturedLog, capturedLog.contains("pool-secret-oauth-token"));
+      assertFalse(capturedLog, capturedLog.contains("pool-secret-omni-password"));
+    } finally {
+      log.removeHandler(customLogHandler);
+    }
+  }
+
+  @Test
+  public void testDifferentInlineSecretsWithIdenticalRedactedUrisHaveDistinctPoolKeys()
+      throws Throwable {
+    SpannerPool pool = createSubjectAndMocks();
+    String keyPath1 =
+        Objects.requireNonNull(ConnectionOptionsTest.class.getResource("test-key.json")).getFile();
+    String keyPath2 =
+        Objects.requireNonNull(ConnectionOptionsTest.class.getResource("test-key-app-default.json"))
+            .getFile();
+
+    // Distinct OAuth tokens produce identical redacted URIs but distinct pool keys.
+    ConnectionOptions oauth1 =
+        ConnectionOptions.newBuilder().setUri(URI + "?oauthToken=secret-token-one").build();
+    ConnectionOptions oauth2 =
+        ConnectionOptions.newBuilder().setUri(URI + "?oauthToken=secret-token-two").build();
+    assertEquals(URI + "?oauthToken=REDACTED", oauth1.getUri());
+    assertEquals(oauth1.getUri(), oauth2.getUri());
+    assertNotEquals(SpannerPoolKey.of(oauth1), SpannerPoolKey.of(oauth2));
+    assertNotSame(pool.getSpanner(oauth1, connection1), pool.getSpanner(oauth2, connection2));
+    pool.removeConnection(oauth1, connection1);
+    pool.removeConnection(oauth2, connection2);
+
+    // Distinct Omni passwords produce identical redacted URIs but distinct pool keys.
+    String omniBase =
+        "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+            + "?usePlainText=true;type=omni;username=omni-user;password=";
+    ConnectionOptions omni1 = ConnectionOptions.newBuilder().setUri(omniBase + "pass-one").build();
+    ConnectionOptions omni2 = ConnectionOptions.newBuilder().setUri(omniBase + "pass-two").build();
+    assertEquals(omniBase + "REDACTED", omni1.getUri());
+    assertEquals(omni1.getUri(), omni2.getUri());
+    assertNotEquals(SpannerPoolKey.of(omni1), SpannerPoolKey.of(omni2));
+    assertNotSame(pool.getSpanner(omni1, connection1), pool.getSpanner(omni2, connection2));
+    pool.removeConnection(omni1, connection1);
+    pool.removeConnection(omni2, connection2);
+
+    // Distinct encoded credentials produce identical redacted URIs but distinct pool keys.
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          String encoded1 =
+              BaseEncoding.base64Url().encode(Files.asByteSource(new File(keyPath1)).read());
+          String encoded2 =
+              BaseEncoding.base64Url().encode(Files.asByteSource(new File(keyPath2)).read());
+          ConnectionOptions encodedOptions1 =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?encodedCredentials=" + encoded1)
+                  .build();
+          ConnectionOptions encodedOptions2 =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?encodedCredentials=" + encoded2)
+                  .build();
+          assertEquals(URI + "?encodedCredentials=REDACTED", encodedOptions1.getUri());
+          assertEquals(encodedOptions1.getUri(), encodedOptions2.getUri());
+          assertNotEquals(SpannerPoolKey.of(encodedOptions1), SpannerPoolKey.of(encodedOptions2));
+          assertNotSame(
+              pool.getSpanner(encodedOptions1, connection1),
+              pool.getSpanner(encodedOptions2, connection2));
+          pool.removeConnection(encodedOptions1, connection1);
+          pool.removeConnection(encodedOptions2, connection2);
+        });
+  }
+
+  @Test
+  public void testDistinctCredentialsAndTlsPathsHaveDistinctPoolKeys() {
+    SpannerPool pool = createSubjectAndMocks();
+    String keyPath1 =
+        Objects.requireNonNull(ConnectionOptionsTest.class.getResource("test-key.json")).getFile();
+    String keyPath2 =
+        Objects.requireNonNull(ConnectionOptionsTest.class.getResource("test-key-app-default.json"))
+            .getFile();
+
+    // Distinct credentials file paths.
+    ConnectionOptions credentials1 =
+        ConnectionOptions.newBuilder().setUri(URI + "?credentials=" + keyPath1).build();
+    ConnectionOptions credentials2 =
+        ConnectionOptions.newBuilder().setUri(URI + "?credentials=" + keyPath2).build();
+    assertNotEquals(SpannerPoolKey.of(credentials1), SpannerPoolKey.of(credentials2));
+    assertNotSame(
+        pool.getSpanner(credentials1, connection1), pool.getSpanner(credentials2, connection2));
+    pool.removeConnection(credentials1, connection1);
+    pool.removeConnection(credentials2, connection2);
+
+    // Distinct TLS client certificate / key paths.
+    ConnectionOptions clientTls1 =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?clientCertificate=/tmp/c1.crt;clientKey=/tmp/c1.key")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions clientTls2 =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?clientCertificate=/tmp/c2.crt;clientKey=/tmp/c2.key")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertNotEquals(SpannerPoolKey.of(clientTls1), SpannerPoolKey.of(clientTls2));
+    assertNotSame(
+        pool.getSpanner(clientTls1, connection1), pool.getSpanner(clientTls2, connection2));
+    pool.removeConnection(clientTls1, connection1);
+    pool.removeConnection(clientTls2, connection2);
+
+    // Distinct CA certificate paths alone.
+    ConnectionOptions caTls1 =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?caCertificate=/tmp/ca1.crt")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions caTls2 =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?caCertificate=/tmp/ca2.crt")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertNotEquals(SpannerPoolKey.of(caTls1), SpannerPoolKey.of(caTls2));
+    assertNotSame(pool.getSpanner(caTls1, connection1), pool.getSpanner(caTls2, connection2));
+    pool.removeConnection(caTls1, connection1);
+    pool.removeConnection(caTls2, connection2);
+  }
+
+  @Test
+  public void testOmniCredentialsPrecedenceInCredentialsKey() throws IOException {
+    String keyPath =
+        Objects.requireNonNull(ConnectionOptionsTest.class.getResource("test-key.json")).getFile();
+    String omniBase =
+        "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+            + "?usePlainText=true;type=omni;username=omni-user;password=";
+
+    // Omni credentials take precedence over a credentials URL in CredentialsKey.
+    ConnectionOptions omniWithCredsUrl1 =
+        ConnectionOptions.newBuilder().setUri(omniBase + "pass-one;credentials=" + keyPath).build();
+    ConnectionOptions omniWithCredsUrl2 =
+        ConnectionOptions.newBuilder().setUri(omniBase + "pass-two;credentials=" + keyPath).build();
+    assertNotEquals(
+        CredentialsKey.create(omniWithCredsUrl1), CredentialsKey.create(omniWithCredsUrl2));
+    assertNotEquals(SpannerPoolKey.of(omniWithCredsUrl1), SpannerPoolKey.of(omniWithCredsUrl2));
+
+    // Omni credentials also take precedence over fixedCredentials in CredentialsKey.
+    ConnectionOptions omniWithFixedCreds1 =
+        ConnectionOptions.newBuilder()
+            .setUri(omniBase + "pass-one")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions omniWithFixedCreds2 =
+        ConnectionOptions.newBuilder()
+            .setUri(omniBase + "pass-two")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertNotEquals(
+        CredentialsKey.create(omniWithFixedCreds1), CredentialsKey.create(omniWithFixedCreds2));
+    assertNotEquals(SpannerPoolKey.of(omniWithFixedCreds1), SpannerPoolKey.of(omniWithFixedCreds2));
+  }
+
+  @Test
+  public void testCloseUnusedSpannersRemovesClosedPoolKeysFromConnections() {
+    SpannerPool pool = createSubjectAndMocks();
+    Spanner firstSpanner = pool.getSpanner(options1, connection1);
+    assertTrue(pool.hasConnectionKey(options1));
+    pool.removeConnection(options1, connection1);
+    pool.closeUnusedSpanners(-1L);
+    verify(firstSpanner).close();
+
+    // Closing an unused Spanner instance must evict its key from the connections map too.
+    assertFalse(pool.hasConnectionKey(options1));
+
+    Spanner secondSpanner = pool.getSpanner(options1, connection1);
+    assertNotSame(firstSpanner, secondSpanner);
+    assertTrue(pool.hasConnectionKey(options1));
+    pool.removeConnection(options1, connection1);
+    pool.closeUnusedSpanners(-1L);
+    verify(secondSpanner).close();
+    assertFalse(pool.hasConnectionKey(options1));
   }
 }

@@ -24,7 +24,7 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Options to configure Parquet formatted reports.
+ * Options to configure inventory reports in Parquet format.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.ParquetOptions}
@@ -223,7 +223,7 @@ public final class ParquetOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Options to configure Parquet formatted reports.
+   * Options to configure inventory reports in Parquet format.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.ParquetOptions}

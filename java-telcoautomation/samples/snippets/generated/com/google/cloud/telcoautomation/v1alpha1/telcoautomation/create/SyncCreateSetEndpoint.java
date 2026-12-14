@@ -19,7 +19,6 @@ package com.google.cloud.telcoautomation.v1alpha1.samples;
 // [START telcoautomation_v1alpha1_generated_TelcoAutomation_Create_SetEndpoint_sync]
 import com.google.cloud.telcoautomation.v1alpha1.TelcoAutomationClient;
 import com.google.cloud.telcoautomation.v1alpha1.TelcoAutomationSettings;
-import com.google.cloud.telcoautomation.v1alpha1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     TelcoAutomationSettings telcoAutomationSettings =
         TelcoAutomationSettings.newBuilder().setEndpoint(myEndpoint).build();
     TelcoAutomationClient telcoAutomationClient =
         TelcoAutomationClient.create(telcoAutomationSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    telcoAutomationClient.close();
   }
 }
 // [END telcoautomation_v1alpha1_generated_TelcoAutomation_Create_SetEndpoint_sync]

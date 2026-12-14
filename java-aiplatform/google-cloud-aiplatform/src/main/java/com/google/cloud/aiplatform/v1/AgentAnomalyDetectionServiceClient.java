@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
  *     AgentAnomalyDetectionServiceClient.create()) {
  *   AgentAnomalyDetectionScopeName name =
@@ -148,7 +148,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableMonitoredAgentAsync(EnableMonitoredAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableMonitoredAgentAsync(MonitoredAgentName name)
  *           <li><p> enableMonitoredAgentAsync(String name)
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableMonitoredAgentAsync(DisableMonitoredAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableMonitoredAgentAsync(MonitoredAgentName name)
  *           <li><p> disableMonitoredAgentAsync(String name)
@@ -188,7 +188,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAgentAnomalyDetectionScopeAsync(DeleteAgentAnomalyDetectionScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAgentAnomalyDetectionScopeAsync(AgentAnomalyDetectionScopeName name)
  *           <li><p> deleteAgentAnomalyDetectionScopeAsync(String name)
@@ -208,7 +208,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAgentAnomalyDetectionScopeAsync(CreateAgentAnomalyDetectionScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAgentAnomalyDetectionScopeAsync(LocationName parent, AgentAnomalyDetectionScope agentAnomalyDetectionScope, String agentAnomalyDetectionScopeId)
  *           <li><p> createAgentAnomalyDetectionScopeAsync(String parent, AgentAnomalyDetectionScope agentAnomalyDetectionScope, String agentAnomalyDetectionScopeId)
@@ -349,7 +349,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> clearTrainingDataAsync(ClearTrainingDataRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> clearTrainingDataAsync(MonitoredAgentName name)
  *           <li><p> clearTrainingDataAsync(String name)
@@ -439,8 +439,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AgentAnomalyDetectionServiceSettings to create(). For example:
@@ -452,13 +453,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AgentAnomalyDetectionServiceSettings agentAnomalyDetectionServiceSettings =
  *     AgentAnomalyDetectionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
  *     AgentAnomalyDetectionServiceClient.create(agentAnomalyDetectionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentAnomalyDetectionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -468,11 +472,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AgentAnomalyDetectionServiceSettings agentAnomalyDetectionServiceSettings =
  *     AgentAnomalyDetectionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
  *     AgentAnomalyDetectionServiceClient.create(agentAnomalyDetectionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentAnomalyDetectionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -554,7 +561,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AgentAnomalyDetectionScopeName name =
@@ -589,7 +596,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -622,7 +629,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAgentAnomalyDetectionScopeRequest request =
@@ -656,7 +663,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAgentAnomalyDetectionScopeRequest request =
@@ -691,7 +698,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -723,7 +730,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -752,7 +759,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetMonitoredAgentRequest request =
@@ -782,7 +789,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetMonitoredAgentRequest request =
@@ -812,7 +819,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -846,7 +853,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -878,7 +885,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListMonitoredAgentsRequest request =
@@ -914,7 +921,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListMonitoredAgentsRequest request =
@@ -949,7 +956,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListMonitoredAgentsRequest request =
@@ -991,7 +998,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -1025,7 +1032,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -1057,7 +1064,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   EnableMonitoredAgentRequest request =
@@ -1089,7 +1096,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   EnableMonitoredAgentRequest request =
@@ -1123,7 +1130,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   EnableMonitoredAgentRequest request =
@@ -1154,7 +1161,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -1188,7 +1195,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -1220,7 +1227,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DisableMonitoredAgentRequest request =
@@ -1252,7 +1259,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DisableMonitoredAgentRequest request =
@@ -1286,7 +1293,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DisableMonitoredAgentRequest request =
@@ -1317,7 +1324,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AgentAnomalyDetectionScopeName name =
@@ -1352,7 +1359,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -1386,7 +1393,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DeleteAgentAnomalyDetectionScopeRequest request =
@@ -1419,7 +1426,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DeleteAgentAnomalyDetectionScopeRequest request =
@@ -1457,7 +1464,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DeleteAgentAnomalyDetectionScopeRequest request =
@@ -1492,7 +1499,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1542,7 +1549,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1592,7 +1599,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   CreateAgentAnomalyDetectionScopeRequest request =
@@ -1626,7 +1633,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   CreateAgentAnomalyDetectionScopeRequest request =
@@ -1664,7 +1671,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   CreateAgentAnomalyDetectionScopeRequest request =
@@ -1698,7 +1705,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1733,7 +1740,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1766,7 +1773,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAgentAnomalyDetectionScopesRequest request =
@@ -1803,7 +1810,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAgentAnomalyDetectionScopesRequest request =
@@ -1840,7 +1847,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAgentAnomalyDetectionScopesRequest request =
@@ -1884,7 +1891,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName parent =
@@ -1920,7 +1927,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent =
@@ -1953,7 +1960,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedSessionsRequest request =
@@ -1992,7 +1999,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedSessionsRequest request =
@@ -2032,7 +2039,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedSessionsRequest request =
@@ -2077,7 +2084,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AnalyzedSessionName name =
@@ -2110,7 +2117,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -2142,7 +2149,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedSessionRequest request =
@@ -2175,7 +2182,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedSessionRequest request =
@@ -2209,7 +2216,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AnalyzedSessionName parent =
@@ -2246,7 +2253,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent =
@@ -2281,7 +2288,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedInvocationsRequest request =
@@ -2319,7 +2326,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedInvocationsRequest request =
@@ -2358,7 +2365,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedInvocationsRequest request =
@@ -2402,7 +2409,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AnalyzedInvocationName name =
@@ -2439,7 +2446,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -2475,7 +2482,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedInvocationRequest request =
@@ -2512,7 +2519,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedInvocationRequest request =
@@ -2552,7 +2559,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName parent =
@@ -2592,7 +2599,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent =
@@ -2629,7 +2636,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AggregateAnalyzedSessionsRequest request =
@@ -2669,7 +2676,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AggregateAnalyzedSessionsRequest request =
@@ -2711,7 +2718,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AggregateAnalyzedSessionsRequest request =
@@ -2764,7 +2771,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -2808,7 +2815,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -2849,7 +2856,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ClearTrainingDataRequest request =
@@ -2890,7 +2897,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ClearTrainingDataRequest request =
@@ -2933,7 +2940,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ClearTrainingDataRequest request =
@@ -2963,7 +2970,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2998,7 +3005,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3033,7 +3040,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3074,7 +3081,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3100,7 +3107,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3128,7 +3135,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3164,7 +3171,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3199,7 +3206,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3233,7 +3240,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3271,7 +3278,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -3310,7 +3317,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   TestIamPermissionsRequest request =

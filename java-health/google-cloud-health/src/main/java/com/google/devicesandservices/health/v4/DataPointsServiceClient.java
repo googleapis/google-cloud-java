@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
  *   DataPointName name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]");
  *   DataPoint response = dataPointsServiceClient.getDataPoint(name);
@@ -117,7 +117,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataPointAsync(CreateDataPointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataPointAsync(DataTypeName parent, DataPoint dataPoint)
  *           <li><p> createDataPointAsync(String parent, DataPoint dataPoint)
@@ -137,7 +137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataPointAsync(UpdateDataPointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataPointAsync(DataPoint dataPoint)
  *      </ul>
@@ -238,8 +238,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataPointsServiceSettings to
  * create(). For example:
@@ -251,13 +252,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataPointsServiceSettings dataPointsServiceSettings =
  *     DataPointsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataPointsServiceClient dataPointsServiceClient =
  *     DataPointsServiceClient.create(dataPointsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPointsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -267,11 +271,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataPointsServiceSettings dataPointsServiceSettings =
  *     DataPointsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataPointsServiceClient dataPointsServiceClient =
  *     DataPointsServiceClient.create(dataPointsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPointsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -282,11 +289,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataPointsServiceSettings dataPointsServiceSettings =
  *     DataPointsServiceSettings.newHttpJsonBuilder().build();
  * DataPointsServiceClient dataPointsServiceClient =
  *     DataPointsServiceClient.create(dataPointsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPointsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -378,7 +387,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataPointName name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]");
    *   DataPoint response = dataPointsServiceClient.getDataPoint(name);
@@ -414,7 +423,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]").toString();
    *   DataPoint response = dataPointsServiceClient.getDataPoint(name);
@@ -449,7 +458,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   GetDataPointRequest request =
    *       GetDataPointRequest.newBuilder()
@@ -477,7 +486,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   GetDataPointRequest request =
    *       GetDataPointRequest.newBuilder()
@@ -505,7 +514,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataTypeName parent = DataTypeName.of("[USER]", "[DATA_TYPE]");
    *   for (DataPoint element : dataPointsServiceClient.listDataPoints(parent).iterateAll()) {
@@ -544,7 +553,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String parent = DataTypeName.of("[USER]", "[DATA_TYPE]").toString();
    *   for (DataPoint element : dataPointsServiceClient.listDataPoints(parent).iterateAll()) {
@@ -580,7 +589,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ListDataPointsRequest request =
    *       ListDataPointsRequest.newBuilder()
@@ -614,7 +623,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ListDataPointsRequest request =
    *       ListDataPointsRequest.newBuilder()
@@ -649,7 +658,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ListDataPointsRequest request =
    *       ListDataPointsRequest.newBuilder()
@@ -691,7 +700,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataTypeName parent = DataTypeName.of("[USER]", "[DATA_TYPE]");
    *   DataPoint dataPoint = DataPoint.newBuilder().build();
@@ -729,7 +738,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String parent = DataTypeName.of("[USER]", "[DATA_TYPE]").toString();
    *   DataPoint dataPoint = DataPoint.newBuilder().build();
@@ -764,7 +773,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   CreateDataPointRequest request =
    *       CreateDataPointRequest.newBuilder()
@@ -794,7 +803,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   CreateDataPointRequest request =
    *       CreateDataPointRequest.newBuilder()
@@ -825,7 +834,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   CreateDataPointRequest request =
    *       CreateDataPointRequest.newBuilder()
@@ -855,7 +864,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataPoint dataPoint = DataPoint.newBuilder().build();
    *   DataPoint response = dataPointsServiceClient.updateDataPointAsync(dataPoint).get();
@@ -892,7 +901,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   UpdateDataPointRequest request =
    *       UpdateDataPointRequest.newBuilder().setDataPoint(DataPoint.newBuilder().build()).build();
@@ -920,7 +929,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   UpdateDataPointRequest request =
    *       UpdateDataPointRequest.newBuilder().setDataPoint(DataPoint.newBuilder().build()).build();
@@ -949,7 +958,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   UpdateDataPointRequest request =
    *       UpdateDataPointRequest.newBuilder().setDataPoint(DataPoint.newBuilder().build()).build();
@@ -975,7 +984,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   BatchDeleteDataPointsRequest request =
    *       BatchDeleteDataPointsRequest.newBuilder()
@@ -1007,7 +1016,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   BatchDeleteDataPointsRequest request =
    *       BatchDeleteDataPointsRequest.newBuilder()
@@ -1041,7 +1050,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   BatchDeleteDataPointsRequest request =
    *       BatchDeleteDataPointsRequest.newBuilder()
@@ -1071,7 +1080,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ReconcileDataPointsRequest request =
    *       ReconcileDataPointsRequest.newBuilder()
@@ -1107,7 +1116,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ReconcileDataPointsRequest request =
    *       ReconcileDataPointsRequest.newBuilder()
@@ -1142,7 +1151,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ReconcileDataPointsRequest request =
    *       ReconcileDataPointsRequest.newBuilder()
@@ -1184,7 +1193,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   RollUpDataPointsRequest request =
    *       RollUpDataPointsRequest.newBuilder()
@@ -1220,7 +1229,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   RollUpDataPointsRequest request =
    *       RollUpDataPointsRequest.newBuilder()
@@ -1256,7 +1265,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   RollUpDataPointsRequest request =
    *       RollUpDataPointsRequest.newBuilder()
@@ -1299,7 +1308,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DailyRollUpDataPointsRequest request =
    *       DailyRollUpDataPointsRequest.newBuilder()
@@ -1336,7 +1345,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DailyRollUpDataPointsRequest request =
    *       DailyRollUpDataPointsRequest.newBuilder()
@@ -1372,7 +1381,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DailyRollUpDataPointsRequest request =
    *       DailyRollUpDataPointsRequest.newBuilder()
@@ -1433,7 +1442,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataPointName name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]");
    *   ExportExerciseTcxResponse response = dataPointsServiceClient.exportExerciseTcx(name);
@@ -1487,7 +1496,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]").toString();
    *   ExportExerciseTcxResponse response = dataPointsServiceClient.exportExerciseTcx(name);
@@ -1538,7 +1547,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ExportExerciseTcxRequest request =
    *       ExportExerciseTcxRequest.newBuilder()
@@ -1585,7 +1594,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ExportExerciseTcxRequest request =
    *       ExportExerciseTcxRequest.newBuilder()

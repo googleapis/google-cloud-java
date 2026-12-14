@@ -77,7 +77,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create()) {
  *   CheckOnboardingStatusRequest request =
@@ -178,7 +178,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createEntitlementAsync(CreateEntitlementRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEntitlementAsync(FolderLocationName parent, Entitlement entitlement, String entitlementId)
  *           <li><p> createEntitlementAsync(LocationName parent, Entitlement entitlement, String entitlementId)
@@ -200,7 +200,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteEntitlementAsync(DeleteEntitlementRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEntitlementAsync(EntitlementName name)
  *           <li><p> deleteEntitlementAsync(String name)
@@ -223,7 +223,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateEntitlementAsync(UpdateEntitlementRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateEntitlementAsync(Entitlement entitlement, FieldMask updateMask)
  *      </ul>
@@ -384,8 +384,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PrivilegedAccessManagerSettings to create(). For example:
@@ -397,13 +398,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
  *     PrivilegedAccessManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privilegedAccessManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -413,11 +417,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
  *     PrivilegedAccessManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privilegedAccessManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -428,11 +435,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
  *     PrivilegedAccessManagerSettings.newHttpJsonBuilder().build();
  * PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privilegedAccessManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -526,7 +535,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CheckOnboardingStatusRequest request =
@@ -558,7 +567,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CheckOnboardingStatusRequest request =
@@ -588,7 +597,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -621,7 +630,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -654,7 +663,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -688,7 +697,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -719,7 +728,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListEntitlementsRequest request =
@@ -755,7 +764,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListEntitlementsRequest request =
@@ -791,7 +800,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListEntitlementsRequest request =
@@ -834,7 +843,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchEntitlementsRequest request =
@@ -870,7 +879,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchEntitlementsRequest request =
@@ -905,7 +914,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchEntitlementsRequest request =
@@ -947,7 +956,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName name =
@@ -977,7 +986,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String name =
@@ -1007,7 +1016,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetEntitlementRequest request =
@@ -1039,7 +1048,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetEntitlementRequest request =
@@ -1071,7 +1080,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1121,7 +1130,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1171,7 +1180,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1221,7 +1230,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1271,7 +1280,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateEntitlementRequest request =
@@ -1304,7 +1313,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateEntitlementRequest request =
@@ -1337,7 +1346,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateEntitlementRequest request =
@@ -1370,7 +1379,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName name =
@@ -1404,7 +1413,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String name =
@@ -1435,7 +1444,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DeleteEntitlementRequest request =
@@ -1471,7 +1480,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DeleteEntitlementRequest request =
@@ -1507,7 +1516,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DeleteEntitlementRequest request =
@@ -1553,7 +1562,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   Entitlement entitlement = Entitlement.newBuilder().build();
@@ -1607,7 +1616,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   UpdateEntitlementRequest request =
@@ -1650,7 +1659,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   UpdateEntitlementRequest request =
@@ -1693,7 +1702,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   UpdateEntitlementRequest request =
@@ -1723,7 +1732,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName parent =
@@ -1755,7 +1764,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent =
@@ -1787,7 +1796,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListGrantsRequest request =
@@ -1825,7 +1834,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListGrantsRequest request =
@@ -1863,7 +1872,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListGrantsRequest request =
@@ -1908,7 +1917,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchGrantsRequest request =
@@ -1945,7 +1954,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchGrantsRequest request =
@@ -1983,7 +1992,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchGrantsRequest request =
@@ -2027,7 +2036,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GrantName name =
@@ -2057,7 +2066,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String name =
@@ -2087,7 +2096,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetGrantRequest request =
@@ -2119,7 +2128,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetGrantRequest request =
@@ -2151,7 +2160,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName parent =
@@ -2186,7 +2195,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent =
@@ -2219,7 +2228,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateGrantRequest request =
@@ -2253,7 +2262,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateGrantRequest request =
@@ -2288,7 +2297,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ApproveGrantRequest request =
@@ -2322,7 +2331,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ApproveGrantRequest request =
@@ -2356,7 +2365,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DenyGrantRequest request =
@@ -2390,7 +2399,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DenyGrantRequest request =
@@ -2424,7 +2433,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   RevokeGrantRequest request =
@@ -2459,7 +2468,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   RevokeGrantRequest request =
@@ -2494,7 +2503,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   RevokeGrantRequest request =
@@ -2527,7 +2536,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListLocationsRequest request =
@@ -2561,7 +2570,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListLocationsRequest request =
@@ -2596,7 +2605,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListLocationsRequest request =
@@ -2637,7 +2646,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2663,7 +2672,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

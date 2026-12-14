@@ -31,6 +31,7 @@
 package com.google.api.gax.grpc;
 
 import static com.google.api.gax.logging.LoggingUtils.executeWithTryCatch;
+import static com.google.api.gax.logging.LoggingUtils.isLoggingEnabled;
 import static com.google.api.gax.logging.LoggingUtils.logRequest;
 import static com.google.api.gax.logging.LoggingUtils.logResponse;
 import static com.google.api.gax.logging.LoggingUtils.recordResponseHeaders;
@@ -40,6 +41,7 @@ import static com.google.api.gax.logging.LoggingUtils.recordServiceRpcAndRequest
 import com.google.api.core.InternalApi;
 import com.google.api.gax.logging.LogData;
 import com.google.api.gax.logging.LoggerProvider;
+import com.google.common.annotations.VisibleForTesting;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
 import io.grpc.ClientCall;
@@ -72,19 +74,27 @@ public class GrpcLoggingInterceptor implements ClientInterceptor {
 
       @Override
       public void start(Listener<RespT> responseListener, Metadata headers) {
-        recordServiceRpcAndRequestHeaders(
-            method.getServiceName(),
-            method.getFullMethodName(),
-            null, // endpoint is for http request only
-            metadataHeadersToMap(headers),
-            logDataBuilder,
-            LOGGER_PROVIDER);
+        // LoggingUtils checks isLoggingEnabled() internally, but guarding the call site avoids
+        // evaluating metadataHeadersToMap(headers) when logging is disabled.
+        if (isLoggingEnabled()) {
+          recordServiceRpcAndRequestHeaders(
+              method.getServiceName(),
+              method.getFullMethodName(),
+              null, // endpoint is for http request only
+              metadataHeadersToMap(headers),
+              logDataBuilder,
+              LOGGER_PROVIDER);
+        }
         SimpleForwardingClientCallListener<RespT> responseLoggingListener =
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
               @Override
               public void onHeaders(Metadata headers) {
-                recordResponseHeaders(
-                    metadataHeadersToMap(headers), logDataBuilder, LOGGER_PROVIDER);
+                // Guard the call site so metadataHeadersToMap(headers) is not evaluated before
+                // LoggingUtils checks isLoggingEnabled().
+                if (isLoggingEnabled()) {
+                  recordResponseHeaders(
+                      metadataHeadersToMap(headers), logDataBuilder, LOGGER_PROVIDER);
+                }
                 super.onHeaders(headers);
               }
 
@@ -113,7 +123,8 @@ public class GrpcLoggingInterceptor implements ClientInterceptor {
   }
 
   // Helper methods for logging
-  private static Map<String, String> metadataHeadersToMap(Metadata headers) {
+  @VisibleForTesting
+  Map<String, String> metadataHeadersToMap(Metadata headers) {
 
     Map<String, String> headersMap = new HashMap<>();
     executeWithTryCatch(

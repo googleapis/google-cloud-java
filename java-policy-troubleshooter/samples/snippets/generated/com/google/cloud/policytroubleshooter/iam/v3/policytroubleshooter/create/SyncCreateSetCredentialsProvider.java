@@ -18,9 +18,9 @@ package com.google.cloud.policytroubleshooter.iam.v3.samples;
 
 // [START policytroubleshooter_v3_generated_PolicyTroubleshooter_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.policytroubleshooter.iam.v3.PolicyTroubleshooterClient;
 import com.google.cloud.policytroubleshooter.iam.v3.PolicyTroubleshooterSettings;
-import com.google.cloud.policytroubleshooter.iam.v3.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     PolicyTroubleshooterSettings policyTroubleshooterSettings =
         PolicyTroubleshooterSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     PolicyTroubleshooterClient policyTroubleshooterClient =
         PolicyTroubleshooterClient.create(policyTroubleshooterSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    policyTroubleshooterClient.close();
   }
 }
 // [END policytroubleshooter_v3_generated_PolicyTroubleshooter_Create_SetCredentialsProvider_sync]

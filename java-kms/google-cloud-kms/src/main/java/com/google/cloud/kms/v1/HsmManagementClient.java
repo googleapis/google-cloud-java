@@ -70,7 +70,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
  *   SingleTenantHsmInstanceName name =
  *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]");
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSingleTenantHsmInstanceAsync(CreateSingleTenantHsmInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSingleTenantHsmInstanceAsync(LocationName parent, SingleTenantHsmInstance singleTenantHsmInstance, String singleTenantHsmInstanceId)
  *           <li><p> createSingleTenantHsmInstanceAsync(String parent, SingleTenantHsmInstance singleTenantHsmInstance, String singleTenantHsmInstanceId)
@@ -155,7 +155,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSingleTenantHsmInstanceProposalAsync(CreateSingleTenantHsmInstanceProposalRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSingleTenantHsmInstanceProposalAsync(SingleTenantHsmInstanceName parent, SingleTenantHsmInstanceProposal singleTenantHsmInstanceProposal, String singleTenantHsmInstanceProposalId)
  *           <li><p> createSingleTenantHsmInstanceProposalAsync(String parent, SingleTenantHsmInstanceProposal singleTenantHsmInstanceProposal, String singleTenantHsmInstanceProposalId)
@@ -194,7 +194,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> executeSingleTenantHsmInstanceProposalAsync(ExecuteSingleTenantHsmInstanceProposalRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> executeSingleTenantHsmInstanceProposalAsync(SingleTenantHsmInstanceProposalName name)
  *           <li><p> executeSingleTenantHsmInstanceProposalAsync(String name)
@@ -344,8 +344,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of HsmManagementSettings to
  * create(). For example:
@@ -357,12 +358,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HsmManagementSettings hsmManagementSettings =
  *     HsmManagementSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HsmManagementClient hsmManagementClient = HsmManagementClient.create(hsmManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hsmManagementClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -372,10 +376,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HsmManagementSettings hsmManagementSettings =
  *     HsmManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HsmManagementClient hsmManagementClient = HsmManagementClient.create(hsmManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hsmManagementClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -386,10 +393,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HsmManagementSettings hsmManagementSettings =
  *     HsmManagementSettings.newHttpJsonBuilder().build();
  * HsmManagementClient hsmManagementClient = HsmManagementClient.create(hsmManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hsmManagementClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -481,7 +490,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SingleTenantHsmInstance element :
@@ -516,7 +525,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SingleTenantHsmInstance element :
@@ -549,7 +558,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListSingleTenantHsmInstancesRequest request =
    *       ListSingleTenantHsmInstancesRequest.newBuilder()
@@ -586,7 +595,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListSingleTenantHsmInstancesRequest request =
    *       ListSingleTenantHsmInstancesRequest.newBuilder()
@@ -623,7 +632,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListSingleTenantHsmInstancesRequest request =
    *       ListSingleTenantHsmInstancesRequest.newBuilder()
@@ -668,7 +677,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceName name =
    *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]");
@@ -701,7 +710,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String name =
    *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]")
@@ -732,7 +741,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetSingleTenantHsmInstanceRequest request =
    *       GetSingleTenantHsmInstanceRequest.newBuilder()
@@ -765,7 +774,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetSingleTenantHsmInstanceRequest request =
    *       GetSingleTenantHsmInstanceRequest.newBuilder()
@@ -799,7 +808,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   SingleTenantHsmInstance singleTenantHsmInstance =
@@ -850,7 +859,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   SingleTenantHsmInstance singleTenantHsmInstance =
@@ -901,7 +910,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   CreateSingleTenantHsmInstanceRequest request =
    *       CreateSingleTenantHsmInstanceRequest.newBuilder()
@@ -935,7 +944,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   CreateSingleTenantHsmInstanceRequest request =
    *       CreateSingleTenantHsmInstanceRequest.newBuilder()
@@ -971,7 +980,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   CreateSingleTenantHsmInstanceRequest request =
    *       CreateSingleTenantHsmInstanceRequest.newBuilder()
@@ -1004,7 +1013,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceName parent =
    *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]");
@@ -1057,7 +1066,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String parent =
    *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]")
@@ -1111,7 +1120,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   CreateSingleTenantHsmInstanceProposalRequest request =
    *       CreateSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1151,7 +1160,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   CreateSingleTenantHsmInstanceProposalRequest request =
    *       CreateSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1195,7 +1204,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   CreateSingleTenantHsmInstanceProposalRequest request =
    *       CreateSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1233,7 +1242,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceProposalName name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1279,7 +1288,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1325,7 +1334,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ApproveSingleTenantHsmInstanceProposalRequest request =
    *       ApproveSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1362,7 +1371,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ApproveSingleTenantHsmInstanceProposalRequest request =
    *       ApproveSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1399,7 +1408,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceProposalName name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1440,7 +1449,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1479,7 +1488,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ExecuteSingleTenantHsmInstanceProposalRequest request =
    *       ExecuteSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1518,7 +1527,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ExecuteSingleTenantHsmInstanceProposalRequest request =
    *       ExecuteSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1561,7 +1570,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ExecuteSingleTenantHsmInstanceProposalRequest request =
    *       ExecuteSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1594,7 +1603,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceProposalName name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1630,7 +1639,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1664,7 +1673,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetSingleTenantHsmInstanceProposalRequest request =
    *       GetSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1698,7 +1707,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetSingleTenantHsmInstanceProposalRequest request =
    *       GetSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -1731,7 +1740,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceName parent =
    *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]");
@@ -1767,7 +1776,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String parent =
    *       SingleTenantHsmInstanceName.of("[PROJECT]", "[LOCATION]", "[SINGLE_TENANT_HSM_INSTANCE]")
@@ -1802,7 +1811,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListSingleTenantHsmInstanceProposalsRequest request =
    *       ListSingleTenantHsmInstanceProposalsRequest.newBuilder()
@@ -1842,7 +1851,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListSingleTenantHsmInstanceProposalsRequest request =
    *       ListSingleTenantHsmInstanceProposalsRequest.newBuilder()
@@ -1885,7 +1894,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListSingleTenantHsmInstanceProposalsRequest request =
    *       ListSingleTenantHsmInstanceProposalsRequest.newBuilder()
@@ -1934,7 +1943,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SingleTenantHsmInstanceProposalName name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -1969,7 +1978,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   String name =
    *       SingleTenantHsmInstanceProposalName.of(
@@ -2002,7 +2011,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   DeleteSingleTenantHsmInstanceProposalRequest request =
    *       DeleteSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -2035,7 +2044,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   DeleteSingleTenantHsmInstanceProposalRequest request =
    *       DeleteSingleTenantHsmInstanceProposalRequest.newBuilder()
@@ -2079,7 +2088,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2124,7 +2133,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2170,7 +2179,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2209,7 +2218,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = hsmManagementClient.getLocation(request);
@@ -2234,7 +2243,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = hsmManagementClient.getLocationCallable().futureCall(request);
@@ -2260,7 +2269,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2294,7 +2303,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2326,7 +2335,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2358,7 +2367,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2393,7 +2402,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2429,7 +2438,7 @@ public class HsmManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HsmManagementClient hsmManagementClient = HsmManagementClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

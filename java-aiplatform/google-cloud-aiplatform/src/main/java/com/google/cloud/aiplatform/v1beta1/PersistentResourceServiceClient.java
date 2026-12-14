@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PersistentResourceServiceClient persistentResourceServiceClient =
  *     PersistentResourceServiceClient.create()) {
  *   PersistentResourceName name =
@@ -90,7 +90,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPersistentResourceAsync(CreatePersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPersistentResourceAsync(LocationName parent, PersistentResource persistentResource, String persistentResourceId)
  *           <li><p> createPersistentResourceAsync(String parent, PersistentResource persistentResource, String persistentResourceId)
@@ -149,7 +149,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePersistentResourceAsync(DeletePersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePersistentResourceAsync(PersistentResourceName name)
  *           <li><p> deletePersistentResourceAsync(String name)
@@ -169,7 +169,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePersistentResourceAsync(UpdatePersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePersistentResourceAsync(PersistentResource persistentResource, FieldMask updateMask)
  *      </ul>
@@ -188,7 +188,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> rebootPersistentResourceAsync(RebootPersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rebootPersistentResourceAsync(PersistentResourceName name)
  *           <li><p> rebootPersistentResourceAsync(String name)
@@ -278,8 +278,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PersistentResourceServiceSettings to create(). For example:
@@ -291,13 +292,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PersistentResourceServiceSettings persistentResourceServiceSettings =
  *     PersistentResourceServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PersistentResourceServiceClient persistentResourceServiceClient =
  *     PersistentResourceServiceClient.create(persistentResourceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * persistentResourceServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -307,11 +311,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PersistentResourceServiceSettings persistentResourceServiceSettings =
  *     PersistentResourceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PersistentResourceServiceClient persistentResourceServiceClient =
  *     PersistentResourceServiceClient.create(persistentResourceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * persistentResourceServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -392,7 +399,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -439,7 +446,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -484,7 +491,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   CreatePersistentResourceRequest request =
@@ -517,7 +524,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   CreatePersistentResourceRequest request =
@@ -554,7 +561,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   CreatePersistentResourceRequest request =
@@ -586,7 +593,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResourceName name =
@@ -618,7 +625,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String name =
@@ -648,7 +655,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetPersistentResourceRequest request =
@@ -679,7 +686,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetPersistentResourceRequest request =
@@ -711,7 +718,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -746,7 +753,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -778,7 +785,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListPersistentResourcesRequest request =
@@ -813,7 +820,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListPersistentResourcesRequest request =
@@ -849,7 +856,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListPersistentResourcesRequest request =
@@ -890,7 +897,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResourceName name =
@@ -923,7 +930,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String name =
@@ -954,7 +961,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   DeletePersistentResourceRequest request =
@@ -986,7 +993,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   DeletePersistentResourceRequest request =
@@ -1020,7 +1027,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   DeletePersistentResourceRequest request =
@@ -1052,7 +1059,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResource persistentResource = PersistentResource.newBuilder().build();
@@ -1093,7 +1100,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   UpdatePersistentResourceRequest request =
@@ -1125,7 +1132,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   UpdatePersistentResourceRequest request =
@@ -1161,7 +1168,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   UpdatePersistentResourceRequest request =
@@ -1192,7 +1199,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResourceName name =
@@ -1226,7 +1233,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String name =
@@ -1258,7 +1265,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   RebootPersistentResourceRequest request =
@@ -1291,7 +1298,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   RebootPersistentResourceRequest request =
@@ -1328,7 +1335,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   RebootPersistentResourceRequest request =
@@ -1360,7 +1367,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1394,7 +1401,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1429,7 +1436,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1470,7 +1477,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1496,7 +1503,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1524,7 +1531,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1560,7 +1567,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1595,7 +1602,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1629,7 +1636,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1667,7 +1674,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1706,7 +1713,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   TestIamPermissionsRequest request =

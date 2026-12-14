@@ -560,6 +560,7 @@ public class ServiceAccountCredentials extends GoogleCredentials
 
     HttpRequestFactory requestFactory = transportFactory.create().createRequestFactory();
     HttpRequest request = requestFactory.buildPostRequest(new GenericUrl(tokenServerUri), content);
+    request.setFollowRedirects(false);
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
     request.setLoggingEnabled(false);
@@ -722,6 +723,7 @@ public class ServiceAccountCredentials extends GoogleCredentials
     JsonFactory jsonFactory = OAuth2Utils.JSON_FACTORY;
     HttpRequestFactory requestFactory = transportFactory.create().createRequestFactory();
     HttpRequest request = requestFactory.buildPostRequest(new GenericUrl(uri), content);
+    request.setFollowRedirects(false);
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
     request.setLoggingEnabled(false);

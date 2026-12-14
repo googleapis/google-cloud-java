@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
  *   ConnectionName name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
  *   Connection response = developerConnectClient.getConnection(name);
@@ -122,7 +122,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createConnectionAsync(CreateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createConnectionAsync(LocationName parent, Connection connection, String connectionId)
  *           <li><p> createConnectionAsync(String parent, Connection connection, String connectionId)
@@ -142,7 +142,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateConnectionAsync(UpdateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateConnectionAsync(Connection connection, FieldMask updateMask)
  *      </ul>
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteConnectionAsync(DeleteConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteConnectionAsync(ConnectionName name)
  *           <li><p> deleteConnectionAsync(String name)
@@ -181,7 +181,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGitRepositoryLinkAsync(CreateGitRepositoryLinkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGitRepositoryLinkAsync(ConnectionName parent, GitRepositoryLink gitRepositoryLink, String gitRepositoryLinkId)
  *           <li><p> createGitRepositoryLinkAsync(String parent, GitRepositoryLink gitRepositoryLink, String gitRepositoryLinkId)
@@ -201,7 +201,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGitRepositoryLinkAsync(DeleteGitRepositoryLinkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGitRepositoryLinkAsync(GitRepositoryLinkName name)
  *           <li><p> deleteGitRepositoryLinkAsync(String name)
@@ -588,7 +588,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAccountConnectorAsync(CreateAccountConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAccountConnectorAsync(LocationName parent, AccountConnector accountConnector, String accountConnectorId)
  *           <li><p> createAccountConnectorAsync(String parent, AccountConnector accountConnector, String accountConnectorId)
@@ -608,7 +608,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAccountConnectorAsync(UpdateAccountConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAccountConnectorAsync(AccountConnector accountConnector, FieldMask updateMask)
  *      </ul>
@@ -627,7 +627,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAccountConnectorAsync(DeleteAccountConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccountConnectorAsync(AccountConnectorName name)
  *           <li><p> deleteAccountConnectorAsync(String name)
@@ -686,7 +686,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteUserAsync(DeleteUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteUserAsync(UserName name)
  *           <li><p> deleteUserAsync(String name)
@@ -725,7 +725,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSelfAsync(DeleteSelfRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSelfAsync(AccountConnectorName name)
  *           <li><p> deleteSelfAsync(String name)
@@ -810,8 +810,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DeveloperConnectSettings to
  * create(). For example:
@@ -823,13 +824,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeveloperConnectSettings developerConnectSettings =
  *     DeveloperConnectSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeveloperConnectClient developerConnectClient =
  *     DeveloperConnectClient.create(developerConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * developerConnectClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -839,11 +843,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeveloperConnectSettings developerConnectSettings =
  *     DeveloperConnectSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeveloperConnectClient developerConnectClient =
  *     DeveloperConnectClient.create(developerConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * developerConnectClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -854,11 +861,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DeveloperConnectSettings developerConnectSettings =
  *     DeveloperConnectSettings.newHttpJsonBuilder().build();
  * DeveloperConnectClient developerConnectClient =
  *     DeveloperConnectClient.create(developerConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * developerConnectClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -950,7 +959,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Connection element : developerConnectClient.listConnections(parent).iterateAll()) {
@@ -981,7 +990,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Connection element : developerConnectClient.listConnections(parent).iterateAll()) {
@@ -1009,7 +1018,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -1043,7 +1052,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -1078,7 +1087,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -1120,7 +1129,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   Connection response = developerConnectClient.getConnection(name);
@@ -1147,7 +1156,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   Connection response = developerConnectClient.getConnection(name);
@@ -1173,7 +1182,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -1201,7 +1210,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -1229,7 +1238,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Connection connection = Connection.newBuilder().build();
@@ -1267,7 +1276,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Connection connection = Connection.newBuilder().build();
@@ -1305,7 +1314,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -1338,7 +1347,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -1371,7 +1380,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -1403,7 +1412,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   Connection connection = Connection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1440,7 +1449,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -1473,7 +1482,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -1506,7 +1515,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -1538,7 +1547,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   developerConnectClient.deleteConnectionAsync(name).get();
@@ -1566,7 +1575,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   developerConnectClient.deleteConnectionAsync(name).get();
@@ -1592,7 +1601,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -1624,7 +1633,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -1656,7 +1665,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -1691,7 +1700,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   GitRepositoryLink gitRepositoryLink = GitRepositoryLink.newBuilder().build();
@@ -1738,7 +1747,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   GitRepositoryLink gitRepositoryLink = GitRepositoryLink.newBuilder().build();
@@ -1783,7 +1792,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateGitRepositoryLinkRequest request =
    *       CreateGitRepositoryLinkRequest.newBuilder()
@@ -1821,7 +1830,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateGitRepositoryLinkRequest request =
    *       CreateGitRepositoryLinkRequest.newBuilder()
@@ -1859,7 +1868,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateGitRepositoryLinkRequest request =
    *       CreateGitRepositoryLinkRequest.newBuilder()
@@ -1892,7 +1901,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -1924,7 +1933,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -1954,7 +1963,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteGitRepositoryLinkRequest request =
    *       DeleteGitRepositoryLinkRequest.newBuilder()
@@ -1989,7 +1998,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteGitRepositoryLinkRequest request =
    *       DeleteGitRepositoryLinkRequest.newBuilder()
@@ -2024,7 +2033,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteGitRepositoryLinkRequest request =
    *       DeleteGitRepositoryLinkRequest.newBuilder()
@@ -2059,7 +2068,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   for (GitRepositoryLink element :
@@ -2092,7 +2101,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   for (GitRepositoryLink element :
@@ -2122,7 +2131,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListGitRepositoryLinksRequest request =
    *       ListGitRepositoryLinksRequest.newBuilder()
@@ -2158,7 +2167,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListGitRepositoryLinksRequest request =
    *       ListGitRepositoryLinksRequest.newBuilder()
@@ -2193,7 +2202,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListGitRepositoryLinksRequest request =
    *       ListGitRepositoryLinksRequest.newBuilder()
@@ -2235,7 +2244,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -2266,7 +2275,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -2296,7 +2305,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetGitRepositoryLinkRequest request =
    *       GetGitRepositoryLinkRequest.newBuilder()
@@ -2327,7 +2336,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetGitRepositoryLinkRequest request =
    *       GetGitRepositoryLinkRequest.newBuilder()
@@ -2359,7 +2368,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2393,7 +2402,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2425,7 +2434,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadWriteTokenRequest request =
    *       FetchReadWriteTokenRequest.newBuilder()
@@ -2456,7 +2465,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadWriteTokenRequest request =
    *       FetchReadWriteTokenRequest.newBuilder()
@@ -2488,7 +2497,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2521,7 +2530,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2552,7 +2561,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadTokenRequest request =
    *       FetchReadTokenRequest.newBuilder()
@@ -2583,7 +2592,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadTokenRequest request =
    *       FetchReadTokenRequest.newBuilder()
@@ -2615,7 +2624,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -2653,7 +2662,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -2691,7 +2700,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   OpenGitRepositoryLinkPullRequestRequest request =
    *       OpenGitRepositoryLinkPullRequestRequest.newBuilder()
@@ -2724,7 +2733,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   OpenGitRepositoryLinkPullRequestRequest request =
    *       OpenGitRepositoryLinkPullRequestRequest.newBuilder()
@@ -2758,7 +2767,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   for (LinkableGitRepository element :
@@ -2793,7 +2802,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   for (LinkableGitRepository element :
@@ -2826,7 +2835,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchLinkableGitRepositoriesRequest request =
    *       FetchLinkableGitRepositoriesRequest.newBuilder()
@@ -2862,7 +2871,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchLinkableGitRepositoriesRequest request =
    *       FetchLinkableGitRepositoriesRequest.newBuilder()
@@ -2898,7 +2907,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchLinkableGitRepositoriesRequest request =
    *       FetchLinkableGitRepositoriesRequest.newBuilder()
@@ -2942,7 +2951,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   FetchGitHubInstallationsResponse response =
@@ -2976,7 +2985,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   FetchGitHubInstallationsResponse response =
@@ -3007,7 +3016,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitHubInstallationsRequest request =
    *       FetchGitHubInstallationsRequest.newBuilder()
@@ -3040,7 +3049,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitHubInstallationsRequest request =
    *       FetchGitHubInstallationsRequest.newBuilder()
@@ -3070,7 +3079,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -3109,7 +3118,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -3149,7 +3158,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRefsRequest request =
    *       FetchGitRefsRequest.newBuilder()
@@ -3184,7 +3193,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRefsRequest request =
    *       FetchGitRefsRequest.newBuilder()
@@ -3220,7 +3229,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRefsRequest request =
    *       FetchGitRefsRequest.newBuilder()
@@ -3261,7 +3270,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -3300,7 +3309,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -3340,7 +3349,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DiffGitRepositoryLinkCommitRequest request =
    *       DiffGitRepositoryLinkCommitRequest.newBuilder()
@@ -3376,7 +3385,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DiffGitRepositoryLinkCommitRequest request =
    *       DiffGitRepositoryLinkCommitRequest.newBuilder()
@@ -3412,7 +3421,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -3450,7 +3459,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -3489,7 +3498,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkCommitRequest request =
    *       FetchGitRepositoryLinkCommitRequest.newBuilder()
@@ -3525,7 +3534,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkCommitRequest request =
    *       FetchGitRepositoryLinkCommitRequest.newBuilder()
@@ -3561,7 +3570,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -3601,7 +3610,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -3639,7 +3648,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkCommitListRequest request =
    *       FetchGitRepositoryLinkCommitListRequest.newBuilder()
@@ -3678,7 +3687,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkCommitListRequest request =
    *       FetchGitRepositoryLinkCommitListRequest.newBuilder()
@@ -3719,7 +3728,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkCommitListRequest request =
    *       FetchGitRepositoryLinkCommitListRequest.newBuilder()
@@ -3765,7 +3774,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -3806,7 +3815,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -3848,7 +3857,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkFileBlameRequest request =
    *       FetchGitRepositoryLinkFileBlameRequest.newBuilder()
@@ -3885,7 +3894,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkFileBlameRequest request =
    *       FetchGitRepositoryLinkFileBlameRequest.newBuilder()
@@ -3922,7 +3931,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -3959,7 +3968,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -3996,7 +4005,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkPullRequestRequest request =
    *       FetchGitRepositoryLinkPullRequestRequest.newBuilder()
@@ -4029,7 +4038,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkPullRequestRequest request =
    *       FetchGitRepositoryLinkPullRequestRequest.newBuilder()
@@ -4062,7 +4071,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -4103,7 +4112,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -4145,7 +4154,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AddGitRepositoryLinkPullRequestCommentRequest request =
    *       AddGitRepositoryLinkPullRequestCommentRequest.newBuilder()
@@ -4180,7 +4189,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AddGitRepositoryLinkPullRequestCommentRequest request =
    *       AddGitRepositoryLinkPullRequestCommentRequest.newBuilder()
@@ -4216,7 +4225,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -4259,7 +4268,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -4301,7 +4310,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AddGitRepositoryLinkPullRequestReviewCommentRequest request =
    *       AddGitRepositoryLinkPullRequestReviewCommentRequest.newBuilder()
@@ -4337,7 +4346,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AddGitRepositoryLinkPullRequestReviewCommentRequest request =
    *       AddGitRepositoryLinkPullRequestReviewCommentRequest.newBuilder()
@@ -4375,7 +4384,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -4412,7 +4421,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -4449,7 +4458,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ModifyGitRepositoryLinkPullRequestRequest request =
    *       ModifyGitRepositoryLinkPullRequestRequest.newBuilder()
@@ -4485,7 +4494,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ModifyGitRepositoryLinkPullRequestRequest request =
    *       ModifyGitRepositoryLinkPullRequestRequest.newBuilder()
@@ -4521,7 +4530,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -4557,7 +4566,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -4592,7 +4601,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkPullRequestListRequest request =
    *       FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
@@ -4630,7 +4639,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkPullRequestListRequest request =
    *       FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
@@ -4671,7 +4680,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRepositoryLinkPullRequestListRequest request =
    *       FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
@@ -4717,7 +4726,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AccountConnector element :
@@ -4750,7 +4759,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AccountConnector element :
@@ -4780,7 +4789,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListAccountConnectorsRequest request =
    *       ListAccountConnectorsRequest.newBuilder()
@@ -4816,7 +4825,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListAccountConnectorsRequest request =
    *       ListAccountConnectorsRequest.newBuilder()
@@ -4851,7 +4860,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListAccountConnectorsRequest request =
    *       ListAccountConnectorsRequest.newBuilder()
@@ -4893,7 +4902,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -4923,7 +4932,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -4951,7 +4960,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetAccountConnectorRequest request =
    *       GetAccountConnectorRequest.newBuilder()
@@ -4981,7 +4990,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetAccountConnectorRequest request =
    *       GetAccountConnectorRequest.newBuilder()
@@ -5012,7 +5021,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AccountConnector accountConnector = AccountConnector.newBuilder().build();
@@ -5054,7 +5063,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AccountConnector accountConnector = AccountConnector.newBuilder().build();
@@ -5096,7 +5105,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateAccountConnectorRequest request =
    *       CreateAccountConnectorRequest.newBuilder()
@@ -5129,7 +5138,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateAccountConnectorRequest request =
    *       CreateAccountConnectorRequest.newBuilder()
@@ -5162,7 +5171,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateAccountConnectorRequest request =
    *       CreateAccountConnectorRequest.newBuilder()
@@ -5195,7 +5204,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnector accountConnector = AccountConnector.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5229,7 +5238,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateAccountConnectorRequest request =
    *       UpdateAccountConnectorRequest.newBuilder()
@@ -5262,7 +5271,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateAccountConnectorRequest request =
    *       UpdateAccountConnectorRequest.newBuilder()
@@ -5295,7 +5304,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateAccountConnectorRequest request =
    *       UpdateAccountConnectorRequest.newBuilder()
@@ -5328,7 +5337,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -5359,7 +5368,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -5387,7 +5396,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteAccountConnectorRequest request =
    *       DeleteAccountConnectorRequest.newBuilder()
@@ -5422,7 +5431,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteAccountConnectorRequest request =
    *       DeleteAccountConnectorRequest.newBuilder()
@@ -5457,7 +5466,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteAccountConnectorRequest request =
    *       DeleteAccountConnectorRequest.newBuilder()
@@ -5492,7 +5501,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -5524,7 +5533,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -5553,7 +5562,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchAccessTokenRequest request =
    *       FetchAccessTokenRequest.newBuilder()
@@ -5583,7 +5592,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchAccessTokenRequest request =
    *       FetchAccessTokenRequest.newBuilder()
@@ -5614,7 +5623,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName parent =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -5644,7 +5653,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -5673,7 +5682,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -5709,7 +5718,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -5744,7 +5753,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -5786,7 +5795,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UserName name = UserName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]", "[USER]");
    *   developerConnectClient.deleteUserAsync(name).get();
@@ -5813,7 +5822,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       UserName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]", "[USER]").toString();
@@ -5840,7 +5849,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -5874,7 +5883,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -5908,7 +5917,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -5940,7 +5949,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -5968,7 +5977,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -5995,7 +6004,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchSelfRequest request =
    *       FetchSelfRequest.newBuilder()
@@ -6025,7 +6034,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchSelfRequest request =
    *       FetchSelfRequest.newBuilder()
@@ -6054,7 +6063,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -6083,7 +6092,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -6110,7 +6119,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteSelfRequest request =
    *       DeleteSelfRequest.newBuilder()
@@ -6141,7 +6150,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteSelfRequest request =
    *       DeleteSelfRequest.newBuilder()
@@ -6172,7 +6181,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteSelfRequest request =
    *       DeleteSelfRequest.newBuilder()
@@ -6201,7 +6210,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -6232,7 +6241,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -6261,7 +6270,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   StartOAuthRequest request =
    *       StartOAuthRequest.newBuilder()
@@ -6291,7 +6300,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   StartOAuthRequest request =
    *       StartOAuthRequest.newBuilder()
@@ -6321,7 +6330,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -6352,7 +6361,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -6381,7 +6390,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FinishOAuthRequest request =
    *       FinishOAuthRequest.newBuilder()
@@ -6411,7 +6420,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FinishOAuthRequest request =
    *       FinishOAuthRequest.newBuilder()
@@ -6447,7 +6456,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6486,7 +6495,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6526,7 +6535,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6566,7 +6575,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = developerConnectClient.getLocation(request);
@@ -6591,7 +6600,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = developerConnectClient.getLocationCallable().futureCall(request);

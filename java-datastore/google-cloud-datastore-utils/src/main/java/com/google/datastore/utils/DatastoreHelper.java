@@ -311,6 +311,7 @@ public final class DatastoreHelper {
       GenericUrl projectIdUrl =
           new GenericUrl("http://metadata/computeMetadata/v1/project/project-id");
       HttpRequest request = transport.createRequestFactory().buildGetRequest(projectIdUrl);
+      request.setFollowRedirects(false);
       request.getHeaders().set("Metadata-Flavor", "Google");
       String result = request.execute().parseAsString();
       projectIdFromComputeEngine.set(result);

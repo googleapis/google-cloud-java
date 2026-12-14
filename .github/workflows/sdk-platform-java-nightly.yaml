@@ -76,6 +76,8 @@ jobs:
           java-version: 8
           distribution: temurin
           cache: maven
+          # Preserve the GCS Maven Central mirror settings.xml written by .kokoro/build.sh.
+          overwrite-settings: false
       - run: mvn -version
       - name: Test with Java 8
         # Direct goal invocation ("surefire:test") prevents recompiling tests

@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
  *   SpaceName parent = SpaceName.of("[SPACE]");
  *   Message message = Message.newBuilder().build();
@@ -1245,8 +1245,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ChatServiceSettings to
  * create(). For example:
@@ -1258,12 +1259,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ChatServiceSettings chatServiceSettings =
  *     ChatServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chatServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1273,10 +1277,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ChatServiceSettings chatServiceSettings =
  *     ChatServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chatServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1287,9 +1294,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ChatServiceSettings chatServiceSettings = ChatServiceSettings.newHttpJsonBuilder().build();
  * ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chatServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1391,7 +1400,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   Message message = Message.newBuilder().build();
@@ -1476,7 +1485,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   Message message = Message.newBuilder().build();
@@ -1560,7 +1569,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMessageRequest request =
    *       CreateMessageRequest.newBuilder()
@@ -1630,7 +1639,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMessageRequest request =
    *       CreateMessageRequest.newBuilder()
@@ -1684,7 +1693,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   for (Message element : chatServiceClient.listMessages(parent).iterateAll()) {
@@ -1737,7 +1746,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   for (Message element : chatServiceClient.listMessages(parent).iterateAll()) {
@@ -1787,7 +1796,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagesRequest request =
    *       ListMessagesRequest.newBuilder()
@@ -1844,7 +1853,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagesRequest request =
    *       ListMessagesRequest.newBuilder()
@@ -1901,7 +1910,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagesRequest request =
    *       ListMessagesRequest.newBuilder()
@@ -1970,7 +1979,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   for (Membership element : chatServiceClient.listMemberships(parent).iterateAll()) {
@@ -2029,7 +2038,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   for (Membership element : chatServiceClient.listMemberships(parent).iterateAll()) {
@@ -2085,7 +2094,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -2148,7 +2157,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -2212,7 +2221,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -2276,7 +2285,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MembershipName name = MembershipName.of("[SPACE]", "[MEMBER]");
    *   Membership response = chatServiceClient.getMembership(name);
@@ -2330,7 +2339,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MembershipName.of("[SPACE]", "[MEMBER]").toString();
    *   Membership response = chatServiceClient.getMembership(name);
@@ -2383,7 +2392,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -2432,7 +2441,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -2482,7 +2491,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName name = MessageName.of("[SPACE]", "[MESSAGE]");
    *   Message response = chatServiceClient.getMessage(name);
@@ -2535,7 +2544,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   Message response = chatServiceClient.getMessage(name);
@@ -2587,7 +2596,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMessageRequest request =
    *       GetMessageRequest.newBuilder()
@@ -2638,7 +2647,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMessageRequest request =
    *       GetMessageRequest.newBuilder()
@@ -2685,7 +2694,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Message message = Message.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2742,7 +2751,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMessageRequest request =
    *       UpdateMessageRequest.newBuilder()
@@ -2791,7 +2800,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMessageRequest request =
    *       UpdateMessageRequest.newBuilder()
@@ -2837,7 +2846,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName name = MessageName.of("[SPACE]", "[MESSAGE]");
    *   chatServiceClient.deleteMessage(name);
@@ -2885,7 +2894,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   chatServiceClient.deleteMessage(name);
@@ -2932,7 +2941,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMessageRequest request =
    *       DeleteMessageRequest.newBuilder()
@@ -2978,7 +2987,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMessageRequest request =
    *       DeleteMessageRequest.newBuilder()
@@ -3028,7 +3037,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   String filter = "filter-1274492040";
@@ -3168,7 +3177,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   String filter = "filter-1274492040";
@@ -3304,7 +3313,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchMessagesRequest request =
    *       SearchMessagesRequest.newBuilder()
@@ -3361,7 +3370,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchMessagesRequest request =
    *       SearchMessagesRequest.newBuilder()
@@ -3419,7 +3428,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchMessagesRequest request =
    *       SearchMessagesRequest.newBuilder()
@@ -3471,7 +3480,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   AttachmentName name = AttachmentName.of("[SPACE]", "[MESSAGE]", "[ATTACHMENT]");
    *   Attachment response = chatServiceClient.getAttachment(name);
@@ -3509,7 +3518,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = AttachmentName.of("[SPACE]", "[MESSAGE]", "[ATTACHMENT]").toString();
    *   Attachment response = chatServiceClient.getAttachment(name);
@@ -3546,7 +3555,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetAttachmentRequest request =
    *       GetAttachmentRequest.newBuilder()
@@ -3584,7 +3593,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetAttachmentRequest request =
    *       GetAttachmentRequest.newBuilder()
@@ -3625,7 +3634,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UploadAttachmentRequest request =
    *       UploadAttachmentRequest.newBuilder()
@@ -3668,7 +3677,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UploadAttachmentRequest request =
    *       UploadAttachmentRequest.newBuilder()
@@ -3717,7 +3726,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   for (Space element : chatServiceClient.listSpaces().iterateAll()) {
    *     // doThingsWith(element);
@@ -3763,7 +3772,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -3814,7 +3823,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -3864,7 +3873,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -3923,7 +3932,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   for (Space element : chatServiceClient.searchSpaces().iterateAll()) {
    *     // doThingsWith(element);
@@ -3971,7 +3980,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchSpacesRequest request =
    *       SearchSpacesRequest.newBuilder()
@@ -4026,7 +4035,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchSpacesRequest request =
    *       SearchSpacesRequest.newBuilder()
@@ -4081,7 +4090,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchSpacesRequest request =
    *       SearchSpacesRequest.newBuilder()
@@ -4147,7 +4156,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   Space response = chatServiceClient.getSpace(name);
@@ -4201,7 +4210,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   Space response = chatServiceClient.getSpace(name);
@@ -4254,7 +4263,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -4309,7 +4318,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -4374,7 +4383,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   Space response = chatServiceClient.createSpace(space);
@@ -4444,7 +4453,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -4510,7 +4519,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -4586,7 +4595,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SetUpSpaceRequest request =
    *       SetUpSpaceRequest.newBuilder()
@@ -4664,7 +4673,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SetUpSpaceRequest request =
    *       SetUpSpaceRequest.newBuilder()
@@ -4720,7 +4729,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4832,7 +4841,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -4889,7 +4898,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -4937,7 +4946,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   chatServiceClient.deleteSpace(name);
@@ -4984,7 +4993,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   chatServiceClient.deleteSpace(name);
@@ -5030,7 +5039,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -5078,7 +5087,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -5117,7 +5126,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CompleteImportSpaceRequest request =
    *       CompleteImportSpaceRequest.newBuilder()
@@ -5156,7 +5165,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CompleteImportSpaceRequest request =
    *       CompleteImportSpaceRequest.newBuilder()
@@ -5208,7 +5217,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindDirectMessageRequest request =
    *       FindDirectMessageRequest.newBuilder().setName("name3373707").build();
@@ -5257,7 +5266,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindDirectMessageRequest request =
    *       FindDirectMessageRequest.newBuilder().setName("name3373707").build();
@@ -5300,7 +5309,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindGroupChatsRequest request =
    *       FindGroupChatsRequest.newBuilder()
@@ -5351,7 +5360,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindGroupChatsRequest request =
    *       FindGroupChatsRequest.newBuilder()
@@ -5402,7 +5411,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindGroupChatsRequest request =
    *       FindGroupChatsRequest.newBuilder()
@@ -5478,7 +5487,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   Membership membership = Membership.newBuilder().build();
@@ -5571,7 +5580,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   Membership membership = Membership.newBuilder().build();
@@ -5661,7 +5670,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -5727,7 +5736,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -5776,7 +5785,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Membership membership = Membership.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5831,7 +5840,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -5880,7 +5889,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -5938,7 +5947,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MembershipName name = MembershipName.of("[SPACE]", "[MEMBER]");
    *   Membership response = chatServiceClient.deleteMembership(name);
@@ -6004,7 +6013,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MembershipName.of("[SPACE]", "[MEMBER]").toString();
    *   Membership response = chatServiceClient.deleteMembership(name);
@@ -6069,7 +6078,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -6126,7 +6135,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -6166,7 +6175,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName parent = MessageName.of("[SPACE]", "[MESSAGE]");
    *   Reaction reaction = Reaction.newBuilder().build();
@@ -6210,7 +6219,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   Reaction reaction = Reaction.newBuilder().build();
@@ -6251,7 +6260,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateReactionRequest request =
    *       CreateReactionRequest.newBuilder()
@@ -6291,7 +6300,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateReactionRequest request =
    *       CreateReactionRequest.newBuilder()
@@ -6330,7 +6339,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName parent = MessageName.of("[SPACE]", "[MESSAGE]");
    *   for (Reaction element : chatServiceClient.listReactions(parent).iterateAll()) {
@@ -6373,7 +6382,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   for (Reaction element : chatServiceClient.listReactions(parent).iterateAll()) {
@@ -6413,7 +6422,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListReactionsRequest request =
    *       ListReactionsRequest.newBuilder()
@@ -6457,7 +6466,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListReactionsRequest request =
    *       ListReactionsRequest.newBuilder()
@@ -6502,7 +6511,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListReactionsRequest request =
    *       ListReactionsRequest.newBuilder()
@@ -6551,7 +6560,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ReactionName name = ReactionName.of("[SPACE]", "[MESSAGE]", "[REACTION]");
    *   chatServiceClient.deleteReaction(name);
@@ -6589,7 +6598,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = ReactionName.of("[SPACE]", "[MESSAGE]", "[REACTION]").toString();
    *   chatServiceClient.deleteReaction(name);
@@ -6626,7 +6635,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteReactionRequest request =
    *       DeleteReactionRequest.newBuilder()
@@ -6664,7 +6673,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteReactionRequest request =
    *       DeleteReactionRequest.newBuilder()
@@ -6703,7 +6712,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   for (MessagePin element : chatServiceClient.listMessagePins(parent).iterateAll()) {
@@ -6747,7 +6756,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   for (MessagePin element : chatServiceClient.listMessagePins(parent).iterateAll()) {
@@ -6788,7 +6797,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagePinsRequest request =
    *       ListMessagePinsRequest.newBuilder()
@@ -6832,7 +6841,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagePinsRequest request =
    *       ListMessagePinsRequest.newBuilder()
@@ -6877,7 +6886,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagePinsRequest request =
    *       ListMessagePinsRequest.newBuilder()
@@ -6925,7 +6934,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   MessagePin messagePin = MessagePin.newBuilder().build();
@@ -6966,7 +6975,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   MessagePin messagePin = MessagePin.newBuilder().build();
@@ -7004,7 +7013,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMessagePinRequest request =
    *       CreateMessagePinRequest.newBuilder()
@@ -7041,7 +7050,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMessagePinRequest request =
    *       CreateMessagePinRequest.newBuilder()
@@ -7078,7 +7087,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessagePinName name = MessagePinName.of("[SPACE]", "[MESSAGE_PIN]");
    *   chatServiceClient.deleteMessagePin(name);
@@ -7114,7 +7123,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MessagePinName.of("[SPACE]", "[MESSAGE_PIN]").toString();
    *   chatServiceClient.deleteMessagePin(name);
@@ -7149,7 +7158,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMessagePinRequest request =
    *       DeleteMessagePinRequest.newBuilder()
@@ -7185,7 +7194,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMessagePinRequest request =
    *       DeleteMessagePinRequest.newBuilder()
@@ -7224,7 +7233,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CustomEmoji customEmoji = CustomEmoji.newBuilder().build();
    *   CustomEmoji response = chatServiceClient.createCustomEmoji(customEmoji);
@@ -7263,7 +7272,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateCustomEmojiRequest request =
    *       CreateCustomEmojiRequest.newBuilder()
@@ -7303,7 +7312,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateCustomEmojiRequest request =
    *       CreateCustomEmojiRequest.newBuilder()
@@ -7344,7 +7353,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CustomEmojiName name = CustomEmojiName.of("[CUSTOM_EMOJI]");
    *   CustomEmoji response = chatServiceClient.getCustomEmoji(name);
@@ -7388,7 +7397,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = CustomEmojiName.of("[CUSTOM_EMOJI]").toString();
    *   CustomEmoji response = chatServiceClient.getCustomEmoji(name);
@@ -7431,7 +7440,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetCustomEmojiRequest request =
    *       GetCustomEmojiRequest.newBuilder()
@@ -7472,7 +7481,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetCustomEmojiRequest request =
    *       GetCustomEmojiRequest.newBuilder()
@@ -7513,7 +7522,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   for (CustomEmoji element : chatServiceClient.listCustomEmojis().iterateAll()) {
    *     // doThingsWith(element);
@@ -7553,7 +7562,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListCustomEmojisRequest request =
    *       ListCustomEmojisRequest.newBuilder()
@@ -7598,7 +7607,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListCustomEmojisRequest request =
    *       ListCustomEmojisRequest.newBuilder()
@@ -7644,7 +7653,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListCustomEmojisRequest request =
    *       ListCustomEmojisRequest.newBuilder()
@@ -7699,7 +7708,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CustomEmojiName name = CustomEmojiName.of("[CUSTOM_EMOJI]");
    *   chatServiceClient.deleteCustomEmoji(name);
@@ -7747,7 +7756,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = CustomEmojiName.of("[CUSTOM_EMOJI]").toString();
    *   chatServiceClient.deleteCustomEmoji(name);
@@ -7792,7 +7801,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteCustomEmojiRequest request =
    *       DeleteCustomEmojiRequest.newBuilder()
@@ -7835,7 +7844,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteCustomEmojiRequest request =
    *       DeleteCustomEmojiRequest.newBuilder()
@@ -7872,7 +7881,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceReadStateName name = SpaceReadStateName.of("[USER]", "[SPACE]");
    *   SpaceReadState response = chatServiceClient.getSpaceReadState(name);
@@ -7918,7 +7927,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceReadStateName.of("[USER]", "[SPACE]").toString();
    *   SpaceReadState response = chatServiceClient.getSpaceReadState(name);
@@ -7961,7 +7970,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceReadStateRequest request =
    *       GetSpaceReadStateRequest.newBuilder()
@@ -7999,7 +8008,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceReadStateRequest request =
    *       GetSpaceReadStateRequest.newBuilder()
@@ -8036,7 +8045,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceReadState spaceReadState = SpaceReadState.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8093,7 +8102,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceReadStateRequest request =
    *       UpdateSpaceReadStateRequest.newBuilder()
@@ -8131,7 +8140,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceReadStateRequest request =
    *       UpdateSpaceReadStateRequest.newBuilder()
@@ -8170,7 +8179,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ThreadReadState threadReadState = ThreadReadState.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8229,7 +8238,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateThreadReadStateRequest request =
    *       UpdateThreadReadStateRequest.newBuilder()
@@ -8267,7 +8276,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateThreadReadStateRequest request =
    *       UpdateThreadReadStateRequest.newBuilder()
@@ -8307,7 +8316,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ThreadReadStateName name = ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]");
    *   ThreadReadState response = chatServiceClient.getThreadReadState(name);
@@ -8355,7 +8364,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]").toString();
    *   ThreadReadState response = chatServiceClient.getThreadReadState(name);
@@ -8401,7 +8410,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetThreadReadStateRequest request =
    *       GetThreadReadStateRequest.newBuilder()
@@ -8439,7 +8448,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetThreadReadStateRequest request =
    *       GetThreadReadStateRequest.newBuilder()
@@ -8479,7 +8488,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   AvailabilityName name = AvailabilityName.of("[USER]");
    *   Availability response = chatServiceClient.getAvailability(name);
@@ -8522,7 +8531,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = AvailabilityName.of("[USER]").toString();
    *   Availability response = chatServiceClient.getAvailability(name);
@@ -8564,7 +8573,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetAvailabilityRequest request =
    *       GetAvailabilityRequest.newBuilder()
@@ -8603,7 +8612,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetAvailabilityRequest request =
    *       GetAvailabilityRequest.newBuilder()
@@ -8644,7 +8653,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MarkAsActiveRequest request =
    *       MarkAsActiveRequest.newBuilder()
@@ -8685,7 +8694,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MarkAsActiveRequest request =
    *       MarkAsActiveRequest.newBuilder()
@@ -8723,7 +8732,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MarkAsAwayRequest request =
    *       MarkAsAwayRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
@@ -8760,7 +8769,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MarkAsAwayRequest request =
    *       MarkAsAwayRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
@@ -8797,7 +8806,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MarkAsDoNotDisturbRequest request =
    *       MarkAsDoNotDisturbRequest.newBuilder()
@@ -8837,7 +8846,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MarkAsDoNotDisturbRequest request =
    *       MarkAsDoNotDisturbRequest.newBuilder()
@@ -8875,7 +8884,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Availability availability = Availability.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8918,7 +8927,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateAvailabilityRequest request =
    *       UpdateAvailabilityRequest.newBuilder()
@@ -8957,7 +8966,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateAvailabilityRequest request =
    *       UpdateAvailabilityRequest.newBuilder()
@@ -9025,7 +9034,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceEventName name = SpaceEventName.of("[SPACE]", "[SPACE_EVENT]");
    *   SpaceEvent response = chatServiceClient.getSpaceEvent(name);
@@ -9092,7 +9101,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceEventName.of("[SPACE]", "[SPACE_EVENT]").toString();
    *   SpaceEvent response = chatServiceClient.getSpaceEvent(name);
@@ -9158,7 +9167,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceEventRequest request =
    *       GetSpaceEventRequest.newBuilder()
@@ -9225,7 +9234,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceEventRequest request =
    *       GetSpaceEventRequest.newBuilder()
@@ -9289,7 +9298,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   String filter = "filter-1274492040";
@@ -9392,7 +9401,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   String filter = "filter-1274492040";
@@ -9491,7 +9500,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpaceEventsRequest request =
    *       ListSpaceEventsRequest.newBuilder()
@@ -9561,7 +9570,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpaceEventsRequest request =
    *       ListSpaceEventsRequest.newBuilder()
@@ -9632,7 +9641,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpaceEventsRequest request =
    *       ListSpaceEventsRequest.newBuilder()
@@ -9681,7 +9690,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceNotificationSettingName name = SpaceNotificationSettingName.of("[USER]", "[SPACE]");
    *   SpaceNotificationSetting response = chatServiceClient.getSpaceNotificationSetting(name);
@@ -9723,7 +9732,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceNotificationSettingName.of("[USER]", "[SPACE]").toString();
    *   SpaceNotificationSetting response = chatServiceClient.getSpaceNotificationSetting(name);
@@ -9762,7 +9771,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceNotificationSettingRequest request =
    *       GetSpaceNotificationSettingRequest.newBuilder()
@@ -9799,7 +9808,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceNotificationSettingRequest request =
    *       GetSpaceNotificationSettingRequest.newBuilder()
@@ -9837,7 +9846,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceNotificationSetting spaceNotificationSetting =
    *       SpaceNotificationSetting.newBuilder().build();
@@ -9885,7 +9894,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceNotificationSettingRequest request =
    *       UpdateSpaceNotificationSettingRequest.newBuilder()
@@ -9924,7 +9933,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceNotificationSettingRequest request =
    *       UpdateSpaceNotificationSettingRequest.newBuilder()
@@ -9964,7 +9973,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UserName parent = UserName.of("[USER]");
    *   Section section = Section.newBuilder().build();
@@ -10007,7 +10016,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = UserName.of("[USER]").toString();
    *   Section section = Section.newBuilder().build();
@@ -10047,7 +10056,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSectionRequest request =
    *       CreateSectionRequest.newBuilder()
@@ -10086,7 +10095,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSectionRequest request =
    *       CreateSectionRequest.newBuilder()
@@ -10127,7 +10136,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionName name = SectionName.of("[USER]", "[SECTION]");
    *   chatServiceClient.deleteSection(name);
@@ -10168,7 +10177,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SectionName.of("[USER]", "[SECTION]").toString();
    *   chatServiceClient.deleteSection(name);
@@ -10208,7 +10217,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSectionRequest request =
    *       DeleteSectionRequest.newBuilder()
@@ -10249,7 +10258,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSectionRequest request =
    *       DeleteSectionRequest.newBuilder()
@@ -10284,7 +10293,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Section section = Section.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10323,7 +10332,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSectionRequest request =
    *       UpdateSectionRequest.newBuilder()
@@ -10360,7 +10369,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSectionRequest request =
    *       UpdateSectionRequest.newBuilder()
@@ -10398,7 +10407,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UserName parent = UserName.of("[USER]");
    *   for (Section element : chatServiceClient.listSections(parent).iterateAll()) {
@@ -10445,7 +10454,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = UserName.of("[USER]").toString();
    *   for (Section element : chatServiceClient.listSections(parent).iterateAll()) {
@@ -10489,7 +10498,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionsRequest request =
    *       ListSectionsRequest.newBuilder()
@@ -10531,7 +10540,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionsRequest request =
    *       ListSectionsRequest.newBuilder()
@@ -10573,7 +10582,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionsRequest request =
    *       ListSectionsRequest.newBuilder()
@@ -10619,7 +10628,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   PositionSectionRequest request =
    *       PositionSectionRequest.newBuilder()
@@ -10655,7 +10664,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   PositionSectionRequest request =
    *       PositionSectionRequest.newBuilder()
@@ -10695,7 +10704,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionName parent = SectionName.of("[USER]", "[SECTION]");
    *   for (SectionItem element : chatServiceClient.listSectionItems(parent).iterateAll()) {
@@ -10741,7 +10750,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SectionName.of("[USER]", "[SECTION]").toString();
    *   for (SectionItem element : chatServiceClient.listSectionItems(parent).iterateAll()) {
@@ -10785,7 +10794,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionItemsRequest request =
    *       ListSectionItemsRequest.newBuilder()
@@ -10829,7 +10838,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionItemsRequest request =
    *       ListSectionItemsRequest.newBuilder()
@@ -10874,7 +10883,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionItemsRequest request =
    *       ListSectionItemsRequest.newBuilder()
@@ -10924,7 +10933,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionItemName name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]");
    *   SectionName targetSection = SectionName.of("[USER]", "[SECTION]");
@@ -10968,7 +10977,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionItemName name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]");
    *   String targetSection = SectionName.of("[USER]", "[SECTION]").toString();
@@ -11012,7 +11021,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]").toString();
    *   SectionName targetSection = SectionName.of("[USER]", "[SECTION]");
@@ -11056,7 +11065,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]").toString();
    *   String targetSection = SectionName.of("[USER]", "[SECTION]").toString();
@@ -11096,7 +11105,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MoveSectionItemRequest request =
    *       MoveSectionItemRequest.newBuilder()
@@ -11134,7 +11143,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MoveSectionItemRequest request =
    *       MoveSectionItemRequest.newBuilder()
@@ -11176,7 +11185,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ReplaceMessageCardsRequest request =
    *       ReplaceMessageCardsRequest.newBuilder()
@@ -11217,7 +11226,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ReplaceMessageCardsRequest request =
    *       ReplaceMessageCardsRequest.newBuilder()

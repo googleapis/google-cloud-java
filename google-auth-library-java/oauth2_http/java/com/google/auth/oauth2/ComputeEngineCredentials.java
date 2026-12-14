@@ -571,7 +571,11 @@ public class ComputeEngineCredentials extends GoogleCredentials
   }
 
   private HttpRequest buildMetadataRequest(String url) throws IOException {
-    return transportFactory.create().createRequestFactory().buildGetRequest(new GenericUrl(url));
+    return transportFactory
+        .create()
+        .createRequestFactory()
+        .buildGetRequest(new GenericUrl(url))
+        .setFollowRedirects(false);
   }
 
   private HttpRequest buildBoundTokenRequest(String url, String boundTokenPayload)
@@ -583,7 +587,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
     return transportFactory
         .create()
         .createRequestFactory()
-        .buildPostRequest(new GenericUrl(url), content);
+        .buildPostRequest(new GenericUrl(url), content)
+        .setFollowRedirects(false);
   }
 
   private HttpResponse getMetadataResponse(
@@ -723,7 +728,11 @@ public class ComputeEngineCredentials extends GoogleCredentials
     for (int i = 1; i <= MAX_COMPUTE_PING_TRIES; ++i) {
       try {
         HttpRequest request =
-            transportFactory.create().createRequestFactory().buildGetRequest(tokenUrl);
+            transportFactory
+                .create()
+                .createRequestFactory()
+                .buildGetRequest(tokenUrl)
+                .setFollowRedirects(false);
         // Disable automatic logging by google-http-java-client. This is a ping request
         // and does not need to be logged by LoggingUtils.
         request.setLoggingEnabled(false);
@@ -747,7 +756,7 @@ public class ComputeEngineCredentials extends GoogleCredentials
       } catch (IOException e) {
         if (e instanceof HttpResponseException) {
           int statusCode = ((HttpResponseException) e).getStatusCode();
-          if (statusCode >= 400 && statusCode < 500) {
+          if (HttpStatusCodes.isRedirect(statusCode) || (statusCode >= 400 && statusCode < 500)) {
             return false;
           }
         }
