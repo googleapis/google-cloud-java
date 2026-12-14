@@ -175,14 +175,14 @@ public class HttpStorageRpc implements StorageRpc {
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    if (options instanceof HttpStorageOptions) {
-      HttpStorageOptions httpOptions = (HttpStorageOptions) options;
+    HttpStorageOptions httpOptions =
+        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
+    HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    if (httpOptions != null) {
       initializer = httpOptions.decorateWithMetrics(initializer);
-      batchRequestInitializer =
-          httpOptions.decorateWithMetrics(censusHttpModule.getHttpRequestInitializer(null));
-    } else {
-      batchRequestInitializer = censusHttpModule.getHttpRequestInitializer(null);
+      batchInitializer = httpOptions.decorateWithMetrics(batchInitializer);
     }
+    batchRequestInitializer = batchInitializer;
     String host = options.getHost();
     Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)
@@ -224,12 +224,13 @@ public class HttpStorageRpc implements StorageRpc {
             headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
           }
         };
-    signedUrlRequestFactory =
-        transport.createRequestFactory(
-            new InvocationIdInitializer(
-                censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
-                applicationName,
-                tm));
+    HttpRequestInitializer signedUrlFactoryInitializer =
+        new InvocationIdInitializer(
+            censusHttpModule.getHttpRequestInitializer(signedUrlInitializer), applicationName, tm);
+    if (httpOptions != null) {
+      signedUrlFactoryInitializer = httpOptions.decorateWithMetrics(signedUrlFactoryInitializer);
+    }
+    signedUrlRequestFactory = transport.createRequestFactory(signedUrlFactoryInitializer);
   }
 
   /**
