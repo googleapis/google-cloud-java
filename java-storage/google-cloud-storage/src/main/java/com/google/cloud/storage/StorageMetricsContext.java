@@ -528,7 +528,7 @@ final class StorageMetricsContext {
 
   private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
     LongHistogram responseBodySize = metrics.getResponseBodySize();
-    if (responseBodySize != null && "ReadObject".equals(operationName)) {
+    if (responseBodySize != null && READ_OBJECT_OPERATION.equals(operationName)) {
       responseBodySize.record(responseBytes.get(), bodySizeAttributes);
     }
   }
@@ -634,7 +634,7 @@ final class StorageMetricsContext {
     return callContext.withCallOptions(attach(callContext.getCallOptions()));
   }
 
-  void resetHttpResponseReceived() {
+  void resetHttpAttemptState() {
     httpResponseReceived.set(false);
     httpRequestInitFailed.set(false);
   }

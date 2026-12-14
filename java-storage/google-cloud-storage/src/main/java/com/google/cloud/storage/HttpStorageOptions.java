@@ -185,7 +185,7 @@ public class HttpStorageOptions extends StorageOptions {
     if (metrics == null) {
       return initializer;
     }
-    return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
+    return new StorageHttpMetricsInterceptor(initializer, metrics, metrics.getClock());
   }
 
   @InternalApi

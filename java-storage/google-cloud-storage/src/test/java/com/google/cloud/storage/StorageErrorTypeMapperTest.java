@@ -763,6 +763,10 @@ public final class StorageErrorTypeMapperTest {
         .isTrue();
     assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(new ConnectException("refused")))
         .isFalse();
+    assertThat(
+            StorageErrorTypeMapper.hasSocketTimeoutCause(
+                new SocketTimeoutException("connect timed out")))
+        .isFalse();
 
     Throwable deep = new SocketTimeoutException("too deep");
     for (int i = 0; i < 25; i++) {

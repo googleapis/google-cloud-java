@@ -2255,7 +2255,7 @@ public final class StorageHttpMetricsInterceptorTest {
             request.setInterceptor(
                 req -> {
                   // Simulate 5.0s spent refreshing credentials before request execution.
-                  clock.advanceNanos(5_000_000_000L);
+                  clock.advance(5_000_000_000L);
                 });
     StorageHttpMetricsInterceptor interceptor =
         new StorageHttpMetricsInterceptor(authSimulatingDelegate, debug, clock);
@@ -2266,7 +2266,7 @@ public final class StorageHttpMetricsInterceptorTest {
             return new MockLowLevelHttpRequest() {
               @Override
               public LowLevelHttpResponse execute() throws IOException {
-                clock.advanceNanos(300_000_000L);
+                clock.advance(300_000_000L);
                 throw new SocketTimeoutException("read timed out");
               }
             };
@@ -2299,7 +2299,7 @@ public final class StorageHttpMetricsInterceptorTest {
         request -> {
           if (initCalls.incrementAndGet() == 1) {
             // Simulate ComputeEngineCredentials metadata server timeout during initialize().
-            clock.advanceNanos(5_000_000_000L);
+            clock.advance(5_000_000_000L);
             throw new SocketTimeoutException("metadata server timed out");
           }
         };
@@ -2312,7 +2312,7 @@ public final class StorageHttpMetricsInterceptorTest {
             return new MockLowLevelHttpRequest() {
               @Override
               public LowLevelHttpResponse execute() throws IOException {
-                clock.advanceNanos(300_000_000L);
+                clock.advance(300_000_000L);
                 throw new SocketTimeoutException("gcs read timed out");
               }
             };
@@ -2352,7 +2352,7 @@ public final class StorageHttpMetricsInterceptorTest {
         request ->
             request.setInterceptor(
                 req -> {
-                  clock.advanceNanos(5_000_000_000L);
+                  clock.advance(5_000_000_000L);
                   throw new SocketTimeoutException("token endpoint timed out");
                 });
     StorageHttpMetricsInterceptor interceptor =
@@ -2389,7 +2389,7 @@ public final class StorageHttpMetricsInterceptorTest {
               .buildGetRequest(
                   new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/b/o/o"));
       req.execute().disconnect();
-      clock.advanceNanos(250_000_000L);
+      clock.advance(250_000_000L);
       ctx.recordHttpReadStallIfTimeout(new SocketTimeoutException("mid-stream stall"));
     }
 

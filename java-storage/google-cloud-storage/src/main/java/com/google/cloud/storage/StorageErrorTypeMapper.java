@@ -149,8 +149,8 @@ final class StorageErrorTypeMapper {
 
   /**
    * Returns {@code true} if {@code t} or a cause in its chain (bounded by {@link #MAX_CAUSE_DEPTH})
-   * is a {@link SocketTimeoutException}, stopping before an authentication exception so credential
-   * refresh timeouts are not reported as GCS data stalls.
+   * is a non-connect {@link SocketTimeoutException}, stopping before an authentication exception so
+   * credential refresh and connect timeouts are not reported as GCS data stalls.
    */
   static boolean hasSocketTimeoutCause(@Nullable Throwable t) {
     Throwable current = t;
@@ -160,7 +160,7 @@ final class StorageErrorTypeMapper {
         return false;
       }
       if (current instanceof SocketTimeoutException) {
-        return true;
+        return !isConnectTimeout((SocketTimeoutException) current);
       }
       Throwable next = current.getCause();
       if (next == current) {

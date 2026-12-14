@@ -71,6 +71,12 @@ import org.jspecify.annotations.Nullable;
  * <p>{@code gcp.storage.client.server.unreached} is recorded when an HTTP response arrives without
  * GFE reachability headers (pre-server connection failures are recorded by {@link
  * StorageMetricsContext}).
+ *
+ * <p>When debug metrics are enabled, {@link StorageMetricsContext} resets activity tracking after
+ * request initialization, auth interceptors, and response headers so {@code
+ * gcp.storage.client.stall.duration} measures time since the last received response bytes (or call
+ * start after auth/initialization) on a streaming {@code ReadObject} attempt that was aborted by a
+ * client-side stall timeout.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -149,17 +155,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   public void initialize(HttpRequest request) throws IOException {
     StorageMetricsContext initCtx = StorageMetricsContext.current();
     if (initCtx != null) {
-      initCtx.resetHttpResponseReceived();
+      initCtx.resetHttpAttemptState();
     }
     if (delegate != null) {
-      boolean initialized = false;
       try {
         delegate.initialize(request);
-        initialized = true;
-      } finally {
-        if (!initialized && initCtx != null) {
+      } catch (Throwable t) {
+        if (initCtx != null) {
           initCtx.markHttpRequestInitFailed();
         }
+        throw t;
       }
     }
 
@@ -187,17 +192,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           }
           StorageMetricsContext ctx = StorageMetricsContext.current();
           if (ctx != null) {
-            ctx.resetHttpResponseReceived();
+            ctx.resetHttpAttemptState();
           }
           if (existingExec != null) {
-            boolean intercepted = false;
             try {
               existingExec.intercept(req);
-              intercepted = true;
-            } finally {
-              if (!intercepted && ctx != null) {
+            } catch (Throwable t) {
+              if (ctx != null) {
                 ctx.markHttpRequestInitFailed();
               }
+              throw t;
             }
           }
           if (ctx != null) {

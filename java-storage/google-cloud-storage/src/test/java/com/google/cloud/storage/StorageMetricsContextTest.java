@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.client.http.HttpHeaders;
@@ -30,7 +31,6 @@ import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.StatusCode;
-import com.google.api.services.storage.model.StorageObject;
 import com.google.auth.ServiceAccountSigner.SigningException;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ReadChannel;
@@ -56,7 +56,10 @@ import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.lang.reflect.Field;
 import java.net.ConnectException;
@@ -76,11 +79,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import javax.net.ssl.SSLException;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
@@ -319,9 +322,8 @@ public final class StorageMetricsContextTest {
   }
 
   @Test
-  public void recordAttemptFailure_httpStallDuration_recordsOnlyHttpReadSocketTimeout() {
-    AtomicLong nanos = new AtomicLong(1_000_000_000L);
-    ApiClock clock = fakeClock(nanos);
+  public void recordAttemptFailure_httpStallDuration_ignoresIneligibleCases() {
+    ApiClock clock = fakeClock(new AtomicLong(1_000_000_000L));
     StorageClientMetrics httpDebugMetrics = httpMetrics(true, clock);
     StorageClientMetrics httpStandardMetrics = httpMetrics(false, clock);
     StorageClientMetrics grpcDebugMetrics =
@@ -331,33 +333,86 @@ public final class StorageMetricsContextTest {
             .setClock(clock)
             .setEnableOtelMetrics(true)
             .setEnableOtelDebugMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setMeterProvider(provider)
             .build()
             .getStorageClientMetrics();
 
-    // Negative cases: non-timeout errors, non-ReadObject op, gRPC transport, and debug disabled.
-    StorageMetricsContext httpReadCtx = httpDebugMetrics.createContext("ReadObject");
-    httpReadCtx.recordAttemptFailure(new ConnectException("refused"));
-    httpReadCtx.recordAttemptFailure(new UnknownHostException("dns"));
-    httpReadCtx.recordAttemptFailure(new SSLException("tls"));
-    httpReadCtx.recordAttemptFailure(new StorageException(503, "unavailable"));
+    Object[][] cases = {
+      {
+        "connect error",
+        (Supplier<StorageMetricsContext>) () -> httpDebugMetrics.createContext("ReadObject"),
+        new ConnectException("refused")
+      },
+      {
+        "dns error",
+        (Supplier<StorageMetricsContext>) () -> httpDebugMetrics.createContext("ReadObject"),
+        new UnknownHostException("dns")
+      },
+      {
+        "tls error",
+        (Supplier<StorageMetricsContext>) () -> httpDebugMetrics.createContext("ReadObject"),
+        new SSLException("tls")
+      },
+      {
+        "503 error",
+        (Supplier<StorageMetricsContext>) () -> httpDebugMetrics.createContext("ReadObject"),
+        new StorageException(503, "unavailable")
+      },
+      {
+        "connect timeout",
+        (Supplier<StorageMetricsContext>) () -> httpDebugMetrics.createContext("ReadObject"),
+        new SocketTimeoutException("connect timed out")
+      },
+      {
+        "non-ReadObject op",
+        (Supplier<StorageMetricsContext>) () -> httpDebugMetrics.createContext("GetBucket"),
+        new SocketTimeoutException("bucket timeout")
+      },
+      {
+        "grpc transport",
+        (Supplier<StorageMetricsContext>) () -> grpcDebugMetrics.createContext("ReadObject"),
+        new SocketTimeoutException("grpc socket timeout")
+      },
+      {
+        "debug metrics disabled",
+        (Supplier<StorageMetricsContext>) () -> httpStandardMetrics.createContext("ReadObject"),
+        new SocketTimeoutException("debug off timeout")
+      },
+    };
 
-    StorageMetricsContext httpBucketCtx = httpDebugMetrics.createContext("GetBucket");
-    httpBucketCtx.recordAttemptFailure(new SocketTimeoutException("bucket timeout"));
+    long expectedErrors = 0L;
+    for (Object[] row : cases) {
+      String label = (String) row[0];
+      @SuppressWarnings("unchecked")
+      Supplier<StorageMetricsContext> ctxSupplier = (Supplier<StorageMetricsContext>) row[1];
+      Throwable error = (Throwable) row[2];
 
-    StorageMetricsContext grpcReadCtx = grpcDebugMetrics.createContext("ReadObject");
-    grpcReadCtx.recordAttemptFailure(new SocketTimeoutException("grpc socket timeout"));
+      ctxSupplier.get().recordAttemptFailure(error);
+      expectedErrors++;
 
-    StorageMetricsContext stdReadCtx = httpStandardMetrics.createContext("ReadObject");
-    stdReadCtx.recordAttemptFailure(new SocketTimeoutException("debug off timeout"));
+      Collection<MetricData> collected = reader.collectAllMetrics();
+      assertWithMessage(label)
+          .that(
+              findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
+          .isNull();
+      long actualErrors =
+          collected.stream()
+              .filter(
+                  m -> m.getName().equals(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS))
+              .flatMap(m -> m.getLongSumData().getPoints().stream())
+              .mapToLong(LongPointData::getValue)
+              .sum();
+      assertWithMessage(label).that(actualErrors).isEqualTo(expectedErrors);
+    }
+  }
 
-    assertThat(
-            findMetric(
-                reader.collectAllMetrics(),
-                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
-        .isNull();
+  @Test
+  public void recordAttemptFailure_httpStallDuration_resetsActivityOnAttemptIncrement() {
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    StorageMetricsContext httpReadCtx =
+        httpMetrics(true, fakeClock(nanos)).createContext("ReadObject");
 
-    // Positive case: incrementAttempts resets per-attempt activity baseline.
     nanos.addAndGet(5_000_000_000L);
     httpReadCtx.incrementAttempts();
     nanos.addAndGet(1_500_000_000L);
@@ -665,6 +720,32 @@ public final class StorageMetricsContextTest {
     assertThat(point.getCount()).isEqualTo(4L);
     // 0.6s prior sum + (0.3s + 0.15s + 0.2s) = 1.25s.
     assertThat(point.getSum()).isWithin(0.0001).of(1.25);
+  }
+
+  @Test
+  public void wrapActivityTracking_inputStream_zeroLengthAndEofArrayReadsDoNotMarkActivity()
+      throws IOException {
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    StorageMetricsContext debugCtx =
+        httpMetrics(true, fakeClock(nanos)).createContext("ReadObject");
+    InputStream nonEmpty = debugCtx.wrapActivityTracking(new ByteArrayInputStream(new byte[] {1}));
+    InputStream empty = debugCtx.wrapActivityTracking(new ByteArrayInputStream(new byte[0]));
+
+    nanos.addAndGet(100_000_000L);
+    assertThat(nonEmpty.read(new byte[0])).isEqualTo(0);
+    assertThat(nonEmpty.read(new byte[4], 0, 0)).isEqualTo(0);
+    assertThat(empty.read(new byte[4])).isEqualTo(-1);
+    assertThat(empty.read(new byte[4], 1, 2)).isEqualTo(-1);
+    nanos.addAndGet(200_000_000L);
+    debugCtx.recordHttpReadStallIfTimeout(new SocketTimeoutException("after 0-byte/EOF reads"));
+
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            reader.collectAllMetrics(),
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
+    assertThat(point.getCount()).isEqualTo(1L);
+    // None of the 0-byte or EOF reads reset activity: 0.1s + 0.2s since context creation.
+    assertThat(point.getSum()).isWithin(0.0001).of(0.3);
   }
 
   @Test
@@ -1930,7 +2011,7 @@ public final class StorageMetricsContextTest {
     return metric.getLongSumData().getPoints().iterator().next();
   }
 
-  private static HistogramPointData getSingleHistogramPoint(
+  static HistogramPointData getSingleHistogramPoint(
       Collection<MetricData> collected, String metricName) {
     MetricData metric = findMetric(collected, metricName);
     assertThat(metric).isNotNull();

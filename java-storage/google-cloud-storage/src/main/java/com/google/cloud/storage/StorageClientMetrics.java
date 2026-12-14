@@ -387,6 +387,10 @@ final class StorageClientMetrics implements AutoCloseable {
     return clientAttributes;
   }
 
+  ApiClock getClock() {
+    return clock;
+  }
+
   AttributesBuilder clientAttributesBuilder() {
     return clientAttributes.toBuilder();
   }

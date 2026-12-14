@@ -2317,17 +2317,10 @@ public class StorageImplMetricsTest {
     StorageException thrown = assertThrows(StorageException.class, () -> operation.accept(storage));
     assertThat(thrown.getCause()).isInstanceOf(SocketTimeoutException.class);
 
-    MetricData stallMetric =
-        metricReader.collectAllMetrics().stream()
-            .filter(
-                m ->
-                    m.getName()
-                        .equals(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
-            .findFirst()
-            .orElse(null);
-    assertThat(stallMetric).isNotNull();
-    assertThat(stallMetric.getHistogramData().getPoints()).hasSize(1);
-    HistogramPointData point = stallMetric.getHistogramData().getPoints().iterator().next();
+    HistogramPointData point =
+        StorageMetricsContextTest.getSingleHistogramPoint(
+            metricReader.collectAllMetrics(),
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getSum()).isWithin(0.0001).of(0.6);
   }
