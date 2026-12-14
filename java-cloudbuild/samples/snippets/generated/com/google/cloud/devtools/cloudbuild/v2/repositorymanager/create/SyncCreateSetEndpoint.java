@@ -19,7 +19,6 @@ package com.google.cloud.devtools.cloudbuild.v2.samples;
 // [START cloudbuild_v2_generated_RepositoryManager_Create_SetEndpoint_sync]
 import com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient;
 import com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerSettings;
-import com.google.cloud.devtools.cloudbuild.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     RepositoryManagerSettings repositoryManagerSettings =
         RepositoryManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
     RepositoryManagerClient repositoryManagerClient =
         RepositoryManagerClient.create(repositoryManagerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    repositoryManagerClient.close();
   }
 }
 // [END cloudbuild_v2_generated_RepositoryManager_Create_SetEndpoint_sync]

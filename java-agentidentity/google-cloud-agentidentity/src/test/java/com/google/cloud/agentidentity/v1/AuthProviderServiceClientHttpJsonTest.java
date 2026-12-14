@@ -43,6 +43,7 @@ import com.google.iam.v1.Binding;
 import com.google.iam.v1.GetIamPolicyRequest;
 import com.google.iam.v1.GetPolicyOptions;
 import com.google.iam.v1.Policy;
+import com.google.iam.v1.ResourcePolicyMember;
 import com.google.iam.v1.SetIamPolicyRequest;
 import com.google.iam.v1.TestIamPermissionsRequest;
 import com.google.iam.v1.TestIamPermissionsResponse;
@@ -214,6 +215,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -268,6 +270,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -322,6 +325,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -380,6 +384,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -438,6 +443,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -454,6 +460,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -496,6 +503,7 @@ public class AuthProviderServiceClientHttpJsonTest {
               .setDeleted(true)
               .setExpireTime(Timestamp.newBuilder().build())
               .addAllWorkloadIds(new ArrayList<String>())
+              .setPolicyMember(ResourcePolicyMember.newBuilder().build())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateAuthProvider(authProvider, updateMask);
@@ -600,6 +608,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -654,6 +663,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1503,6 +1513,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1557,6 +1568,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1611,6 +1623,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1665,6 +1678,7 @@ public class AuthProviderServiceClientHttpJsonTest {
             .setDeleted(true)
             .setExpireTime(Timestamp.newBuilder().build())
             .addAllWorkloadIds(new ArrayList<String>())
+            .setPolicyMember(ResourcePolicyMember.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 

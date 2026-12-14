@@ -83,7 +83,6 @@ public class CompanyServiceClientTest {
     Company expectedResponse =
         Company.newBuilder()
             .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-            .setCompanyId(-847673315)
             .setDisplayName("displayName1714148973")
             .setAddress("address-1147692044")
             .setEmail("email96619420")
@@ -140,7 +139,6 @@ public class CompanyServiceClientTest {
     Company expectedResponse =
         Company.newBuilder()
             .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-            .setCompanyId(-847673315)
             .setDisplayName("displayName1714148973")
             .setAddress("address-1147692044")
             .setEmail("email96619420")
@@ -297,7 +295,6 @@ public class CompanyServiceClientTest {
     Company expectedResponse =
         Company.newBuilder()
             .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-            .setCompanyId(-847673315)
             .setDisplayName("displayName1714148973")
             .setAddress("address-1147692044")
             .setEmail("email96619420")
@@ -356,7 +353,6 @@ public class CompanyServiceClientTest {
     Company expectedResponse =
         Company.newBuilder()
             .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-            .setCompanyId(-847673315)
             .setDisplayName("displayName1714148973")
             .setAddress("address-1147692044")
             .setEmail("email96619420")
@@ -503,7 +499,6 @@ public class CompanyServiceClientTest {
     Company expectedResponse =
         Company.newBuilder()
             .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-            .setCompanyId(-847673315)
             .setDisplayName("displayName1714148973")
             .setAddress("address-1147692044")
             .setEmail("email96619420")
@@ -522,7 +517,6 @@ public class CompanyServiceClientTest {
     Company company =
         Company.newBuilder()
             .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-            .setCompanyId(-847673315)
             .setDisplayName("displayName1714148973")
             .setAddress("address-1147692044")
             .setEmail("email96619420")
@@ -567,7 +561,6 @@ public class CompanyServiceClientTest {
       Company company =
           Company.newBuilder()
               .setName(CompanyName.of("[NETWORK_CODE]", "[COMPANY]").toString())
-              .setCompanyId(-847673315)
               .setDisplayName("displayName1714148973")
               .setAddress("address-1147692044")
               .setEmail("email96619420")

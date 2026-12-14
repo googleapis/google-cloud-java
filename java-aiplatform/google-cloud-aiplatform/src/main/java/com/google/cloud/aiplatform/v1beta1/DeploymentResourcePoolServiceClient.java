@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
  *     DeploymentResourcePoolServiceClient.create()) {
  *   DeploymentResourcePoolName name =
@@ -91,7 +91,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDeploymentResourcePoolAsync(CreateDeploymentResourcePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDeploymentResourcePoolAsync(LocationName parent, DeploymentResourcePool deploymentResourcePool, String deploymentResourcePoolId)
  *           <li><p> createDeploymentResourcePoolAsync(String parent, DeploymentResourcePool deploymentResourcePool, String deploymentResourcePoolId)
@@ -150,7 +150,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDeploymentResourcePoolAsync(UpdateDeploymentResourcePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDeploymentResourcePoolAsync(DeploymentResourcePool deploymentResourcePool, FieldMask updateMask)
  *      </ul>
@@ -169,7 +169,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDeploymentResourcePoolAsync(DeleteDeploymentResourcePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDeploymentResourcePoolAsync(DeploymentResourcePoolName name)
  *           <li><p> deleteDeploymentResourcePoolAsync(String name)
@@ -278,8 +278,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DeploymentResourcePoolServiceSettings to create(). For example:
@@ -291,13 +292,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeploymentResourcePoolServiceSettings deploymentResourcePoolServiceSettings =
  *     DeploymentResourcePoolServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
  *     DeploymentResourcePoolServiceClient.create(deploymentResourcePoolServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentResourcePoolServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -307,11 +311,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeploymentResourcePoolServiceSettings deploymentResourcePoolServiceSettings =
  *     DeploymentResourcePoolServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
  *     DeploymentResourcePoolServiceClient.create(deploymentResourcePoolServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentResourcePoolServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -394,7 +401,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -443,7 +450,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -492,7 +499,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   CreateDeploymentResourcePoolRequest request =
@@ -526,7 +533,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   CreateDeploymentResourcePoolRequest request =
@@ -564,7 +571,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   CreateDeploymentResourcePoolRequest request =
@@ -598,7 +605,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeploymentResourcePoolName name =
@@ -632,7 +639,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String name =
@@ -664,7 +671,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetDeploymentResourcePoolRequest request =
@@ -698,7 +705,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetDeploymentResourcePoolRequest request =
@@ -733,7 +740,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -768,7 +775,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -800,7 +807,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListDeploymentResourcePoolsRequest request =
@@ -835,7 +842,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListDeploymentResourcePoolsRequest request =
@@ -872,7 +879,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListDeploymentResourcePoolsRequest request =
@@ -914,7 +921,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeploymentResourcePool deploymentResourcePool = DeploymentResourcePool.newBuilder().build();
@@ -956,7 +963,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   UpdateDeploymentResourcePoolRequest request =
@@ -989,7 +996,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   UpdateDeploymentResourcePoolRequest request =
@@ -1026,7 +1033,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   UpdateDeploymentResourcePoolRequest request =
@@ -1059,7 +1066,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeploymentResourcePoolName name =
@@ -1092,7 +1099,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String name =
@@ -1124,7 +1131,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeleteDeploymentResourcePoolRequest request =
@@ -1157,7 +1164,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeleteDeploymentResourcePoolRequest request =
@@ -1193,7 +1200,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeleteDeploymentResourcePoolRequest request =
@@ -1228,7 +1235,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String deploymentResourcePool = "deploymentResourcePool-1928845137";
@@ -1265,7 +1272,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   QueryDeployedModelsRequest request =
@@ -1300,7 +1307,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   QueryDeployedModelsRequest request =
@@ -1336,7 +1343,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   QueryDeployedModelsRequest request =
@@ -1377,7 +1384,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1412,7 +1419,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1447,7 +1454,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1488,7 +1495,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1514,7 +1521,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1542,7 +1549,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1578,7 +1585,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1613,7 +1620,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1647,7 +1654,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1685,7 +1692,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1724,7 +1731,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   TestIamPermissionsRequest request =

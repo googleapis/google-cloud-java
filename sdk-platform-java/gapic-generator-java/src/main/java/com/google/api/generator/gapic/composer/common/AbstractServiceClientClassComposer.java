@@ -1170,13 +1170,29 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
     return methodDefBuilder
         .setHeaderCommentStatements(
             ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
-                method, sampleDocCode))
+                method,
+                sampleDocCode,
+                toCommentCallableKind(callableMethodKind),
+                ClassNames.getServiceSettingsClassName(service)))
         .setScope(ScopeNode.PUBLIC)
         .setIsFinal(true)
         .setName(methodName)
         .setReturnType(returnType)
         .setReturnExpr(returnExpr)
         .build();
+  }
+
+  private static ServiceClientCommentComposer.CallableKind toCommentCallableKind(
+      CallableMethodKind callableMethodKind) {
+    switch (callableMethodKind) {
+      case LRO:
+        return ServiceClientCommentComposer.CallableKind.LRO;
+      case PAGED:
+        return ServiceClientCommentComposer.CallableKind.PAGED;
+      case REGULAR:
+      default:
+        return ServiceClientCommentComposer.CallableKind.REGULAR;
+    }
   }
 
   private static List<MethodDefinition> createBackgroundResourceMethods(

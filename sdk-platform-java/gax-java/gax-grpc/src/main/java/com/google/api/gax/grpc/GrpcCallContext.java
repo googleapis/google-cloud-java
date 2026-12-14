@@ -176,8 +176,8 @@ public final class GrpcCallContext implements ApiCallContext {
   }
 
   /**
-   * Returns inputContext cast to {@link GrpcCallContext}, or an empty {@link GrpcCallContext} if
-   * inputContext is null.
+   * Returns {@code inputContext} cast to {@link GrpcCallContext}, or {@code this} if {@code
+   * inputContext} is null.
    *
    * @param inputContext the {@link ApiCallContext} to cast if it is not null
    */
@@ -643,10 +643,10 @@ public final class GrpcCallContext implements ApiCallContext {
   }
 
   /**
-   * This method is obsolete. Use {@link #withTransportChannel()} instead. Returns a new instance
-   * with the channel set to the given channel.
+   * This method is obsolete. Use {@link #withTransportChannel(TransportChannel)} instead. Returns a
+   * new instance with the channel set to the given channel.
    */
-  @ObsoleteApi("Use withTransportChannel() instead")
+  @ObsoleteApi("Use withTransportChannel(TransportChannel) instead")
   public GrpcCallContext withChannel(@Nullable Channel newChannel) {
     return new GrpcCallContext(
         newChannel,

@@ -19,7 +19,6 @@ package com.google.cloud.orchestration.airflow.service.v1beta1.samples;
 // [START composer_v1beta1_generated_ImageVersions_Create_SetEndpoint_sync]
 import com.google.cloud.orchestration.airflow.service.v1beta1.ImageVersionsClient;
 import com.google.cloud.orchestration.airflow.service.v1beta1.ImageVersionsSettings;
-import com.google.cloud.orchestration.airflow.service.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ImageVersionsSettings imageVersionsSettings =
         ImageVersionsSettings.newBuilder().setEndpoint(myEndpoint).build();
     ImageVersionsClient imageVersionsClient = ImageVersionsClient.create(imageVersionsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    imageVersionsClient.close();
   }
 }
 // [END composer_v1beta1_generated_ImageVersions_Create_SetEndpoint_sync]

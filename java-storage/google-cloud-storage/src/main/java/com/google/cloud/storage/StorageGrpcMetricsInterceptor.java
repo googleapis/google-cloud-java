@@ -19,7 +19,6 @@ package com.google.cloud.storage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.core.ApiClock;
-import com.google.common.annotations.VisibleForTesting;
 import io.grpc.Attributes;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
@@ -40,6 +39,10 @@ import org.jspecify.annotations.NullMarked;
 /**
  * {@link ClientInterceptor} that records {@code rpc.client.call.duration} for every gRPC call and
  * publishes the peer-detected {@code network.path} to the call's {@link StorageMetricsContext}.
+ *
+ * <p>Resolves {@link StorageMetricsContext} from {@link CallOptions} first (which survives thread
+ * hops) and falls back to {@link StorageMetricsContext#fromContext(Context)} from {@code
+ * Context.current()} when {@link CallOptions} does not carry one (e.g., GAX paged calls).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -52,16 +55,15 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
   }
 
-  @VisibleForTesting
-  ApiClock getClock() {
-    return clock;
-  }
-
   @Override
   public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
     String rpcMethod = method.getFullMethodName();
-    StorageMetricsContext metricsCtx = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext fromCallOptions = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext metricsCtx =
+        fromCallOptions != null
+            ? fromCallOptions
+            : StorageMetricsContext.fromContext(Context.current());
     Context otelContext = metricsCtx != null ? metricsCtx.getOtelContext() : Context.current();
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
@@ -82,8 +84,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               @Override
               public void onClose(Status status, Metadata trailers) {
                 try {
-                  double durationSeconds =
-                      Math.max(0L, clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
+                  double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   if (metricsCtx != null) {
                     metricsCtx.setNetworkPath(networkPath);

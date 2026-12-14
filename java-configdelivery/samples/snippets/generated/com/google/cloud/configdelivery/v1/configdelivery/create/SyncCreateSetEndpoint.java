@@ -19,7 +19,6 @@ package com.google.cloud.configdelivery.v1.samples;
 // [START configdelivery_v1_generated_ConfigDelivery_Create_SetEndpoint_sync]
 import com.google.cloud.configdelivery.v1.ConfigDeliveryClient;
 import com.google.cloud.configdelivery.v1.ConfigDeliverySettings;
-import com.google.cloud.configdelivery.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ConfigDeliverySettings configDeliverySettings =
         ConfigDeliverySettings.newBuilder().setEndpoint(myEndpoint).build();
     ConfigDeliveryClient configDeliveryClient = ConfigDeliveryClient.create(configDeliverySettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    configDeliveryClient.close();
   }
 }
 // [END configdelivery_v1_generated_ConfigDelivery_Create_SetEndpoint_sync]

@@ -18,9 +18,9 @@ package com.google.protos.google.cloud.binaryauthorization.v1.samples;
 
 // [START binaryauthorization_v1_generated_SystemPolicyV1_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.protos.google.cloud.binaryauthorization.v1.SystemPolicyV1Client;
 import com.google.protos.google.cloud.binaryauthorization.v1.SystemPolicyV1Settings;
-import com.google.protos.google.cloud.binaryauthorization.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     SystemPolicyV1Settings systemPolicyV1Settings =
         SystemPolicyV1Settings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create(systemPolicyV1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    systemPolicyV1Client.close();
   }
 }
 // [END binaryauthorization_v1_generated_SystemPolicyV1_Create_SetCredentialsProvider_sync]

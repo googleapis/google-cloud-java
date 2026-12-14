@@ -19,7 +19,6 @@ package com.google.cloud.run.v2.samples;
 // [START run_v2_generated_Tasks_Create_SetEndpoint_sync]
 import com.google.cloud.run.v2.TasksClient;
 import com.google.cloud.run.v2.TasksSettings;
-import com.google.cloud.run.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,9 +31,12 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     TasksSettings tasksSettings = TasksSettings.newBuilder().setEndpoint(myEndpoint).build();
     TasksClient tasksClient = TasksClient.create(tasksSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    tasksClient.close();
   }
 }
 // [END run_v2_generated_Tasks_Create_SetEndpoint_sync]

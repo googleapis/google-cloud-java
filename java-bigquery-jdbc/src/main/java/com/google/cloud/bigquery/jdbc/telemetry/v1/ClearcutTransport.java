@@ -87,6 +87,7 @@ final class ClearcutTransport {
       HttpRequest request = requestFactory.buildPostRequest(url, content);
       request.setConnectTimeout(DEFAULT_CONNECT_TIMEOUT_MS);
       request.setReadTimeout(DEFAULT_READ_TIMEOUT_MS);
+      request.setFollowRedirects(false);
       request.setThrowExceptionOnExecuteError(false);
 
       HttpResponse response = null;

@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
  *     MobileDeviceSubmodelServiceClient.create()) {
  *   MobileDeviceSubmodelName name =
@@ -111,8 +111,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * MobileDeviceSubmodelServiceSettings to create(). For example:
@@ -124,13 +125,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MobileDeviceSubmodelServiceSettings mobileDeviceSubmodelServiceSettings =
  *     MobileDeviceSubmodelServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
  *     MobileDeviceSubmodelServiceClient.create(mobileDeviceSubmodelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mobileDeviceSubmodelServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -140,11 +144,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MobileDeviceSubmodelServiceSettings mobileDeviceSubmodelServiceSettings =
  *     MobileDeviceSubmodelServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
  *     MobileDeviceSubmodelServiceClient.create(mobileDeviceSubmodelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mobileDeviceSubmodelServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -214,7 +221,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   MobileDeviceSubmodelName name =
@@ -248,7 +255,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   String name =
@@ -279,7 +286,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   GetMobileDeviceSubmodelRequest request =
@@ -312,7 +319,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   GetMobileDeviceSubmodelRequest request =
@@ -344,7 +351,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -379,7 +386,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -411,7 +418,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   ListMobileDeviceSubmodelsRequest request =
@@ -449,7 +456,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   ListMobileDeviceSubmodelsRequest request =
@@ -489,7 +496,7 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
    *     MobileDeviceSubmodelServiceClient.create()) {
    *   ListMobileDeviceSubmodelsRequest request =

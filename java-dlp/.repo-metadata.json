@@ -12,7 +12,7 @@
   "distribution_name": "com.google.cloud:google-cloud-dlp",
   "api_id": "dlp.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/5548083",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=190846",
   "rest_documentation": "https://cloud.google.com/dlp/docs/reference/rest",
   "rpc_documentation": "https://cloud.google.com/dlp/docs/reference/rpc"
 }

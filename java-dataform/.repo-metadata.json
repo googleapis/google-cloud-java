@@ -11,5 +11,6 @@
   "repo_short": "java-dataform",
   "distribution_name": "com.google.cloud:google-cloud-dataform",
   "api_id": "dataform.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=994183"
 }

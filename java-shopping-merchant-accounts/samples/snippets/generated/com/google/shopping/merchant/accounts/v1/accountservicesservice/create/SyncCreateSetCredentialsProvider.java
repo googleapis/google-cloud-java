@@ -18,9 +18,9 @@ package com.google.shopping.merchant.accounts.v1.samples;
 
 // [START merchantapi_v1_generated_AccountServicesService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.shopping.merchant.accounts.v1.AccountServicesServiceClient;
 import com.google.shopping.merchant.accounts.v1.AccountServicesServiceSettings;
-import com.google.shopping.merchant.accounts.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AccountServicesServiceSettings accountServicesServiceSettings =
         AccountServicesServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AccountServicesServiceClient accountServicesServiceClient =
         AccountServicesServiceClient.create(accountServicesServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    accountServicesServiceClient.close();
   }
 }
 // [END merchantapi_v1_generated_AccountServicesService_Create_SetCredentialsProvider_sync]

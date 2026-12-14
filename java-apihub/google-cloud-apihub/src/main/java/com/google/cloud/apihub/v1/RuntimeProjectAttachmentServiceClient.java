@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
  *     RuntimeProjectAttachmentServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -173,7 +173,9 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -205,8 +207,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RuntimeProjectAttachmentServiceSettings to create(). For example:
@@ -218,13 +221,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RuntimeProjectAttachmentServiceSettings runtimeProjectAttachmentServiceSettings =
  *     RuntimeProjectAttachmentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
  *     RuntimeProjectAttachmentServiceClient.create(runtimeProjectAttachmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * runtimeProjectAttachmentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -234,11 +240,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RuntimeProjectAttachmentServiceSettings runtimeProjectAttachmentServiceSettings =
  *     RuntimeProjectAttachmentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
  *     RuntimeProjectAttachmentServiceClient.create(runtimeProjectAttachmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * runtimeProjectAttachmentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -310,7 +319,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -356,7 +365,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -402,7 +411,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   CreateRuntimeProjectAttachmentRequest request =
@@ -435,7 +444,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   CreateRuntimeProjectAttachmentRequest request =
@@ -469,7 +478,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   RuntimeProjectAttachmentName name =
@@ -504,7 +513,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   String name =
@@ -536,7 +545,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   GetRuntimeProjectAttachmentRequest request =
@@ -570,7 +579,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   GetRuntimeProjectAttachmentRequest request =
@@ -605,7 +614,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -642,7 +651,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -677,7 +686,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   ListRuntimeProjectAttachmentsRequest request =
@@ -716,7 +725,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   ListRuntimeProjectAttachmentsRequest request =
@@ -755,7 +764,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   ListRuntimeProjectAttachmentsRequest request =
@@ -802,7 +811,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   RuntimeProjectAttachmentName name =
@@ -836,7 +845,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   String name =
@@ -868,7 +877,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   DeleteRuntimeProjectAttachmentRequest request =
@@ -901,7 +910,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   DeleteRuntimeProjectAttachmentRequest request =
@@ -936,7 +945,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   LocationName name = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -969,7 +978,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   String name = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -999,7 +1008,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   LookupRuntimeProjectAttachmentRequest request =
@@ -1030,7 +1039,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   LookupRuntimeProjectAttachmentRequest request =
@@ -1056,6 +1065,18 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1063,7 +1084,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1091,6 +1112,18 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1098,7 +1131,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1126,6 +1159,18 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1133,7 +1178,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1174,7 +1219,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1200,7 +1245,7 @@ public class RuntimeProjectAttachmentServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
    *     RuntimeProjectAttachmentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

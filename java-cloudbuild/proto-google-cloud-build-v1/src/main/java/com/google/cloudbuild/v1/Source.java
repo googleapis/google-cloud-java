@@ -81,6 +81,7 @@ public final class Source extends com.google.protobuf.GeneratedMessage
     GIT_SOURCE(5),
     STORAGE_SOURCE_MANIFEST(8),
     CONNECTED_REPOSITORY(9),
+    DEVELOPER_CONNECT_CONFIG(10),
     SOURCE_NOT_SET(0);
     private final int value;
 
@@ -110,6 +111,8 @@ public final class Source extends com.google.protobuf.GeneratedMessage
           return STORAGE_SOURCE_MANIFEST;
         case 9:
           return CONNECTED_REPOSITORY;
+        case 10:
+          return DEVELOPER_CONNECT_CONFIG;
         case 0:
           return SOURCE_NOT_SET;
         default:
@@ -415,6 +418,64 @@ public final class Source extends com.google.protobuf.GeneratedMessage
     return com.google.cloudbuild.v1.ConnectedRepository.getDefaultInstance();
   }
 
+  public static final int DEVELOPER_CONNECT_CONFIG_FIELD_NUMBER = 10;
+
+  /**
+   *
+   *
+   * <pre>
+   * If provided, get the source from this Developer Connect config.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+   * </code>
+   *
+   * @return Whether the developerConnectConfig field is set.
+   */
+  @java.lang.Override
+  public boolean hasDeveloperConnectConfig() {
+    return sourceCase_ == 10;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * If provided, get the source from this Developer Connect config.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+   * </code>
+   *
+   * @return The developerConnectConfig.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.DeveloperConnectConfig getDeveloperConnectConfig() {
+    if (sourceCase_ == 10) {
+      return (com.google.cloudbuild.v1.DeveloperConnectConfig) source_;
+    }
+    return com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * If provided, get the source from this Developer Connect config.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.DeveloperConnectConfigOrBuilder
+      getDeveloperConnectConfigOrBuilder() {
+    if (sourceCase_ == 10) {
+      return (com.google.cloudbuild.v1.DeveloperConnectConfig) source_;
+    }
+    return com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance();
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -443,6 +504,9 @@ public final class Source extends com.google.protobuf.GeneratedMessage
     }
     if (sourceCase_ == 9) {
       output.writeMessage(9, (com.google.cloudbuild.v1.ConnectedRepository) source_);
+    }
+    if (sourceCase_ == 10) {
+      output.writeMessage(10, (com.google.cloudbuild.v1.DeveloperConnectConfig) source_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -478,6 +542,11 @@ public final class Source extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               9, (com.google.cloudbuild.v1.ConnectedRepository) source_);
     }
+    if (sourceCase_ == 10) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              10, (com.google.cloudbuild.v1.DeveloperConnectConfig) source_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -509,6 +578,9 @@ public final class Source extends com.google.protobuf.GeneratedMessage
         break;
       case 9:
         if (!getConnectedRepository().equals(other.getConnectedRepository())) return false;
+        break;
+      case 10:
+        if (!getDeveloperConnectConfig().equals(other.getDeveloperConnectConfig())) return false;
         break;
       case 0:
       default:
@@ -544,6 +616,10 @@ public final class Source extends com.google.protobuf.GeneratedMessage
       case 9:
         hash = (37 * hash) + CONNECTED_REPOSITORY_FIELD_NUMBER;
         hash = (53 * hash) + getConnectedRepository().hashCode();
+        break;
+      case 10:
+        hash = (37 * hash) + DEVELOPER_CONNECT_CONFIG_FIELD_NUMBER;
+        hash = (53 * hash) + getDeveloperConnectConfig().hashCode();
         break;
       case 0:
       default:
@@ -701,6 +777,9 @@ public final class Source extends com.google.protobuf.GeneratedMessage
       if (connectedRepositoryBuilder_ != null) {
         connectedRepositoryBuilder_.clear();
       }
+      if (developerConnectConfigBuilder_ != null) {
+        developerConnectConfigBuilder_.clear();
+      }
       sourceCase_ = 0;
       source_ = null;
       return this;
@@ -759,6 +838,9 @@ public final class Source extends com.google.protobuf.GeneratedMessage
       if (sourceCase_ == 9 && connectedRepositoryBuilder_ != null) {
         result.source_ = connectedRepositoryBuilder_.build();
       }
+      if (sourceCase_ == 10 && developerConnectConfigBuilder_ != null) {
+        result.source_ = developerConnectConfigBuilder_.build();
+      }
     }
 
     @java.lang.Override
@@ -797,6 +879,11 @@ public final class Source extends com.google.protobuf.GeneratedMessage
         case CONNECTED_REPOSITORY:
           {
             mergeConnectedRepository(other.getConnectedRepository());
+            break;
+          }
+        case DEVELOPER_CONNECT_CONFIG:
+          {
+            mergeDeveloperConnectConfig(other.getDeveloperConnectConfig());
             break;
           }
         case SOURCE_NOT_SET:
@@ -865,6 +952,14 @@ public final class Source extends com.google.protobuf.GeneratedMessage
                 sourceCase_ = 9;
                 break;
               } // case 74
+            case 82:
+              {
+                input.readMessage(
+                    internalGetDeveloperConnectConfigFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                sourceCase_ = 10;
+                break;
+              } // case 82
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2046,6 +2141,237 @@ public final class Source extends com.google.protobuf.GeneratedMessage
       sourceCase_ = 9;
       onChanged();
       return connectedRepositoryBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.DeveloperConnectConfig,
+            com.google.cloudbuild.v1.DeveloperConnectConfig.Builder,
+            com.google.cloudbuild.v1.DeveloperConnectConfigOrBuilder>
+        developerConnectConfigBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     *
+     * @return Whether the developerConnectConfig field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeveloperConnectConfig() {
+      return sourceCase_ == 10;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     *
+     * @return The developerConnectConfig.
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.DeveloperConnectConfig getDeveloperConnectConfig() {
+      if (developerConnectConfigBuilder_ == null) {
+        if (sourceCase_ == 10) {
+          return (com.google.cloudbuild.v1.DeveloperConnectConfig) source_;
+        }
+        return com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance();
+      } else {
+        if (sourceCase_ == 10) {
+          return developerConnectConfigBuilder_.getMessage();
+        }
+        return com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    public Builder setDeveloperConnectConfig(
+        com.google.cloudbuild.v1.DeveloperConnectConfig value) {
+      if (developerConnectConfigBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        source_ = value;
+        onChanged();
+      } else {
+        developerConnectConfigBuilder_.setMessage(value);
+      }
+      sourceCase_ = 10;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    public Builder setDeveloperConnectConfig(
+        com.google.cloudbuild.v1.DeveloperConnectConfig.Builder builderForValue) {
+      if (developerConnectConfigBuilder_ == null) {
+        source_ = builderForValue.build();
+        onChanged();
+      } else {
+        developerConnectConfigBuilder_.setMessage(builderForValue.build());
+      }
+      sourceCase_ = 10;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    public Builder mergeDeveloperConnectConfig(
+        com.google.cloudbuild.v1.DeveloperConnectConfig value) {
+      if (developerConnectConfigBuilder_ == null) {
+        if (sourceCase_ == 10
+            && source_ != com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance()) {
+          source_ =
+              com.google.cloudbuild.v1.DeveloperConnectConfig.newBuilder(
+                      (com.google.cloudbuild.v1.DeveloperConnectConfig) source_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          source_ = value;
+        }
+        onChanged();
+      } else {
+        if (sourceCase_ == 10) {
+          developerConnectConfigBuilder_.mergeFrom(value);
+        } else {
+          developerConnectConfigBuilder_.setMessage(value);
+        }
+      }
+      sourceCase_ = 10;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    public Builder clearDeveloperConnectConfig() {
+      if (developerConnectConfigBuilder_ == null) {
+        if (sourceCase_ == 10) {
+          sourceCase_ = 0;
+          source_ = null;
+          onChanged();
+        }
+      } else {
+        if (sourceCase_ == 10) {
+          sourceCase_ = 0;
+          source_ = null;
+        }
+        developerConnectConfigBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    public com.google.cloudbuild.v1.DeveloperConnectConfig.Builder
+        getDeveloperConnectConfigBuilder() {
+      return internalGetDeveloperConnectConfigFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.DeveloperConnectConfigOrBuilder
+        getDeveloperConnectConfigOrBuilder() {
+      if ((sourceCase_ == 10) && (developerConnectConfigBuilder_ != null)) {
+        return developerConnectConfigBuilder_.getMessageOrBuilder();
+      } else {
+        if (sourceCase_ == 10) {
+          return (com.google.cloudbuild.v1.DeveloperConnectConfig) source_;
+        }
+        return com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If provided, get the source from this Developer Connect config.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.DeveloperConnectConfig,
+            com.google.cloudbuild.v1.DeveloperConnectConfig.Builder,
+            com.google.cloudbuild.v1.DeveloperConnectConfigOrBuilder>
+        internalGetDeveloperConnectConfigFieldBuilder() {
+      if (developerConnectConfigBuilder_ == null) {
+        if (!(sourceCase_ == 10)) {
+          source_ = com.google.cloudbuild.v1.DeveloperConnectConfig.getDefaultInstance();
+        }
+        developerConnectConfigBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloudbuild.v1.DeveloperConnectConfig,
+                com.google.cloudbuild.v1.DeveloperConnectConfig.Builder,
+                com.google.cloudbuild.v1.DeveloperConnectConfigOrBuilder>(
+                (com.google.cloudbuild.v1.DeveloperConnectConfig) source_,
+                getParentForChildren(),
+                isClean());
+        source_ = null;
+      }
+      sourceCase_ = 10;
+      onChanged();
+      return developerConnectConfigBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Source)

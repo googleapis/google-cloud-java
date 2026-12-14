@@ -83,7 +83,6 @@ public class PlacementServiceClientTest {
     Placement expectedResponse =
         Placement.newBuilder()
             .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-            .setPlacementId(1224358069)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setPlacementCode("placementCode-700433806")
@@ -133,7 +132,6 @@ public class PlacementServiceClientTest {
     Placement expectedResponse =
         Placement.newBuilder()
             .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-            .setPlacementId(1224358069)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setPlacementCode("placementCode-700433806")
@@ -283,7 +281,6 @@ public class PlacementServiceClientTest {
     Placement expectedResponse =
         Placement.newBuilder()
             .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-            .setPlacementId(1224358069)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setPlacementCode("placementCode-700433806")
@@ -335,7 +332,6 @@ public class PlacementServiceClientTest {
     Placement expectedResponse =
         Placement.newBuilder()
             .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-            .setPlacementId(1224358069)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setPlacementCode("placementCode-700433806")
@@ -387,7 +383,6 @@ public class PlacementServiceClientTest {
     Placement expectedResponse =
         Placement.newBuilder()
             .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-            .setPlacementId(1224358069)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setPlacementCode("placementCode-700433806")
@@ -399,7 +394,6 @@ public class PlacementServiceClientTest {
     Placement placement =
         Placement.newBuilder()
             .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-            .setPlacementId(1224358069)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .setPlacementCode("placementCode-700433806")
@@ -437,7 +431,6 @@ public class PlacementServiceClientTest {
       Placement placement =
           Placement.newBuilder()
               .setName(PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString())
-              .setPlacementId(1224358069)
               .setDisplayName("displayName1714148973")
               .setDescription("description-1724546052")
               .setPlacementCode("placementCode-700433806")
