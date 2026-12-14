@@ -37,9 +37,9 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
   private final PublicRecorderRegistry recorder;
   private final ClientInfo clientInfo;
-  private final MetricAttributes clientAttrs;
-  private final ConcurrentHashMap<SpanName, MethodEntry> unaryMethods = new ConcurrentHashMap<>();
-  private final ConcurrentHashMap<SpanName, MethodEntry> streamingMethods =
+  private final MetricAttributes metricAttributes = new MetricAttributes();
+  private final ConcurrentHashMap<SpanName, MethodInfo> unaryMethods = new ConcurrentHashMap<>();
+  private final ConcurrentHashMap<SpanName, MethodInfo> streamingMethods =
       new ConcurrentHashMap<>();
   private volatile boolean unaryCacheFull;
   private volatile boolean streamingCacheFull;
@@ -52,25 +52,22 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
   BuiltinMetricsTracerFactory(PublicRecorderRegistry recorder, ClientInfo clientInfo) {
     this.recorder = recorder;
     this.clientInfo = clientInfo;
-    this.clientAttrs = new MetricAttributes().with(MetricAttributes.CLIENT, clientInfo);
   }
 
   @Override
   public ApiTracer newTracer(ApiTracer parent, SpanName spanName, OperationType operationType) {
     boolean streaming = operationType == OperationType.ServerStreaming;
-    MethodEntry entry = resolveMethodEntry(spanName, streaming);
-    return new BuiltinMetricsTracer(recorder, clientInfo, entry.methodInfo, entry.methodAttrs);
+    MethodInfo methodInfo = resolveMethodInfo(spanName, streaming);
+    return new BuiltinMetricsTracer(recorder, clientInfo, methodInfo, metricAttributes);
   }
 
-  private MethodEntry resolveMethodEntry(SpanName spanName, boolean streaming) {
-    ConcurrentHashMap<SpanName, MethodEntry> cache = streaming ? streamingMethods : unaryMethods;
-    MethodEntry cached = cache.get(spanName);
+  private MethodInfo resolveMethodInfo(SpanName spanName, boolean streaming) {
+    ConcurrentHashMap<SpanName, MethodInfo> cache = streaming ? streamingMethods : unaryMethods;
+    MethodInfo cached = cache.get(spanName);
     if (cached != null) {
       return cached;
     }
-    MethodInfo methodInfo = MethodInfo.of(spanName.toString(), streaming);
-    MethodEntry built =
-        new MethodEntry(methodInfo, clientAttrs.with(MetricAttributes.METHOD, methodInfo));
+    MethodInfo built = MethodInfo.of(spanName.toString(), streaming);
     if (streaming ? streamingCacheFull : unaryCacheFull) {
       return built;
     }
@@ -78,7 +75,7 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
       if (streaming ? streamingCacheFull : unaryCacheFull) {
         return built;
       }
-      MethodEntry existing = cache.get(spanName);
+      MethodInfo existing = cache.get(spanName);
       if (existing != null) {
         return existing;
       }
@@ -99,16 +96,6 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
         }
       }
       return built;
-    }
-  }
-
-  private static final class MethodEntry {
-    final MethodInfo methodInfo;
-    final MetricAttributes methodAttrs;
-
-    MethodEntry(MethodInfo methodInfo, MetricAttributes methodAttrs) {
-      this.methodInfo = methodInfo;
-      this.methodAttrs = methodAttrs;
     }
   }
 }

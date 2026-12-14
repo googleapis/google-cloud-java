@@ -56,7 +56,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
   @Nullable private final BuiltinRecorderRegistry builtinRecorder;
   private final ClientInfo clientInfo;
   private final MethodInfo methodInfo;
-  private final MetricAttributes methodAttrs;
+  private final MetricAttributes metricAttributes;
   private final boolean isReadRows;
 
   // Operation level metrics
@@ -99,20 +99,20 @@ class BuiltinMetricsTracer extends BigtableTracer {
       PublicRecorderRegistry recorder,
       ClientInfo clientInfo,
       MethodInfo methodInfo,
-      MetricAttributes methodAttrs) {
+      MetricAttributes metricAttributes) {
     this.recorder = recorder;
     this.builtinRecorder =
         recorder instanceof BuiltinRecorderRegistry ? (BuiltinRecorderRegistry) recorder : null;
     this.clientInfo = clientInfo;
     this.methodInfo = methodInfo;
-    this.methodAttrs = methodAttrs;
+    this.metricAttributes = metricAttributes;
     this.isReadRows = READ_ROWS.equals(methodInfo);
   }
 
   private MetricAttributes getTableAttrs() {
     MetricAttributes current = tableAttrs;
     if (current == null) {
-      current = methodAttrs.with(MetricAttributes.TABLE, tableId);
+      current = metricAttributes.forTable(clientInfo, methodInfo, tableId);
       tableAttrs = current;
     }
     return current;
@@ -167,7 +167,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
       String extracted = Util.extractTableId(request);
       if (tableAttrs == null || !extracted.equals(this.tableId)) {
         this.tableId = extracted;
-        this.tableAttrs = methodAttrs.with(MetricAttributes.TABLE, extracted);
+        this.tableAttrs = metricAttributes.forTable(clientInfo, methodInfo, extracted);
       }
     }
     if (!flowControlIsDisabled) {
